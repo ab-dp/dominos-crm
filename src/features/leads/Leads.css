@@ -31,7 +31,7 @@
 
 /* ---------- לוח ---------- */
 .lboard { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--space-3); align-items: start; }
-.lcol { display: grid; gap: var(--space-2); min-height: 240px; padding: var(--space-3); border-radius: var(--radius-panel); background: var(--gray-50); box-shadow: inset 0 0 0 1px var(--gray-100); transition: box-shadow var(--dur-quick) var(--ease), background var(--dur-quick) var(--ease); }
+.lcol { display: grid; gap: var(--space-2); min-height: 240px; padding: var(--space-3); border-radius: var(--radius-panel); background: var(--mist); box-shadow: inset 0 0 0 1px var(--mist-line); transition: box-shadow var(--dur-quick) var(--ease), background var(--dur-quick) var(--ease); }
 .lcol.is-over, .lend.is-over { background: var(--brand-50); box-shadow: inset 0 0 0 2px var(--brand-600); }
 .lcol__head { display: flex; align-items: baseline; gap: var(--space-2); padding: 2px var(--space-1) var(--space-1); }
 .lcol__title { margin: 0; font-size: var(--text-table); font-weight: 600; }

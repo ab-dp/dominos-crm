@@ -85,7 +85,7 @@
 .qe-total b { font-family: var(--font-mono); font-size: var(--text-section); }
 
 /* תצוגה חיה */
-.qe-preview { position: sticky; top: calc(var(--topbar) + 12px); max-height: calc(100vh - var(--topbar) - 24px); overflow-y: auto; border-radius: var(--radius-panel); background: var(--gray-100); padding: var(--space-3); }
+.qe-preview { position: sticky; top: calc(var(--topbar) + 12px); max-height: calc(100vh - var(--topbar) - 24px); overflow-y: auto; border-radius: var(--radius-panel); background: var(--mist); box-shadow: inset 0 0 0 1px var(--mist-line); padding: var(--space-3); }
 .qe-scale { position: relative; overflow: hidden; }
 .qe-scale__in { width: max-content; transform-origin: top right; }
 
@@ -231,3 +231,18 @@
   .qrec__sum b { font-size: 22px; }
   .qrec__facts > div { padding-inline: var(--space-3); }
 }
+
+/* ---------- שלב 11: ראש ההצעה לבן – קו כחול-לילה דק למעלה ---------- */
+.qrec { background: var(--white); color: var(--rec-text); box-shadow: var(--rec-edge), var(--elev-1); }
+.qrec__title { color: var(--navy-900); }
+.qrec__id { color: var(--gray-500); }
+.qrec__facts dd { color: var(--gray-900); }
+.qrec__sum b { color: var(--navy-900); }
+.qrec__acts .btn--secondary { background: var(--white); border-color: var(--gray-200); color: var(--gray-800); }
+.qrec__acts .btn--secondary svg { color: var(--gray-600); }
+.qrec__acts .btn--secondary:hover { background: var(--gray-25); border-color: var(--gray-350); }
+.qrec__acts .btn--primary { background: var(--navy-900); border-color: var(--navy-900); color: var(--white); }
+.qrec__acts .btn--primary:hover:not(:disabled) { background: var(--navy-800); border-color: var(--navy-800); }
+.qrec .qe__view { background: var(--gray-100); }
+.qrec .qe__view button { color: var(--gray-600); }
+.qrec .qe__view .is-on { background: var(--white); color: var(--gray-900); }

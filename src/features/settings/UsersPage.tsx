@@ -70,7 +70,7 @@ export function UsersPage() {
         </div>
       </header>
 
-      <div className="tabs" role="tablist" aria-label="מצב משתמשים">
+      <div className="tabs tabs--sub" role="tablist" aria-label="מצב משתמשים">
         {TABS.map(([k, label]) => (
           <button key={k} role="tab" aria-selected={current === k} className={`tab ${current === k ? 'is-on' : ''} ${k === 'pending' && by.pending.length ? 'tab--alert' : ''}`} onClick={() => setTab(k)}>
             {label}<span className="tab__count"><Ltr>{by[k].length}</Ltr></span>

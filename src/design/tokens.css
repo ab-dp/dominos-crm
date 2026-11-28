@@ -25,8 +25,8 @@
   --on-dark-line: rgb(255 255 255 / .12);
   --navy-text: var(--on-dark-2);
   --navy-muted: var(--on-dark-3);
-  /* ראש רשומה (הזמנה / הצעה / תיק לקוח) – DESIGN.md "Record Header" */
-  --rec-text: var(--on-dark-1); --rec-muted: var(--on-dark-3); --rec-line: var(--on-dark-line);
+  /* ראש רשומה (הזמנה / הצעה / תיק לקוח) – שלב 11: גיליון לבן עם קו כחול-לילה דק למעלה (DESIGN.md "Record Header") */
+  --rec-text: var(--gray-900); --rec-muted: var(--gray-600); --rec-line: var(--line); --rec-edge: inset 0 3px 0 var(--navy-900);
 
   /* ---------- כחול מותג – סולם אחד (199–200°) ---------- */
   --brand-50: #E8F2F7;    /* נבחר, אזור הקופה */
@@ -55,7 +55,11 @@
   --gray-800: #253140;    /* טקסט מודגש ברשימות */
   --gray-900: #0F1B2A;    /* דיו */
   /* שכבות גוון: רקע מאחורי הגיליון, ואזור פנימי (תיבת כתובת, שורת Q, מחבר, בוחר) */
-  --page: var(--gray-100);
+  /* שלב 11 ("ערפל"): רקע דף כחלחל עמוק מעט – הגיליונות הלבנים יושבים עליו; עומק במקום צבע */
+  --canvas: #EEF2F6;
+  --mist: #F3F6FA;        /* משטח ערפל: ראש הבורד, אזור פנימי שקט */
+  --mist-line: #DCE4EE;
+  --page: var(--canvas);
   --zone: #F1F4F7;
   --zone-line: var(--gray-100);
   --line: var(--gray-100);
@@ -107,17 +111,17 @@
   --weight-strong: 600;
 
   /* ---------- צורות: שלוש פינות ---------- */
-  --radius-sm: 4px;       /* תגית, מונה, פסי גרף */
-  --radius-md: 6px;       /* כפתור, שדה, צ'יפ */
-  --radius-lg: 8px;       /* גיליון, אזור, חלון */
+  --radius-sm: 6px;       /* תגית, מונה */
+  --radius-md: 8px;       /* כפתור, שדה, צ'יפ */
+  --radius-lg: 12px;      /* גיליון, אזור, חלון */
   --radius-tag: var(--radius-sm);
   --radius: var(--radius-md);
   --radius-panel: var(--radius-lg);
   --radius-pill: var(--radius-sm); /* אין גלולות – שם ישן בלבד */
 
   /* ---------- עומק: ארבע רמות ---------- */
-  --elev-1: 0 0 0 1px rgb(15 27 42 / .07), 0 1px 2px rgb(15 27 42 / .05);           /* גיליון – נייר, לא כרטיס צף */
-  --elev-1-hover: 0 0 0 1px rgb(15 27 42 / .10), 0 2px 6px -2px rgb(15 27 42 / .10); /* גיליון לחיץ */
+  --elev-1: 0 0 0 1px rgb(15 27 42 / .06), 0 1px 2px rgb(15 27 42 / .04), 0 8px 24px -12px rgb(15 27 42 / .10); /* גיליון – נייר מונח על הרקע */
+  --elev-1-hover: 0 0 0 1px rgb(15 27 42 / .09), 0 2px 4px rgb(15 27 42 / .05), 0 12px 28px -12px rgb(15 27 42 / .16); /* גיליון לחיץ */
   --elev-2: 0 0 0 1px rgb(15 27 42 / .06), 0 4px 8px -2px rgb(15 27 42 / .06), 0 12px 28px -6px rgb(15 27 42 / .16); /* תפריט צף */
   --elev-3: 0 0 0 1px rgb(15 27 42 / .06), 0 24px 64px rgb(15 27 42 / .22);          /* חלון */
   --shadow-card: var(--elev-1);
