@@ -234,36 +234,19 @@
   .tl__task .btn, .tl-open__task .icon-btn { min-height: 44px; min-width: 44px; }
 }
 
-/* ---------- שלב 9: ראש תיק הלקוח בכחול-לילה – אותו "ראש רשומה" כמו בהזמנה ובהצעה (DESIGN.md "Record Header") ---------- */
-.cfile__head { background: var(--navy-900); color: var(--on-dark-1); box-shadow: none; }
-.cfile__head .page__title { color: var(--white); }
-.cfile__avatar { background: var(--navy-800); box-shadow: inset 0 0 0 1px var(--on-dark-line); }
-.cfile__sub { color: var(--on-dark-3); }
-.cfile__sub a { color: var(--on-dark-accent); }
-.cfile__head .ctype { background: rgb(255 255 255 / .1); color: var(--on-dark-1); }
-.cfile__head .tag-inactive { background: color-mix(in srgb, var(--on-dark-warn) 18%, transparent); color: var(--on-dark-warn); }
-.cfile__head .fact { color: var(--on-dark-1); }
-.cfile__head .fact svg { color: var(--on-dark-3); }
-.cfile__head .fact .muted { color: var(--on-dark-3); }
-.cfile__head .fact__link { color: var(--on-dark-accent); }
-.cfile__head .fact__link svg { color: inherit; }
-.cfile__head .fact__link:hover { background: var(--navy-800); }
-.cfile__head .tag { height: 24px; background: rgb(255 255 255 / .08); color: var(--on-dark-1); }
-.cfile__head .tag svg { color: var(--on-dark-3); }
-.cfile__head .tag--brand { background: color-mix(in srgb, var(--on-dark-accent) 18%, transparent); }
-.cfile__head .cfile__note { background: var(--navy-800); box-shadow: none; color: var(--on-dark-1); }
-.cfile__head .cfile__note b { color: var(--on-dark-3); }
-.cfile__head .cfile__metrics { border-top-color: var(--on-dark-line); }
-.cfile__head .cfile__metric dt { color: var(--on-dark-3); }
-.cfile__head .cfile__metric dd { color: var(--white); }
-/* כפתורים על כחול-לילה: משני שקוף עם קו לבן עדין; הראשי – כחול דומינוס עם קו לבן (כמו בכרטיס ההזמנה) */
-.cfile__head .btn--secondary { background: rgb(255 255 255 / .06); border-color: rgb(255 255 255 / .18); color: var(--white); }
-.cfile__head .btn--secondary svg { color: var(--on-dark-3); }
-.cfile__head .btn--secondary:hover:not(:disabled) { background: rgb(255 255 255 / .12); border-color: rgb(255 255 255 / .28); }
-.cfile__head .btn--primary { border-color: rgb(255 255 255 / .32); }
-.cfile__head .btn:focus-visible, .cfile__head .icon-btn:focus-visible { outline: 2px solid var(--white); outline-offset: 2px; box-shadow: none; }
-.cfile__head .icon-btn { color: var(--on-dark-2); }
-.cfile__head .icon-btn:hover { background: var(--navy-800); color: var(--white); }
+/* ---------- שלב 11: ראש תיק הלקוח – גיליון לבן עם קו כחול-לילה דק למעלה (DESIGN.md "Record Header") ---------- */
+.cfile__head { background: var(--white); color: var(--gray-900); box-shadow: var(--rec-edge), var(--elev-1); }
+.cfile__head .page__title { color: var(--navy-900); }
+.cfile__avatar { background: var(--navy-900); box-shadow: none; }
+.cfile__head .tag-inactive { background: var(--missing-bg); color: var(--missing-fg); }
+.cfile__head .fact svg { color: var(--gray-500); }
+/* הנחיות קבועות – שורה חמה אחת, כמו "הערות להזמנה": מידע לנציג שמקליד */
+.cfile__head .cfile__note { background: var(--note-bg); box-shadow: inset 0 0 0 1px var(--note-line); }
+.cfile__head .cfile__note b { color: var(--note-fg); }
+.cfile__head .cfile__metric dt { color: var(--gray-600); }
+.cfile__head .cfile__metric dd { color: var(--navy-900); }
+.cfile__head .btn--primary { background: var(--navy-900); border-color: var(--navy-900); }
+.cfile__head .btn--primary:hover:not(:disabled) { background: var(--navy-800); border-color: var(--navy-800); }
 .cfile__mob { display: none; }
 @media (max-width: 560px) {
   .cfile__desk { display: none; }
@@ -274,9 +257,8 @@
 .cfile__head .cfile__facts { gap: var(--space-1) var(--space-5); }
 .cfile__head .cfile__facts > .tag { height: auto; padding: 0; background: none; font-size: var(--text-table); font-weight: 500; }
 .cfile__head .cfile__facts > .fact { margin-inline-end: 0; }
-.cfile__head .tag--brand { background: none; color: var(--on-dark-accent); }
-.cfile__head .btn--primary { border-color: rgb(255 255 255 / .55); }
-.cfile__head .ctype { background: none; padding: 0; color: var(--on-dark-3); }
+.cfile__head .tag--brand { background: none; color: var(--brand-700); }
+.cfile__head .ctype { background: none; padding: 0; color: var(--gray-600); }
 @media (max-width: 560px) {
   .cfile__plsel { width: auto; flex: 1 1 180px; }
   .cfile__placts { width: 100%; }

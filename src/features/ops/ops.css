@@ -28,9 +28,9 @@
 
 /* ראש הדף: שם קבוצת התפעול בבלוק כחול כהה – הדבר הראשון שרואים. לידו התאריכים, הסיכום והלוגו */
 .os-head { display: flex; align-items: center; gap: var(--space-4); padding-bottom: var(--space-3); border-bottom: 1px solid var(--gray-200); }
-.os-cluster { display: grid; justify-items: center; min-width: 150px; padding: var(--space-2) var(--space-5); border-radius: 6px; background: var(--navy-2); color: var(--white); }
-.os-cluster span { font-size: var(--text-micro); color: var(--navy-text); line-height: 1.3; }
-.os-cluster h1 { margin: 0; font-size: 30px; font-weight: 600; line-height: 1.1; color: var(--white); }
+.os-cluster { display: grid; justify-items: center; min-width: 150px; padding: var(--space-2) var(--space-5); border-radius: var(--radius-md); background: var(--white); box-shadow: inset 0 0 0 1.5px var(--navy-900); color: var(--navy-900); }
+.os-cluster span { font-size: var(--text-micro); color: var(--gray-600); line-height: 1.3; }
+.os-cluster h1 { margin: 0; font-size: 30px; font-weight: 600; line-height: 1.1; color: var(--navy-900); }
 .os-title p { margin: 0; font-size: var(--text-label); color: var(--os-sub); }
 .os-title .os-range { margin-top: 2px; font-size: var(--text-card-title); font-weight: 600; color: var(--ink); }
 .os-stats { display: flex; margin-inline-start: auto; }

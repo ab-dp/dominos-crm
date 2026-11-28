@@ -101,7 +101,7 @@
 .tqtag { display: inline-flex; align-items: center; height: 20px; padding: 0 var(--space-2); border-radius: var(--radius-tag); font-size: var(--text-micro); font-weight: 500; line-height: 1; white-space: nowrap; vertical-align: middle; }
 .tqtag--late { background: var(--danger-bg); color: var(--danger-fg); }
 .tqtag--credit { background: var(--gray-100); color: var(--gray-700); }
-.tqtag--back { background: var(--hold-fg); color: var(--white); } /* חוזרת מ"בהמתנה" – בצבע של בהמתנה */
+.tqtag--back { background: var(--hold-bg); color: var(--hold-fg); box-shadow: inset 0 0 0 1px var(--hold-edge); } /* חוזרת מ"בהמתנה" – בצבע של בהמתנה */
 .tlane--hold .tlane__head { color: var(--hold-fg); }
 
 .qrow__act { display: inline-flex; flex: none; }

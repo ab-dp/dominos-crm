@@ -322,7 +322,7 @@
 .panel__body { background: var(--page); padding-top: var(--space-4); }
 .psheet { background: var(--white); border-radius: var(--radius-panel); box-shadow: var(--shadow-card); padding: var(--space-2) var(--space-5) var(--space-3); }
 .psheet .reg { margin: var(--space-3) 0 var(--space-2); padding: 0; border: 1px solid var(--brand-100); overflow: hidden; }
-.psheet .reg__head { background: var(--brand-50); border-bottom-color: var(--brand-100); padding: var(--space-3) var(--space-4); margin: 0; }
+.psheet .reg__head { background: var(--mist); border-bottom-color: var(--mist-line); padding: var(--space-3) var(--space-4); margin: 0; }
 .psheet .reg__title { font-size: var(--text-heading); color: var(--navy); }
 .psheet .reg > :not(.reg__head) { margin-inline: var(--space-4); }
 .psheet .reg > :last-child { margin-bottom: var(--space-3); }
@@ -483,3 +483,38 @@
   .prec .panel__title { align-items: flex-start; }
   .prec__name { white-space: normal; overflow: hidden; display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; overflow-wrap: anywhere; }
 }
+
+/* ---------- שלב 11: ראש רשומה לבן – קו כחול-לילה דק למעלה, הכחול נשאר בכפתור הראשי ---------- */
+.prec { background: var(--white); color: var(--rec-text); box-shadow: var(--rec-edge), inset 0 -1px 0 var(--line); }
+.prec .panel__title { color: var(--navy-900); }
+.prec__id { color: var(--gray-500); }
+.prec .icon-btn { color: var(--gray-600); }
+.prec .icon-btn:hover { background: var(--gray-100); color: var(--gray-900); }
+.prec .icon-btn:focus-visible { outline-color: var(--brand-600); }
+.prec .viewers { background: var(--gray-25); border-color: var(--line); color: var(--gray-700); }
+.prec__facts dd, .prec__tel { color: var(--gray-900); }
+.prec__miss { color: var(--missing-fg); }
+.prec__sum b { color: var(--navy-900); }
+.prec .prec__edit, .prec .prec__act { background: var(--white); border-color: var(--gray-200); color: var(--gray-800); }
+.prec .prec__edit svg, .prec .prec__act svg { color: var(--gray-600); }
+.prec .prec__edit:hover, .prec .prec__act:hover { background: var(--gray-25); border-color: var(--gray-350); }
+.prec .prec__act--brand { background: var(--white); border-color: color-mix(in srgb, var(--brand-600) 45%, transparent); color: var(--brand-700); }
+.prec .prec__act--brand svg { color: var(--brand-600); }
+.prec .prec__act--brand:hover { background: var(--brand-50); }
+.prec .prec__cancel, .prec .prec__cancel svg { color: var(--danger-fg); }
+.prec .prec__cancel:hover { background: var(--danger-bg); border-color: transparent; }
+.prec .prec__next .btn--primary { background: var(--navy-900); border-color: var(--navy-900); color: var(--white); }
+.prec .prec__next .btn--primary:hover:not(:disabled) { background: var(--navy-800); border-color: var(--navy-800); }
+.prec .btn:focus-visible { outline: 2px solid var(--brand-600); outline-offset: 2px; }
+.prec .prec__next .btn--primary:focus-visible { outline: none; box-shadow: var(--focus-ring); }
+.timeline-wrap--rec .otl-step__dot { box-shadow: inset 0 0 0 1.5px var(--gray-300); }
+.timeline-wrap--rec .otl-step.is-now .otl-step__dot { background: var(--navy-900); box-shadow: 0 0 0 3px color-mix(in srgb, var(--navy-900) 14%, transparent); }
+.timeline-wrap--rec .otl-step__title, .timeline-wrap--rec .otl-step__edit { color: var(--gray-700); text-decoration-color: var(--gray-300); }
+.timeline-wrap--rec .otl-step.is-now .otl-step__title { color: var(--navy-900); }
+.timeline-wrap--rec .otl-step.is-todo .otl-step__title { color: var(--gray-500); }
+.timeline-wrap--rec .otl-step__edit:hover { color: var(--navy-900); }
+.timeline-wrap--rec .otl-step__line { background: var(--gray-200); }
+/* "לרישום Q" בראש הכרטיס – הצעד הבא, כחול-לילה מלא */
+.prec .prec__act--brand { background: var(--navy-900); border-color: var(--navy-900); color: var(--white); }
+.prec .prec__act--brand svg { color: var(--on-dark-3); }
+.prec .prec__act--brand:hover { background: var(--navy-800); border-color: var(--navy-800); }

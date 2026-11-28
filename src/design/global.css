@@ -16,7 +16,7 @@ body {
   font-size: var(--text-body);
   line-height: 1.5;
   color: var(--gray-900);
-  background: var(--gray-25);
+  background: var(--canvas);
   -webkit-font-smoothing: antialiased;
   text-rendering: optimizeLegibility;
   font-feature-settings: 'kern' 1;

@@ -298,8 +298,8 @@
 
 /* ---------- שלב 10: פס הכלים מוקפא בראש המסך ----------
    התקופה והסינון תמיד בהישג יד; כשגוללים אל מעבר לפס הכחול – ארבעת המספרים מופיעים בקטן בתוך הפס */
-.board__bar { position: sticky; top: var(--topbar); z-index: var(--z-sticky); margin-inline: calc(-1 * var(--space-2)); padding: var(--space-2); background: var(--gray-25); transition: box-shadow var(--dur-quick) var(--ease), background var(--dur-quick) var(--ease); }
-.board__bar.is-stuck { background: var(--gray-25); box-shadow: 0 1px 0 var(--line), var(--shadow-sticky); }
+.board__bar { position: sticky; top: var(--topbar); z-index: var(--z-sticky); margin-inline: calc(-1 * var(--space-2)); padding: var(--space-2); background: var(--canvas); transition: box-shadow var(--dur-quick) var(--ease), background var(--dur-quick) var(--ease); }
+.board__bar.is-stuck { background: var(--canvas); box-shadow: 0 1px 0 var(--line), var(--shadow-sticky); }
 .board__mini { display: inline-flex; align-items: baseline; gap: var(--space-4); min-width: 0; font-size: var(--text-table); font-weight: 600; color: var(--gray-900); font-variant-numeric: tabular-nums; white-space: nowrap; }
 .board__mini small { font-size: var(--text-micro); font-weight: 500; color: var(--gray-600); }
 .board__mini > span + span { padding-inline-start: var(--space-4); border-inline-start: 1px solid var(--line); }
@@ -316,3 +316,29 @@
   .board__bar.is-stuck .board__tools .btn { padding-inline: var(--space-2); }
   .board__bar.is-stuck .board__tools .btn__label { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 }
+
+/* ---------- שלב 11: ראש הבורד "ערפל" ----------
+   משטח כחלחל בהיר במקום בלוק כחול-לילה; המספרים בדיו כחול-לילה, קו כחול-לילה דק למעלה – עוגן בלי משקל */
+.bpulse { position: relative; background: var(--mist); color: var(--navy-900); box-shadow: inset 0 0 0 1px var(--mist-line); }
+.bpulse::after { content: ""; position: absolute; inset: 0 0 auto 0; height: 3px; background: var(--navy-900); pointer-events: none; }
+.bpulse__cell + .bpulse__cell::before { background: var(--mist-line); }
+.bpulse__cell:hover { background: color-mix(in srgb, var(--mist) 70%, var(--mist-line)); }
+.bpulse__cell:focus-visible { outline-color: var(--brand-600); }
+.bpulse__label, .bpulse__none, .bpulse__vs, .bpulse .bchg__vs { color: var(--gray-600); }
+.bpulse__value { color: var(--navy-900); }
+.bpulse__value .money__cur { color: var(--gray-600); }
+.bpulse__warn { color: var(--urgent-fg); }
+.bpulse .bchg { color: var(--gray-700); }
+.bpulse .bchg.is-up { color: var(--ok-fg); }
+.bpulse .bchg.is-down { color: var(--urgent-fg); }
+.bpulse__line { stroke: var(--brand-600); }
+.bpulse__prev { stroke: var(--gray-400); }
+.bpulse__bar { background: var(--mist-line); }
+.bpulse__bar--stack { background: none; }
+.bpulse__bar > .is-ok { background: var(--ok-mark); }
+.bpulse__bar > .is-n1 { background: var(--brand-600); }
+.bpulse__bar > .is-n2 { background: var(--brand-300); }
+.bpulse__bar > .is-n3 { background: var(--urgent-mark); }
+.bpulse__goal { background: var(--navy-900); }
+.bskel--dark { background: var(--mist-line); }
+@media (max-width: 1180px) { .bpulse__cell:nth-child(n+3) { border-top-color: var(--mist-line); } }

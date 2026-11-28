@@ -280,7 +280,7 @@ a.btn, a.btn:hover { text-decoration: none; }
    נשארת מתחת לסרגל העליון כשגוללים; כשהיא "תקועה" – קו וצל דק. בטלפון: בלי החיפוש והצ'יפים
    (חוזרים כשגוללים למעלה), כדי שלא תאכל חצי מסך – חוץ מחיפוש שמקלידים בו */
 .stickybar__sentinel { height: 0; }
-.stickybar { position: sticky; top: var(--topbar); z-index: var(--z-sticky); display: flow-root; margin-inline: calc(-1 * var(--space-2)); padding: var(--space-2) var(--space-2) 0; background: var(--gray-25); /* כמו רקע הדף (body) */ transition: box-shadow var(--dur-quick) var(--ease); }
+.stickybar { position: sticky; top: var(--topbar); z-index: var(--z-sticky); display: flow-root; margin-inline: calc(-1 * var(--space-2)); padding: var(--space-2) var(--space-2) 0; background: var(--canvas); /* כמו רקע הדף (body) */ transition: box-shadow var(--dur-quick) var(--ease); }
 .stickybar > :last-child { margin-bottom: var(--space-3); }
 .stickybar.is-stuck { box-shadow: 0 1px 0 var(--line), var(--shadow-sticky); }
 @media (max-width: 700px) {

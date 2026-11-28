@@ -112,8 +112,9 @@
   .report__kpis > div:nth-child(even) { border-inline-start: 1px solid var(--line-soft); }
 }
 @media (prefers-reduced-motion: reduce) { .report__drill { animation: none; } }
-.rhub__card--feature { margin-bottom: var(--space-3); box-shadow: 0 0 0 1px var(--brand-100), var(--shadow-card); }
-.rhub__card--feature .rhub__icon { background: var(--brand-50); border-color: var(--brand-100); color: var(--brand-700); }
+.rhub__card--feature { margin-bottom: var(--space-3); box-shadow: var(--shadow-card); }
+.rhub__card--feature .rhub__icon { color: var(--navy-900); }
+.rhub__card--feature b { font-weight: 600; color: var(--navy-900); }
 
 /* דוח ארוך: "הצג עוד" מתחת לטבלה */
 .report__more { display: flex; justify-content: center; padding: var(--space-4) var(--space-4); border-top: 1px solid var(--gray-100); font-size: var(--text-label); }

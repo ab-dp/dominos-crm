@@ -6,7 +6,7 @@
 .page__head-end { margin-inline-start: auto; display: flex; align-items: center; gap: var(--space-3); flex-wrap: wrap; min-width: 0; }
 
 /* טאבים: קו תחתון, מספר במונו, בלי גלולות צבעוניות */
-.tabs { display: flex; gap: var(--space-5); border-bottom: 1px solid var(--gray-100); margin-bottom: var(--space-4); overflow-x: auto; scrollbar-width: none; }
+.tabs { display: flex; gap: var(--space-5); border-bottom: 1px solid var(--mist-line); margin-bottom: var(--space-4); overflow-x: auto; scrollbar-width: none; }
 .tab {
   display: inline-flex; align-items: center; gap: var(--space-2);
   height: var(--control-lg); padding: 0;
@@ -15,9 +15,9 @@
   transition: color var(--dur-instant) var(--ease), box-shadow var(--dur-quick) var(--ease);
 }
 .tab:hover { color: var(--gray-900); }
-.tab.is-on { color: var(--gray-900); font-weight: 500; box-shadow: inset 0 -2px 0 var(--brand-600); }
+.tab.is-on { color: var(--navy-900); font-weight: 500; box-shadow: inset 0 -2px 0 var(--navy-900); }
 .tab__count { font: 500 var(--text-micro) var(--font-mono); color: var(--gray-500); font-variant-numeric: tabular-nums; }
-.tab.is-on .tab__count { color: var(--brand-700); }
+.tab.is-on .tab__count { color: var(--navy-700); }
 .tab--alert .tab__count { color: var(--danger-fg); font-weight: 600; }
 
 .toolbar { display: flex; align-items: center; gap: var(--space-3); flex-wrap: wrap; margin-bottom: var(--space-4); }
@@ -34,7 +34,8 @@
   transition: border-color var(--dur-instant) var(--ease), background var(--dur-instant) var(--ease);
 }
 .chip:hover { border-color: var(--gray-300); }
-.chip.is-on { background: var(--brand-50); border-color: var(--brand-600); color: var(--brand-800); }
+.chip.is-on { background: var(--navy-900); border-color: var(--navy-900); color: var(--white); }
+.chip.is-on .chip__n { color: var(--on-dark-3); }
 
 /* כרטיס: רק למה שבאמת אובייקט נפרד. מסגרת דקה, בלי צל כבד */
 .card { background: var(--white); border-radius: var(--radius-panel); box-shadow: var(--shadow-card); }
@@ -133,3 +134,9 @@
   .card__head select { max-width: 100%; }
 }
 @media (max-width: 700px) { .tabs { -webkit-mask-image: linear-gradient(to left, transparent 0, #000 24px); mask-image: linear-gradient(to left, transparent 0, #000 24px); padding-inline-end: var(--space-5); } }
+
+/* שלב 11: לשוניות משניות (בתוך מסך שכבר יש בו לשוניות – למשל הגדרות ← משתמשים) – בורר קטן, בלי שורת קו שנייה */
+.tabs--sub { gap: var(--space-1); border-bottom: 0; }
+.tabs--sub .tab { height: var(--control-sm); padding: 0 var(--space-3); border-radius: var(--radius); box-shadow: none; font-size: var(--text-label); }
+.tabs--sub .tab:hover { background: var(--mist); }
+.tabs--sub .tab.is-on { background: var(--white); box-shadow: 0 0 0 1px var(--mist-line); color: var(--navy-900); }

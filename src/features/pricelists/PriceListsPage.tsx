@@ -306,7 +306,7 @@ function Editor({ pl, all, customers, assigned, onDuplicate }: { pl: PriceList; 
       </div>
 
       <div className="pl-body">
-        <div className="ib-tabs" role="tablist" aria-label="קטגוריה">
+        <div className="ib-tabs pl-cats" role="tablist" aria-label="קטגוריה">
           {PL_TABS.map((c) => (
             <button type="button" role="tab" key={c} aria-selected={tab === c} className={`ib-tab ${tab === c ? 'is-on' : ''} ${c === DELIVERY_CAT ? 'pl-tab--dlv' : ''}`} onClick={() => { setTab(c); setFocusRow(null); }}>
               {c}{count(c) > 0 && <span className="ib-tab__n"><Ltr>{count(c)}</Ltr></span>}
