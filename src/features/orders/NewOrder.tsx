@@ -572,7 +572,8 @@ function NewOrderForm({ initial, onClose }: { initial: NewOrderRequest; onClose:
     const src = lineSource(menu, catalog, { ...l, manual: l.manualPrice });
     return {
       key: l.key, group: cat, name: l.name.trim(), qty: l.qty, unitPrice: l.unitPrice, free: l.free,
-      detail: [toppingText(l), l.detail?.trim()].filter(Boolean).join(' · '),
+      // כמו בפירוט לסניף: פיצה בלי תוספות – "ללא תוספת"
+      detail: [toppingText(l) || (cat === PIZZA && l.menuId ? 'ללא תוספת' : ''), l.detail?.trim()].filter(Boolean).join(' · '),
       // בהזמנה בלי מחירים בכלל (סכום כולל בלבד) – בלי תג "חסר מחיר" בכל שורה
       source: src === 'missing' && !usedPrices ? undefined : src,
       fromMenu: !!l.menuId,

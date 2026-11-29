@@ -205,7 +205,7 @@ function OrderRow({ o, wash }: { o: Order; wash: boolean }) {
   );
 }
 
-/* פירוט מלא, צפוף: שורה לכל סוג פיצה (עם התוספות והחלוקה), וכל שאר הקטגוריות יחד בשורה אחת */
+/* פירוט מלא, צפוף: שורה לכל סוג פיצה (עם התוספות והחלוקה), ושורה לכל קטגוריה אחרת (שלב 12 – לא הכל ברצף אחד) */
 function Items({ o }: { o: Order }) {
   if (!o.items.length) return <>{o.contents?.trim() || '—'}</>;
   if (!o.items.some((i) => categoryOf(i) !== OTHER)) return <>{itemsText(o.items)}</>;
@@ -221,11 +221,7 @@ function Items({ o }: { o: Order }) {
             : <> — {t.rows.map((r, j) => <span key={j}>{j > 0 && ' · '}<b>{r.qty}</b> {r.text || 'רגיל'}</span>)}</>}
         </div>
       ))}
-      {rest.length > 0 && (
-        <div className="os-extra">
-          {rest.map((g) => <span key={g.category}><b>{g.category}:</b> {g.types.map(typeText).join(' · ')} </span>)}
-        </div>
-      )}
+      {rest.map((g) => <div key={g.category} className="os-extra"><b>{g.category}:</b> {g.types.map(typeText).join(' · ')}</div>)}
     </>
   );
 }

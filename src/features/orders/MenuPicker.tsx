@@ -27,6 +27,8 @@ export { pickedToppings, priceFor, quoteName } from './pricing';
 type Split = 1 | 2 | 4;
 const SPLIT: [Split, string][] = [[1, 'שלם'], [2, 'חצי'], [4, 'רבע']];
 const NO_PARTS = ['', '', '', ''];
+/* אחרי שהמסך התעדכן: React מעדכן מיד אחרי לחיצה / מקש, ולכן setTimeout מספיק – ובניגוד ל-requestAnimationFrame עובד גם בחלון שלא בחזית */
+const later = (fn: () => void) => { setTimeout(fn, 0); };
 const digits = (s: string) => Number(s.replace(/\D/g, '')) || 0;
 
 export type PickerMode = 'order' | 'quote' | 'list';
@@ -99,8 +101,8 @@ export function MenuPicker({ catalog, onAdd, onUpdate, load, onCancelLoad, onCat
   /* ---------- מעבר בין שלבים ---------- */
   const stepEls = () => [...(root.current?.querySelectorAll<HTMLElement>('[data-step]') ?? [])];
   const focusIn = (el?: Element | null) => (el?.querySelector<HTMLElement>('[aria-pressed="true"], button, input') ?? null)?.focus();
-  const focusStep = (from: HTMLElement) => requestAnimationFrame(() => { const s = stepEls(); focusIn(s[s.findIndex((x) => x.contains(from)) + 1]); });
-  const focusAfter = (id: string) => requestAnimationFrame(() => requestAnimationFrame(() => { const s = stepEls(); focusIn(s[s.findIndex((x) => x.dataset.step === id) + 1]); }));
+  const focusStep = (from: HTMLElement) => later(() => { const s = stepEls(); focusIn(s[s.findIndex((x) => x.contains(from)) + 1]); });
+  const focusAfter = (id: string) => later(() => { const s = stepEls(); focusIn(s[s.findIndex((x) => x.dataset.step === id) + 1]); });
   const onOptKey = (e: KeyboardEvent<HTMLElement>) => {
     const group = (e.currentTarget as HTMLElement).closest('[data-step]');
     const opts = [...(group?.querySelectorAll<HTMLButtonElement>('button.mpk__opt') ?? [])];
@@ -161,7 +163,7 @@ export function MenuPicker({ catalog, onAdd, onUpdate, load, onCancelLoad, onCat
     const many = itemSteps(c, it).variation && it.variations.filter((v) => v.active).length > 1;
     // גרסה מתוך משפחה מרובה – ישר לשדה הכמות שלה; אחרת לשלב שאחרי מה שנבחר
     if (h.varId && many && !itemKinds(c, it).length && !(mode === 'order' && itemSteps(c, it).toppingText)) {
-      requestAnimationFrame(() => requestAnimationFrame(() => root.current?.querySelector<HTMLInputElement>(`[data-bulk="${h.varId}"]`)?.focus()));
+      later(() => root.current?.querySelector<HTMLInputElement>(`[data-bulk="${h.varId}"]`)?.focus());
     } else focusAfter(h.varId ? 'var' : 'type');
   };
 
@@ -181,7 +183,7 @@ export function MenuPicker({ catalog, onAdd, onUpdate, load, onCancelLoad, onCat
       menuId: it.id, ...(vId ? { menuVarId: vId } : {}), ...(kindId ? { toppingKind: kindId } : {}),
     };
   };
-  const say = (msg: string) => { setAdded(''); requestAnimationFrame(() => setAdded(msg)); };
+  const say = (msg: string) => { setAdded(''); later(() => setAdded(msg)); };
   /* מחירון: שורה למשפחה (בלי וריאציה) או חריג לווריאציה */
   const addList = (c: MenuCategory, it: MenuItem, vId: string) => {
     const v = it.variations.find((x) => x.id === vId);
@@ -206,7 +208,7 @@ export function MenuPicker({ catalog, onAdd, onUpdate, load, onCancelLoad, onCat
     } else if (onAdd(line) !== false) say(`נוסף: ${qn} ${line.name}`);
     // נשארים באותה משפחה (ובאותו סוג תוספת); וריאציה, תוספות וכמות מתאפסות
     setVarId(''); setTops(''); setSplit(1); setParts(NO_PARTS); setQty('1'); setPrice(null); setErr(''); loadedFree.current = false;
-    requestAnimationFrame(() => focusIn(root.current?.querySelector(vars.length ? '[data-step="var"]' : wantsText ? '[data-step="tops"]' : '[data-step="qty"]')));
+    later(() => focusIn(root.current?.querySelector(vars.length ? '[data-step="var"]' : wantsText ? '[data-step="tops"]' : '[data-step="qty"]')));
   };
   const bulkPicks = vars.map((v) => ({ v, n: digits(bulk[v.id] ?? '') })).filter((x) => x.n > 0);
   const bulkSum = bulkPicks.reduce((t, x) => t + x.n, 0);
@@ -216,7 +218,7 @@ export function MenuPicker({ catalog, onAdd, onUpdate, load, onCancelLoad, onCat
     bulkPicks.forEach(({ v, n }) => { const h = priceFor(catalog, cat, item, kindId, v.id); onAdd(makeLine(cat, item, v.id, n, h.unit ?? 0, false, h.line)); });
     say(`נוספו ${bulkSum} ${cat.name}: ${bulkPicks.map((x) => `${x.n} ${lineName(item, x.v)}`).join(', ')}`);
     setBulk({}); setErr('');
-    requestAnimationFrame(() => root.current?.querySelector<HTMLInputElement>('[data-bulk]')?.focus());
+    later(() => root.current?.querySelector<HTMLInputElement>('[data-bulk]')?.focus());
   };
 
   /* "אחר": מוצר כללי – שם בטקסט חופשי, כמות ומחיר (תמיד ידני) */
@@ -228,7 +230,7 @@ export function MenuPicker({ catalog, onAdd, onUpdate, load, onCancelLoad, onCat
     onAdd({ key: newId(), group: OTHER, name, qty: qn, unitPrice: u || 0, ...(u ? { manualPrice: true } : {}) });
     say(`נוסף: ${qn} ${name}`);
     setOName(''); setQty('1'); setPrice(null); setErr('');
-    requestAnimationFrame(() => root.current?.querySelector<HTMLElement>('[data-step="oname"] input')?.focus());
+    later(() => root.current?.querySelector<HTMLElement>('[data-step="oname"] input')?.focus());
   };
 
   /* ---------- טעינת שורה קיימת (עריכה / שכפול) ---------- */
@@ -259,10 +261,10 @@ export function MenuPicker({ catalog, onAdd, onUpdate, load, onCancelLoad, onCat
     setQty(String(l.qty || 1));
     setEditKey(load.as === 'edit' ? l.key : null);
     onCategory?.(fixedCategory(ref.cat));
-    requestAnimationFrame(() => requestAnimationFrame(() => {
+    later(() => {
       root.current?.scrollIntoView({ block: 'nearest' });
       root.current?.querySelector<HTMLElement>('[data-step="qty"] input')?.focus();
-    }));
+    });
   }, [load?.n]); // eslint-disable-line react-hooks/exhaustive-deps
 
   if ((!cats.length && !other && !fee) || (category !== undefined && !cat)) return null;
