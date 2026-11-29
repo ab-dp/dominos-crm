@@ -89,7 +89,7 @@ describe('קטגוריות מהתפריט – "רטבים ועוד" בהזמנה
     expect(categoryOf({ group: 'רטבים ועוד' })).toBe('רטבים ועוד');
     const items: OrderItem[] = [{ group: OTHER, name: 'מפיות', qty: 1, unitPrice: 0 }, { group: 'רטבים ועוד', name: 'רוטב שום', qty: 4, unitPrice: 0 }, { group: 'פיצות', name: 'משפחתית', qty: 2, unitPrice: 0 }];
     expect(groupItems(items).map((c) => c.category)).toEqual(['פיצות', 'רטבים ועוד', OTHER]);
-    expect(itemsText(items)).toBe('פיצות (2): 2 משפחתית — ללא תוספת | רטבים ועוד (4): 4 רוטב שום | אחר (1): 1 אחר · מפיות'); // "אחר · " – התנהגות קיימת לשורה חופשית
+    expect(itemsText(items)).toBe('פיצות (2): 2 משפחתית — ללא תוספת | רטבים ועוד (4): 4 רוטב שום | אחר (1): 1 מפיות'); // שורה חופשית – בלי "אחר · " כפול
   });
   it('רישום לא משנה הזמנות ישנות (כל הקבוצות הישנות)', () => {
     const before = [...LEGACY, ...SPARSE].map((o) => itemsText(o.items));
@@ -219,5 +219,15 @@ describe('PDF הצעה – עמודים', () => {
   });
   it('כל עמוד נכנס בגובה העמוד, כולל הכותרת שחוזרת', () => {
     plan.pages.forEach(([from, to], i) => expect(to - from + plan.lead(from, !i)).toBeLessThanOrEqual(1000));
+  });
+});
+
+import { itemLabel } from '../src/data/types';
+describe('פירוט לסניף – שורה חופשית', () => {
+  it('"אחר" לא נכפל בשם; קבוצה ישנה אחרת נשארת כמו קודם', () => {
+    expect(itemLabel({ group: OTHER, name: 'מפיות' })).toBe('מפיות');
+    expect(itemsText([{ group: OTHER, name: 'מפיות', qty: 50 }])).toBe('50× מפיות');
+    expect(itemLabel({ group: 'נלווים', name: 'סל תוספות' })).toBe('נלווים · סל תוספות');
+    expect(itemsText([{ group: 'פיצות', name: 'משפחתית', qty: 2 }, { group: 'נלווים', name: 'סל', qty: 1 }])).toBe('פיצות (2): 2 משפחתית — ללא תוספת | אחר (1): 1 נלווים · סל');
   });
 });

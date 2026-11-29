@@ -75,7 +75,8 @@ const FRACTION: Record<number, string> = { 2: '½', 4: '¼' };
 export const partsText = (parts: string[]) => parts.map((p) => `${FRACTION[parts.length] ?? ''} ${p || 'רגילה'}`.trim()).join(' | ');
 export const splitPart = (p: string) => p.split(',').map((x) => x.trim()).filter(Boolean);
 export const itemLabel = (i: Pick<OrderItem, 'group' | 'name' | 'toppings' | 'parts' | 'detail'>) => {
-  const head = i.group && i.group !== 'כללי' ? `${i.group} · ${i.name}` : i.name;
+  // "אחר" כבר כותרת הקטגוריה – לא מוסיפים אותו לשם ("מפיות" ולא "אחר · מפיות")
+  const head = i.group && i.group !== 'כללי' && i.group !== 'אחר' ? `${i.group} · ${i.name}` : i.name;
   const tops = i.parts?.length ? ` — ${partsText(i.parts)}` : i.toppings?.length ? ` — ${i.toppings.join(', ')}` : '';
   return `${head}${tops}${i.detail ? ` · ${i.detail}` : ''}`;
 };
@@ -111,7 +112,7 @@ export function groupItems(items: ItemsPick[]): ItemCategory[] {
     const c = cats.get(cat) ?? { category: cat, qty: 0, types: [] };
     cats.set(cat, c);
     c.qty += i.qty;
-    const name = cat === OTHER ? (i.group && i.group !== 'כללי' ? `${i.group} · ${i.name}` : i.name).trim() : i.name.trim();
+    const name = cat === OTHER ? (i.group && i.group !== 'כללי' && i.group !== OTHER ? `${i.group} · ${i.name}` : i.name).trim() : i.name.trim();
     let t = c.types.find((x) => x.name === name);
     if (!t) { t = { name, qty: 0, rows: [] }; c.types.push(t); }
     t.qty += i.qty;
