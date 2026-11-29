@@ -1,13 +1,16 @@
 /* עורך התפריט (מנהל בלבד): עץ עם שלבים קבועים, ולידו תצוגה חיה של הבוחר כפי שהנציג יראה אותו.
-   בלי מחירים – אלה במחירונים. משנים בטיוטה ושומרים פעם אחת. בהזמנות עוד לא משתנה כלום (הבוחר – שלב 7ג). */
-import { useEffect, useMemo, useState } from 'react';
+   בלי מחירים – אלה במחירונים. משנים בטיוטה ושומרים פעם אחת.
+   שלב 12: לכל סוג "הגדרות" – שם בשורה, שלבים משלו (או כמו הקטגוריה), סוגי תוספת זמינים והרכב קבוע; לכל וריאציה – שם בשורה.
+   התצוגה החיה היא הבוחר עצמו (MenuPicker) על הטיוטה. */
+import { useEffect, useState } from 'react';
 import { Link, Navigate } from 'react-router-dom';
 import { ArrowRight, Check, ChevronDown, ChevronUp, Lock, Pencil, Plus, RotateCcw, Save, X } from 'lucide-react';
 import { useAuth } from '../../auth/AuthContext';
 import {
-  DEFAULT_MENU, STEP_LABEL, SYSTEM_CATEGORIES, menuProblem, newMenuId, saveMenu, useMenu,
+  DEFAULT_MENU, STEP_LABEL, SYSTEM_CATEGORIES, fixedCategory, itemSteps, lineName, menuProblem, newMenuId, saveMenu, useMenu,
   type Menu, type MenuCategory, type MenuItem, type MenuOption, type MenuSteps,
 } from '../../data/menu';
+import { MenuPicker } from '../orders/MenuPicker';
 import { Button, Skeleton } from '../../design/components';
 import { useToast } from '../../design/Toast';
 import '../pages.css';
@@ -101,11 +104,9 @@ export function MenuPage() {
               <OptionList key={`items-${cat.id}`} title="סוגים" items={cat.items} addLabel="סוג חדש"
                 onChange={(items) => setCat({ items: items as MenuItem[] })}
                 make={(name) => ({ id: newMenuId(), name, active: true, variations: [] })}
-                expand={cat.steps.variation ? (it, update) => (
-                  <OptionList compact title={`וריאציות של ${it.name}`} items={(it as MenuItem).variations} addLabel="וריאציה"
-                    onChange={(vs) => update({ ...(it as MenuItem), variations: vs })} make={(name) => ({ id: newMenuId(), name, active: true })} />
-                ) : undefined}
-                meta={(it) => (cat.steps.variation && (it as MenuItem).variations.length ? `${(it as MenuItem).variations.length} וריאציות` : '')}
+                expandLabel="הגדרות"
+                expand={(it, update) => <ItemSettings cat={cat} it={it as MenuItem} update={(next) => update(next)} />}
+                meta={(it) => itemMeta(cat, it as MenuItem)}
               />
               {cat.steps.toppingKind && (
                 <OptionList key={`tk-${cat.id}`} title="סוגי תוספת" items={cat.toppingKinds} addLabel="סוג תוספת"
@@ -114,8 +115,12 @@ export function MenuPage() {
             </section>
           ) : <section className="card menu-ed__cat"><p className="muted">אין קטגוריות. הוסיפו קטגוריה ברשימה.</p></section>}
 
-          {/* תצוגה חיה של הבוחר */}
-          <PickerPreview menu={draft} catId={catId} onCat={setCatId} />
+          {/* תצוגה חיה – הבוחר עצמו, על הטיוטה */}
+          <aside className="card menu-ed__preview" aria-label="תצוגה חיה של הבוחר">
+            <p className="menu-ed__k">תצוגה חיה</p>
+            <MenuPicker menu={draft} catalog={[]} onAdd={() => false} other active={cat ? fixedCategory(cat) : undefined}
+              onCategory={(n) => { const c = draft.categories.find((x) => fixedCategory(x) === n); if (c && c.id !== catId) setCatId(c.id); }} />
+          </aside>
         </div>
       )}
       {!loading && !saved && <p className="menu-ed__foot"><button type="button" className="link" onClick={() => setDraft(DEFAULT_MENU)}>חזרה לברירת המחדל</button></p>}
@@ -124,10 +129,11 @@ export function MenuPage() {
 }
 
 /* רשימה עם שינוי שם, השבתה, הזזה בחצים והוספה – אותה התנהגות בקטגוריות, סוגים, וריאציות וסוגי תוספת */
-function OptionList<T extends MenuOption>({ title, items, onChange, make, addLabel, selected, onSelect, meta, expand, compact }: {
+function OptionList<T extends MenuOption>({ title, items, onChange, make, addLabel, selected, onSelect, meta, expand, expandLabel = 'וריאציות', compact, labels }: {
   title: string; items: T[]; onChange: (next: T[]) => void; make: (name: string) => T; addLabel: string;
   selected?: string; onSelect?: (id: string) => void; meta?: (it: T) => string;
-  expand?: (it: T, update: (next: T) => void) => React.ReactNode; compact?: boolean;
+  expand?: (it: T, update: (next: T) => void) => React.ReactNode; expandLabel?: string; compact?: boolean;
+  labels?: (it: T) => string; // "שם בשורה" לכל אפשרות (וריאציות): מה שיופיע בשורה כשהשדה ריק
 }) {
   const [editing, setEditing] = useState<string | null>(null);
   const [name, setName] = useState('');
@@ -158,13 +164,20 @@ function OptionList<T extends MenuOption>({ title, items, onChange, make, addLab
                 {meta?.(it) && <span className="muted menu-ed__meta">{meta(it)}</span>}
                 {!it.active && <span className="tag-inactive">לא פעיל</span>}
                 <span className="litem__actions">
-                  {expand && <button type="button" className="link menu-ed__exp" aria-expanded={open === it.id} aria-label={`וריאציות של ${it.name}`} onClick={() => setOpen(open === it.id ? null : it.id)}>וריאציות</button>}
+                  {expand && <button type="button" className="link menu-ed__exp" aria-expanded={open === it.id} aria-label={`${expandLabel} – ${it.name}`} onClick={() => setOpen(open === it.id ? null : it.id)}>{expandLabel}</button>}
                   <button className="icon-btn icon-btn--sm" aria-label={`הזז למעלה: ${it.name}`} disabled={i === 0} onClick={() => move(i, -1)}><ChevronUp size={14} /></button>
                   <button className="icon-btn icon-btn--sm" aria-label={`הזז למטה: ${it.name}`} disabled={i === items.length - 1} onClick={() => move(i, 1)}><ChevronDown size={14} /></button>
                   <button className="icon-btn icon-btn--sm" aria-label={`שנה שם: ${it.name}`} onClick={() => { setEditing(it.id); setName(it.name); }}><Pencil size={14} /></button>
                   <button className="litem__toggle" aria-label={`${it.active ? 'השבת' : 'הפעל'}: ${it.name}`} onClick={() => update(it.id, { active: !it.active } as Partial<T>)}>{it.active ? 'השבת' : 'הפעל'}</button>
                 </span>
               </>
+            )}
+            {labels && editing !== it.id && (
+              <label className="menu-ed__label">
+                <span>שם בשורה</span>
+                <input className="input input--sm" value={it.label ?? ''} maxLength={60} placeholder={labels(it)} aria-label={`שם בשורה – ${it.name}`}
+                  onChange={(e) => update(it.id, { label: e.target.value } as Partial<T>)} />
+              </label>
             )}
             {expand && open === it.id && <div className="menu-ed__sub">{expand(it, (next) => onChange(items.map((x) => (x.id === it.id ? next : x))))}</div>}
           </li>
@@ -179,45 +192,59 @@ function OptionList<T extends MenuOption>({ title, items, onChange, make, addLab
   );
 }
 
-/* איך הנציג יראה את הבוחר – לפי הטיוטה, בלי לשמור כלום. שלב שכבוי לא מופיע; וריאציה – רק לסוג שהוגדרו לו */
-function PickerPreview({ menu, catId, onCat }: { menu: Menu; catId: string; onCat: (id: string) => void }) {
-  const cats = menu.categories.filter((c) => c.active);
-  const cat = cats.find((c) => c.id === catId) ?? cats[0];
-  const items = cat?.items.filter((i) => i.active) ?? [];
-  const [itemId, setItemId] = useState('');
-  const [varId, setVarId] = useState('');
-  const [tk, setTk] = useState('');
-  const [split, setSplit] = useState('שלם');
-  const item = items.find((i) => i.id === itemId);
-  useEffect(() => { setItemId(''); setVarId(''); setTk(''); }, [cat?.id]);
-  const vars = useMemo(() => (cat?.steps.variation ? item?.variations.filter((v) => v.active) ?? [] : []), [cat, item]);
-  const kinds = cat?.steps.toppingKind ? cat.toppingKinds.filter((t) => t.active) : [];
-  const withText = cat?.steps.toppingText && (!cat.steps.toppingKind || (!!tk && tk !== 'without'));
+/* תקציר ליד הסוג: וריאציות, הרכב קבוע, שלבים מותאמים */
+function itemMeta(cat: MenuCategory, it: MenuItem) {
+  const st = itemSteps(cat, it);
+  return [st.variation && it.variations.length ? `${it.variations.length} וריאציות` : '', it.fixed ? 'הרכב קבוע' : it.steps ? 'שלבים משלו' : '', it.kinds?.length ? `${it.kinds.length} סוגי תוספת` : ''].filter(Boolean).join(' · ');
+}
+
+/* הגדרות סוג (שלב 12): שם בשורה, שלבים (כמו הקטגוריה / משלו), סוגי תוספת זמינים, הרכב קבוע, וריאציות */
+function ItemSettings({ cat, it, update }: { cat: MenuCategory; it: MenuItem; update: (next: MenuItem) => void }) {
+  const st = itemSteps(cat, it);
+  const own = !!it.steps;
+  const set = (patch: Partial<MenuItem>) => update({ ...it, ...patch });
+  const kindsOn = cat.toppingKinds.filter((k) => k.active);
   return (
-    <aside className="card menu-ed__preview" aria-label="תצוגה חיה של הבוחר">
-      <p className="menu-ed__k">תצוגה חיה</p>
-      <div className="mpv">
-        <div className="mpv__cats" role="group" aria-label="קטגוריות בתצוגה">
-          {cats.map((c) => <button key={c.id} type="button" aria-pressed={c.id === cat?.id} className={c.id === cat?.id ? 'is-on' : ''} onClick={() => onCat(c.id)}>{c.name}</button>)}
-          {SYSTEM_CATEGORIES.map((s) => <span key={s.id} className="mpv__sys">{s.name}</span>)}
+    <div className="menu-item">
+      <label className="menu-ed__label">
+        <span>שם בשורה</span>
+        <input className="input input--sm" value={it.label ?? ''} maxLength={60} placeholder={it.name} aria-label={`שם בשורה – ${it.name}`} onChange={(e) => set({ label: e.target.value })} />
+      </label>
+      <fieldset className="menu-item__steps">
+        <legend className="menu-ed__k">שלבי הבחירה לסוג הזה</legend>
+        <div className="seg" role="radiogroup" aria-label={`שלבים – ${it.name}`}>
+          <button type="button" role="radio" aria-checked={!own} className={!own ? 'is-on' : ''} onClick={() => set({ steps: undefined })}>כמו הקטגוריה</button>
+          <button type="button" role="radio" aria-checked={own} className={own ? 'is-on' : ''} onClick={() => set({ steps: { ...cat.steps } })}>משלו</button>
         </div>
-        {cat && (
-          <div className="mpv__tray">
-            <Row label="סוג">{items.length ? items.map((i) => <Opt key={i.id} on={i.id === itemId} onClick={() => { setItemId(i.id); setVarId(''); }}>{i.name}</Opt>) : <span className="muted">אין סוגים</span>}</Row>
-            {vars.length > 0 && <Row label="וריאציה">{vars.map((v) => <Opt key={v.id} on={v.id === varId} onClick={() => setVarId(v.id)}>{v.name}</Opt>)}</Row>}
-            {kinds.length > 0 && <Row label="סוג תוספת">{kinds.map((k) => <Opt key={k.id} on={k.id === tk} onClick={() => setTk(k.id)}>{k.name}</Opt>)}</Row>}
-            {withText && <Row label="תוספות"><input className="input input--sm" placeholder="טקסט חופשי" aria-label="תוספות (תצוגה)" /></Row>}
-            {cat.steps.split && <Row label="חלוקה">{['שלם', 'חצי', 'רבע'].map((s) => <Opt key={s} on={s === split} onClick={() => setSplit(s)}>{s}</Opt>)}</Row>}
-            <Row label="כמות ומחיר"><span className="mpv__qty">1</span><span className="muted">₪—</span></Row>
-          </div>
-        )}
-      </div>
-    </aside>
+        {own && (Object.keys(STEP_LABEL) as (keyof MenuSteps)[]).map((k) => (
+          <label key={k} className="menu-ed__step">
+            <input type="checkbox" checked={!!(it.steps?.[k] ?? cat.steps[k])} disabled={!!it.fixed && k !== 'variation'} onChange={(e) => set({ steps: { ...cat.steps, ...it.steps, [k]: e.target.checked } })} />
+            <span><b>{STEP_LABEL[k].title}</b></span>
+          </label>
+        ))}
+      </fieldset>
+      {(cat.steps.toppingKind || it.steps?.toppingKind) && !it.fixed && kindsOn.length > 0 && (
+        <fieldset className="menu-item__kinds">
+          <legend className="menu-ed__k">סוגי תוספת זמינים <span className="muted">(בלי סימון – כולם)</span></legend>
+          {kindsOn.map((k) => (
+            <label key={k.id} className="menu-item__kind">
+              <input type="checkbox" checked={!!it.kinds?.includes(k.id)}
+                onChange={(e) => { const next = e.target.checked ? [...(it.kinds ?? []), k.id] : (it.kinds ?? []).filter((x) => x !== k.id); set({ kinds: next.length ? next : undefined }); }} />
+              {k.name}
+            </label>
+          ))}
+        </fieldset>
+      )}
+      <label className="menu-ed__label">
+        <span>הרכב קבוע</span>
+        <input className="input input--sm" value={it.fixed ?? ''} maxLength={80} placeholder="למשל: פפרוני, סלמי, נקניקיות" aria-label={`הרכב קבוע – ${it.name}`} onChange={(e) => set({ fixed: e.target.value || undefined })} />
+      </label>
+      {it.fixed?.trim() && <p className="muted menu-item__hint">בהרכב קבוע הבוחר מדלג על סוג תוספת, תוספות וחלוקה</p>}
+      {st.variation && (
+        <OptionList compact title={`וריאציות של ${it.name}`} items={it.variations} addLabel="וריאציה"
+          onChange={(vs) => set({ variations: vs })} make={(name) => ({ id: newMenuId(), name, active: true })}
+          labels={(v) => lineName(it, v)} />
+      )}
+    </div>
   );
-}
-function Row({ label, children }: { label: string; children: React.ReactNode }) {
-  return <div className="mpv__row"><span className="mpv__label">{label}</span><span className="mpv__opts">{children}</span></div>;
-}
-function Opt({ on, onClick, children }: { on: boolean; onClick: () => void; children: React.ReactNode }) {
-  return <button type="button" className={`mpv__opt ${on ? 'is-on' : ''}`} aria-pressed={on} onClick={onClick}>{children}</button>;
 }

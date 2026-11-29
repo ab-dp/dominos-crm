@@ -56,3 +56,15 @@
 .menu-ed__step { border: 0; border-radius: 0; padding: var(--space-2) 0; }
 .menu-ed__step + .menu-ed__step { border-top: 1px solid var(--line-soft); }
 .menu-ed__step:has(input:checked) { background: none; border-color: var(--line-soft); }
+
+/* שלב 12 – הגדרות סוג */
+.menu-item { display: grid; gap: var(--space-3); padding: var(--space-3); border-radius: var(--radius); background: var(--zone); }
+.menu-ed__label { display: grid; grid-template-columns: 92px minmax(0, 1fr); gap: var(--space-2); align-items: center; font-size: var(--text-label); color: var(--gray-700); flex-basis: 100%; }
+.menu-item__steps, .menu-item__kinds { margin: 0; padding: 0; border: 0; display: grid; gap: var(--space-1); }
+.menu-item__steps .seg { justify-self: start; margin-bottom: var(--space-1); }
+.menu-item__kinds { grid-template-columns: repeat(auto-fill, minmax(120px, 1fr)); }
+.menu-item__kinds legend { grid-column: 1 / -1; }
+.menu-item__kind { display: flex; align-items: center; gap: var(--space-2); font-size: var(--text-table); }
+.menu-item__hint { margin: 0; font-size: var(--text-label); }
+.menu-ed__preview .mpk { margin: 0; }
+@media (max-width: 700px) { .menu-ed__label { grid-template-columns: minmax(0, 1fr); } }

@@ -233,7 +233,10 @@ describe('בוחר בהצעות ובמחירונים (7ד)', () => {
   it('קטגוריה לפי מזהה גם כשהשם בתפריט שונה', () => {
     expect(fixedCategory({ id: 'pizza', name: 'פיצות משפחתיות' })).toBe('פיצות');
     expect(fixedCategory({ id: 'zz', name: 'משקאות' })).toBe('משקאות');
-    expect(fixedCategory({ id: 'zz', name: 'מבצעים' })).toBe('אחר');
+    // שלב 12: קטגוריה שנוספה בתפריט נשמרת בשמה (לפני כן – "אחר", ולכן נעלמה מהבוחר בהצעה). שמות שמורים – "אחר"
+    expect(fixedCategory({ id: 'zz', name: 'מבצעים' })).toBe('מבצעים');
+    expect(fixedCategory({ id: 'zz', name: 'משלוח' })).toBe('אחר');
+    expect(fixedCategory({ id: 'zz', name: ' ' })).toBe('אחר');
   });
 });
 describe('בוחר – וריאציות במחירון (7ד)', () => {

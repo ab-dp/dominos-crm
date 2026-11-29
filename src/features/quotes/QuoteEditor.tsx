@@ -22,7 +22,10 @@ import { isSimilar, CARD_RE } from '../../lib/names';
 import { saveError } from '../../lib/saveError';
 import { Shell } from '../leads/LeadDialogs';
 import { buildCatalog, catalogFor, normName, type CatalogItem, type Line } from '../orders/ItemsBuilder';
-import { MenuPicker, fixedCategory, priceFor } from '../orders/MenuPicker';
+import { MenuPicker, type PickerLoad } from '../orders/MenuPicker';
+import { PickedList, type PickedRow } from '../orders/PickedList';
+import { RepriceDialog } from '../orders/RepriceDialog';
+import { lineSource, matchLine, repriceDiff, type PriceChange } from '../orders/pricing';
 import { useMenu } from '../../data/menu';
 import { QuoteSheet, downloadSheetPdf, type SheetData } from './QuoteSheet';
 import { ConvertButton, QuoteTrack } from './QuoteTrack';
@@ -134,17 +137,13 @@ function QuoteEditor({ quote, seed, customerParam }: { quote?: Quote; seed?: Quo
 
   /* ---------- מחירים ---------- */
   /* שורה מהבוחר – לפי הסוג וסוג התוספת בתפריט; אחרת לפי השם */
-  const match = (cat: CatalogItem[], l: Pick<QuoteLine, 'category' | 'name' | 'menuId' | 'toppingKind'>): CatalogItem | undefined => {
-    if (l.menuId) {
-      const mc = menu.categories.find((c) => fixedCategory(c) === l.category && c.items.some((i) => i.id === l.menuId));
-      const it = mc?.items.find((i) => i.id === l.menuId);
-      const v = it?.variations.find((x) => x.name.trim() && l.name.includes(x.name.trim()));
-      if (mc && it) { const r = priceFor(cat, mc, it, l.toppingKind ?? '', v?.id); return r.line ? { ...r.line, unit: r.unit } : undefined; }
-    }
+  const match = (cat: CatalogItem[], l: Pick<QuoteLine, 'category' | 'name' | 'menuId' | 'menuVarId' | 'toppingKind' | 'itemId'>): CatalogItem | undefined => {
+    if (l.menuId) { const h = matchLine(menu, cat, { ...l, group: l.category, itemId: undefined }); return h.line ? { ...h.line, unit: h.unit } : undefined; }
     return cat.find((i) => i.category === l.category && normName(i.name) === normName(l.name) && l.name.trim());
   };
   // החלפת מחירון / משלוח-איסוף: שורות שהמחיר שלהן מהמחירון מתעדכנות; מחיר ששונה ידנית נשאר
   const reprice = (patch: Partial<Form>) => {
+    if (noHistory) { set(patch); return; } // עם הבוחר (שלב 12) – אישור לפני עדכון, ראו repriceAsk
     const next = { ...f, ...patch };
     const pl = priceLists.find((p) => p.id === (next.plSel ?? linked?.priceListId ?? ''));
     const cat = buildCatalog(pl, linked, next.delivery);
@@ -160,6 +159,25 @@ function QuoteEditor({ quote, seed, customerParam }: { quote?: Quote; seed?: Quo
     if (n) toast({ message: <>מחירים עודכנו ב-<Ltr>{n}</Ltr> שורות{pl ? <> לפי "{pl.name}"</> : null}</> });
   };
   const noHistory = useFlag('picker'); // הבוחר המדורג פעיל – בלי הצעות שנלמדות מהצעות קודמות
+  /* עם הבוחר (שלב 12): החלפת מחירון / משלוח-איסוף / לקוח מקושר – מציגים אילו מחירים ישתנו ומעדכנים רק באישור */
+  const [repriceAsk, setRepriceAsk] = useState<{ why: string; changes: PriceChange[] } | null>(null);
+  const priceSig = [plId, f.delivery, f.customerId];
+  const prevSig = useRef(priceSig);
+  useEffect(() => {
+    const [pl0, d0] = prevSig.current;
+    if (prevSig.current.join('|') === priceSig.join('|')) return;
+    prevSig.current = priceSig;
+    if (!noHistory || locked) return;
+    const changes = repriceDiff(menu, catalog, f.lines.filter((l) => !blankLine(l)).map((l) => ({ ...l, group: l.category })), true);
+    if (!changes.some((x) => !x.manual)) return;
+    setRepriceAsk({ why: d0 !== f.delivery ? `עברתם ל${f.delivery === 'pickup' ? 'איסוף עצמי' : 'משלוח'}` : pl0 !== plId ? (priceList ? `המחירון עכשיו "${priceList.name}"` : 'עברתם למחירים ידניים') : 'הלקוח המקושר הוחלף', changes });
+  }, [priceSig.join('|'), catalog]); // eslint-disable-line react-hooks/exhaustive-deps
+  const applyReprice = (keys: string[]) => {
+    const by = new Map(repriceAsk!.changes.map((x) => [x.key, x]));
+    setF((x) => ({ ...x, lines: x.lines.map((l) => { const c = keys.includes(l.key) ? by.get(l.key) : undefined; return c ? { ...l, unitPrice: c.to, manual: undefined, pText: undefined, ...(c.itemId ? { itemId: c.itemId } : {}) } : l; }) }));
+    toast({ message: <>עודכנו <Ltr>{keys.length}</Ltr> מחירים</> });
+    setRepriceAsk(null);
+  };
   const lastPrice = useMemo(() => {
     const m = new Map<string, number>();
     if (noHistory) return m;
@@ -214,13 +232,21 @@ function QuoteEditor({ quote, seed, customerParam }: { quote?: Quote; seed?: Quo
   /* הבוחר: שורה זהה (אותו סוג, סוג תוספת ומחיר) – הכמות מצטרפת אליה; אחרת שורה חדשה */
   const addPicked = (l: Line) => { if (l.group && (CATEGORIES.includes(l.group) || l.group === OTHER)) setTab(l.group); setF((x) => {
     const cat = l.group ?? CATEGORIES[0];
-    const same = x.lines.find((o) => o.category === cat && o.menuId === l.menuId && (o.toppingKind ?? '') === (l.toppingKind ?? '') && normName(o.name) === normName(l.name) && o.unitPrice === l.unitPrice);
+    const same = x.lines.find((o) => o.category === cat && o.menuId === l.menuId && (o.menuVarId ?? '') === (l.menuVarId ?? '') && (o.toppingKind ?? '') === (l.toppingKind ?? '') && normName(o.name) === normName(l.name) && o.unitPrice === l.unitPrice);
     if (same) return { ...x, lines: x.lines.map((o) => (o === same ? { ...o, qty: o.qty + l.qty } : o)) };
-    return { ...x, lines: [...x.lines, { key: l.key, category: cat, name: l.name, qty: l.qty, unitPrice: l.unitPrice, ...(l.itemId ? { itemId: l.itemId } : {}), ...(l.manualPrice ? { manual: true } : {}), ...(l.menuId ? { menuId: l.menuId } : {}), ...(l.toppingKind ? { toppingKind: l.toppingKind } : {}) }] };
+    return { ...x, lines: [...x.lines, fromLine(l)] };
   }); };
-  // שורת לשוניות אחת: כשהבוחר פעיל – שלו (מסונכרנת עם הטבלה ומסמנת שגיאות). הלשוניות של הטבלה רק כשהבוחר כבוי, או כשיש שורה בקטגוריה שהבוחר לא מציג
-  const pickerCats = new Set([...menu.categories.filter((c) => c.active).map(fixedCategory).filter((c) => CATEGORIES.includes(c)), OTHER]);
-  const showTabs = !noHistory || f.lines.some((l) => !blankLine(l) && !pickerCats.has(l.category));
+  /* שורת הבוחר ⇄ שורת הצעה (שלב 12: עריכה ושכפול בבוחר) */
+  const toLine = (l: QLine): Line => ({ key: l.key, group: l.category, name: l.name, qty: l.qty, unitPrice: l.unitPrice, ...(l.itemId ? { itemId: l.itemId } : {}), ...(l.manual ? { manualPrice: true } : {}), ...(l.menuId ? { menuId: l.menuId } : {}), ...(l.menuVarId ? { menuVarId: l.menuVarId } : {}), ...(l.toppingKind ? { toppingKind: l.toppingKind } : {}), ...(l.free ? { free: true } : {}) });
+  function fromLine(l: Line): QLine {
+    return { key: l.key, category: l.group ?? CATEGORIES[0], name: l.name, qty: l.qty, unitPrice: l.unitPrice, ...(l.itemId ? { itemId: l.itemId } : {}), ...(l.manualPrice ? { manual: true } : {}), ...(l.menuId ? { menuId: l.menuId } : {}), ...(l.menuVarId ? { menuVarId: l.menuVarId } : {}), ...(l.toppingKind ? { toppingKind: l.toppingKind } : {}), ...(l.free ? { free: true } : {}) };
+  }
+  const [load, setLoad] = useState<PickerLoad | null>(null);
+  const loadN = useRef(0);
+  const patchQ = (key: string, patch: Partial<QLine>) => { setF((x) => ({ ...x, lines: x.lines.map((l) => (l.key === key ? { ...l, ...patch } : l)) })); setErr(''); };
+  const [reveal, setReveal] = useState(0);
+  // לשוניות הטבלה – רק כשהבוחר כבוי. עם הבוחר (שלב 12) כל השורות מכל הקטגוריות ברשימה החיה
+  const showTabs = !noHistory;
 
   /* ---------- משלוח: מדרגה מוצעת לפי מספר הפריטים (בלי שתייה) ---------- */
   const dCount = deliveryCount(f.lines);
@@ -249,7 +275,7 @@ function QuoteEditor({ quote, seed, customerParam }: { quote?: Quote; seed?: Quo
 
   /* ---------- בדיקות חיות ---------- */
   const rowErrs = real.filter((l) => lineErr(l));
-  const unpriced = real.filter((l) => !lineErr(l) && !l.unitPrice);
+  const unpriced = real.filter((l) => !lineErr(l) && !l.unitPrice && !l.free);
   const pizzas = pizzaCount(real);
   const minWarn = priceList?.minPizzas && pizzas > 0 && pizzas < priceList.minPizzas ? priceList.minPizzas : 0;
   const cardIn = [f.notes, f.address, f.customer.name, f.customer.contact, ...real.map((l) => l.name)].some((s) => CARD_RE.test(s));
@@ -272,6 +298,8 @@ function QuoteEditor({ quote, seed, customerParam }: { quote?: Quote; seed?: Quo
     if (rowErrs.length) { setTab(rowErrs[0].category); return 'בשורה המסומנת באדום חסרים שם מוצר או כמות'; }
     if (cardIn) return 'אסור לרשום מספר כרטיס אשראי בהצעה';
     if (forPdf && !real.length) return 'אין פריטים בהצעה – הוסיפו לפחות שורה אחת';
+    // שלב 12: לפני מסמך ללקוח – כל שורה עם מחיר, או "ללא חיוב" שנבחר במפורש. טיוטה נשמרת גם בלי
+    if (forPdf && noHistory && unpriced.length) { setReveal((n) => n + 1); return `${unpriced.length === 1 ? 'שורה אחת' : `${unpriced.length} שורות`} בלי מחיר (${unpriced.slice(0, 2).map((l) => l.name.trim()).join(', ')}${unpriced.length > 2 ? '…' : ''}) – השלימו מחיר או סמנו "ללא חיוב"`; }
     if (!real.length && !f.customer.name.trim()) return 'הצעה ריקה – הוסיפו פריטים או לקוח לפני השמירה';
     return '';
   };
@@ -393,12 +421,33 @@ function QuoteEditor({ quote, seed, customerParam }: { quote?: Quote; seed?: Quo
             {/* 2. פריטים */}
             <section className="card qe-sec" aria-labelledby="qe-h-items">
               <h2 id="qe-h-items" className="qe-sec__title"><span className="qe-num">2</span> פריטים</h2>
-              {noHistory && <MenuPicker mode="quote" only={CATEGORIES} catalog={catalog} active={tab} bad={(c) => f.lines.some((l) => l.category === c && !!lineErr(l))} onCategory={(c) => { if (CATEGORIES.includes(c) || c === OTHER) { setTab(c); setFocus(null); } }} counts={count} onAdd={addPicked} other
+              {noHistory && <MenuPicker mode="quote" catalog={catalog} bad={(c) => f.lines.some((l) => l.category === c && !!lineErr(l))} counts={count} onAdd={addPicked} other
+                load={load} onCancelLoad={() => setLoad(null)} onUpdate={(key, l) => { setF((x) => ({ ...x, lines: x.lines.map((o) => (o.key === key ? fromLine({ ...l, key }) : o)) })); setErr(''); }}
                 fee={f.delivery === 'delivery' ? {
                   options: tiers.map((t) => ({ id: t.id, name: t.name, price: t.price })), chosen: f.fee.itemId, amount: f.fee.price,
                   onPick: (o) => { const t = o && tiers.find((x) => x.id === o.id); if (t) pickTier(t); else set({ fee: { name: 'משלוח', price: '' }, feeTouched: true }); },
                   onAmount: (v) => set({ fee: { ...f.fee, price: v, itemId: undefined }, feeTouched: true }),
                 } : undefined} />}
+              {noHistory ? (
+                <PickedList title="פריטים בהצעה" reveal={reveal} editingKey={load?.as === 'edit' ? load.line.key : null} empty="בוחרים מנה בבוחר – היא נכנסת לכאן ולדף ההצעה"
+                  rows={real.map((l): PickedRow => ({ key: l.key, group: l.category, name: l.name.trim(), qty: l.qty, unitPrice: l.unitPrice, free: l.free, fromMenu: !!l.menuId,
+                    source: lineSource(menu, catalog, { ...l, group: l.category }, true), problem: lineErr(l) || undefined }))}
+                  onQty={(key, qty) => patchQ(key, { qty })}
+                  onPrice={(key, unit) => { const l = f.lines.find((x) => x.key === key); const m = l ? match(catalog, l) : undefined; patchQ(key, { unitPrice: unit, pText: undefined, free: undefined, manual: unit > 0 && unit !== m?.unit ? true : undefined }); }}
+                  onFree={(key, free) => patchQ(key, free ? { free: true, unitPrice: 0, manual: undefined, pText: undefined } : { free: undefined })}
+                  onEdit={(key) => { const l = f.lines.find((x) => x.key === key); if (l) setLoad({ line: toLine(l), as: 'edit', n: ++loadN.current }); }}
+                  onDup={(key) => {
+                    const l = f.lines.find((x) => x.key === key); if (!l) return;
+                    if (l.menuId) { setLoad({ line: { ...toLine(l), key: newId() }, as: 'copy', n: ++loadN.current }); return; }
+                    setF((x) => { const i = x.lines.findIndex((o) => o.key === key); const n = [...x.lines]; n.splice(i + 1, 0, { ...l, key: newId() }); return { ...x, lines: n }; });
+                  }}
+                  onRemove={(key) => {
+                    const before = f.lines; const l = f.lines.find((x) => x.key === key);
+                    remove(key); if (load?.line.key === key) setLoad(null);
+                    toast({ message: <>"{l?.name.trim() || 'שורה'}" הוסרה</>, onUndo: () => setF((x) => ({ ...x, lines: before })) });
+                  }}
+                  onInline={(key, { name }) => change(key, { name })} />
+              ) : (<>
               {showTabs && <div className="ib-tabs" role="tablist" aria-label="קטגוריה">
                 {CATEGORIES.map((c) => (
                   <button type="button" role="tab" key={c} aria-selected={tab === c} className={`ib-tab ${tab === c ? 'is-on' : ''} ${f.lines.some((l) => l.category === c && lineErr(l)) ? 'is-bad' : ''}`} onClick={() => { setTab(c); setFocus(null); }}>
@@ -480,6 +529,7 @@ function QuoteEditor({ quote, seed, customerParam }: { quote?: Quote; seed?: Quo
                 {count(tab) > 0 && <b>סה״כ {tab}: <Ltr>{count(tab)}</Ltr></b>}
               </p>
               {CATEGORIES.map((c, i) => <datalist key={c} id={`qe-names-${i}`}>{nameHints(c).map((h) => <option key={h} value={h} />)}</datalist>)}
+              </>)}
             </section>
 
             {/* 3. משלוח */}
@@ -559,7 +609,8 @@ function QuoteEditor({ quote, seed, customerParam }: { quote?: Quote; seed?: Quo
             <ul className="qe-warn" aria-live="polite">
               {err && <li className="is-err"><CircleAlert size={16} aria-hidden="true" /> {err}</li>}
               {minWarn > 0 && <li><CircleAlert size={16} aria-hidden="true" /> המחירון "{priceList!.name}" תקף מ-<Ltr>{minWarn}</Ltr> פיצות – בהצעה יש <Ltr>{pizzas}</Ltr></li>}
-              {unpriced.length > 0 && <li><CircleAlert size={16} aria-hidden="true" /> <Ltr>{unpriced.length}</Ltr> {unpriced.length === 1 ? 'שורה' : 'שורות'} בלי מחיר ({unpriced.slice(0, 2).map((l) => l.name).join(', ')}{unpriced.length > 2 ? '…' : ''}) – בדף יופיע "—"</li>}
+              {unpriced.length > 0 && !noHistory && <li><CircleAlert size={16} aria-hidden="true" /> <Ltr>{unpriced.length}</Ltr> {unpriced.length === 1 ? 'שורה' : 'שורות'} בלי מחיר ({unpriced.slice(0, 2).map((l) => l.name).join(', ')}{unpriced.length > 2 ? '…' : ''}) – בדף יופיע "—"</li>}
+              {unpriced.length > 0 && noHistory && !err && <li><CircleAlert size={16} aria-hidden="true" /> <Ltr>{unpriced.length}</Ltr> {unpriced.length === 1 ? 'שורה' : 'שורות'} בלי מחיר – להשלים מחיר או לסמן "ללא חיוב" לפני PDF</li>}
             </ul>
             <span className="qe-total">סה"כ לתשלום <b><Ltr>{fmtMoney(total)}</Ltr></b> <span className="muted">כולל מע"מ</span></span>
             {!locked && <Button variant={!quote || dirty ? 'primary' : 'secondary'} icon={<Save size={16} />} loading={busy === 'save'} onClick={() => save()}>{quote ? (dirty ? 'שמור שינויים' : 'נשמר') : 'שמירה'}</Button>}
@@ -569,6 +620,7 @@ function QuoteEditor({ quote, seed, customerParam }: { quote?: Quote; seed?: Quo
         {preview}
       </div>
 
+      {repriceAsk && <RepriceDialog why={repriceAsk.why} changes={repriceAsk.changes} onApply={applyReprice} onClose={() => setRepriceAsk(null)} />}
       {askSent && quote && quote.status === 'draft' && (
         <Shell title="ההצעה ירדה ✓" sub={<>הקובץ "{fileName(quote.id)}" נשמר בהורדות. כשההצעה נשלחת ללקוח – מסמנים "נשלחה", ומאותו רגע נספר הזמן עד תזכורת המעקב.</>} onClose={() => closeAsk()}>
           <div className="udialog__actions">

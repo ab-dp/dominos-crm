@@ -116,3 +116,19 @@
 .no-channel { appearance: none; padding-inline-end: 36px; background: var(--white) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%236B7785' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E") no-repeat left 12px center; cursor: pointer; }
 .no-channel.is-empty { color: var(--gray-600); }
 .no-channel option { color: var(--gray-900); }
+
+/* שלב 12 – הבוחר והרשימה החיה זה לצד זה כשיש מקום; בטלפון – פס תחתון עם כמות וסכום שפותח את הרשימה */
+.norder.norder--build { width: min(1240px, calc(100vw - 24px)); }
+.no-build { display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(320px, 0.8fr); gap: var(--space-4); align-items: start; }
+.no-build > .pkl { position: sticky; top: 0; max-height: calc(100vh - 220px); overflow: auto; padding: var(--space-3); border: 1px solid var(--line); border-radius: var(--radius-panel); background: var(--white); }
+.no-itemsbar { display: none; }
+.no-sheet { display: none; }
+@media (max-width: 1000px) {
+  .no-build { grid-template-columns: minmax(0, 1fr); }
+  .no-build > .pkl { position: static; max-height: none; }
+}
+@media (max-width: 640px) {
+  .no-itemsbar { display: flex; align-items: center; justify-content: space-between; gap: var(--space-2); width: 100%; min-height: 44px; padding: 0 var(--space-4); border: 0; border-top: 1px solid var(--line); background: var(--brand-50); color: var(--brand-800); font: inherit; font-size: var(--text-table); font-weight: 600; font-variant-numeric: tabular-nums; cursor: pointer; }
+  .no-itemsbar__go { text-decoration: underline; font-weight: 500; }
+  .no-sheet { display: block; max-height: 55vh; overflow: auto; padding: var(--space-3) var(--space-4); border-top: 1px solid var(--line); background: var(--white); box-shadow: var(--shadow-sticky); }
+}
