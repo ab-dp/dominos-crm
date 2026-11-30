@@ -97,7 +97,11 @@ export function OrdersPage() {
   const closedOpen = filterKey === 'late' ? lateOpen : closedPref;
   const toggleClosed = () => (filterKey === 'late' ? setLateOpen(!lateOpen) : setClosedPref(!closedPref));
   // קישור ישן לצ'יפ "איחור / חלקית בלי תיעוד" (בוטל) – עובר ל"סופקו באיחור"
-  useEffect(() => { if (filterKey === 'care') set('filter', 'late'); }, [filterKey]); // eslint-disable-line react-hooks/exhaustive-deps
+  // צ'יפ שלא קיים בלשונית הנוכחית (למשל "סופקו באיחור" אחרי מעבר ל"מחר") – יוצא מהכתובת, ולא נשאר שם בלי לסנן
+  useEffect(() => {
+    if (filterKey === 'care') set('filter', 'late');
+    else if (filterKey && !filters[filterKey]) set('filter', null);
+  }, [filterKey, tab]); // eslint-disable-line react-hooks/exhaustive-deps
   const dims = useMemo(() => filterOptions(lists[tab], dimKeys, dimValues).map((d) => (d.key === 'cluster' ? { ...d, clears: ['branch'] } : d)),
     [lists, tab, dimValues, channels]); // eslint-disable-line react-hooks/exhaustive-deps
   const dimText = filtersText(dimValues);

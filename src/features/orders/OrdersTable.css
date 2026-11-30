@@ -27,6 +27,10 @@
 .orow--q-todo td:first-child { box-shadow: inset -3px 0 0 var(--brand-600); }
 .orow--q-done td { background: var(--ok-tint); }
 .orow--q-done:hover td { background: color-mix(in srgb, var(--ok-tint) 92%, var(--ok-fg)); }
+.orow--q-late td:first-child { box-shadow: inset -3px 0 0 var(--danger-fg); }
+.orow--q-hold td:first-child { box-shadow: inset -3px 0 0 var(--hold-edge); }
+.orow--q-hold td, .otable .orow--q-hold td:last-child { background: var(--hold-bg); }
+.orow--q-hold:hover td, .otable .orow--q-hold:hover td:last-child { background: color-mix(in srgb, var(--hold-bg) 92%, var(--hold-fg)); }
 @keyframes row-flash { 0%, 30% { background: var(--brand-100); } 100% { background: transparent; } }
 
 .orow__cust { display: block; font-weight: 600; max-width: 260px; overflow: hidden; text-overflow: ellipsis; }
@@ -101,6 +105,9 @@
   .otable--orders .orow + .orow { border-top: 1px solid var(--line); }
   /* מצב Q בטאב "היום": כל הכרטיס בגוון, והפס בתחילת הכרטיס */
   .otable--orders .orow--q-todo { box-shadow: inset -3px 0 0 var(--brand-600); }
+  .otable--orders .orow--q-late { box-shadow: inset -3px 0 0 var(--danger-fg); }
+  .otable--orders .orow--q-hold { box-shadow: inset -3px 0 0 var(--hold-edge); }
+  .otable--orders .orow--q-hold, .otable--orders .orow--q-hold td, .otable--orders .orow--q-hold td:last-child { background: var(--hold-bg); }
   .otable--orders .orow--q-done, .otable--orders .orow--q-done td, .otable--orders .orow--q-done td:last-child { background: var(--ok-tint); }
   .otable--orders td { display: none; height: auto !important; padding: 0; border: 0; background: none !important; box-shadow: none !important; position: static; white-space: normal; }
   .otable--orders td.c-time { display: block; grid-area: time; font-size: var(--text-card-title); }

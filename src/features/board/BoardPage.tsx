@@ -595,7 +595,7 @@ function DailyChart({ points, prevName }: { points: DayPoint[]; prevName: string
         <div className="report__scroll">
           <table className="rtable">
             <thead><tr><th>תאריך</th><th className="num">הזמנות</th><th className="num">הכנסות</th><th className="num">הזמנות – {prevName}</th><th className="num">הכנסות – {prevName}</th></tr></thead>
-            <tbody>{points.map((p) => <tr key={p.date}><td><Ltr>{fmtDate(p.date)}</Ltr></td><td className="num"><Ltr>{p.count}</Ltr></td><td className="num"><Ltr>{fmtMoney(p.sum)}</Ltr></td><td className="num"><Ltr>{p.prevCount}</Ltr></td><td className="num"><Ltr>{fmtMoney(p.prevSum)}</Ltr></td></tr>)}</tbody>
+            <tbody>{points.map((p) => <tr key={p.date}><td><Ltr>{fmtDate(p.date)}</Ltr></td><td className="num"><Ltr>{p.count}</Ltr></td><td className="num"><Money v={p.sum} /></td><td className="num"><Ltr>{p.prevCount}</Ltr></td><td className="num"><Money v={p.prevSum} /></td></tr>)}</tbody>
           </table>
         </div>
       </details>}

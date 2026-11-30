@@ -13,6 +13,7 @@ import { STAGE_LABEL, closeLabel, methodText, stageOf, type Order } from '../../
 import { channelLabel } from '../../data/channels';
 import { FixButton } from './OrderActions';
 import { NextStep, StageTrack, nextStepLabel } from './OrderTimeline';
+import { laneOf } from '../today/qQueue';
 import './OrdersTable.css';
 import { canAddCare, canCare } from '../../data/care';
 import { FoldBar } from '../../design/FoldBar';
@@ -214,8 +215,12 @@ function RowMenu({ o, next, onOpen, onCancel }: { o: OrderView; next: string | n
 /* שורה ממוזכרת: מתרנדרת מחדש רק כשההזמנה שלה, הסימון או ההבהוב משתנים */
 const OrderRow = memo(function OrderRow({ o, showDate, flash, selected, toggle, qTint }: { o: OrderView; showDate: boolean; flash: boolean; selected: boolean; toggle: (id: number) => void; qTint: boolean }) {
   const panel = usePanel();
-  const { requestStatus } = useStore();
+  const { requestStatus, now } = useStore();
   const top = o.issues[0];
+  /* The Q-Lane Rule – אותה קבוצה כמו בתור של מסך היום (laneOf): כחול = להקליד, אדום = עבר מועד ההקלדה, סגול = בהמתנה, ירוק עדין = ירדה ל-Q */
+  const lane = qTint ? laneOf(o, now) : null;
+  const qLate = lane === 'todo' && o.issues.some((i) => i.rule === 1 && i.severity === 'red');
+  const qClass = lane === 'inq' ? 'orow--q-done' : lane === 'hold' ? 'orow--q-hold' : lane === 'todo' ? `orow--q-todo${qLate ? ' orow--q-late' : ''}` : '';
   const fix = !!top && !STEP_ACTIONS.includes(top.action) && (o.health === 'critical' || o.health === 'urgent' || top.action === 'po');
   const onRowKey = (e: KeyboardEvent<HTMLTableRowElement>) => {
     if (e.target !== e.currentTarget) return;
@@ -229,7 +234,7 @@ const OrderRow = memo(function OrderRow({ o, showDate, flash, selected, toggle, 
   return (
     <tr
       tabIndex={0}
-      className={`orow orow--${o.health} ${flash ? 'is-flash' : ''} ${selected ? 'is-selected' : ''} ${qTint && o.status !== 'cancelled' ? (o.qNumber ? 'orow--q-done' : 'orow--q-todo') : ''}`}
+      className={`orow orow--${o.health} ${flash ? 'is-flash' : ''} ${selected ? 'is-selected' : ''} ${qClass}`}
       onClick={(e) => panel.open(o.id, e.currentTarget)}
       onKeyDown={onRowKey}
       aria-label={`הזמנה ${o.id}, ${o.customerName}, ${showDate ? `${fmtDate(o.date)} ` : ''}${o.time}${o.issues.length ? `, ${o.issues.map((i) => i.label).join(', ')}` : ''}`}
