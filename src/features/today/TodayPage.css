@@ -70,6 +70,7 @@
 .tlane--inq .tlane__n { color: var(--ok-fg); }
 .tlane__empty { display: flex; align-items: center; gap: var(--space-2); margin: 0; padding: var(--space-2) var(--space-2) var(--space-1); color: var(--ok-fg); font-size: var(--text-table); font-weight: 500; }
 .tlane__list { list-style: none; margin: 0; padding: 0; display: grid; gap: 4px; }
+.tlane--closed .foldbar + .tlane__list { margin-top: var(--space-2); }
 
 .qrow { display: flex; align-items: center; gap: var(--space-3); min-height: 52px; padding: var(--space-1) var(--space-3); border-radius: var(--radius); border-inline-start: 3px solid transparent; background: var(--white); transition: background var(--dur-instant) var(--ease); }
 .qrow:hover { background: var(--gray-50); }

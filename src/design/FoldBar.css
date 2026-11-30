@@ -1,0 +1,20 @@
+/* פס קיפול – DESIGN.md "פס קיפול" */
+.foldbar {
+  display: flex; align-items: center; gap: var(--space-2);
+  width: 100%; min-height: var(--control-md); padding: var(--space-1) var(--space-3);
+  border: 1px solid var(--brand-100); border-radius: var(--radius); background: var(--brand-50); color: var(--brand-700);
+  font: inherit; font-size: var(--text-table); text-align: start; cursor: pointer;
+}
+.foldbar:hover { background: var(--brand-100); }
+.foldbar:focus-visible { outline: none; box-shadow: var(--focus-ring); }
+.foldbar__chev { flex: none; transition: transform var(--dur-instant) var(--ease); }
+.foldbar[aria-expanded="false"] .foldbar__chev { transform: rotate(90deg); }
+.foldbar__title { font-weight: var(--weight-strong); }
+.foldbar__n {
+  min-width: 22px; padding: 0 6px; border-radius: var(--radius-sm); background: var(--brand-600); color: var(--white);
+  font: var(--weight-strong) var(--text-micro) / 20px var(--font-mono); font-variant-numeric: tabular-nums; text-align: center;
+}
+.foldbar__sum { margin-inline-start: auto; font-size: var(--text-label); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; min-width: 0; }
+@media (max-width: 700px) {
+  .foldbar { min-height: var(--control-lg); }
+}

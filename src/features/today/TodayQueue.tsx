@@ -1,5 +1,5 @@
 /* תור היום (מסך "היום"): ההזמנות של היום בקבוצות לפי מה שנשאר לעשות, כדי שבבוקר יהיה ברור מה עוד לא ירד ל-Q.
-   למעלה – כמה ירדו ל-Q מתוך כמה. "להקליד ל-Q" פתוחה תמיד; "ירדו ל-Q" ו"נסגרו" אפשר לקפל. לחיצה על שורה פותחת את ההזמנה. */
+   למעלה – כמה ירדו ל-Q מתוך כמה. "להקליד ל-Q" פתוחה תמיד; "ירדו ל-Q" אפשר לקפל, ו"נסגרו" – פס קיפול בולט (design/FoldBar), מקופל עד שלוחצים. לחיצה על שורה פותחת את ההזמנה. */
 import { type ReactNode } from 'react';
 import { Check, ChevronDown } from 'lucide-react';
 import { usePanel } from '../../app/PanelContext';
@@ -11,6 +11,8 @@ import { usePref } from '../../lib/prefs';
 import { orderDateTime } from '../../rules-engine/health';
 import { NextStep } from '../orders/OrderTimeline';
 import { HoldActions, agoText, remindText } from '../orders/Hold';
+import { ClosedSummary } from '../orders/ClosedSummary';
+import { FoldBar } from '../../design/FoldBar';
 import { qProgress, type Lane } from './qQueue';
 
 const LANE_META: Record<Lane, { title: string; empty?: string; fold?: boolean }> = {
@@ -53,14 +55,16 @@ export function TodayQueue({ lanes, loading, now }: { lanes: Record<Lane, OrderV
           const isFolded = !!meta.fold && !!folded[lane];
           return (
             <div key={lane} className={`tlane tlane--${lane}`} role="group" aria-labelledby={`tl-${lane}`}>
-              <h3 id={`tl-${lane}`} className="tlane__head">
+              {lane === 'closed' ? (
+                <FoldBar id="tl-closed" open={!isFolded} onToggle={() => setFolded({ ...folded, closed: !isFolded })} title={meta.title} count={list.length} summary={<ClosedSummary list={list} />} />
+              ) : <h3 id={`tl-${lane}`} className="tlane__head">
                 {meta.fold ? (
                   <button type="button" className="tlane__toggle" aria-expanded={!isFolded} onClick={() => setFolded({ ...folded, [lane]: !isFolded })}>
                     <ChevronDown size={16} aria-hidden="true" className="tlane__chev" />
                     {meta.title} <span className="tlane__n"><Ltr>{list.length}</Ltr></span>
                   </button>
                 ) : <span className="tlane__label">{meta.title} <span className="tlane__n"><Ltr>{list.length}</Ltr></span></span>}
-              </h3>
+              </h3>}
               {!isFolded && (list.length === 0
                 ? <p className="tlane__empty"><Check size={16} aria-hidden="true" /> {meta.empty}</p>
                 : <ol className="tlane__list">{list.map((o) => <QueueRow key={o.id} o={o} lane={lane} isNext={o.id === nextId} now={now} />)}</ol>)}
