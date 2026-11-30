@@ -99,3 +99,14 @@
 .pl-scope__cat { font-weight: 600; color: var(--gray-700); }
 @media (max-width: 700px) { .pl-search { flex: 1 1 100%; order: -1; } .pl-search .input { min-height: 44px; } }
 .plk__hint { margin: var(--space-1) 0 0; padding-inline-start: var(--space-3); font-size: var(--text-label); }
+/* פיצה מקושרת לתפריט (החלטה 30.11): טבלה גלויה של סוגי התוספת מתחת לשם. משלוח ריק = חסר (צהוב), איסוף ריק = כמו משלוח (מקווקו עדין) */
+.plg__by { grid-column: 2 / span 2; font-size: var(--text-label); color: var(--gray-600); }
+.plg { display: grid; gap: 2px; margin-top: var(--space-1); padding: var(--space-1) 0; border-radius: var(--radius); background: var(--zone); }
+.plg__row { padding: 2px 0; }
+.plg__name { padding-inline-start: var(--space-4); font-size: var(--text-table); color: var(--gray-800); }
+.plt-r .input.is-miss { border-color: var(--missing-edge); background: var(--missing-bg); }
+.plt-r .input.is-miss::placeholder { color: var(--missing-fg); }
+.plt-r .input.is-soft { border-style: dashed; }
+.pl-missing { font-size: var(--text-label); font-weight: 600; color: var(--missing-fg); }
+/* מחירון הבסיס – תגית בולטת ברשימה ובכותרת העורך */
+.pl-base { display: inline-flex; align-items: center; padding: 1px var(--space-2); border-radius: 999px; background: var(--brand-600); color: var(--white); font-size: var(--text-micro); font-weight: 600; white-space: nowrap; }

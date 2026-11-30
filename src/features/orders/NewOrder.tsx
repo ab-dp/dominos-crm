@@ -15,6 +15,7 @@ import { EMPTY_CUSTOMER, newId, primaryContact, updateCustomer, useCustomers, ty
 import { useLists } from '../../data/lists';
 import { createOrder, findDuplicate, type NewOrderInput } from '../../data/orders';
 import { DELIVERY_CAT, usePriceLists } from '../../data/priceLists';
+import { baseListId, useBasePriceListId } from '../../data/basePriceList';
 import { useStore, type NewOrderMode, type NewOrderRequest } from '../../data/store';
 import { QuoteOrderedError, isExpired as quoteExpired, quoteOrderedAs, setQuoteStatus } from '../../data/quotes';
 import { METHOD_LABEL, OTHER, PIZZA, categoryOf, splitPart, toppingText, type Order } from '../../data/types';
@@ -143,7 +144,9 @@ function NewOrderForm({ initial, onClose }: { initial: NewOrderRequest; onClose:
   const isNew = mode === 'newCustomer';
   const c = isNew ? undefined : customers.find((x) => x.id === customerId);
   const [plSel, setPlSel] = useState<string | null>(fq ? fq.priceListId ?? '' : null); // מחירון שנבחר בהזמנה; ברירת מחדל – של הלקוח
-  const plId = plSel ?? c?.priceListId ?? '';
+  // מחירון: מה שנבחר בהזמנה ← של הלקוח ← מחירון הבסיס (רק בהזמנה חדשה; בעריכה – כמו קודם)
+  const baseId = baseListId(priceLists, useBasePriceListId());
+  const plId = plSel ?? c?.priceListId ?? (eo ? '' : baseId);
   const priceList = priceLists.find((p) => p.id === plId);
   // סוגי המשלוח מהמחירון (לשונית "משלוח") – לבוחר. ההזמנה שומרת רק את הסכום; הסוג שנבחר זכור עד שמקלידים סכום אחר
   const feeTiers: FeeOption[] = (priceList?.items ?? []).filter((i) => i.active && i.category === DELIVERY_CAT).map((i) => ({ id: i.id, name: i.name, price: i.price }));
@@ -621,7 +624,7 @@ function NewOrderForm({ initial, onClose }: { initial: NewOrderRequest; onClose:
       {c?.priceNote && <p className="no-pricenote" role="note"><b>הערת מחיר:</b> {c.priceNote}</p>}
       {/* מקור המחיר: מחירון (של הלקוח, כללי, או בלי); משלוח/איסוף נקבע בחלק "אספקה" */}
       {legacyContents}
-      <PriceSource lists={priceLists} customer={c} value={plId} onChange={setPlSel} delivery={delivery} />
+      <PriceSource lists={priceLists} customer={c} value={plId} onChange={setPlSel} delivery={delivery} base={baseId} />
       <div className={picker ? 'no-build' : undefined}>
       {picker && <MenuPicker catalog={catalog} onCategory={setPickCat} counts={(n) => real.filter((l) => categoryOf(l) === n).reduce((t, l) => t + l.qty, 0)} other
         fee={delivery === 'delivery' ? {

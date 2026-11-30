@@ -107,7 +107,7 @@ export function useRepriceOnDelivery(delivery: Delivery, catalog: CatalogItem[],
     setLines((ls) => ls.map((l) => {
       const it = l.itemId && !l.manualPrice ? catalog.find((x) => x.id === l.itemId) : undefined;
       // שורה מהבוחר המדורג – לפי סוג התוספת שלה (ואם אין מחיר לסוג – מחיר השורה)
-      const unit = it && l.toppingKind && l.toppingKind !== 'with' ? it.kindUnits?.[l.toppingKind] ?? it.listUnit ?? it.unit : it?.unit;
+      const unit = it && l.toppingKind && l.toppingKind !== 'with' ? it.kindUnits?.[l.toppingKind] ?? (it.menuId ? undefined : it.listUnit ?? it.unit) : it?.unit; // שורה מקושרת – בלי מחיר לסוג נשאר המחיר הקיים
       if (!unit || unit === l.unitPrice) return l;
       n++;
       return { ...l, unitPrice: unit, pText: undefined };
@@ -126,8 +126,8 @@ export const toSaved = (lines: Line[]): OrderItem[] => lines.filter((l) => !isBl
 }));
 
 /* ---------- שורת מקור המחיר: מחירון להצעות מחיר (משלוח/איסוף נבחר בחלק "אספקה" – כאן רק מוצג) ---------- */
-export function PriceSource({ lists, customer, value, onChange, delivery }: {
-  lists: PriceList[]; customer?: Customer; value: string; onChange: (id: string) => void; delivery: Delivery;
+export function PriceSource({ lists, customer, value, onChange, delivery, base }: {
+  lists: PriceList[]; customer?: Customer; value: string; onChange: (id: string) => void; delivery: Delivery; base?: string;
 }) {
   const own = customer?.priceListId;
   const options = lists.filter((p) => p.active || p.id === value || p.id === own);
@@ -137,7 +137,7 @@ export function PriceSource({ lists, customer, value, onChange, delivery }: {
       <label className="ib-source__pick">
         <span className="ib-source__label">מחירון</span>
         <select className="input input--sm" value={value || NO_LIST} onChange={(e) => onChange(e.target.value === NO_LIST ? '' : e.target.value)} aria-label="מחירון">
-          {options.map((p) => <option key={p.id} value={p.id}>{p.name}{p.id === own ? ' – של הלקוח' : ''}</option>)}
+          {options.map((p) => <option key={p.id} value={p.id}>{p.name}{p.id === own ? ' – של הלקוח' : p.id === base ? ' – מחירון בסיס' : ''}</option>)}
           <option value={NO_LIST}>ללא מחירון</option>
         </select>
       </label>

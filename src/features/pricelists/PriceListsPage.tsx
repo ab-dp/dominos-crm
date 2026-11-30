@@ -3,12 +3,13 @@
    לקוחות משויכים מכאן או מתיק הלקוח; מחירון של לקוח נבחר לבד בהצעת מחיר ובהזמנה. שינוי מחירון לא משנה הזמנות והצעות קיימות. */
 import { useEffect, useMemo, useRef, useState, type ClipboardEvent, type KeyboardEvent } from 'react';
 import { Link, useSearchParams } from 'react-router-dom';
-import { BookOpen, Check, ChevronDown, Copy, Link2, Pencil, Plus, Search, Tags, Trash2, Users, X } from 'lucide-react';
+import { BookOpen, Check, ChevronDown, Copy, Link2, Pencil, Plus, Search, Star, Tags, Trash2, Users, X } from 'lucide-react';
 import { itemKinds, lineName, useMenu, type MenuOption } from '../../data/menu';
 import { useFlag } from '../../data/flags';
 import { MenuPicker, fixedCategory } from '../orders/MenuPicker';
 import type { Line } from '../orders/ItemsBuilder';
 import { useAuth } from '../../auth/AuthContext';
+import { baseListId, setBasePriceList, useBasePriceListId } from '../../data/basePriceList';
 import { Shell } from '../leads/LeadDialogs';
 import {
   DELIVERY_CAT, assignPriceList, createPriceList, deletePriceList, plTabs, suggestMenuLink, updatePriceList, usePriceLists, type PriceItem, type PriceList,
@@ -37,7 +38,11 @@ export function PriceListsPage() {
   const [newName, setNewName] = useState('');
   const [err, setErr] = useState('');
   const [dup, setDup] = useState<PriceList | null>(null);
-  const selectedId = params.get('id') ?? items[0]?.id;
+  // מחירון הבסיס – ראשון ברשימה ומסומן (החלטה 30.11)
+  const baseRaw = useBasePriceListId();
+  const baseId = baseListId(items, baseRaw);
+  const sorted = baseId ? [...items.filter((p) => p.id === baseId), ...items.filter((p) => p.id !== baseId)] : items;
+  const selectedId = params.get('id') ?? sorted[0]?.id;
   const selected = items.find((p) => p.id === selectedId);
   const assigned = (id: string) => customers.filter((c) => c.priceListId === id && c.status !== 'merged');
 
@@ -83,12 +88,13 @@ export function PriceListsPage() {
                   {err && <p className="pop__err" role="alert">{err}</p>}
                 </li>
               )}
-              {loading ? [0, 1].map((i) => <li key={i} className="citem-skel"><Skeleton h={18} /></li>) : items.map((p) => {
+              {loading ? [0, 1].map((i) => <li key={i} className="citem-skel"><Skeleton h={18} /></li>) : sorted.map((p) => {
                 const n = p.items.filter((i) => i.category !== DELIVERY_CAT).length;
                 return (
                   <li key={p.id} className={p.active ? '' : 'is-inactive'}>
                     <button className={`citem pl-item ${p.id === selectedId ? 'is-on' : ''}`} aria-pressed={p.id === selectedId} onClick={() => setParams({ id: p.id }, { replace: true })}>
                       <span className="citem__name">{p.name}</span>
+                      {p.id === baseId && <span className="pl-base">מחירון בסיס</span>}
                       {!p.active && <span className="tag-inactive">לא פעיל</span>}
                       <span className="citem__count"><Ltr>{n}</Ltr> מוצרים · <Ltr>{assigned(p.id).length}</Ltr> לקוחות</span>
                     </button>
@@ -99,7 +105,7 @@ export function PriceListsPage() {
             </ul>
           </section>
 
-          {selected ? <Editor key={selected.id} pl={selected} all={items} customers={customers} assigned={assigned(selected.id)} onDuplicate={() => setDup(selected)} /> : !loading && (
+          {selected ? <Editor key={selected.id} pl={selected} all={items} customers={customers} assigned={assigned(selected.id)} onDuplicate={() => setDup(selected)} baseRaw={baseRaw} isBase={selected.id === baseId} /> : !loading && (
             <div className="card"><EmptyState icon={<Tags size={20} />} title="בחר מחירון או צור חדש">מחירון אחד יכול לשמש לקוחות רבים, או לקוח אחד בלבד.</EmptyState></div>
           )}
         </div>
@@ -130,8 +136,15 @@ const toItem = (r: Row): PriceItem => {
 const same = (a: Row, b?: Row) => !!b && JSON.stringify(toItem(a)) === JSON.stringify(toItem(b));
 const blank = (r: Row) => !r.name.trim() && !r.price.trim() && !r.pickup.trim() && !r.upTo.trim() && !Object.values(r.kp).some((p) => p.price.trim() || p.pickup.trim());
 
-function Editor({ pl, all, customers, assigned, onDuplicate }: { pl: PriceList; all: PriceList[]; customers: Customer[]; assigned: Customer[]; onDuplicate: () => void }) {
+function Editor({ pl, all, customers, assigned, onDuplicate, baseRaw, isBase }: { pl: PriceList; all: PriceList[]; customers: Customer[]; assigned: Customer[]; onDuplicate: () => void; baseRaw: string; isBase: boolean }) {
   const toast = useToast();
+  const { isAdmin } = useAuth();
+  const toggleBase = async () => {
+    try {
+      await setBasePriceList(isBase ? '' : pl.id, baseRaw);
+      toast({ message: isBase ? 'אין מחירון בסיס – הזמנות והצעות חדשות בלי מחירון של הלקוח יתחילו בלי מחירון' : <>"{pl.name}" הוא מחירון הבסיס – הזמנות והצעות חדשות יתחילו ממנו כשללקוח אין מחירון משלו</> });
+    } catch { toast({ tone: 'error', message: 'השמירה נכשלה – רק מנהל יכול לקבוע מחירון בסיס' }); }
+  };
   const [renaming, setRenaming] = useState(false);
   const [name, setName] = useState(pl.name);
   const [nameErr, setNameErr] = useState('');
@@ -157,6 +170,15 @@ function Editor({ pl, all, customers, assigned, onDuplicate }: { pl: PriceList; 
     const it = r.menuId ? pizzaCat?.items.find((i) => i.id === r.menuId) : undefined;
     return it && pizzaCat ? itemKinds(pizzaCat, it, r.menuVarId ?? '').filter((k) => k.id !== 'with') : kinds;
   };
+  /* פיצה מקושרת לתפריט (החלטה 30.11): טבלה גלויה – שורה לכל סוג תוספת שמותר לה, כולם שווים, בסדר של התפריט.
+     "with" נשמר במחיר השורה עצמה (price/pickupPrice) והשאר ב-kindPrices – בלי שינוי במבנה הנתונים. סוג בלי מחיר = חסר */
+  const gridKinds = (r: Row): MenuOption[] => {
+    if (r.category !== 'פיצות' || !r.menuId || !pizzaCat?.steps.toppingKind) return [];
+    const it = pizzaCat.items.find((i) => i.id === r.menuId);
+    return it ? itemKinds(pizzaCat, it, r.menuVarId ?? '') : [];
+  };
+  const cell = (r: Row, k: string) => (k === 'with' ? { price: r.price, pickup: r.pickup } : { price: r.kp[k]?.price ?? '', pickup: r.kp[k]?.pickup ?? '' });
+  const setCell = (r: Row, k: string, f: 'price' | 'pickup', v: string) => change(r.id, k === 'with' ? { [f]: v } : { kp: { ...r.kp, [k]: { ...cell(r, k), [f]: v } } });
   // שורה שהשם שלה כבר כולל סוג תוספת (מחירון ישן: שורה לכל סוג) – בלי מחירים לפי סוג בתוכה
   const namesKind = (n: string) => (pizzaCat?.toppingKinds ?? []).some((k) => k.name.trim() && n.includes(k.name.trim()));
   const kindBad = (r: Row, k: string, f: 'price' | 'pickup') => { const v = r.kp[k]?.[f] ?? ''; return !!v.trim() && num(v) === undefined; };
@@ -287,7 +309,8 @@ function Editor({ pl, all, customers, assigned, onDuplicate }: { pl: PriceList; 
     requestAnimationFrame(() => tableRef.current?.querySelector<HTMLInputElement>(`[data-id="${id}"] input[data-col="price"]`)?.focus());
     if (ex) return false;
   };
-  const unpriced = catRows.filter((r) => r.name.trim() && !num(r.price)).length;
+  // מחירים חסרים בלשונית: בפיצה מקושרת – כל סוג תוספת בלי מחיר משלוח; בשורה רגילה – בלי מחיר משלוח
+  const unpriced = catRows.filter((r) => r.name.trim()).reduce((n, r) => { const gk = gridKinds(r); return n + (gk.length ? gk.filter((k) => !num(cell(r, k.id).price)).length : num(r.price) ? 0 : 1); }, 0);
 
   return (
     <section className="card pled" aria-labelledby="h-pled">
@@ -303,11 +326,13 @@ function Editor({ pl, all, customers, assigned, onDuplicate }: { pl: PriceList; 
           <>
             <h2 id="h-pled" className="card__title">{pl.name}</h2>
             <button className="icon-btn icon-btn--sm" aria-label="שנה שם מחירון" onClick={() => setRenaming(true)}><Pencil size={16} /></button>
+            {isBase && <span className="pl-base">מחירון בסיס</span>}
             {!pl.active && <span className="tag-inactive">לא פעיל</span>}
           </>
         )}
         <span className="card__head-end pl-head-actions">
           <span className={`pl-state pl-state--${state}`} aria-live="polite">{state === 'saving' ? 'שומר…' : state === 'saved' ? <><Check size={14} aria-hidden="true" /> נשמר</> : state === 'error' ? 'השמירה נכשלה – בדקו חיבור ונסו שוב' : ''}</span>
+          {isAdmin && (isBase || pl.active) && <Button size="sm" variant={isBase ? 'ghost' : 'secondary'} icon={<Star size={16} />} onClick={toggleBase}>{isBase ? 'בטל מחירון בסיס' : 'קבע כמחירון בסיס'}</Button>}
           <Button size="sm" icon={<Link2 size={16} />} onClick={() => setLinking(true)}>קישור לתפריט</Button>
           <Button size="sm" icon={<Copy size={16} />} onClick={onDuplicate}>שכפל</Button>
           <Button size="sm" variant="ghost" onClick={async () => { await updatePriceList(pl, { active: !pl.active }); toast({ message: pl.active ? 'המחירון סומן כלא פעיל – לא יוצע בהצעות ובהזמנות חדשות' : 'המחירון הופעל' }); }}>{pl.active ? 'סמן כלא פעיל' : 'הפעל'}</Button>
@@ -377,14 +402,15 @@ function Editor({ pl, all, customers, assigned, onDuplicate }: { pl: PriceList; 
         <div className={`ib-table plt ${isDelivery ? 'plt--dlv' : ''}`} role="group" aria-label={`מחירון ${pl.name} – ${tab}`} ref={tableRef}>
           <div className="plt-r plt-r--head" aria-hidden="true">
             <span>{isDelivery ? 'מדרגת משלוח' : 'מוצר'}</span>
-            <span>{isDelivery ? 'דמי משלוח' : tab === 'פיצות' && kinds.length ? `${baseKind} – משלוח` : 'מחיר משלוח'}</span>
-            <span>{isDelivery ? 'עד כמה פריטים' : tab === 'פיצות' && kinds.length ? `${baseKind} – איסוף` : 'מחיר איסוף'}</span>
+            <span>{isDelivery ? 'דמי משלוח' : 'מחיר משלוח'}</span>
+            <span>{isDelivery ? 'עד כמה פריטים' : 'מחיר איסוף'}</span>
             <span />
           </div>
           {shown.map((r) => {
             const isDraft = r.id === draftKey;
             const p = focusRow === r.id ? '' : problem(r);
             const label = r.name.trim() || (isDraft ? 'שורה חדשה' : 'שורה');
+            const gk = isDraft ? [] : gridKinds(r);
             return (
               <div key={r.id} className="plt-g" data-id={r.id} data-row={isDraft ? undefined : true} data-draft={isDraft || undefined}
                 onFocus={() => setFocusRow(r.id)}
@@ -393,17 +419,40 @@ function Editor({ pl, all, customers, assigned, onDuplicate }: { pl: PriceList; 
                   <input className={`input input--sm ${p && !r.name.trim() ? 'is-invalid' : ''}`} data-col="name" value={r.name} onKeyDown={onKey} onPaste={(e) => onPaste(e, r.id)}
                     placeholder={isDraft ? (isDelivery ? 'למשל: משלוח עד 8 פריטים' : picker ? 'שם המוצר' : tab === 'פיצות' ? 'למשל: פיצה משפחתית עם תוספת' : tab === 'משקאות' ? 'למשל: שתייה גדולה' : 'שם המוצר') : ''}
                     onChange={(e) => change(r.id, { name: e.target.value })} aria-label={`${isDelivery ? 'מדרגת משלוח' : 'מוצר'} – ${label}`} />
-                  <input className={`input input--sm input--ltr ${r.price.trim() && num(r.price) === undefined ? 'is-invalid' : ''}`} data-col="price" inputMode="decimal" value={r.price} onKeyDown={onKey} placeholder="—"
+                  {gk.length > 0 ? <span className="plg__by">לפי סוג תוספת</span> : <>
+                  <input className={`input input--sm input--ltr ${r.price.trim() && num(r.price) === undefined ? 'is-invalid' : !isDraft && !isDelivery && r.name.trim() && !r.price.trim() ? 'is-miss' : ''}`} data-col="price" inputMode="decimal" value={r.price} onKeyDown={onKey} placeholder={!isDraft && !isDelivery && r.name.trim() ? 'חסר' : '—'}
                     onChange={(e) => change(r.id, { price: e.target.value })} aria-label={`${isDelivery ? 'דמי משלוח' : 'מחיר משלוח'} – ${label}`} />
                   {isDelivery
                     ? <input className="input input--sm input--ltr" inputMode="numeric" value={r.upTo} onKeyDown={onKey} placeholder="—" onChange={(e) => change(r.id, { upTo: e.target.value.replace(/\D/g, '') })} aria-label={`עד כמה פריטים – ${label}`} />
-                    : <input className={`input input--sm input--ltr ${r.pickup.trim() && num(r.pickup) === undefined ? 'is-invalid' : ''}`} inputMode="decimal" value={r.pickup} onKeyDown={onKey} placeholder={num(r.price) ? fmtMoney(num(r.price)!) : '—'}
+                    : <input className={`input input--sm input--ltr ${r.pickup.trim() && num(r.pickup) === undefined ? 'is-invalid' : !isDraft && r.name.trim() && !r.pickup.trim() ? 'is-soft' : ''}`} inputMode="decimal" value={r.pickup} onKeyDown={onKey} placeholder={num(r.price) ? `כמו משלוח (${fmtMoney(num(r.price)!)})` : '—'}
                         onChange={(e) => change(r.id, { pickup: e.target.value })} aria-label={`מחיר איסוף – ${label}`} />}
+                  </>}
                   {isDraft ? <span /> : <button type="button" className="icon-btn icon-btn--sm" aria-label={`הסר – ${label}`} onClick={() => remove(r)}><Trash2 size={16} /></button>}
                 </div>
                 {!isDraft && (qt || scope(r)) && <p className="pl-scope">{qt && <span className="pl-scope__cat">{r.category}</span>}{scope(r) && <span className={r.menuVarId ? 'is-ex' : ''}>{scope(r)}</span>}</p>}
-                {/* פיצה: מחיר לפי סוג תוספת (רק הסוגים הזמינים לשורה). ריק = כמו baseKind (המחיר שבשורה) */}
-                {r.category === 'פיצות' && rowKinds(r).length > 0 && !isDraft && r.name.trim() && !namesKind(r.name) && (
+                {/* פיצה מקושרת: שורה גלויה לכל סוג תוספת שמותר לה (כולם שווים). משלוח ריק = חסר; איסוף ריק = כמו משלוח */}
+                {gk.length > 0 && !isDraft && (
+                  <div className="plg" role="group" aria-label={`מחיר לפי סוג תוספת – ${label}`}>
+                    {gk.map((k, j) => {
+                      const c = cell(r, k.id);
+                      const bad = (v: string) => !!v.trim() && num(v) === undefined;
+                      return (
+                        <div key={k.id} className="plt-r plg__row">
+                          <span className="plg__name">{k.name}</span>
+                          <input className={`input input--sm input--ltr ${bad(c.price) ? 'is-invalid' : !c.price.trim() ? 'is-miss' : ''}`} aria-invalid={bad(c.price) || undefined} inputMode="decimal" value={c.price} placeholder="חסר"
+                            {...(j === 0 ? { 'data-col': 'price' } : {})} onKeyDown={onKey}
+                            onChange={(e) => setCell(r, k.id, 'price', e.target.value)} aria-label={`${k.name} – משלוח – ${label}`} />
+                          <input className={`input input--sm input--ltr ${bad(c.pickup) ? 'is-invalid' : !c.pickup.trim() ? 'is-soft' : ''}`} aria-invalid={bad(c.pickup) || undefined} inputMode="decimal" value={c.pickup}
+                            placeholder={num(c.price) ? `כמו משלוח (${fmtMoney(num(c.price)!)})` : '—'} onKeyDown={onKey}
+                            onChange={(e) => setCell(r, k.id, 'pickup', e.target.value)} aria-label={`${k.name} – איסוף – ${label}`} />
+                          <span />
+                        </div>
+                      );
+                    })}
+                  </div>
+                )}
+                {/* פיצה ישנה, לא מקושרת לתפריט: כמו קודם – מחיר בשורה, ולסוגים אחרים "ריק = כמו המחיר שבשורה" */}
+                {gk.length === 0 && r.category === 'פיצות' && rowKinds(r).length > 0 && !isDraft && r.name.trim() && !namesKind(r.name) && (
                   <div className="plk">
                     <button type="button" className="plk__toggle" aria-expanded={openKinds === r.id || rowKinds(r).some((k) => kindBad(r, k.id, 'price') || kindBad(r, k.id, 'pickup'))} aria-controls={`plk-${r.id}`} onClick={() => setOpenKinds(openKinds === r.id ? null : r.id)}>
                       <ChevronDown size={14} aria-hidden="true" className="plk__chev" /> מחיר לסוגי תוספת אחרים
@@ -430,7 +479,7 @@ function Editor({ pl, all, customers, assigned, onDuplicate }: { pl: PriceList; 
           </button>}
         </div>
         <p className="ib-foot">
-          {unpriced > 0 && <span className="muted"><Ltr>{unpriced}</Ltr> בלי מחיר – ימולאו בהצעה</span>}
+          {!isDelivery && unpriced > 0 && <span className="pl-missing"><Ltr>{unpriced}</Ltr> מחירים חסרים – בהזמנה ובהצעה יופיע "חסר מחיר"</span>}
         </p>
       </div>
 
