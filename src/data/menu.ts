@@ -10,7 +10,8 @@ import { CATEGORIES, OTHER } from './types';
    composed – בסוג תוספת בלבד: הרכב קבוע – בלי טקסט תוספות וחלוקה, ושם הסוג נכנס לשורה.
    choices – בסוג תוספת בלבד: רשימה סגורה לבחירה (למשל המיקסים של "תוספת MIX בשרי"). בחירה אחת חובה, בלי טקסט תוספות ובלי חלוקה;
    הבחירה נכנסת לשורה במקום התוספות. גוברת על composed */
-export type MenuOption = { id: string; name: string; active: boolean; label?: string; composed?: boolean; choices?: string[] };
+/* kinds – בווריאציה בלבד (רשות): אילו סוגי תוספת זמינים לה (מזהים), מתוך הזמינים לסוג. ריק = כמו הסוג. למשל טבעונית – בלי תוספת בשרית */
+export type MenuOption = { id: string; name: string; active: boolean; label?: string; composed?: boolean; choices?: string[]; kinds?: string[] };
 export type MenuSteps = { variation: boolean; toppingKind: boolean; toppingText: boolean; split: boolean };
 /* שלב 12 – לכל סוג (רשות; ריק = כמו הקטגוריה):
    steps – אילו שלבים מוצגים לסוג הזה. kinds – אילו סוגי תוספת זמינים לו (מזהים). fixed – הרכב קבוע (למשל MIX בשרית):
@@ -72,6 +73,11 @@ function itemExtras(raw: Record<string, unknown>): Pick<MenuItem, 'steps' | 'kin
   const fixed = typeof raw.fixed === 'string' ? raw.fixed.trim() : '';
   return { ...(Object.keys(steps).length ? { steps } : {}), ...(kinds.length ? { kinds } : {}), ...(fixed ? { fixed } : {}), ...(raw.varOptional === true ? { varOptional: true } : {}) };
 }
+/* סוגי התוספת של וריאציה – רק כשיש (מסמך ישן נקרא כמו קודם) */
+function varKinds(raw?: Record<string, unknown>): Pick<MenuOption, 'kinds'> {
+  const k = Array.isArray(raw?.kinds) ? [...new Set(raw!.kinds.filter((x): x is string => typeof x === 'string' && !!x))] : [];
+  return k.length ? { kinds: k } : {};
+}
 const cleanToppings = (v: unknown): Pick<MenuCategory, 'toppings'> => {
   const t = Array.isArray(v) ? [...new Set(v.filter((x): x is string => typeof x === 'string').map((x) => x.trim()).filter(Boolean))].slice(0, 120) : [];
   return t.length ? { toppings: t } : {};
@@ -91,7 +97,8 @@ export function normalize(d: unknown): Menu {
         steps: { variation: !!st.variation, toppingKind: !!st.toppingKind, toppingText: !!st.toppingText, split: !!st.split },
         items: items.map((it, i) => {
           const raw = rawItems.find((x) => x.id === it.id) ?? rawItems[i] ?? {};
-          return { ...it, variations: opts(raw.variations, `${it.id}-v`), ...itemExtras(raw) };
+          const rawVars = arr(raw.variations);
+          return { ...it, variations: opts(raw.variations, `${it.id}-v`).map((v, j) => ({ ...v, ...varKinds(rawVars.find((x) => x.id === v.id) ?? rawVars[j]) })), ...itemExtras(raw) };
         }),
         toppingKinds: opts(raw.toppingKinds, `${c.id}-t`),
         ...cleanToppings(raw.toppings),
@@ -127,10 +134,11 @@ export async function saveMenu(next: Menu, before: Menu) {
   const u = auth.currentUser!;
   // Firestore לא מקבל undefined – שדות רשות שהתרוקנו לא נשמרים בכלל
   const opt = <T extends MenuOption>({ label, composed, choices, ...o }: T) => ({ ...o, name: o.name.trim(), ...(label?.trim() ? { label: label.trim() } : {}), ...(composed ? { composed: true } : {}), ...cleanChoices(choices) });
+  const variation = ({ kinds, ...v }: MenuOption) => ({ ...opt(v), ...varKinds({ kinds }) });
   const clean: Menu = { categories: next.categories.map(({ toppings, ...c }) => ({
     ...c, name: c.name.trim(),
     items: c.items.map(({ steps, kinds, fixed, varOptional, ...i }) => ({
-      ...opt(i), variations: i.variations.map(opt),
+      ...opt(i), variations: i.variations.map(variation),
       ...(steps && Object.keys(steps).length ? { steps } : {}), ...(kinds?.length ? { kinds } : {}), ...(fixed?.trim() ? { fixed: fixed.trim() } : {}),
       ...(varOptional ? { varOptional: true } : {}),
     })),
@@ -164,11 +172,14 @@ export function itemSteps(cat: MenuCategory, item?: MenuItem): MenuSteps {
   const s = { ...cat.steps, ...(item?.steps ?? {}) };
   return item?.fixed ? { ...s, toppingKind: false, toppingText: false, split: false } : s;
 }
-/* סוגי התוספת הזמינים לסוג (פעילים בלבד; רשימה ריקה בסוג = כל סוגי הקטגוריה) */
-export function itemKinds(cat: MenuCategory, item?: MenuItem): MenuOption[] {
+/* סוגי התוספת הזמינים לסוג (פעילים בלבד; רשימה ריקה בסוג = כל סוגי הקטגוריה), ואם נבחרה וריאציה עם רשימה משלה – רק מה שבה */
+export function itemKinds(cat: MenuCategory, item?: MenuItem, varId = ''): MenuOption[] {
   if (!itemSteps(cat, item).toppingKind) return [];
   const all = cat.toppingKinds.filter((k) => k.active);
-  return item?.kinds?.length ? all.filter((k) => item.kinds!.includes(k.id)) : all;
+  const forItem = item?.kinds?.length ? all.filter((k) => item.kinds!.includes(k.id)) : all;
+  const vk = varId ? item?.variations.find((v) => v.id === varId)?.kinds : undefined;
+  const forVar = vk?.length ? forItem.filter((k) => vk.includes(k.id)) : forItem;
+  return forVar.length ? forVar : forItem; // רשימה שכל הסוגים בה הושבתו – כמו הסוג, לא בוחר ריק
 }
 /* רשימת הבחירה של סוג תוספת (גם בטיוטה בעורך, עם שורות ריקות באמצע ההקלדה) */
 export const kindChoices = (k?: Pick<MenuOption, 'choices'>) => [...new Set((k?.choices ?? []).map((x) => x.trim()).filter(Boolean))];
