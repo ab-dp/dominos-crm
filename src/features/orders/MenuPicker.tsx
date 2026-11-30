@@ -141,7 +141,9 @@ export function MenuPicker({ catalog, onAdd, onUpdate, load, onCancelLoad, onCat
   function clearItem() { setItemId(''); setVarId(''); setKindId(''); setTops(''); setChoice(''); setSplit(1); setParts(NO_PARTS); setPrice(null); setBulk({}); setErr(''); }
   const stopEdit = () => { if (editKey) { setEditKey(null); onCancelLoad?.(); } };
   /* סוג חדש: מה שעדיין תקף לו נשאר (סוג תוספת, תוספות, חלוקה), השאר מתנקה. סוג תוספת יחיד נבחר לבד */
-  const selectItem = (c: MenuCategory, it: MenuItem, vId = '') => {
+  const selectItem = (c: MenuCategory, it: MenuItem, vId0 = '') => {
+    // סוג שאפשר גם בלי וריאציה – "רגיל" כבר מסומן (הנפוץ); טבעונית וכו' – בלחיצה
+    const vId = vId0 || (!isList && it.varOptional && itemSteps(c, it).variation && it.variations.some((v) => v.active) ? BASE : '');
     const nKinds = !isList ? itemKinds(c, it) : [];
     const k = nKinds.some((x) => x.id === kindId) ? kindId : nKinds.length === 1 ? nKinds[0].id : '';
     const nSteps = itemSteps(c, it);
@@ -222,8 +224,8 @@ export function MenuPicker({ catalog, onAdd, onUpdate, load, onCancelLoad, onCat
       say(`עודכן: ${qn} ${line.name}`);
       setEditKey(null); onCancelLoad?.();
     } else if (onAdd(line) !== false) say(`נוסף: ${qn} ${line.name}`);
-    // נשארים באותה משפחה (ובאותו סוג תוספת); וריאציה, תוספות וכמות מתאפסות
-    setVarId(''); setTops(''); setChoice(''); setSplit(1); setParts(NO_PARTS); setQty('1'); setPrice(null); setErr(''); loadedFree.current = false;
+    // נשארים באותה משפחה (ובאותו סוג תוספת); תוספות וכמות מתאפסות, והווריאציה חוזרת ל"רגיל" (בסוג שאין לו רגיל – לבחירה מחדש)
+    setVarId(varOpt ? BASE : ''); setTops(''); setChoice(''); setSplit(1); setParts(NO_PARTS); setQty('1'); setPrice(null); setErr(''); loadedFree.current = false;
     later(() => focusIn(root.current?.querySelector(vars.length ? '[data-step="var"]' : choices.length ? '[data-step="choice"]' : wantsText ? '[data-step="tops"]' : '[data-step="qty"]')));
   };
   const bulkPicks = bulkOpts.map((v) => ({ v, n: digits(bulk[v.id] ?? '') })).filter((x) => x.n > 0);

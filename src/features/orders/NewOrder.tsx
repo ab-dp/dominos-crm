@@ -23,7 +23,7 @@ import { editPatch } from './editPatch';
 import { MenuPicker, type FeeOption, type PickerLoad } from './MenuPicker';
 import { PickedList, type PickedRow } from './PickedList';
 import { RepriceDialog } from './RepriceDialog';
-import { lineSource, matchLine, quoteToOrderLine, repriceDiff, type PriceChange } from './pricing';
+import { lineSource, matchLine, quoteLineToMenu, quoteToOrderLine, repriceDiff, type PriceChange } from './pricing';
 import { useFlag } from '../../data/flags';
 import { Button, RadioSeg } from '../../design/components';
 import { useToast } from '../../design/Toast';
@@ -45,7 +45,7 @@ const MODES: [NewOrderMode, string, ReactNode][] = [
 const MISS = 'חסר – אפשר להשלים אחר כך';
 const MISS_LABEL: Record<string, string> = {
   ncContact: 'איש קשר', contactName: 'איש קשר', ncPhone: 'טלפון', contactPhone: 'טלפון', time: 'שעה', branch: 'סניף',
-  channel: 'ערוץ', methodNote: 'פירוט אמצעי התשלום', address: 'כתובת', final: 'סכום', amount: 'סכום', account: 'טלפון הקפה', ncAccount: 'טלפון הקפה', contents: 'פריטים', detail: 'תיאור פריט', po: 'תעודת רכש', prices: 'מחיר',
+  channel: 'ערוץ', methodNote: 'פירוט אמצעי התשלום', address: 'כתובת', final: 'סכום', amount: 'סכום', account: 'טלפון הקפה', ncAccount: 'טלפון הקפה', contents: 'פריטים', detail: 'תיאור פריט', po: 'תעודת רכש', prices: 'מחיר', tops: 'תוספות',
 };
 
 
@@ -110,7 +110,7 @@ function NewOrderForm({ initial, onClose }: { initial: NewOrderRequest; onClose:
   const [poFile, setPoFile] = useState<File | null>(null);
   const [lines, setLines] = useState<Line[]>(() => (eo ? eo.items.map((it) => ({ ...it, key: newId() }))
     // מהצעה: המחירים שאושרו בהצעה נשארים (ידניים), וזיהוי המנה עובר כמו שהוא
-    : (fq?.lines ?? []).map((l) => ({ ...quoteToOrderLine(l), key: newId() }))));
+    : (fq?.lines ?? []).map((l) => ({ ...quoteToOrderLine(l), key: newId(), ...(l.unitPrice > 0 ? { fromQuote: true } : {}) }))));
   // הזמנה בתאריך שעבר – לתיעוד בלבד: נשמרת ישר כסגורה, לפי התוצאה
   const [outcome, setOutcome] = useState<'' | 'delivered' | 'late' | 'partial' | 'cancelled'>('');
   const [lateMin, setLateMin] = useState('');
@@ -191,7 +191,14 @@ function NewOrderForm({ initial, onClose }: { initial: NewOrderRequest; onClose:
 
   /* ---------- פריטים ומחיר ---------- */
   const catalog = useCatalog(priceList, c, delivery);
-  const { menu } = useMenu();
+  const { menu, loading: menuLoading } = useMenu();
+  // מהצעה: כשהתפריט נטען – שורות הפיצה מקבלות את שם המנה, המיקס / ההרכב כתוספות, וסימון "חסרות תוספות" איפה שצריך לכתוב (quoteLineToMenu)
+  const quoteFixed = useRef(false);
+  useEffect(() => {
+    if (!fq || menuLoading || quoteFixed.current) return;
+    quoteFixed.current = true;
+    setLines((ls) => ls.map((l) => quoteLineToMenu(l, menu)));
+  }, [menuLoading]); // eslint-disable-line react-hooks/exhaustive-deps
   useRepriceOnDelivery(delivery, catalog, setLines, (n) => { if (n) toast({ message: <>המחירים עודכנו ל{delivery === 'pickup' ? 'איסוף עצמי' : 'משלוח'}</> }); }, !!eo || picker);
   /* עם הבוחר (שלב 12): החלפת מחירון / משלוח-איסוף / לקוח – מציגים אילו מחירים ישתנו ומעדכנים רק באישור. בעריכה – מחירים קפואים */
   const [reprice, setReprice] = useState<{ why: string; changes: PriceChange[] } | null>(null);
@@ -219,6 +226,8 @@ function NewOrderForm({ initial, onClose }: { initial: NewOrderRequest; onClose:
   const badLine = real.find(lineProblem); // שורה שהתחילו למלא בלי כמות / סוג – חוסמת שמירה
   // שורות בלי מחיר כשבאחרות יש מחיר: הסכום יוצא נמוך בשקט. לא חוסם – מופיע ב"חסרים" עם שם הסוג
   const unpriced = [...new Set(real.filter((l) => priceMissing(l, pricesUsed(real))).map((l) => l.name.trim() || categoryOf(l)))];
+  // פיצה מהצעה שעוד לא נכתבו לה תוספות – לא חוסם, מופיע ב"חסרים" ונפתח לעריכה בלחיצה
+  const noTops = [...new Set(real.filter((l) => l.noTops).map((l) => l.name.trim()))];
   const useLines = real.length > 0;
   // דמי המשלוח נוספים לסכום הפריטים
   const feeValue = delivery === 'delivery' ? money(fee) : 0;
@@ -291,6 +300,7 @@ function NewOrderForm({ initial, onClose }: { initial: NewOrderRequest; onClose:
     if (real.some((l) => CARD_RE.test(lineText(l)))) e.amount = 'אסור לרשום כאן מספר כרטיס אשראי';
     if (!real.length) m.contents = MISS;
     if (unpriced.length) m.prices = MISS;
+    if (noTops.length) m.tops = MISS;
     if (past && !outcome) e.outcome = 'בהזמנה בתאריך שעבר – בחרו מה קרה בה';
     if (past && outcome === 'cancelled' && !pastReason.trim()) e.outcome = 'חובה: סיבת הביטול';
     if (past && outcome === 'partial' && !pastReason.trim()) e.outcome = 'חובה: מה סופק בפועל';
@@ -309,7 +319,7 @@ function NewOrderForm({ initial, onClose }: { initial: NewOrderRequest; onClose:
   const live = check();
   // פרטים חסרים לא חוסמים: מוצגים מראש מעל כפתור השמירה, וההזמנה נשמרת בלחיצה אחת ומסומנת כחסרה
   const missKeys = past ? [] : Object.keys(live.m).filter((k, i, a) => MISS_LABEL[k] && a.findIndex((x) => MISS_LABEL[x] === MISS_LABEL[k]) === i);
-  const missLabel = (k: string) => (k === 'prices' ? `מחיר ל${unpriced.join(', ')}` : MISS_LABEL[k]);
+  const missLabel = (k: string) => (k === 'prices' ? `מחיר ל${unpriced.join(', ')}` : k === 'tops' ? `תוספות ל${noTops.join(', ')}` : MISS_LABEL[k]);
   const missLive = missKeys.map(missLabel);
   // ערוץ חוסם שמירה – נספר עם הפרטים החסרים ומוצג בשורה משלו ("חובה לפני שמירה")
   const needChannel = !!live.e.channel;
@@ -317,6 +327,7 @@ function NewOrderForm({ initial, onClose }: { initial: NewOrderRequest; onClose:
   /* קפיצה לשדה החסר */
   const goTo = (k: string) => {
     if (k === 'prices') { setReveal((n) => n + 1); return; }
+    if (k === 'tops') { const l = real.find((x) => x.noTops); if (l) { setSheet(false); setLoad({ line: l, as: 'edit', n: ++loadN.current }); } return; }
     const root = formRef.current; if (!root) return;
     const el = k === 'branch' ? root.querySelector<HTMLElement>('.bpick__trigger')
       : k === 'amount' && totalOnly ? root.querySelector<HTMLElement>('[data-field="final"]')
@@ -575,7 +586,8 @@ function NewOrderForm({ initial, onClose }: { initial: NewOrderRequest; onClose:
       // כמו בפירוט לסניף: פיצה בלי תוספות – "ללא תוספת"
       detail: [toppingText(l) || (cat === PIZZA && l.menuId ? 'ללא תוספת' : ''), l.detail?.trim()].filter(Boolean).join(' · '),
       // בהזמנה בלי מחירים בכלל (סכום כולל בלבד) – בלי תג "חסר מחיר" בכל שורה
-      source: src === 'missing' && !usedPrices ? undefined : src,
+      source: src === 'missing' && !usedPrices ? undefined : l.fromQuote && src === 'manual' ? 'quote' : src,
+      need: l.noTops ? 'חסרות תוספות' : undefined,
       fromMenu: !!l.menuId,
       oldGroup: cat === OTHER && l.group && l.group !== 'כללי' && l.group !== OTHER ? l.group : undefined,
       tops: l.menuId || l.parts?.length ? undefined : cat === PIZZA || l.toppings?.length ? (l.toppings ?? []).join(', ') : undefined,
@@ -585,8 +597,8 @@ function NewOrderForm({ initial, onClose }: { initial: NewOrderRequest; onClose:
   const list = (
     <PickedList rows={pickRows} reveal={reveal} editingKey={load?.as === 'edit' ? load.line.key : null}
       onQty={(key, qty) => patchLine(key, { qty })}
-      onPrice={(key, unit) => { const l = lines.find((x) => x.key === key); const hit = l ? matchLine(menu, catalog, l) : {}; patchLine(key, { unitPrice: unit, pText: undefined, free: undefined, manualPrice: unit > 0 && unit !== hit.unit ? true : undefined }); }}
-      onFree={(key, free) => patchLine(key, free ? { free: true, unitPrice: 0, manualPrice: undefined, pText: undefined } : { free: undefined })}
+      onPrice={(key, unit) => { const l = lines.find((x) => x.key === key); const hit = l ? matchLine(menu, catalog, l) : {}; patchLine(key, { unitPrice: unit, pText: undefined, free: undefined, manualPrice: unit > 0 && unit !== hit.unit ? true : undefined, fromQuote: undefined }); }}
+      onFree={(key, free) => patchLine(key, free ? { free: true, unitPrice: 0, manualPrice: undefined, pText: undefined, fromQuote: undefined } : { free: undefined })}
       onEdit={(key) => { const l = lines.find((x) => x.key === key); if (l) { setSheet(false); setLoad({ line: l, as: 'edit', n: ++loadN.current }); } }}
       onDup={(key) => {
         const l = lines.find((x) => x.key === key); if (!l) return;
@@ -904,17 +916,18 @@ function CustomerPicker({ customers, value, onChange, onNew, invalid }: {
   customers: Customer[]; value: string; onChange: (id: string) => void; onNew: (name: string) => void; invalid: boolean;
 }) {
   const [open, setOpen] = useState(false);
-  useEffect(() => {
-    if (value) return;
-    const t = setTimeout(() => setOpen(true), 160);
-    return () => clearTimeout(t);
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, []);
   const [q, setQ] = useState('');
   const [active, setActive] = useState(0);
   const listId = useId();
   const inputRef = useRef<HTMLInputElement>(null);
   const triggerRef = useRef<HTMLButtonElement>(null);
+  // הרשימה נפתחת רק בלחיצה (נפתחה לבד – מבלבל). הסמן כבר על השדה: מקלידים שם והחיפוש נפתח עם מה שהוקלד
+  useEffect(() => {
+    if (value) return;
+    const t = setTimeout(() => triggerRef.current?.focus({ preventScroll: true }), 160);
+    return () => clearTimeout(t);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
   const selected = customers.find((c) => c.id === value);
 
   const options = useMemo(() => {

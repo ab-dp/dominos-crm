@@ -394,9 +394,28 @@ function QuoteEditor({ quote, seed, customerParam }: { quote?: Quote; seed?: Quo
           {locked && <p className="qe-locked" role="note"><CircleAlert size={16} aria-hidden="true" /> ההצעה {quote!.status === 'ordered' ? 'הפכה להזמנה' : quote!.status === 'approved' ? 'אושרה' : 'נדחתה'} ולכן לא נערכת. לשינוי – {quote!.status === 'rejected' ? 'החזירו אותה לטיפול, או ' : ''}שכפלו להצעה חדשה.</p>}
 
           <fieldset className="qe-form" disabled={locked}>
-            {/* 1. מחירים */}
+            {/* 1. לקוח – ראשון: לקוח מקושר קובע את המחירון שלו, אז המחירים נכונים מהשורה הראשונה */}
+            <section className="card qe-sec" aria-labelledby="qe-h-cust">
+              <h2 id="qe-h-cust" className="qe-sec__title"><span className="qe-num">1</span> לקוח <span className="qe-opt">לא חובה – מה שתמלאו יופיע בהצעה</span></h2>
+              {linked ? (
+                <p className="qe-linked"><Link2 size={16} aria-hidden="true" /> מקושר ללקוח <Link to={`/customers/${linked.id}`}>{linked.name}</Link>{linked.priceListId && priceLists.find((p) => p.id === linked.priceListId) && <> · מחירון: {priceLists.find((p) => p.id === linked.priceListId)!.name}</>}
+                  <button type="button" className="link" onClick={() => set({ customerId: '' })}><Unlink size={14} aria-hidden="true" /> נתק</button></p>
+              ) : twins.length > 0 && (
+                <p className="qe-twins"><span>לקוח קיים ב-CRM?</span>{twins.map((c) => <button type="button" key={c.id} className="chip" onClick={() => linkCustomer(c)}>{c.name}</button>)}</p>
+              )}
+              <div className="qe-fields">
+                <label className="qe-field qe-field--wide"><span className="field__label">שם הלקוח / החברה</span>
+                  <input className="input" value={f.customer.name} onChange={(e) => set({ customer: { ...f.customer, name: e.target.value } })} placeholder="הקלידו – לקוח קיים יוצע לבד" /></label>
+                <label className="qe-field"><span className="field__label">איש קשר</span>
+                  <input className="input" value={f.customer.contact} onChange={(e) => set({ customer: { ...f.customer, contact: e.target.value } })} /></label>
+                <label className="qe-field"><span className="field__label">טלפון</span>
+                  <input className="input input--ltr" inputMode="tel" value={f.customer.phone} onChange={(e) => set({ customer: { ...f.customer, phone: e.target.value } })} placeholder="05X-XXXXXXX" /></label>
+              </div>
+            </section>
+
+            {/* 2. מחירים */}
             <section className="card qe-sec" aria-labelledby="qe-h-price">
-              <h2 id="qe-h-price" className="qe-sec__title"><span className="qe-num">1</span> מחירים לפי</h2>
+              <h2 id="qe-h-price" className="qe-sec__title"><span className="qe-num">2</span> מחירים לפי</h2>
               <div className="qe-row">
                 <div className="seg" role="radiogroup" aria-label="מקור המחירים">
                   <button type="button" role="radio" aria-checked={!plId} className={!plId ? 'is-on' : ''} onClick={() => reprice({ plSel: '' })}>מחירים ידניים</button>
@@ -418,9 +437,9 @@ function QuoteEditor({ quote, seed, customerParam }: { quote?: Quote; seed?: Quo
               {priceList?.note && <p className="qe-cond"><CircleAlert size={16} aria-hidden="true" /> תנאי המחירון: {priceList.note}</p>}
             </section>
 
-            {/* 2. פריטים */}
+            {/* 3. פריטים */}
             <section className="card qe-sec" aria-labelledby="qe-h-items">
-              <h2 id="qe-h-items" className="qe-sec__title"><span className="qe-num">2</span> פריטים</h2>
+              <h2 id="qe-h-items" className="qe-sec__title"><span className="qe-num">3</span> פריטים</h2>
               {noHistory && <MenuPicker mode="quote" catalog={catalog} bad={(c) => f.lines.some((l) => l.category === c && !!lineErr(l))} counts={count} onAdd={addPicked} other
                 load={load} onCancelLoad={() => setLoad(null)} onUpdate={(key, l) => { setF((x) => ({ ...x, lines: x.lines.map((o) => (o.key === key ? fromLine({ ...l, key }) : o)) })); setErr(''); }}
                 fee={f.delivery === 'delivery' ? {
@@ -532,10 +551,10 @@ function QuoteEditor({ quote, seed, customerParam }: { quote?: Quote; seed?: Quo
               </>)}
             </section>
 
-            {/* 3. משלוח */}
+            {/* 4. משלוח */}
             <section className="card qe-sec" aria-labelledby="qe-h-fee">
-              <h2 id="qe-h-fee" className="qe-sec__title"><span className="qe-num">3</span> {f.delivery === 'delivery' ? 'דמי משלוח' : 'איסוף עצמי'}</h2>
-              {f.delivery === 'pickup' ? <p className="qe-hint">איסוף עצמי – בלי דמי משלוח. להחלפה: "משלוח" בחלק 1.</p> : (
+              <h2 id="qe-h-fee" className="qe-sec__title"><span className="qe-num">4</span> {f.delivery === 'delivery' ? 'דמי משלוח' : 'איסוף עצמי'}</h2>
+              {f.delivery === 'pickup' ? <p className="qe-hint">איסוף עצמי – בלי דמי משלוח. להחלפה: "משלוח" בחלק 2.</p> : (
                 <>
                   {tiers.length > 0 && (
                     <div className="qe-chips" role="radiogroup" aria-label="מדרגת משלוח מהמחירון">
@@ -558,22 +577,10 @@ function QuoteEditor({ quote, seed, customerParam }: { quote?: Quote; seed?: Quo
               )}
             </section>
 
-            {/* 4. לקוח ואספקה */}
-            <section className="card qe-sec" aria-labelledby="qe-h-cust">
-              <h2 id="qe-h-cust" className="qe-sec__title"><span className="qe-num">4</span> לקוח ואספקה <span className="qe-opt">הכל לא חובה – מה שתמלאו יופיע בהצעה</span></h2>
-              {linked ? (
-                <p className="qe-linked"><Link2 size={16} aria-hidden="true" /> מקושר ללקוח <Link to={`/customers/${linked.id}`}>{linked.name}</Link>{linked.priceListId && priceLists.find((p) => p.id === linked.priceListId) && <> · מחירון: {priceLists.find((p) => p.id === linked.priceListId)!.name}</>}
-                  <button type="button" className="link" onClick={() => set({ customerId: '' })}><Unlink size={14} aria-hidden="true" /> נתק</button></p>
-              ) : twins.length > 0 && (
-                <p className="qe-twins"><span>לקוח קיים ב-CRM?</span>{twins.map((c) => <button type="button" key={c.id} className="chip" onClick={() => linkCustomer(c)}>{c.name}</button>)}</p>
-              )}
+            {/* 5. פרטי הצעה: פרטי הלקוח הנוספים, מועד וכתובת, תוקף והערות */}
+            <section className="card qe-sec" aria-labelledby="qe-h-notes">
+              <h2 id="qe-h-notes" className="qe-sec__title"><span className="qe-num">5</span> פרטי הצעה <span className="qe-opt">לא חובה</span></h2>
               <div className="qe-fields">
-                <label className="qe-field qe-field--wide"><span className="field__label">שם הלקוח / החברה</span>
-                  <input className="input" value={f.customer.name} onChange={(e) => set({ customer: { ...f.customer, name: e.target.value } })} placeholder="הקלידו – לקוח קיים יוצע לבד" /></label>
-                <label className="qe-field"><span className="field__label">איש קשר</span>
-                  <input className="input" value={f.customer.contact} onChange={(e) => set({ customer: { ...f.customer, contact: e.target.value } })} /></label>
-                <label className="qe-field"><span className="field__label">טלפון</span>
-                  <input className="input input--ltr" inputMode="tel" value={f.customer.phone} onChange={(e) => set({ customer: { ...f.customer, phone: e.target.value } })} placeholder="05X-XXXXXXX" /></label>
                 <label className="qe-field"><span className="field__label">אימייל</span>
                   <input className="input input--ltr" type="email" value={f.customer.email} onChange={(e) => set({ customer: { ...f.customer, email: e.target.value } })} /></label>
                 <label className="qe-field"><span className="field__label">ח.פ / ע.מ</span>
@@ -587,11 +594,6 @@ function QuoteEditor({ quote, seed, customerParam }: { quote?: Quote; seed?: Quo
                     <input className="input" value={f.address} onChange={(e) => set({ address: e.target.value })} placeholder="רחוב, מספר, עיר" /></label>
                 )}
               </div>
-            </section>
-
-            {/* 5. תוקף והערות */}
-            <section className="card qe-sec" aria-labelledby="qe-h-notes">
-              <h2 id="qe-h-notes" className="qe-sec__title"><span className="qe-num">5</span> תוקף והערות</h2>
               <div className="qe-row">
                 <span className="field__label">תוקף ההצעה</span>
                 <div className="seg" role="radiogroup" aria-label="תוקף ההצעה">

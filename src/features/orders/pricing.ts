@@ -1,7 +1,7 @@
 /* תמחור שורה מהתפריט – משותף לבוחר, להזמנה, להצעה ולמחירון (שלב 12).
    סדר העדיפות: חריג לווריאציה (menuVarId) ← מחיר המשפחה / כלל לפיצה (menuId + סוג תוספת) ← התאמה ישנה לפי שם.
    מחיר ייחודי ללקוח כבר בתוך הקטלוג (buildCatalog) ולכן חל על השורה שנמצאה – והמקור מסומן "ללקוח". */
-import { fixedCategory, type Menu, type MenuCategory, type MenuItem } from '../../data/menu';
+import { fixedCategory, kindChoices, lineName, type Menu, type MenuCategory, type MenuItem } from '../../data/menu';
 import { suggestMenuLink } from '../../data/priceLists';
 import { splitPart, type OrderItem } from '../../data/types';
 import type { QuoteLine } from '../../data/quotes';
@@ -9,8 +9,8 @@ import type { CatalogItem } from './ItemsBuilder';
 
 export type PriceSourceKind = 'variation' | 'family' | 'customer' | 'list';
 export type PriceHit = { line?: CatalogItem; unit?: number; source?: PriceSourceKind };
-export const SOURCE_LABEL: Record<PriceSourceKind | 'manual' | 'missing' | 'free', string> = {
-  variation: 'חריג למנה', family: 'מחיר משפחה', customer: 'מחיר ללקוח', list: 'מחירון', manual: 'מחיר ידני', missing: 'חסר מחיר', free: 'ללא חיוב',
+export const SOURCE_LABEL: Record<PriceSourceKind | 'manual' | 'missing' | 'free' | 'quote', string> = {
+  variation: 'חריג למנה', family: 'מחיר משפחה', customer: 'מחיר ללקוח', list: 'מחירון', manual: 'מחיר ידני', missing: 'חסר מחיר', free: 'ללא חיוב', quote: 'מההצעה',
 };
 
 /* מחיר השורה במחירון לסוג התוספת: "עם תוספת" / בלי סוג = מחיר השורה; סוג אחר – מחיר לסוג (ייחודי ללקוח, אחרת המחירון),
@@ -111,6 +111,25 @@ export function repriceDiff(menu: Menu, catalog: CatalogItem[], lines: (PricedLi
 
 /* הצעה ← הזמנה: המנה, ההרכב והמחיר שאושרו בהצעה עוברים כמו שהם. מחיר שאושר נשמר כידני – כך מעבר משלוח/איסוף
    או החלפת מחירון בהזמנה לא משנים אותו בשקט */
+/* שורת פיצה מהצעה ← שורת הזמנה. בהצעה סוג התוספת / המיקס בתוך השם ("משפחתית MIX ישראלי", "משפחתית תוספת צמחונית") ואין תוספות,
+   ובהזמנה הסניף צריך לדעת מה לשים: השם חוזר להיות שם המנה, מיקס עובר לתוספות, הרכב קבוע – שם הסוג, "ללא" – בלי תוספות.
+   סוג שצריך לכתוב לו תוספות (או מיקס שלא זוהה): שם הסוג במקום התוספות (כדי שלא ייכתב "ללא תוספת") ו-noTops – חסר עד שישלימו.
+   שורה בלי סוג תוספת, עם תוספות, או שהשם שלה לא מתחיל בשם המנה (נערך ידנית) – כמו שהיא */
+export function quoteLineToMenu<T extends OrderItem>(l: T, menu: Menu): T & { noTops?: boolean } {
+  if (!l.toppingKind || l.toppings?.length || l.parts?.length) return l;
+  const ref = menuRef(menu, l);
+  const kind = ref?.cat.toppingKinds.find((k) => k.id === l.toppingKind);
+  if (!ref || !kind) return l;
+  const base = lineName(ref.item, ref.item.variations.find((v) => v.id === ref.varId));
+  const name = l.name.trim();
+  if (name !== base && !name.startsWith(`${base} `)) return l;
+  const rest = name.slice(base.length).trim();
+  const ch = kindChoices(kind);
+  if (ch.length) return ch.includes(rest) ? { ...l, name: base, toppings: [rest] } : { ...l, name: base, toppings: [kind.name], noTops: true };
+  if (kind.id === 'without') return { ...l, name: base };
+  if (kind.composed) return { ...l, name: base, toppings: [kind.name] };
+  return { ...l, name: base, toppings: [kind.name], noTops: true };
+}
 export const quoteToOrderLine = (l: QuoteLine): OrderItem => ({
   group: l.category, name: l.name, qty: l.qty, unitPrice: l.unitPrice,
   ...(l.unitPrice ? { manualPrice: true } : {}), ...(l.itemId ? { itemId: l.itemId } : {}), ...(l.menuId ? { menuId: l.menuId } : {}),
