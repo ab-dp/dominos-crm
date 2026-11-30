@@ -91,7 +91,11 @@ export function OrdersPage() {
   const [closedPref, setClosedPref] = usePref('orders:closedOpen', false);
   const closedRows = useMemo(() => (tab !== 'today' || (filter && filterKey !== 'late') ? [] : lists.todayClosed.filter(pass)),
     [lists, tab, filter, filterKey, q, dimValues, channels]); // eslint-disable-line react-hooks/exhaustive-deps
-  const closedOpen = closedPref || filterKey === 'late';
+  // עם "סופקו באיחור" הפס נפתח מעצמו, ועדיין אפשר לסגור אותו (בלי לשנות את ההעדפה הקבועה)
+  const [lateOpen, setLateOpen] = useState(true);
+  useEffect(() => setLateOpen(true), [filterKey]);
+  const closedOpen = filterKey === 'late' ? lateOpen : closedPref;
+  const toggleClosed = () => (filterKey === 'late' ? setLateOpen(!lateOpen) : setClosedPref(!closedPref));
   // קישור ישן לצ'יפ "איחור / חלקית בלי תיעוד" (בוטל) – עובר ל"סופקו באיחור"
   useEffect(() => { if (filterKey === 'care') set('filter', 'late'); }, [filterKey]); // eslint-disable-line react-hooks/exhaustive-deps
   const dims = useMemo(() => filterOptions(lists[tab], dimKeys, dimValues).map((d) => (d.key === 'cluster' ? { ...d, clears: ['branch'] } : d)),
@@ -203,7 +207,7 @@ export function OrdersPage() {
         rows={rows}
         showDate={tab !== 'today' && tab !== 'tomorrow'}
         qTint={tab === 'today'}
-        closed={tab === 'today' ? { rows: closedRows, open: closedOpen, onToggle: () => setClosedPref(!closedOpen), noOpenText: filter ? undefined : 'אין הזמנות פתוחות להיום' } : undefined}
+        closed={tab === 'today' ? { rows: closedRows, open: closedOpen, onToggle: toggleClosed, noOpenText: filter ? undefined : 'אין הזמנות פתוחות להיום' } : undefined}
         caption={`הזמנות – ${TABS.find((t) => t[0] === tab)![1]}${filter ? ` – ${filter.label}` : ''}${dimText ? ` – ${dimText}` : ''}`}
         emptyText={filter || dimText ? `אין הזמנות: ${[filter?.label, dimText].filter(Boolean).join(' · ')}` : tab === 'tomorrow' ? 'אין הזמנות למחר' : tab === 'overdue' ? 'אין הזמנות פתוחות שעבר מועדן ✓' : tab === 'range' ? (rangeBad || 'אין הזמנות בטווח הזה') : 'אין הזמנות בתצוגה הזו'}
       />}

@@ -220,9 +220,10 @@ const OrderRow = memo(function OrderRow({ o, showDate, flash, selected, toggle, 
   const onRowKey = (e: KeyboardEvent<HTMLTableRowElement>) => {
     if (e.target !== e.currentTarget) return;
     const tr = e.currentTarget;
-    const step = (dir: 'nextElementSibling' | 'previousElementSibling') => { let el = tr[dir] as HTMLElement | null; while (el && !el.classList.contains('orow')) el = el[dir] as HTMLElement | null; el?.focus(); };
-    if (e.key === 'ArrowDown') { e.preventDefault(); step('nextElementSibling'); }
-    if (e.key === 'ArrowUp') { e.preventDefault(); step('previousElementSibling'); }
+    // מעבר בין שורות בכל הטבלה – גם מהפתוחות לשורות שמתחת לפס "נסגרו"
+    const step = (d: 1 | -1) => { const all = [...(tr.closest('table')?.querySelectorAll<HTMLElement>('tr.orow') ?? [])]; all[all.indexOf(tr) + d]?.focus(); };
+    if (e.key === 'ArrowDown') { e.preventDefault(); step(1); }
+    if (e.key === 'ArrowUp') { e.preventDefault(); step(-1); }
     if (e.key === 'Enter') { e.preventDefault(); panel.open(o.id, tr); }
   };
   return (
