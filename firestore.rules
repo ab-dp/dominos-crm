@@ -533,9 +533,40 @@ service cloud.firestore {
     }
 
     // ---------- הגדרות: רשימות וספים. כולם קוראים, רק מנהל משנה. ----------
+    // נתוני עבר (settings/monthHistory): סך ההכנסות לכל חודש, ינואר 2025 – אוקטובר 2026 בלבד (מנובמבר 2026 – מהמערכת).
+    // חודש שלא הוזן – בלי מפתח. אין לולאות בכללים, ולכן בדיקה מפורשת לכל אחד מ-22 החודשים.
+    function histVal(m, k) { return !(k in m) || (m[k] is number && m[k] >= 0 && m[k] < 100000000); }
+    function validMonthHistory(d) {
+      return d.keys().hasOnly(['months', 'updatedAt', 'updatedBy'])
+          && d.updatedBy == request.auth.uid && d.updatedAt == request.time
+          && d.months is map
+          && d.months.keys().hasOnly(['2025-01', '2025-02', '2025-03', '2025-04', '2025-05', '2025-06', '2025-07', '2025-08', '2025-09', '2025-10', '2025-11', '2025-12', '2026-01', '2026-02', '2026-03', '2026-04', '2026-05', '2026-06', '2026-07', '2026-08', '2026-09', '2026-10'])
+          && histVal(d.months, '2025-01')
+          && histVal(d.months, '2025-02')
+          && histVal(d.months, '2025-03')
+          && histVal(d.months, '2025-04')
+          && histVal(d.months, '2025-05')
+          && histVal(d.months, '2025-06')
+          && histVal(d.months, '2025-07')
+          && histVal(d.months, '2025-08')
+          && histVal(d.months, '2025-09')
+          && histVal(d.months, '2025-10')
+          && histVal(d.months, '2025-11')
+          && histVal(d.months, '2025-12')
+          && histVal(d.months, '2026-01')
+          && histVal(d.months, '2026-02')
+          && histVal(d.months, '2026-03')
+          && histVal(d.months, '2026-04')
+          && histVal(d.months, '2026-05')
+          && histVal(d.months, '2026-06')
+          && histVal(d.months, '2026-07')
+          && histVal(d.months, '2026-08')
+          && histVal(d.months, '2026-09')
+          && histVal(d.months, '2026-10');
+    }
     match /settings/{key} {
       allow read: if isActive();
-      allow create, update: if isAdmin();
+      allow create, update: if isAdmin() && (key != 'monthHistory' || validMonthHistory(request.resource.data));
       allow delete: if false;
     }
 

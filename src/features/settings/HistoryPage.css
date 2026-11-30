@@ -1,0 +1,28 @@
+/* נתוני עבר – טבלה: חודש · 2025 · 2026 · שינוי */
+.hist { max-width: 860px; }
+.hist__scroll { overflow-x: auto; }
+.hist__table { width: 100%; border-collapse: collapse; font-size: var(--text-table); }
+.hist__table th, .hist__table td { padding: var(--space-2) var(--space-3); border-bottom: 1px solid var(--line-soft); text-align: start; vertical-align: top; }
+.hist__table thead th { font-size: var(--text-micro); font-weight: 500; color: var(--gray-600); border-bottom-color: var(--line); vertical-align: bottom; }
+.hist__table tbody th { font-weight: 500; color: var(--gray-800); padding-top: calc(var(--space-2) + 7px); white-space: nowrap; }
+.hist__table .num { text-align: end; font-variant-numeric: tabular-nums; }
+.hist__ysum { display: block; margin-top: 2px; font-size: var(--text-label); font-weight: 600; color: var(--gray-900); }
+.hist__in { width: 100%; max-width: 160px; }
+.hist__in.is-changed { border-color: var(--brand-600); }
+.hist__in[aria-invalid="true"] { border-color: var(--danger-fg); box-shadow: var(--invalid-halo); }
+.hist__note { display: block; margin-top: 2px; font-size: var(--text-micro); color: var(--gray-600); }
+.hist__note--bad { color: var(--danger-fg); }
+.hist__note--warn { color: var(--urgent-fg); }
+.hist__sys { padding-top: calc(var(--space-2) + 7px) !important; color: var(--gray-800); }
+.hist__chg { padding-top: calc(var(--space-2) + 7px) !important; white-space: nowrap; }
+.hist__none { color: var(--gray-500); }
+.hist__up { color: var(--ok-fg); font-weight: 600; }
+.hist__down { color: var(--urgent-fg); font-weight: 600; }
+.hist__foot { flex-wrap: wrap; }
+@media (max-width: 700px) {
+  .hist__table th, .hist__table td { padding-inline: 6px; }
+  .hist__table th:first-child, .hist__table td:first-child { padding-inline-start: var(--space-3); }
+  .hist__table th:last-child, .hist__table td:last-child { padding-inline-end: var(--space-3); }
+  .hist__in { max-width: none; min-width: 0; width: 86px; padding-inline: 8px; }
+  .hist__chg, .hist__chg .hist__note { font-size: var(--text-micro); }
+}
