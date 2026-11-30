@@ -142,7 +142,7 @@ export type Order = {
   time: string; // HH:MM
   branchId: string;
   branchName: string;
-  cluster: string; // שם האשכול, קפוא ביום ההזמנה
+  cluster: string; // שם האשכול ביום ההזמנה (תמונת מצב). להצגה – רק clusterLabel(o), לפי השיוך הנוכחי של הסניף
   branchPhone: string;
   amount: number; // הסכום לחיוב, לפי הסגירה מול הלקוח
   calcAmount?: number; // הסכום המחושב מהפריטים – נשמר רק כשהסכום לחיוב שונה ידנית

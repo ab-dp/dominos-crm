@@ -75,7 +75,7 @@ export function ReportView() {
 }
 
 function Report({ def }: { def: ReportDef }) {
-  const { now, channels } = useStore();
+  const { now, channels, clusterMap } = useStore();
   const nav = useNavigate();
   const toast = useToast();
   const [params, setParams] = useSearchParams();
@@ -98,9 +98,9 @@ function Report({ def }: { def: ReportDef }) {
   };
 
   const { orders: raw, loading, error, reload } = useOrdersRange(from, to);
-  const dims = useMemo(() => filterOptions(raw, ['cluster', 'branch', 'channel', 'method', 'outcome', 'handler'], fv).map((d) => (d.key === 'cluster' ? { ...d, clears: ['branch'] } : d)), [raw, fv, channels]); // eslint-disable-line react-hooks/exhaustive-deps
-  const orders = useMemo(() => raw.filter((o) => matchesFilters(o, fv) && (!cust.trim() || o.customerName.includes(cust.trim()))), [raw, fv, cust, channels]); // eslint-disable-line react-hooks/exhaustive-deps
-  const res: ReportResult = useMemo(() => def.compute(orders), [def, orders, channels]); // eslint-disable-line react-hooks/exhaustive-deps
+  const dims = useMemo(() => filterOptions(raw, ['cluster', 'branch', 'channel', 'method', 'outcome', 'handler'], fv).map((d) => (d.key === 'cluster' ? { ...d, clears: ['branch'] } : d)), [raw, fv, channels, clusterMap]); // eslint-disable-line react-hooks/exhaustive-deps
+  const orders = useMemo(() => raw.filter((o) => matchesFilters(o, fv) && (!cust.trim() || o.customerName.includes(cust.trim()))), [raw, fv, cust, channels, clusterMap]); // eslint-disable-line react-hooks/exhaustive-deps
+  const res: ReportResult = useMemo(() => def.compute(orders), [def, orders, channels, clusterMap]); // eslint-disable-line react-hooks/exhaustive-deps
   const prog = useProgressive(res.rows.length, res);
   const [picked, setPicked] = useState<Row | null>(null);
   const [view, setView] = useState<'chart' | 'table'>('chart');

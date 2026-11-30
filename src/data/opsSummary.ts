@@ -1,6 +1,7 @@
 /* סיכום הזמנות לתפעול: כל ההזמנות הפתוחות שלא בוטלו בטווח תאריכים, לפי אשכול ← סניף ← יום ושעה.
    ("סמן שנשלח" והסימונים "חדש / עודכן מאז השליחה" בוטלו בנובמבר 2026. האוסף opsSends נשאר בנתונים ולא נקרא יותר) */
 import { toISODate } from '../lib/format';
+import { clusterLabel } from './clusterLabel';
 import { CLOSED, OTHER, PIZZA, categoryOf, type Order, type OrderItem } from './types';
 
 export const NO_CLUSTER = 'ללא אשכול';
@@ -15,7 +16,7 @@ const byWhen = (a: Order, b: Order) => (a.date + a.time).localeCompare(b.date + 
 export function groupByCluster(list: Order[]): ClusterGroup[] {
   const m = new Map<string, Map<string, Order[]>>();
   list.forEach((o) => {
-    const c = o.cluster?.trim() || NO_CLUSTER;
+    const c = clusterLabel(o)?.trim() || NO_CLUSTER;
     const bm = m.get(c) ?? new Map<string, Order[]>();
     m.set(c, bm);
     const b = o.branchName?.trim() || 'ללא סניף';

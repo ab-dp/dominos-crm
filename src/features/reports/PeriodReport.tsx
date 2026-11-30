@@ -59,7 +59,7 @@ function Table({ t, onRow }: { t: STable; onRow?: (i: number, el: HTMLElement) =
 }
 
 export function PeriodReport() {
-  const { now, channels, orders: liveOrders } = useStore();
+  const { now, channels, clusterMap, orders: liveOrders } = useStore();
   const nav = useNavigate();
   const toast = useToast();
   const panel = usePanel();
@@ -76,8 +76,8 @@ export function PeriodReport() {
   };
 
   const { orders, loading, error, reload } = useOrdersRange(from, to);
-  const ot = useMemo(() => ordersTable(orders), [orders, channels]); // eslint-disable-line react-hooks/exhaustive-deps
-  const sum = useMemo(() => summary(orders, from, to), [orders, from, to]);
+  const ot = useMemo(() => ordersTable(orders), [orders, channels, clusterMap]); // eslint-disable-line react-hooks/exhaustive-deps
+  const sum = useMemo(() => summary(orders, from, to), [orders, from, to, clusterMap]); // eslint-disable-line react-hooks/exhaustive-deps
   const noQ = useMemo(() => missingQ(orders).length, [orders]);
   /* השוואה (שלב 13ג): התקופה הקודמת נטענת רק בלשונית הסיכום; אשתקד – רק לחודש קלנדרי, ורק הכנסות (monthTotal) */
   const today = toISODate(now);
