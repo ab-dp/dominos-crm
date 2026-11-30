@@ -102,10 +102,10 @@ export function PickedList({ rows, onQty, onPrice, onFree, onEdit, onDup, onRemo
                     onBlur={() => setPriceText((m) => { const n = { ...m }; delete n[r.key]; return n; })} />
                   <span className="pkl__sum">{r.free ? 'ללא חיוב' : r.qty && r.unitPrice ? <Ltr>{fmtMoney(r.qty * r.unitPrice)}</Ltr> : <span className="muted">—</span>}</span>
                   <span className="pkl__acts">
-                    <button type="button" className="icon-btn icon-btn--sm" aria-label={`ערוך – ${label}`} aria-pressed={editing || undefined}
+                    <button type="button" className="icon-btn icon-btn--sm pkl__edit" aria-label={`ערוך – ${label}`} aria-pressed={editing || undefined}
                       onClick={() => (r.fromMenu ? onEdit(r.key) : setInline({ key: r.key, name: r.name, tops: r.tops }))}><Pencil size={16} /></button>
-                    <button type="button" className="icon-btn icon-btn--sm" aria-label={`שכפל – ${label}`} onClick={() => onDup(r.key)}><Copy size={16} /></button>
-                    <button type="button" className="icon-btn icon-btn--sm" aria-label={`מחק – ${label}`} onClick={() => onRemove(r.key)}><Trash2 size={16} /></button>
+                    <button type="button" className="icon-btn icon-btn--sm pkl__dup" aria-label={`שכפל – ${label}`} onClick={() => onDup(r.key)}><Copy size={16} /></button>
+                    <button type="button" className="icon-btn icon-btn--sm pkl__del" aria-label={`מחק – ${label}`} onClick={() => onRemove(r.key)}><Trash2 size={16} /></button>
                   </span>
                 </li>
               );

@@ -73,3 +73,6 @@
   .mpk__row { grid-template-columns: minmax(0, 1fr); gap: var(--space-1); }
   .mpk__bulk-row { grid-template-columns: 56px minmax(0, 1fr) auto; }
 }
+
+/* אחרי הוספה – מה נכנס, עד שבוחרים את המוצר הבא */
+.mpk__added { display: flex; align-items: center; gap: var(--space-1); margin: 0; font-size: var(--text-label); font-weight: 600; color: var(--ok-fg); }

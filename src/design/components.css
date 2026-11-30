@@ -44,6 +44,10 @@
 /* כפתור הפתרון בתוך שורה עם בעיה */
 /* פעולה בשורה – שקטה: בלי מסגרת כחולה. הצבע שמור לכפתור הראשי של המסך */
 /* פעולת שורה ("הצעד הבא" בטבלה): טקסט כחול בלי מסגרת – הכפתור הממוסגר בכל שורה הכביד */
+/* הוספה בבוחר הפריטים – ירוק (חריג מתועד ב-DESIGN.md): הפעולה שחוזרת הכי הרבה בהרכבת הזמנה */
+.btn--add { background: var(--ok-fg); color: var(--white); box-shadow: inset 0 -1px 0 rgb(0 0 0 / .14); }
+.btn--add:hover:not(:disabled) { background: color-mix(in srgb, var(--ok-fg) 85%, black); }
+.btn--add:active:not(:disabled) { background: color-mix(in srgb, var(--ok-fg) 72%, black); }
 .btn--fix, .btn--act { background: transparent; color: var(--brand-700); border-color: transparent; font-weight: 500; padding-inline: var(--space-2); }
 .btn--fix:hover:not(:disabled), .btn--act:hover:not(:disabled) { background: var(--brand-50); color: var(--brand-800); }
 .btn__spin { animation: spin 0.9s linear infinite; }
