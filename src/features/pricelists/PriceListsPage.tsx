@@ -4,7 +4,7 @@
 import { useEffect, useMemo, useRef, useState, type ClipboardEvent, type KeyboardEvent } from 'react';
 import { Link, useSearchParams } from 'react-router-dom';
 import { BookOpen, Check, ChevronDown, Copy, Link2, Pencil, Plus, Search, Tags, Trash2, Users, X } from 'lucide-react';
-import { lineName, useMenu, type MenuOption } from '../../data/menu';
+import { itemKinds, lineName, useMenu, type MenuOption } from '../../data/menu';
 import { useFlag } from '../../data/flags';
 import { MenuPicker, fixedCategory } from '../orders/MenuPicker';
 import type { Line } from '../orders/ItemsBuilder';
@@ -150,6 +150,13 @@ function Editor({ pl, all, customers, assigned, onDuplicate }: { pl: PriceList; 
   // סוגי התוספת מהתפריט – חוץ מ"עם תוספת", שהוא מחיר השורה עצמו
   const pizzaCat = menu.categories.find((c) => c.id === 'pizza' || c.name === 'פיצות');
   const kinds: MenuOption[] = pizzaCat?.steps.toppingKind ? pizzaCat.toppingKinds.filter((k) => k.active && k.id !== 'with') : [];
+  // המחיר שבשורה = סוג התוספת "with" (היום בתפריט "תוספת צמחונית") – הכותרת והרמז בשמו האמיתי, לא "עם תוספת" הישן
+  const baseKind = pizzaCat?.toppingKinds.find((k) => k.id === 'with' && k.active)?.name.trim() || 'מחיר בסיס';
+  // שורה מקושרת לתפריט – רק סוגי התוספת שזמינים לסוג / לווריאציה שלה (טבעונית – בלי בשרי); שורה לא מקושרת – כל הסוגים
+  const rowKinds = (r: Row): MenuOption[] => {
+    const it = r.menuId ? pizzaCat?.items.find((i) => i.id === r.menuId) : undefined;
+    return it && pizzaCat ? itemKinds(pizzaCat, it, r.menuVarId ?? '').filter((k) => k.id !== 'with') : kinds;
+  };
   // שורה שהשם שלה כבר כולל סוג תוספת (מחירון ישן: שורה לכל סוג) – בלי מחירים לפי סוג בתוכה
   const namesKind = (n: string) => (pizzaCat?.toppingKinds ?? []).some((k) => k.name.trim() && n.includes(k.name.trim()));
   const kindBad = (r: Row, k: string, f: 'price' | 'pickup') => { const v = r.kp[k]?.[f] ?? ''; return !!v.trim() && num(v) === undefined; };
@@ -370,8 +377,8 @@ function Editor({ pl, all, customers, assigned, onDuplicate }: { pl: PriceList; 
         <div className={`ib-table plt ${isDelivery ? 'plt--dlv' : ''}`} role="group" aria-label={`מחירון ${pl.name} – ${tab}`} ref={tableRef}>
           <div className="plt-r plt-r--head" aria-hidden="true">
             <span>{isDelivery ? 'מדרגת משלוח' : 'מוצר'}</span>
-            <span>{isDelivery ? 'דמי משלוח' : tab === 'פיצות' && kinds.length ? 'עם תוספת – משלוח' : 'מחיר משלוח'}</span>
-            <span>{isDelivery ? 'עד כמה פריטים' : tab === 'פיצות' && kinds.length ? 'עם תוספת – איסוף' : 'מחיר איסוף'}</span>
+            <span>{isDelivery ? 'דמי משלוח' : tab === 'פיצות' && kinds.length ? `${baseKind} – משלוח` : 'מחיר משלוח'}</span>
+            <span>{isDelivery ? 'עד כמה פריטים' : tab === 'פיצות' && kinds.length ? `${baseKind} – איסוף` : 'מחיר איסוף'}</span>
             <span />
           </div>
           {shown.map((r) => {
@@ -395,14 +402,14 @@ function Editor({ pl, all, customers, assigned, onDuplicate }: { pl: PriceList; 
                   {isDraft ? <span /> : <button type="button" className="icon-btn icon-btn--sm" aria-label={`הסר – ${label}`} onClick={() => remove(r)}><Trash2 size={16} /></button>}
                 </div>
                 {!isDraft && (qt || scope(r)) && <p className="pl-scope">{qt && <span className="pl-scope__cat">{r.category}</span>}{scope(r) && <span className={r.menuVarId ? 'is-ex' : ''}>{scope(r)}</span>}</p>}
-                {/* פיצה: מחיר לפי סוג תוספת. ריק = כמו "עם תוספת" (המחיר שבשורה) */}
-                {r.category === 'פיצות' && kinds.length > 0 && !isDraft && r.name.trim() && !namesKind(r.name) && (
+                {/* פיצה: מחיר לפי סוג תוספת (רק הסוגים הזמינים לשורה). ריק = כמו baseKind (המחיר שבשורה) */}
+                {r.category === 'פיצות' && rowKinds(r).length > 0 && !isDraft && r.name.trim() && !namesKind(r.name) && (
                   <div className="plk">
-                    <button type="button" className="plk__toggle" aria-expanded={openKinds === r.id || kinds.some((k) => kindBad(r, k.id, 'price') || kindBad(r, k.id, 'pickup'))} aria-controls={`plk-${r.id}`} onClick={() => setOpenKinds(openKinds === r.id ? null : r.id)}>
-                      <ChevronDown size={14} aria-hidden="true" className="plk__chev" /> סוגי תוספת
-                      {kinds.some((k) => r.kp[k.id]?.price.trim() || r.kp[k.id]?.pickup.trim()) && <span className="plk__n">{kinds.filter((k) => r.kp[k.id]?.price.trim() || r.kp[k.id]?.pickup.trim()).map((k) => k.name).join(' · ')}</span>}
+                    <button type="button" className="plk__toggle" aria-expanded={openKinds === r.id || rowKinds(r).some((k) => kindBad(r, k.id, 'price') || kindBad(r, k.id, 'pickup'))} aria-controls={`plk-${r.id}`} onClick={() => setOpenKinds(openKinds === r.id ? null : r.id)}>
+                      <ChevronDown size={14} aria-hidden="true" className="plk__chev" /> מחיר לסוגי תוספת אחרים
+                      {rowKinds(r).some((k) => r.kp[k.id]?.price.trim() || r.kp[k.id]?.pickup.trim()) && <span className="plk__n">{rowKinds(r).filter((k) => r.kp[k.id]?.price.trim() || r.kp[k.id]?.pickup.trim()).map((k) => k.name).join(' · ')}</span>}
                     </button>
-                    {(openKinds === r.id || kinds.some((k) => kindBad(r, k.id, 'price') || kindBad(r, k.id, 'pickup'))) && <div id={`plk-${r.id}`}>{kinds.map((k) => (
+                    {(openKinds === r.id || rowKinds(r).some((k) => kindBad(r, k.id, 'price') || kindBad(r, k.id, 'pickup'))) && <div id={`plk-${r.id}`}><p className="plk__hint muted">ריק = כמו {baseKind}</p>{rowKinds(r).map((k) => (
                       <div key={k.id} className="plt-r plk__row">
                         <span className="plk__name">{k.name}</span>
                         <input className={`input input--sm input--ltr ${kindBad(r, k.id, 'price') ? 'is-invalid' : ''}`} aria-invalid={kindBad(r, k.id, 'price') || undefined} inputMode="decimal" value={r.kp[k.id]?.price ?? ''} placeholder={num(r.price) ? fmtMoney(num(r.price)!) : '—'}
