@@ -14,13 +14,13 @@ import {
 } from '../../data/customers';
 import { useBranches, useClusters } from '../../data/branches';
 import { useLists } from '../../data/lists';
-import { priceOf, usePriceLists } from '../../data/priceLists';
+import { DELIVERY_CAT, priceOf, usePriceLists } from '../../data/priceLists';
 import { useMenu } from '../../data/menu';
 import { useCustomerOrders } from '../../data/orders';
 import { SHORT_STATUS, isExpired, useQuotes, type Quote } from '../../data/quotes';
 import '../quotes/quotes.css';
 import { useStore, type OrderView } from '../../data/store';
-import { CATEGORIES, CLOSED } from '../../data/types';
+import { CLOSED, itemCategories } from '../../data/types';
 import { healthOf, issuesFor } from '../../rules-engine/health';
 import { usePanel } from '../../app/PanelContext';
 import { needsCare } from '../../data/care';
@@ -595,7 +595,7 @@ function PricesTab({ c }: { c: Customer }) {
       <table className="items cfile__prices">
         <thead><tr><th>מוצר</th><th>ללקוח – משלוח</th><th>ללקוח – איסוף עצמי</th></tr></thead>
         <tbody>
-          {CATEGORIES.map((cat) => {
+          {[...new Set([...itemCategories(), ...pl.items.map((i) => i.category)])].filter((cat) => cat !== DELIVERY_CAT).map((cat) => {
             const its = pl.items.filter((i) => i.active && i.category === cat);
             return its.length > 0 && [
               <tr key={cat} className="cfile__plcat"><th colSpan={3}>{cat}</th></tr>,

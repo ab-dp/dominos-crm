@@ -4,14 +4,14 @@
 import { useEffect, useMemo, useRef, useState, type ClipboardEvent, type KeyboardEvent } from 'react';
 import { Link, useSearchParams } from 'react-router-dom';
 import { BookOpen, Check, ChevronDown, Copy, Link2, Pencil, Plus, Search, Tags, Trash2, Users, X } from 'lucide-react';
-import { useMenu, type MenuOption } from '../../data/menu';
+import { lineName, useMenu, type MenuOption } from '../../data/menu';
 import { useFlag } from '../../data/flags';
 import { MenuPicker, fixedCategory } from '../orders/MenuPicker';
 import type { Line } from '../orders/ItemsBuilder';
 import { useAuth } from '../../auth/AuthContext';
 import { Shell } from '../leads/LeadDialogs';
 import {
-  DELIVERY_CAT, PL_TABS, assignPriceList, createPriceList, deletePriceList, suggestMenuLink, updatePriceList, usePriceLists, type PriceItem, type PriceList,
+  DELIVERY_CAT, assignPriceList, createPriceList, deletePriceList, plTabs, suggestMenuLink, updatePriceList, usePriceLists, type PriceItem, type PriceList,
 } from '../../data/priceLists';
 import { newId, useCustomers, type Customer } from '../../data/customers';
 import { Button, EmptyState, Skeleton } from '../../design/components';
@@ -112,9 +112,9 @@ export function PriceListsPage() {
 /* ---------- עורך המחירון ---------- */
 /* kp – מחיר לפי סוג תוספת (פיצות): מזהה סוג בתפריט → משלוח / איסוף, כטקסט לעריכה */
 type KP = Record<string, { price: string; pickup: string }>;
-type Row = { id: string; category: string; name: string; price: string; pickup: string; upTo: string; active: boolean; menuId?: string; kp: KP };
+type Row = { id: string; category: string; name: string; price: string; pickup: string; upTo: string; active: boolean; menuId?: string; menuVarId?: string; kp: KP };
 const toRow = (i: PriceItem): Row => ({
-  id: i.id, category: i.category, name: i.name, price: txt(i.price), pickup: txt(i.pickupPrice), upTo: txt(i.upTo), active: i.active, menuId: i.menuId,
+  id: i.id, category: i.category, name: i.name, price: txt(i.price), pickup: txt(i.pickupPrice), upTo: txt(i.upTo), active: i.active, menuId: i.menuId, menuVarId: i.menuVarId,
   kp: Object.fromEntries(Object.entries(i.kindPrices ?? {}).map(([k, p]) => [k, { price: txt(p.price), pickup: txt(p.pickupPrice) }])),
 });
 const toItem = (r: Row): PriceItem => {
@@ -123,6 +123,7 @@ const toItem = (r: Row): PriceItem => {
     id: r.id, category: r.category, name: r.name.trim(), active: r.active, price: num(r.price),
     ...(r.category === DELIVERY_CAT ? { upTo: num(r.upTo) } : { pickupPrice: num(r.pickup) }),
     ...(r.menuId ? { menuId: r.menuId } : {}),
+    ...(r.menuId && r.menuVarId ? { menuVarId: r.menuVarId } : {}),
     ...(Object.keys(kinds).length ? { kindPrices: kinds } : {}),
   };
 };
@@ -134,7 +135,8 @@ function Editor({ pl, all, customers, assigned, onDuplicate }: { pl: PriceList; 
   const [renaming, setRenaming] = useState(false);
   const [name, setName] = useState(pl.name);
   const [nameErr, setNameErr] = useState('');
-  const [tab, setTab] = useState(PL_TABS[0]);
+  const [tab, setTab] = useState(() => plTabs()[0]);
+  const [q, setQ] = useState(''); // חיפוש בשורות המחירון (שלב 12)
   const [rows, setRows] = useState<Row[]>(() => pl.items.map(toRow));
   const [draftKey, setDraftKey] = useState(newId);
   const [focusRow, setFocusRow] = useState<string | null>(null);
@@ -172,11 +174,24 @@ function Editor({ pl, all, customers, assigned, onDuplicate }: { pl: PriceList; 
     } catch { setState('error'); return false; }
   };
 
+  const tabs = [...new Set([...plTabs(), ...rows.map((r) => r.category).filter(Boolean)])];
   const catRows = rows.filter((r) => r.category === tab);
   const draft: Row = { id: draftKey, category: tab, name: '', price: '', pickup: '', upTo: '', active: true, kp: {} };
-  const shown = [...catRows, draft];
+  // חיפוש: שורות מכל הקטגוריות לפי שם (בלי שורת טיוטה)
+  const qt = q.trim();
+  const shown = qt ? rows.filter((r) => r.name.includes(qt)) : [...catRows, draft];
+  /* מה השורה מתמחרת – משפחה (כל הווריאציות), חריג לווריאציה, סוג פיצה, או שורה בלי קישור */
+  const scope = (r: Row) => {
+    const mc = menu.categories.find((c) => c.items.some((i) => i.id === r.menuId));
+    const it = mc?.items.find((i) => i.id === r.menuId);
+    if (!it) return r.menuId ? 'מקושר לסוג שהוסר מהתפריט' : '';
+    const v = r.menuVarId ? it.variations.find((x) => x.id === r.menuVarId) : undefined;
+    if (r.menuVarId) return v ? `חריג: ${lineName(it, v)}` : 'חריג לווריאציה שהוסרה';
+    if (it.variations.some((x) => x.active)) return `משפחה · כל ה${it.name}`;
+    return Object.keys(r.kp).length ? `סוג פיצה · ${it.name} · לפי סוג תוספת` : `מנה · ${it.name}`;
+  };
   const isDelivery = tab === DELIVERY_CAT;
-  const dupOf = (r: Row) => r.name.trim() ? catRows.find((x) => x.id !== r.id && sameName(x.name, r.name)) : undefined;
+  const dupOf = (r: Row) => r.name.trim() ? rows.find((x) => x.id !== r.id && x.category === r.category && sameName(x.name, r.name)) : undefined;
   const problem = (r: Row) => {
     if (blank(r)) return '';
     if (!r.name.trim()) return isDelivery ? 'חסר שם למדרגה' : 'חסר שם מוצר';
@@ -245,18 +260,21 @@ function Editor({ pl, all, customers, assigned, onDuplicate }: { pl: PriceList; 
   /* שורה מהבוחר: כבר קיימת (אותו קישור לתפריט או אותו שם) – עוברים אליה (ומקשרים אם לא קושרה); אחרת שורה חדשה מקושרת.
      הסמן עובר למחיר; השורה נשמרת כשיוצאים ממנה, כמו כל שורה */
   const addFromMenu = (l: Line): false | void => {
-    // אותו שם – אותה שורה (ומקשרים). סוג בלי וריאציה – גם שורה שכבר מקושרת אליו, או שהשם שלה מתאים לו ("משפחתיות – רגילה")
+    // שלב 12: בלי וריאציה = שורת משפחה (כל הווריאציות); עם וריאציה = חריג לווריאציה הזו.
+    // אותו קישור – אותה שורה. אותו שם – אותה שורה (ומקשרים). משפחה – גם שורה ישנה שהשם שלה מתאים לסוג ("משפחתיות – רגילה")
     const items = menu.categories.find((c) => fixedCategory(c) === tab)?.items.filter((i) => i.active) ?? [];
-    const plainItem = items.some((i) => i.id === l.menuId && i.name.trim() === l.name.trim());
-    const named = catRows.find((r) => sameName(r.name, l.name));
-    const ex = named ?? (plainItem ? catRows.find((r) => !namesKind(r.name) && (r.menuId === l.menuId || (!r.menuId && suggestMenuLink(r.name, items) === l.menuId))) : undefined);
+    const family = !l.menuVarId;
+    const linkedSame = catRows.find((r) => r.menuId === l.menuId && (r.menuVarId ?? '') === (l.menuVarId ?? '') && !namesKind(r.name));
+    const named = linkedSame ?? catRows.find((r) => sameName(r.name, l.name));
+    const ex = named ?? (family ? catRows.find((r) => !r.menuVarId && !namesKind(r.name) && (r.menuId === l.menuId || (!r.menuId && suggestMenuLink(r.name, items) === l.menuId))) : undefined);
     let id = ex?.id;
     if (ex) {
-      if (named && !ex.menuId && l.menuId) setRows((rs) => rs.map((r) => (r.id === ex.id ? { ...r, menuId: l.menuId } : r)));
+      if (named && !ex.menuId && l.menuId) setRows((rs) => rs.map((r) => (r.id === ex.id ? { ...r, menuId: l.menuId, ...(l.menuVarId ? { menuVarId: l.menuVarId } : {}) } : r)));
       toast({ message: <>"{ex.name}" כבר במחירון</> });
     } else {
       id = newId();
-      setRows((rs) => [...rs, { id: id!, category: tab, name: l.name, price: '', pickup: '', upTo: '', active: true, kp: {}, ...(l.menuId ? { menuId: l.menuId } : {}) }]);
+      setRows((rs) => [...rs, { id: id!, category: tab, name: l.name, price: '', pickup: '', upTo: '', active: true, kp: {}, ...(l.menuId ? { menuId: l.menuId } : {}), ...(l.menuVarId ? { menuVarId: l.menuVarId } : {}) }]);
+      setQ('');
     }
     setState('idle');
     requestAnimationFrame(() => tableRef.current?.querySelector<HTMLInputElement>(`[data-id="${id}"] input[data-col="price"]`)?.focus());
@@ -291,6 +309,26 @@ function Editor({ pl, all, customers, assigned, onDuplicate }: { pl: PriceList; 
         {nameErr && <p className="pop__err pl-nameerr" role="alert">{nameErr}</p>}
       </div>
 
+      {/* לקוחות משויכים – בראש העורך (שלב 12) */}
+      <div className="pl-customers">
+        <h3 className="pl-customers__title"><Users size={16} aria-hidden="true" /> לקוחות משויכים · <Ltr>{assigned.length}</Ltr>
+          <Button size="sm" className="pl-customers__add" icon={<Plus size={16} />} onClick={() => setPicking(true)}>שייך לקוחות</Button>
+        </h3>
+        {assigned.length === 0 ? <p className="muted">אף לקוח לא משויך. לקוח משויך מקבל את המחירון הזה אוטומטית בהצעות ובהזמנות.</p> : (
+          <ul className="pl-customers__list">
+            {assigned.map((c) => (
+              <li key={c.id} className="pl-cchip">
+                <Link to={`/customers/${c.id}`}>{c.name}</Link>
+                <button type="button" aria-label={`הסר את ${c.name} מהמחירון`} onClick={async () => {
+                  try { await assignPriceList([c], '', pl.name); toast({ message: <>{c.name} הוסר מהמחירון</>, onUndo: () => assignPriceList([{ ...c, priceListId: '' }], pl.id, pl.name) }); }
+                  catch { toast({ tone: 'error', message: 'השמירה נכשלה – בדקו חיבור' }); }
+                }}><X size={14} /></button>
+              </li>
+            ))}
+          </ul>
+        )}
+      </div>
+
       {/* תנאי המחירון: מוצג כאזהרה בהצעה ובהזמנה, לא בדף שיוצא ללקוח */}
       <div className="pl-terms">
         <label className="pl-terms__note">
@@ -306,15 +344,29 @@ function Editor({ pl, all, customers, assigned, onDuplicate }: { pl: PriceList; 
       </div>
 
       <div className="pl-body">
-        <div className="ib-tabs pl-cats" role="tablist" aria-label="קטגוריה">
-          {PL_TABS.map((c) => (
-            <button type="button" role="tab" key={c} aria-selected={tab === c} className={`ib-tab ${tab === c ? 'is-on' : ''} ${c === DELIVERY_CAT ? 'pl-tab--dlv' : ''}`} onClick={() => { setTab(c); setFocusRow(null); }}>
-              {c}{count(c) > 0 && <span className="ib-tab__n"><Ltr>{count(c)}</Ltr></span>}
-            </button>
-          ))}
+        <div className="pl-tabsrow">
+          <div className="ib-tabs pl-cats" role="tablist" aria-label="קטגוריה">
+            {tabs.map((c) => (
+              <button type="button" role="tab" key={c} aria-selected={!qt && tab === c} className={`ib-tab ${!qt && tab === c ? 'is-on' : ''} ${c === DELIVERY_CAT ? 'pl-tab--dlv' : ''}`} onClick={() => { setTab(c); setQ(''); setFocusRow(null); }}>
+                {c}{count(c) > 0 && <span className="ib-tab__n"><Ltr>{count(c)}</Ltr></span>}
+              </button>
+            ))}
+          </div>
+          <label className="pl-search">
+            <Search size={16} aria-hidden="true" />
+            <input className="input input--sm" value={q} onChange={(e) => setQ(e.target.value)} placeholder="חיפוש שורה…" aria-label="חיפוש שורה במחירון" autoComplete="off"
+              onKeyDown={(e) => { if (e.key === 'Escape' && q) { e.preventDefault(); setQ(''); } }} />
+          </label>
+          <span className={`pl-limit ${rows.length > 450 ? 'is-near' : ''}`} title="מגבלת שורות במחירון אחד"><Ltr>{rows.filter((r) => r.name.trim()).length}</Ltr>/<Ltr>500</Ltr> שורות</span>
         </div>
+        {qt && <p className="pl-searchnote" role="status">{shown.length ? <><Ltr>{shown.length}</Ltr> שורות עם "{qt}" בכל הקטגוריות</> : <>אין שורה עם "{qt}"</>}</p>}
 
-        {picker && !isDelivery && <MenuPicker mode="list" category={tab} catalog={[]} onAdd={addFromMenu} />}
+        {picker && !isDelivery && !qt && (
+          <div className="pl-add">
+            <p className="pl-add__k">הוסף שורת מחיר מהתפריט: משפחה (כל הווריאציות) או וריאציה (חריג)</p>
+            <MenuPicker mode="list" category={tab} catalog={[]} onAdd={addFromMenu} />
+          </div>
+        )}
         <div className={`ib-table plt ${isDelivery ? 'plt--dlv' : ''}`} role="group" aria-label={`מחירון ${pl.name} – ${tab}`} ref={tableRef}>
           <div className="plt-r plt-r--head" aria-hidden="true">
             <span>{isDelivery ? 'מדרגת משלוח' : 'מוצר'}</span>
@@ -342,8 +394,9 @@ function Editor({ pl, all, customers, assigned, onDuplicate }: { pl: PriceList; 
                         onChange={(e) => change(r.id, { pickup: e.target.value })} aria-label={`מחיר איסוף – ${label}`} />}
                   {isDraft ? <span /> : <button type="button" className="icon-btn icon-btn--sm" aria-label={`הסר – ${label}`} onClick={() => remove(r)}><Trash2 size={16} /></button>}
                 </div>
+                {!isDraft && (qt || scope(r)) && <p className="pl-scope">{qt && <span className="pl-scope__cat">{r.category}</span>}{scope(r) && <span className={r.menuVarId ? 'is-ex' : ''}>{scope(r)}</span>}</p>}
                 {/* פיצה: מחיר לפי סוג תוספת. ריק = כמו "עם תוספת" (המחיר שבשורה) */}
-                {tab === 'פיצות' && kinds.length > 0 && !isDraft && r.name.trim() && !namesKind(r.name) && (
+                {r.category === 'פיצות' && kinds.length > 0 && !isDraft && r.name.trim() && !namesKind(r.name) && (
                   <div className="plk">
                     <button type="button" className="plk__toggle" aria-expanded={openKinds === r.id || kinds.some((k) => kindBad(r, k.id, 'price') || kindBad(r, k.id, 'pickup'))} aria-controls={`plk-${r.id}`} onClick={() => setOpenKinds(openKinds === r.id ? null : r.id)}>
                       <ChevronDown size={14} aria-hidden="true" className="plk__chev" /> סוגי תוספת
@@ -365,33 +418,15 @@ function Editor({ pl, all, customers, assigned, onDuplicate }: { pl: PriceList; 
               </div>
             );
           })}
-          <button type="button" className="ib-addrow" onClick={() => tableRef.current?.querySelector<HTMLInputElement>('[data-draft] input[data-col="name"]')?.focus()}>
-            <Plus size={14} aria-hidden="true" /> שורה
-          </button>
+          {!qt && <button type="button" className="ib-addrow" onClick={() => tableRef.current?.querySelector<HTMLInputElement>('[data-draft] input[data-col="name"]')?.focus()}>
+            <Plus size={14} aria-hidden="true" /> {picker ? 'שורה חופשית' : 'שורה'}
+          </button>}
         </div>
         <p className="ib-foot">
           {unpriced > 0 && <span className="muted"><Ltr>{unpriced}</Ltr> בלי מחיר – ימולאו בהצעה</span>}
         </p>
       </div>
 
-      <div className="pl-customers">
-        <h3 className="pl-customers__title"><Users size={16} aria-hidden="true" /> לקוחות משויכים · <Ltr>{assigned.length}</Ltr>
-          <Button size="sm" className="pl-customers__add" icon={<Plus size={16} />} onClick={() => setPicking(true)}>שייך לקוחות</Button>
-        </h3>
-        {assigned.length === 0 ? <p className="muted">אף לקוח לא משויך. לקוח משויך מקבל את המחירון הזה אוטומטית בהצעות ובהזמנות.</p> : (
-          <ul className="pl-customers__list">
-            {assigned.map((c) => (
-              <li key={c.id} className="pl-cchip">
-                <Link to={`/customers/${c.id}`}>{c.name}</Link>
-                <button type="button" aria-label={`הסר את ${c.name} מהמחירון`} onClick={async () => {
-                  try { await assignPriceList([c], '', pl.name); toast({ message: <>{c.name} הוסר מהמחירון</>, onUndo: () => assignPriceList([{ ...c, priceListId: '' }], pl.id, pl.name) }); }
-                  catch { toast({ tone: 'error', message: 'השמירה נכשלה – בדקו חיבור' }); }
-                }}><X size={14} /></button>
-              </li>
-            ))}
-          </ul>
-        )}
-      </div>
       {picking && <AssignDialog pl={pl} customers={customers} all={all} onClose={() => setPicking(false)} />}
       {linking && <LinkDialog pl={pl} onClose={() => setLinking(false)} />}
     </section>
@@ -406,7 +441,7 @@ function LinkDialog({ pl, onClose }: { pl: PriceList; onClose: () => void }) {
 }
 function LinkForm({ pl, menu, onClose }: { pl: PriceList; menu: ReturnType<typeof useMenu>['menu']; onClose: () => void }) {
   const toast = useToast();
-  const cats = PL_TABS.filter((c) => c !== DELIVERY_CAT).map((c) => ({ name: c, menuCat: menu.categories.find((m) => fixedCategory(m) === c) })).filter((x) => pl.items.some((i) => i.category === x.name));
+  const cats = [...new Set([...plTabs(), ...pl.items.map((i) => i.category)])].filter((c) => c !== DELIVERY_CAT).map((c) => ({ name: c, menuCat: menu.categories.find((m) => fixedCategory(m) === c) })).filter((x) => pl.items.some((i) => i.category === x.name));
   const [pick, setPick] = useState<Record<string, string>>(() => Object.fromEntries(pl.items.filter((i) => i.category !== DELIVERY_CAT).map((i) => {
     const mc = menu.categories.find((m) => fixedCategory(m) === i.category);
     return [i.id, i.menuId ?? suggestMenuLink(i.name, mc?.items.filter((x) => x.active) ?? [])];
@@ -416,7 +451,7 @@ function LinkForm({ pl, menu, onClose }: { pl: PriceList; menu: ReturnType<typeo
   const save = async () => {
     setBusy(true);
     try {
-      await updatePriceList(pl, { items: pl.items.map((i) => ({ ...i, menuId: pick[i.id] || undefined })) }, { after: { change: `קישור לתפריט: ${changed.length} שורות` } });
+      await updatePriceList(pl, { items: pl.items.map((i) => ({ ...i, menuId: pick[i.id] || undefined, menuVarId: pick[i.id] && pick[i.id] === i.menuId ? i.menuVarId : undefined })) }, { after: { change: `קישור לתפריט: ${changed.length} שורות` } });
       toast({ message: <>נשמרו <Ltr>{changed.length}</Ltr> קישורים לתפריט</> });
       onClose();
     } catch { toast({ tone: 'error', message: 'השמירה נכשלה – בדקו חיבור' }); setBusy(false); }
@@ -515,7 +550,8 @@ function DuplicateDialog({ from, all, onClose, onDone }: { from: PriceList; all:
     if (!Number.isFinite(p) || p <= -100 || p > 300) return setErr('אחוז לא תקין – למשל 10 או ‎-5');
     setBusy(true);
     try {
-      const id = await createPriceList(name, from.items.map((i) => ({ ...i, id: newId(), price: adj(i.price), pickupPrice: adj(i.pickupPrice) })), { note: from.note, minPizzas: from.minPizzas });
+      const kindAdj = (k?: PriceItem['kindPrices']) => (k ? Object.fromEntries(Object.entries(k).map(([id, v]) => [id, { price: adj(v.price), pickupPrice: adj(v.pickupPrice) }])) : undefined);
+      const id = await createPriceList(name, from.items.map((i) => ({ ...i, id: newId(), price: adj(i.price), pickupPrice: adj(i.pickupPrice), kindPrices: kindAdj(i.kindPrices) })), { note: from.note, minPizzas: from.minPizzas });
       toast({ message: <>נוצר "{name.trim()}"{p ? <> · המחירים שונו ב-<Ltr>{`${p}%`}</Ltr></> : null}</> });
       onDone(id);
     } catch { setErr('השמירה נכשלה – אין הרשאה או אין חיבור'); setBusy(false); }

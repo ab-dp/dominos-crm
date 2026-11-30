@@ -3,7 +3,7 @@
    המחיר נשמר בתוך כל הזמנה והצעה – שינוי מחירון לא משנה אותן. כל עריכה נרשמת ביומן. */
 import { collection, doc, serverTimestamp, writeBatch, type Timestamp, type WriteBatch } from 'firebase/firestore';
 import { auth, db } from '../lib/firebase';
-import { CATEGORIES } from './types';
+import { CATEGORIES, itemCategories } from './types';
 import { byName, useLiveCollection } from './live';
 
 /* category – אחת הקטגוריות של ההזמנה, או "משלוח". price – משלוח, pickupPrice – איסוף עצמי (חסר = כמו משלוח).
@@ -13,9 +13,12 @@ import { byName, useLiveCollection } from './live';
    price / pickupPrice של השורה = "עם תוספת"; kindPrices – לשאר הסוגים (ללא, בשרית, מיקס…) לפי מזהה סוג התוספת בתפריט.
    משבצת ריקה מקבלת את המחיר של "עם תוספת". menuId – הסוג בתפריט שהשורה מקושרת אליו (רשות; שורה לא מקושרת עובדת לפי שם) */
 export type KindPrice = { price?: number; pickupPrice?: number };
-export type PriceItem = { id: string; category: string; name: string; price?: number; pickupPrice?: number; upTo?: number; active: boolean; group?: string; menuId?: string; kindPrices?: Record<string, KindPrice> };
+/* menuVarId (שלב 12, רשות): שורה עם menuId בלבד = מחיר למשפחה (כל הווריאציות של הסוג); עם menuVarId = חריג לווריאציה הזו */
+export type PriceItem = { id: string; category: string; name: string; price?: number; pickupPrice?: number; upTo?: number; active: boolean; group?: string; menuId?: string; menuVarId?: string; kindPrices?: Record<string, KindPrice> };
 export const DELIVERY_CAT = 'משלוח';
 export const PL_TABS = [...CATEGORIES, DELIVERY_CAT];
+/* הלשוניות במחירון: הקטגוריות הקבועות, מה שנוסף בתפריט, ומשלוח */
+export const plTabs = () => [...itemCategories(), DELIVERY_CAT];
 export type PriceList = {
   id: string; name: string; active: boolean; items: PriceItem[];
   note?: string;       // תנאי שמוצג כאזהרה בהצעה ובהזמנה, למשל "תקף מ-10 פיצות משפחתיות"
@@ -35,7 +38,8 @@ export function priceOf(i: Pick<PriceItem, 'price' | 'pickupPrice' | 'kindPrices
 // הסדר חשוב: "משפחתיות – עם תוספת" היא פיצה, לא "ליד הפיצה"
 const GUESS: [RegExp, string][] = [[/משלוח/, DELIVERY_CAT], [/שתי|משק|בקבוק|פחית/, 'משקאות'], [/פיצ|משפחת|אישי/, 'פיצות'], [/קינוח|גליד|עוג/, 'קינוחים'], [/כריך|רול|טוסט/, 'כריכים'], [/נלוו|תוספ|לחם|סל|מקלות|כנפ|צ'יק|פופ/, 'ליד הפיצה']];
 export function normalizeItem(i: PriceItem & { group?: string }): PriceItem {
-  if (i.category && PL_TABS.includes(i.category)) return i;
+  // קטגוריה קבועה, קטגוריה שנוספה בתפריט, או שורה שנוספה מהבוחר (מקושרת לתפריט) – כמו שהיא
+  if (i.category && (PL_TABS.includes(i.category) || !!i.menuId || itemCategories().includes(i.category))) return i;
   const g = i.group?.trim() && i.group.trim() !== 'כללי' ? i.group.trim() : '';
   const text = `${g} ${i.name}`;
   const category = GUESS.find(([re]) => re.test(text))?.[1] ?? 'פיצות';

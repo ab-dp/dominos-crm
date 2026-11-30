@@ -8,7 +8,8 @@ import { getDoc, doc, serverTimestamp } from 'firebase/firestore';
 import { auth, db } from '../lib/firebase';
 import { ConflictError, fromDoc, updateOrderSafe, updateOrders, useLiveOrders } from './orders';
 import { LOCKED_FIELDS, monthOf, useLockedMonths } from './months';
-import { STATUS_LABEL, opsChangeFor } from './types';
+import { STATUS_LABEL, opsChangeFor, setMenuCategories } from './types';
+import { fixedCategory, useMenu } from './menu';
 import { useThresholds, type Thresholds } from './thresholds';
 import { setLateSplit } from './metrics';
 import { DEFAULT_LISTS, useLists, type ListItem } from './lists';
@@ -92,6 +93,9 @@ export function StoreProvider({ children }: { children: ReactNode }) {
   const { lists } = useLists();
   const channels = (lists ?? DEFAULT_LISTS).channels;
   setChannels(channels);
+  // קטגוריות שנוספו בתפריט (שלב 12) – כולל מושבתות, כדי ששורות ישנות שלהן יוצגו בקטגוריה ולא ב"אחר"
+  const { menu } = useMenu();
+  setMenuCategories(menu.categories.map(fixedCategory));
   // משימות חזרה של הצעות (נוצרו בשלב 5) לא מוצגות במסך היום ובמשימות – ההצעות מסומנות בכרטיסיית הצעות המחיר
   const allTasks = useOpenTasks();
   const tasks = useMemo(() => allTasks.filter((t) => !t.quoteId), [allTasks]);

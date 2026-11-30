@@ -7,7 +7,7 @@ import { Plus, Trash2 } from 'lucide-react';
 import type { Customer } from '../../data/customers';
 import { DELIVERY_CAT, priceOf, type PriceItem, type PriceList } from '../../data/priceLists';
 import { useStore } from '../../data/store';
-import { CATEGORIES, OTHER, PIZZA, categoryOf, groupItems, splitPart, type OrderItem } from '../../data/types';
+import { CATEGORIES, OTHER, PIZZA, categoryOf, groupItems, itemCategories, splitPart, type OrderItem } from '../../data/types';
 import { Ltr, fmtMoney, parseMoney as money } from '../../lib/format';
 import { newId } from '../../data/customers';
 import { PizzaGroups } from './PizzaGroups';
@@ -30,7 +30,7 @@ export const isBlank = (l: OrderItem & { autoName?: boolean }) => !l.qty && !l.t
 export const lineProblem = (l: OrderItem) => !isBlank(l) && (!l.name.trim() || l.qty <= 0);
 /* מחיר חסר: יש בהזמנה שורות עם מחיר, והשורה הזו בלי – הסכום יוצא נמוך בשקט. לא חוסם; מסומן בצהוב ובשורת "חסרים" */
 export const pricesUsed = (ls: OrderItem[]) => ls.some((l) => !isBlank(l) && l.unitPrice > 0);
-export const priceMissing = (l: OrderItem, used: boolean) => used && !isBlank(l) && l.qty > 0 && !(l.unitPrice > 0);
+export const priceMissing = (l: OrderItem, used: boolean) => used && !isBlank(l) && l.qty > 0 && !(l.unitPrice > 0) && !l.free;
 export const lineText = (l: OrderItem) => `${l.name} ${l.detail ?? ''} ${(l.toppings ?? []).join(' ')} ${(l.parts ?? []).join(' ')}`;
 
 /* המוצרים של המחירון שנבחר (בלי מדרגות המשלוח), במחיר המתאים: משלוח/איסוף, ומחיר מיוחד ללקוח – רק במחירון של הלקוח.
@@ -117,9 +117,11 @@ export function useRepriceOnDelivery(delivery: Delivery, catalog: CatalogItem[],
 }
 
 /* שמירה: בלי שורות ריקות ובלי שדות ריקים */
-export const toSaved = (lines: Line[]): OrderItem[] => lines.filter((l) => !isBlank(l)).map(({ key: _k, tText: _t, pText: _p, autoName: _a, gid: _g, itemId, group, toppings, parts, detail, manualPrice, ...l }) => ({
-  ...(itemId ? { itemId } : {}), ...(group ? { group } : {}), ...l, name: l.name.trim(),
+/* שדות רשות (menuId, menuVarId, toppingKind, free) נשמרים רק כשיש בהם ערך – Firestore לא מקבל undefined */
+export const toSaved = (lines: Line[]): OrderItem[] => lines.filter((l) => !isBlank(l)).map(({ key: _k, tText: _t, pText: _p, autoName: _a, gid: _g, itemId, group, toppings, parts, detail, manualPrice, free, ...l }) => ({
+  ...(itemId ? { itemId } : {}), ...(group ? { group } : {}), ...Object.fromEntries(Object.entries(l).filter(([, v]) => v !== undefined && v !== '')) as typeof l, name: l.name.trim(),
   ...(parts?.length ? { parts: parts.map((p) => p.trim()) } : toppings?.length ? { toppings } : {}), ...(detail?.trim() ? { detail: detail.trim() } : {}), ...(manualPrice ? { manualPrice: true } : {}),
+  ...(free ? { free: true } : {}),
 }));
 
 /* ---------- שורת מקור המחיר: מחירון להצעות מחיר (משלוח/איסוף נבחר בחלק "אספקה" – כאן רק מוצג) ---------- */
@@ -159,7 +161,7 @@ export function ItemsBuilder({ lines, setLines, catalog, onTouched, revealProble
   const hints = noHints ? NO_HINTS : allHints;
   const rootRef = useRef<HTMLDivElement>(null);
   const [tab, setTab] = useState(() => outerTab ?? (lines.length ? categoryOf(lines[0]) : PIZZA));
-  useEffect(() => { if (outerTab && (CATEGORIES.includes(outerTab) || outerTab === OTHER)) setTab(outerTab); }, [outerTab]);
+  useEffect(() => { if (outerTab && (itemCategories().includes(outerTab) || outerTab === OTHER)) setTab(outerTab); }, [outerTab]);
   useEffect(() => {
     if (!revealProblems) return;
     const used = pricesUsed(lines);
@@ -182,7 +184,8 @@ export function ItemsBuilder({ lines, setLines, catalog, onTouched, revealProble
   const [focus, setFocus] = useState<{ key: string; field: Field } | null>(null);
 
   const showOther = lines.some((l) => categoryOf(l) === OTHER);
-  const tabs = [...CATEGORIES, ...(showOther ? [OTHER] : [])];
+  // קטגוריה שנוספה בתפריט (שלב 12) – לשונית רק כשיש בה שורות (כדי שלא ייעלמו בעריכה)
+  const tabs = [...itemCategories().filter((c) => CATEGORIES.includes(c) || lines.some((l) => categoryOf(l) === c)), ...(showOther ? [OTHER] : [])];
   const catLines = lines.filter((l) => categoryOf(l) === tab);
   // "אחר" עם הבוחר (מוצר כללי בטקסט חופשי) – בלי עמודות תוספות/חלוקה, אלא אם יש שורה ישנה עם תוספות או חלוקה
   const pizza = tab === PIZZA || (tab === OTHER && (!outerTab || catLines.some((l) => l.toppings?.length || l.parts?.some((p) => p.trim()))));
@@ -368,7 +371,7 @@ export function PriceRows({ items }: { items: OrderItem[] }) {
           <thead><tr><th>שורה</th><th>כמות</th><th>מחיר ליחידה</th><th>סה״כ</th></tr></thead>
           <tbody>
             {items.map((it, i) => (
-              <tr key={i}><td>{rowLabel(it)}</td><td><Ltr>{it.qty}</Ltr></td><td>{it.unitPrice ? <Ltr>{fmtMoney(it.unitPrice)}</Ltr> : '—'}</td><td>{it.unitPrice ? <Ltr>{fmtMoney(it.qty * it.unitPrice)}</Ltr> : '—'}</td></tr>
+              <tr key={i}><td>{rowLabel(it)}</td><td><Ltr>{it.qty}</Ltr></td><td>{it.unitPrice ? <Ltr>{fmtMoney(it.unitPrice)}</Ltr> : it.free ? 'ללא חיוב' : '—'}</td><td>{it.unitPrice ? <Ltr>{fmtMoney(it.qty * it.unitPrice)}</Ltr> : it.free ? 'ללא חיוב' : '—'}</td></tr>
             ))}
           </tbody>
         </table>

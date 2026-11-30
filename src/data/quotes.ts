@@ -4,11 +4,11 @@
    וממנו התזכורת "אין עדכון כבר יום". אין מחיקה; הצעה שאושרה הופכת להזמנה ומקושרת אליה. */
 import { useEffect, useState } from 'react';
 import {
-  collection, doc, getDocs, onSnapshot, query, runTransaction, serverTimestamp, where, writeBatch, type DocumentData, type Timestamp, type Transaction,
+  collection, doc, getDoc, getDocs, onSnapshot, query, runTransaction, serverTimestamp, where, writeBatch, type DocumentData, type Timestamp, type Transaction,
 } from 'firebase/firestore';
 import { auth, db } from '../lib/firebase';
 import { roundMoney, toISODate } from '../lib/format';
-import { CATEGORIES } from './types';
+import { CATEGORIES, OTHER } from './types';
 
 export const FIRST_QUOTE_NUMBER = 1001;
 
@@ -35,7 +35,8 @@ export const callDue = (q: Pick<Quote, 'status' | 'callAt'> & { validUntil?: str
 export const REJECT_REASONS = ['מחיר', 'הזמינו ממקום אחר', 'האירוע בוטל', 'אחר'];
 
 /* menuId / toppingKind – שורה מהבוחר המדורג (שלב 7ד, רשות): המחיר מתעדכן לפי הסוג ולא לפי השם */
-export type QuoteLine = { category: string; name: string; qty: number; unitPrice: number; itemId?: string; manual?: boolean; menuId?: string; toppingKind?: string };
+/* menuVarId / free – שלב 12 (רשות): הווריאציה בתפריט, ו"ללא חיוב" שנבחר במפורש (מחיר 0 בלי free = חסר מחיר) */
+export type QuoteLine = { category: string; name: string; qty: number; unitPrice: number; itemId?: string; manual?: boolean; menuId?: string; toppingKind?: string; menuVarId?: string; free?: boolean };
 export type QuoteCustomer = { name: string; contact: string; phone: string; email: string; taxId: string };
 export type QuoteFee = { name: string; price: number; itemId?: string };
 
@@ -74,7 +75,8 @@ export const linesTotal = (lines: QuoteLine[]) => roundMoney(lines.reduce((t, l)
 export const addDays = (iso: string, n: number) => { const d = new Date(iso + 'T12:00:00'); d.setDate(d.getDate() + n); return toISODate(d); };
 /* שורות לפי סדר הקטגוריות (כך גם בדף ההצעה) */
 /* לפי סדר הקטגוריות; "אחר" (וכל קטגוריה שלא ברשימה) בסוף */
-const catRank = (c: string) => { const i = CATEGORIES.indexOf(c); return i < 0 ? CATEGORIES.length : i; };
+/* קטגוריה שנוספה בתפריט (שלב 12) – אחרי הקבועות ולפני "אחר" */
+const catRank = (c: string) => { const i = CATEGORIES.indexOf(c); return i >= 0 ? i : c === OTHER || !c ? CATEGORIES.length + 1 : CATEGORIES.length; };
 export const sortLines = (lines: QuoteLine[]) => [...lines].sort((a, b) => catRank(a.category) - catRank(b.category));
 
 /* פג תוקף: הצעה שעוד לא נסגרה ותאריך התוקף עבר */
@@ -210,6 +212,13 @@ async function onFresh(q: Quote, fn: (cur: Quote, tx: Transaction) => void) {
 }
 
 /* שינוי סטטוס – תמיד עם רשומה ביומן המעקב. note – הערה שנכתבה יחד עם השינוי */
+/* לפני יצירת הזמנה מהצעה (שלב 12): קריאה עדכנית מהשרת – אם ההצעה כבר הפכה להזמנה, מחזיר את מספר ההזמנה */
+export async function quoteOrderedAs(id: number): Promise<number | undefined> {
+  const s = await getDoc(doc(db, 'quotes', String(id)));
+  const d = s.data();
+  return d?.status === 'ordered' ? Number(d.orderId) || -1 : undefined;
+}
+
 export async function setQuoteStatus(q: Quote, status: QuoteStatus, note = '', extra: { rejectReason?: string; orderId?: number } = {}) {
   const u = me();
   // אושרה / נדחתה / הפכה להזמנה – אין יותר למי לחזור: המשימה הפתוחה נסגרת ותאריך החזרה מתאפס

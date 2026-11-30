@@ -1,0 +1,47 @@
+/* רשימת הפריטים החיה – ליד הבוחר (שלב 12) */
+.pkl { display: grid; gap: var(--space-2); align-content: start; }
+.pkl__head { display: flex; align-items: baseline; justify-content: space-between; gap: var(--space-2); }
+.pkl__title { margin: 0; font-size: var(--text-table); font-weight: 600; color: var(--gray-900); }
+.pkl__count { font-size: var(--text-label); color: var(--gray-600); font-variant-numeric: tabular-nums; }
+.pkl__empty { margin: 0; padding: var(--space-4) var(--space-3); border: 1px dashed var(--gray-200); border-radius: var(--radius-panel); color: var(--gray-600); font-size: var(--text-table); text-align: center; }
+.pkl__group { display: grid; gap: 2px; }
+.pkl__cat { margin: var(--space-1) 0 0; font-size: var(--text-label); font-weight: 600; color: var(--gray-700); }
+.pkl__list { margin: 0; padding: 0; list-style: none; display: grid; gap: 2px; }
+/* שם בשורה משלו, ומתחתיו כמות × מחיר · סכום · פעולות – קריא גם בעמודה צרה ליד הבוחר */
+.pkl__row { display: grid; grid-template-columns: 64px 10px 84px minmax(0, 1fr) auto; gap: var(--space-1) var(--space-2); align-items: center; padding: var(--space-2); border: 1px solid var(--gray-100); border-radius: var(--radius); background: var(--white); }
+.pkl__row.is-editing { border-color: var(--brand-600); background: var(--brand-50); }
+.pkl__row.is-bad { border-color: var(--danger-line); }
+.pkl__row.is-inline { grid-template-columns: minmax(0, 1fr) auto; }
+.pkl__inline { display: flex; flex-wrap: wrap; gap: var(--space-1); }
+.pkl__inline .input { flex: 1 1 160px; }
+.pkl__name { grid-column: 1 / -1; display: flex; flex-wrap: wrap; align-items: baseline; gap: 2px var(--space-2); min-width: 0; font-size: var(--text-table); color: var(--gray-900); }
+.pkl__name b { font-weight: 600; }
+.pkl__noname { color: var(--danger-fg); font-weight: 500; }
+.pkl__old { font-size: var(--text-label); color: var(--gray-600); }
+.pkl__detail { flex-basis: 100%; font-size: var(--text-label); color: var(--gray-700); }
+.pkl__src { font-size: var(--text-micro); color: var(--gray-600); }
+.pkl__src--missing { color: var(--missing-fg); font-weight: 600; }
+.pkl__src--manual { color: var(--urgent-fg); }
+.pkl__src--free { color: var(--ok-fg); font-weight: 600; }
+.pkl__src .link { font-size: var(--text-micro); }
+.pkl__err { flex-basis: 100%; font-size: var(--text-label); font-weight: 500; color: var(--danger-fg); }
+.pkl__qty, .pkl__price { width: 100%; }
+.pkl__price.is-miss { border-color: var(--missing-edge); background: var(--missing-bg); }
+.pkl__x { color: var(--gray-500); text-align: center; }
+.pkl__sum { font-size: var(--text-table); font-weight: 600; font-variant-numeric: tabular-nums; text-align: end; }
+.pkl__acts { display: flex; gap: 2px; }
+.pkl__foot { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-2) var(--space-4); padding-top: var(--space-2); border-top: 1px solid var(--line); }
+.pkl__total { font-size: var(--text-table); color: var(--gray-700); }
+.pkl__total b { color: var(--gray-900); font-variant-numeric: tabular-nums; }
+@media (max-width: 700px) {
+  .pkl__row { grid-template-columns: 64px 10px 88px minmax(0, 1fr); }
+  .pkl__acts { grid-column: 1 / -1; justify-content: flex-end; }
+  .pkl__acts .icon-btn { min-width: 44px; min-height: 44px; }
+  .pkl .input--sm { min-height: 44px; }
+}
+
+/* אישור תמחור מחדש */
+.rpd__list { margin: 0 0 var(--space-3); padding: 0; list-style: none; display: grid; gap: 2px; max-height: 280px; overflow: auto; }
+.rpd__row { display: grid; grid-template-columns: minmax(0, 1fr) auto auto auto; gap: var(--space-2); align-items: center; padding: var(--space-1) var(--space-2); border-radius: var(--radius); background: var(--gray-25); font-size: var(--text-table); font-variant-numeric: tabular-nums; }
+.rpd__from { color: var(--gray-600); text-decoration: line-through; }
+.rpd__manual { display: flex; gap: var(--space-2); align-items: center; margin: 0 0 var(--space-2); font-size: var(--text-table); }

@@ -68,12 +68,15 @@ export type Branch = { id: string; name: string; cluster: string; phone: string 
    רשימה של טקסטים ולא רשימה של רשימות – Firestore לא שומר רשימה בתוך רשימה.
    detail – הערה לשורה. manualPrice – המחיר שונה ידנית ולא מתעדכן במעבר משלוח/איסוף */
 /* menuId / toppingKind – שורה שנבחרה בבוחר המדורג (שלב 7ג): הסוג בתפריט וסוג התוספת. רשות; השם נשמר כטקסט, אז שינוי בתפריט לא משנה הזמנות עבר */
-export type OrderItem = { itemId?: string; group?: string; name: string; toppings?: string[]; parts?: string[]; detail?: string; qty: number; unitPrice: number; manualPrice?: boolean; menuId?: string; toppingKind?: string };
+/* שלב 12 (רשות): menuVarId – הווריאציה בתפריט (לתמחור לפי וריאציה ולעריכת השורה בבוחר). free – "ללא חיוב" שנבחר במפורש:
+   מחיר 0 בלי free = חסר מחיר */
+export type OrderItem = { itemId?: string; group?: string; name: string; toppings?: string[]; parts?: string[]; detail?: string; qty: number; unitPrice: number; manualPrice?: boolean; menuId?: string; toppingKind?: string; menuVarId?: string; free?: boolean };
 const FRACTION: Record<number, string> = { 2: '½', 4: '¼' };
 export const partsText = (parts: string[]) => parts.map((p) => `${FRACTION[parts.length] ?? ''} ${p || 'רגילה'}`.trim()).join(' | ');
 export const splitPart = (p: string) => p.split(',').map((x) => x.trim()).filter(Boolean);
 export const itemLabel = (i: Pick<OrderItem, 'group' | 'name' | 'toppings' | 'parts' | 'detail'>) => {
-  const head = i.group && i.group !== 'כללי' ? `${i.group} · ${i.name}` : i.name;
+  // "אחר" כבר כותרת הקטגוריה – לא מוסיפים אותו לשם ("מפיות" ולא "אחר · מפיות")
+  const head = i.group && i.group !== 'כללי' && i.group !== 'אחר' ? `${i.group} · ${i.name}` : i.name;
   const tops = i.parts?.length ? ` — ${partsText(i.parts)}` : i.toppings?.length ? ` — ${i.toppings.join(', ')}` : '';
   return `${head}${tops}${i.detail ? ` · ${i.detail}` : ''}`;
 };
@@ -82,7 +85,16 @@ export const itemLabel = (i: Pick<OrderItem, 'group' | 'name' | 'toppings' | 'pa
 export const CATEGORIES = ['פיצות', 'ליד הפיצה', 'כריכים', 'קינוחים', 'משקאות'];
 export const PIZZA = 'פיצות';
 export const OTHER = 'אחר';
-export const categoryOf = (i: Pick<OrderItem, 'group'>) => (i.group && CATEGORIES.includes(i.group) ? i.group : OTHER);
+/* קטגוריות שנוספו בתפריט (שלב 12, למשל "רטבים ועוד") – נקבעות מה-store ברינדור (setMenuCategories, כמו setChannels).
+   שורה עם קבוצה כזו מוצגת בקטגוריה שלה ולא ב"אחר". בלי רישום (בדיקות, לפני טעינה) – בדיוק כמו קודם */
+let menuCats: string[] = [];
+export const setMenuCategories = (names: string[]) => {
+  const next = [...new Set(names.map((n) => n.trim()).filter((n) => n && !CATEGORIES.includes(n) && n !== OTHER && n !== 'משלוח' && n !== 'כללי'))];
+  if (next.join('|') !== menuCats.join('|')) menuCats = next;
+};
+/* הקטגוריות לקליטת פריטים: חמש הקבועות ואחריהן מה שנוסף בתפריט */
+export const itemCategories = () => [...CATEGORIES, ...menuCats];
+export const categoryOf = (i: Pick<OrderItem, 'group'>) => (i.group && (CATEGORIES.includes(i.group) || menuCats.includes(i.group)) ? i.group : OTHER);
 const SPLIT_NAME: Record<number, string> = { 2: 'חצי-חצי', 4: 'רבעים' };
 // "חצי-חצי: פטריות | רגילה" – בלי ½ ליד מספר, שלא ייקרא "1½"
 export const toppingText = (i: Pick<OrderItem, 'toppings' | 'parts'>) => (i.parts?.length
@@ -100,7 +112,7 @@ export function groupItems(items: ItemsPick[]): ItemCategory[] {
     const c = cats.get(cat) ?? { category: cat, qty: 0, types: [] };
     cats.set(cat, c);
     c.qty += i.qty;
-    const name = cat === OTHER ? (i.group && i.group !== 'כללי' ? `${i.group} · ${i.name}` : i.name).trim() : i.name.trim();
+    const name = cat === OTHER ? (i.group && i.group !== 'כללי' && i.group !== OTHER ? `${i.group} · ${i.name}` : i.name).trim() : i.name.trim();
     let t = c.types.find((x) => x.name === name);
     if (!t) { t = { name, qty: 0, rows: [] }; c.types.push(t); }
     t.qty += i.qty;
@@ -108,7 +120,7 @@ export function groupItems(items: ItemsPick[]): ItemCategory[] {
     const same = t.rows.find((r) => r.text === text);
     if (same) same.qty += i.qty; else t.rows.push({ qty: i.qty, text });
   });
-  return [...CATEGORIES, OTHER].flatMap((k) => cats.get(k) ?? []);
+  return [...itemCategories(), OTHER].flatMap((k) => cats.get(k) ?? []);
 }
 /* "13 משפחתית — 4 פטריות · 4 זיתים · 5 ללא תוספת" / "6 קולה 1.5 ליטר" */
 export const typeText = (t: ItemType) => {
@@ -123,6 +135,7 @@ export const itemsText = (items: ItemsPick[]) => {
 
 export type Order = {
   id: number;
+  quoteId?: number; // שלב 12: ההצעה שההזמנה נוצרה ממנה (רשות)
   customerId: string;
   customerName: string;
   date: string; // YYYY-MM-DD

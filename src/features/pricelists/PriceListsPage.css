@@ -82,3 +82,19 @@
 .pl-cats .ib-tab.is-on { background: none; color: var(--navy-900); box-shadow: inset 0 -2px 0 var(--navy-900); }
 .pl-cats .ib-tab.is-on .ib-tab__n { color: var(--navy-700); }
 .pl-cats .pl-tab--dlv { margin-inline-start: auto; }
+
+/* שלב 12 – חיפוש, מונה שורות, היקף כל שורה, הוספה מהתפריט */
+.pl-tabsrow { display: flex; flex-wrap: wrap; align-items: flex-end; gap: var(--space-2) var(--space-3); border-bottom: 1px solid var(--line); margin-bottom: var(--space-3); }
+.pl-tabsrow .pl-cats { flex: 1 1 auto; border-bottom: 0; margin-bottom: 0; }
+.pl-search { position: relative; display: flex; align-items: center; flex: 0 1 200px; margin-bottom: var(--space-1); }
+.pl-search svg { position: absolute; inset-inline-start: 9px; color: var(--gray-500); pointer-events: none; }
+.pl-search .input { width: 100%; padding-inline-start: 30px; }
+.pl-limit { margin-bottom: var(--space-2); font-size: var(--text-label); color: var(--gray-600); font-variant-numeric: tabular-nums; }
+.pl-limit.is-near { color: var(--urgent-fg); font-weight: 600; }
+.pl-searchnote { margin: 0 0 var(--space-2); font-size: var(--text-label); color: var(--gray-600); }
+.pl-add { margin-bottom: var(--space-3); }
+.pl-add__k { margin: 0 0 var(--space-2); font-size: var(--text-label); font-weight: 600; color: var(--gray-700); }
+.pl-scope { display: flex; flex-wrap: wrap; gap: var(--space-2); margin: 2px 0 0; font-size: var(--text-micro); color: var(--gray-600); }
+.pl-scope .is-ex { color: var(--brand-800); font-weight: 600; }
+.pl-scope__cat { font-weight: 600; color: var(--gray-700); }
+@media (max-width: 700px) { .pl-search { flex: 1 1 100%; order: -1; } .pl-search .input { min-height: 44px; } }

@@ -55,8 +55,8 @@ export const QuoteSheet = forwardRef<HTMLElement, { d: SheetData }>(function Quo
               <td className="i">{i + 1}</td>
               <td>{l.name.trim()}</td>
               <td className="n">{l.qty}</td>
-              <td className="m">{l.unitPrice ? <bdi dir="ltr">{ils(l.unitPrice)}</bdi> : '—'}</td>
-              <td className="m">{l.unitPrice ? <bdi dir="ltr">{ils(l.qty * l.unitPrice)}</bdi> : '—'}</td>
+              <td className="m">{l.unitPrice ? <bdi dir="ltr">{ils(l.unitPrice)}</bdi> : l.free ? 'ללא חיוב' : '—'}</td>
+              <td className="m">{l.unitPrice ? <bdi dir="ltr">{ils(l.qty * l.unitPrice)}</bdi> : l.free ? 'ללא חיוב' : '—'}</td>
             </tr>
           )) : <tr><td colSpan={5} className="qs-empty">לא נבחרו מוצרים</td></tr>}
         </tbody>
@@ -83,6 +83,25 @@ export const QuoteSheet = forwardRef<HTMLElement, { d: SheetData }>(function Quo
   );
 });
 
+/* חלוקה לעמודים (פיקסלים של הדף): חיתוך בסוף שורה / בלוק, שוליים בעמוד המשך,
+   ובעמוד שמתחיל באמצע הטבלה – מקום לכותרת הטבלה שחוזרת (שלב 12). פונקציה טהורה – נבדקת בבדיקות */
+export function planPages({ H, pageH, pad, cuts, head }: { H: number; pageH: number; pad: number; cuts: number[]; head?: { top: number; bottom: number; tableBottom: number } }) {
+  const headH = head ? head.bottom - head.top : 0;
+  const inTable = (at: number) => !!head && at >= head.bottom - 1 && at < head.tableBottom - 1;
+  const lead = (at: number, first: boolean) => (first ? 0 : pad + (inTable(at) ? headH : 0));
+  const pages: [number, number][] = [];
+  let start = 0;
+  while (H - start > pageH - lead(start, !pages.length) + 1) {
+    const room = pageH - lead(start, !pages.length);
+    const limit = start + room - 30;
+    const cut = [...cuts].reverse().find((v) => v <= limit && v > start + 40) ?? start + room;
+    pages.push([start, cut]);
+    start = cut;
+  }
+  pages.push([start, H]);
+  return { pages, inTable, lead };
+}
+
 /* ---------- PDF: הדפדפן מצייר את הדף (עברית מדויקת), ונשמר כ-A4. דף ארוך נחתך בין שורות ולא באמצע שורה ----------
    הספריות נטענות רק בלחיצה – לא מכבידות על טעינת המערכת */
 export async function downloadSheetPdf(el: HTMLElement, fileName: string) {
@@ -97,23 +116,28 @@ export async function downloadSheetPdf(el: HTMLElement, fileName: string) {
   // נקודות חיתוך אפשריות: סוף כל שורה בטבלה וכל בלוק בדף
   const top = el.getBoundingClientRect().top;
   const scale = el.getBoundingClientRect().height / H || 1;
-  const cuts = [...el.querySelectorAll('.qs-table tbody tr, .qs-table thead, .qs > *')].map((n) => (n.getBoundingClientRect().bottom - top) / scale).sort((a, b) => a - b);
-  const pages: [number, number][] = [];
-  let start = 0;
-  while (H - start > (pages.length ? pageH - pad : pageH) + 1) {
-    const room = pages.length ? pageH - pad : pageH;
-    const limit = start + room - 30;
-    const cut = [...cuts].reverse().find((y) => y <= limit && y > start + 40) ?? start + room;
-    pages.push([start, cut]);
-    start = cut;
-  }
-  pages.push([start, H]);
+  const y = (n: Element | null, edge: 'top' | 'bottom') => (n ? (n.getBoundingClientRect()[edge] - top) / scale : 0);
+  const cuts = [...el.querySelectorAll('.qs-table tbody tr, .qs-table thead, .qs > *')].map((n) => y(n, 'bottom')).sort((a, b) => a - b);
+  // כותרת הטבלה חוזרת בראש עמוד המשך שמתחיל באמצע הטבלה (שלב 12)
+  const head = el.querySelector('.qs-table thead');
+  const headTop = y(head, 'top'), headBottom = y(head, 'bottom'), tableBottom = y(el.querySelector('.qs-table'), 'bottom');
+  const headH = head ? headBottom - headTop : 0;
+  const { pages, inTable, lead } = planPages({ H, pageH, pad, cuts, head: head ? { top: headTop, bottom: headBottom, tableBottom } : undefined });
   pages.forEach(([from, to], i) => {
     if (i) pdf.addPage();
-    const offset = i ? pad : 0;
-    pdf.addImage(png, 'PNG', 0, (offset - from) * mmPerPx, 210, H * mmPerPx, undefined, 'FAST');
+    const offset = lead(from, !i);
+    pdf.addImage(png, 'PNG', 0, (offset - from) * mmPerPx, 210, H * mmPerPx, 'sheet', 'FAST');
     pdf.setFillColor(255, 255, 255);
-    if (i) pdf.rect(0, 0, 210, pad * mmPerPx, 'F');
+    if (i) pdf.rect(0, 0, 210, offset * mmPerPx, 'F');
+    if (i && inTable(from)) {
+      // אותה תמונה, חתוכה לרצועת הכותרת
+      pdf.saveGraphicsState();
+      pdf.rect(0, pad * mmPerPx, 210, headH * mmPerPx, null);
+      pdf.clip();
+      pdf.discardPath();
+      pdf.addImage(png, 'PNG', 0, (pad - headTop) * mmPerPx, 210, H * mmPerPx, 'sheet', 'FAST');
+      pdf.restoreGraphicsState();
+    }
     const end = (offset + to - from) * mmPerPx;
     if (end < 297) pdf.rect(0, end, 210, 297 - end, 'F');
   });

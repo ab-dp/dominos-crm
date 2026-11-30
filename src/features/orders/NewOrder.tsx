@@ -16,10 +16,14 @@ import { useLists } from '../../data/lists';
 import { createOrder, findDuplicate, type NewOrderInput } from '../../data/orders';
 import { DELIVERY_CAT, usePriceLists } from '../../data/priceLists';
 import { useStore, type NewOrderMode, type NewOrderRequest } from '../../data/store';
-import { QuoteOrderedError, isExpired as quoteExpired, setQuoteStatus } from '../../data/quotes';
-import { METHOD_LABEL, categoryOf, type Order } from '../../data/types';
+import { QuoteOrderedError, isExpired as quoteExpired, quoteOrderedAs, setQuoteStatus } from '../../data/quotes';
+import { METHOD_LABEL, OTHER, PIZZA, categoryOf, splitPart, toppingText, type Order } from '../../data/types';
+import { useMenu } from '../../data/menu';
 import { editPatch } from './editPatch';
-import { MenuPicker, type FeeOption } from './MenuPicker';
+import { MenuPicker, type FeeOption, type PickerLoad } from './MenuPicker';
+import { PickedList, type PickedRow } from './PickedList';
+import { RepriceDialog } from './RepriceDialog';
+import { lineSource, matchLine, quoteToOrderLine, repriceDiff, type PriceChange } from './pricing';
 import { useFlag } from '../../data/flags';
 import { Button, RadioSeg } from '../../design/components';
 import { useToast } from '../../design/Toast';
@@ -59,7 +63,7 @@ function NewOrderForm({ initial, onClose }: { initial: NewOrderRequest; onClose:
   const { orders, now, thresholds, requestChange } = useStore();
   // הבוחר המדורג (מאחורי מתג) – ובלי הצעות מהיסטוריה
   const picker = useFlag('picker');
-  const [pickCat, setPickCat] = useState('פיצות');
+  const [, setPickCat] = useState('פיצות');
   const { items: customers } = useCustomers();
   const { items: branches } = useBranches();
   const { items: clusters } = useClusters();
@@ -105,7 +109,8 @@ function NewOrderForm({ initial, onClose }: { initial: NewOrderRequest; onClose:
   });
   const [poFile, setPoFile] = useState<File | null>(null);
   const [lines, setLines] = useState<Line[]>(() => (eo ? eo.items.map((it) => ({ ...it, key: newId() }))
-    : (fq?.lines ?? []).map((l) => ({ key: newId(), group: l.category, name: l.name, qty: l.qty, unitPrice: l.unitPrice, ...(l.unitPrice ? { manualPrice: true } : {}), ...(l.menuId ? { menuId: l.menuId } : {}), ...(l.toppingKind ? { toppingKind: l.toppingKind } : {}) }))));
+    // מהצעה: המחירים שאושרו בהצעה נשארים (ידניים), וזיהוי המנה עובר כמו שהוא
+    : (fq?.lines ?? []).map((l) => ({ ...quoteToOrderLine(l), key: newId() }))));
   // הזמנה בתאריך שעבר – לתיעוד בלבד: נשמרת ישר כסגורה, לפי התוצאה
   const [outcome, setOutcome] = useState<'' | 'delivered' | 'late' | 'partial' | 'cancelled'>('');
   const [lateMin, setLateMin] = useState('');
@@ -170,7 +175,8 @@ function NewOrderForm({ initial, onClose }: { initial: NewOrderRequest; onClose:
     setContactId('');
     setContact({ name: '', phone: '' });
     if (eo) return; // עריכה: הפריטים והמחירון של ההזמנה נשארים גם כשמחליפים לקוח
-    setLines([]);
+    // עם הבוחר (שלב 12) הפריטים נשארים, והמחירים מתעדכנים לפי המחירון של הלקוח רק באישור (RepriceDialog)
+    if (!picker) setLines([]);
     setPlSel(null);
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [c?.id]);
@@ -185,7 +191,28 @@ function NewOrderForm({ initial, onClose }: { initial: NewOrderRequest; onClose:
 
   /* ---------- פריטים ומחיר ---------- */
   const catalog = useCatalog(priceList, c, delivery);
-  useRepriceOnDelivery(delivery, catalog, setLines, (n) => { if (n) toast({ message: <>המחירים עודכנו ל{delivery === 'pickup' ? 'איסוף עצמי' : 'משלוח'}</> }); }, !!eo);
+  const { menu } = useMenu();
+  useRepriceOnDelivery(delivery, catalog, setLines, (n) => { if (n) toast({ message: <>המחירים עודכנו ל{delivery === 'pickup' ? 'איסוף עצמי' : 'משלוח'}</> }); }, !!eo || picker);
+  /* עם הבוחר (שלב 12): החלפת מחירון / משלוח-איסוף / לקוח – מציגים אילו מחירים ישתנו ומעדכנים רק באישור. בעריכה – מחירים קפואים */
+  const [reprice, setReprice] = useState<{ why: string; changes: PriceChange[] } | null>(null);
+  const priceSig = [plId, delivery, c?.id ?? ''];
+  const prevSig = useRef(priceSig);
+  useEffect(() => {
+    const [pl0, d0, c0] = prevSig.current;
+    if (pl0 === plId && d0 === delivery && c0 === (c?.id ?? '')) return;
+    prevSig.current = priceSig;
+    if (!picker || eo) return;
+    const changes = repriceDiff(menu, catalog, lines.filter((l) => !isBlank(l)).map((l) => ({ ...l, manual: l.manualPrice })));
+    if (!changes.some((x) => !x.manual)) return;
+    const why = d0 !== delivery ? `עברתם ל${delivery === 'pickup' ? 'איסוף עצמי' : 'משלוח'}` : c0 !== (c?.id ?? '') ? 'הוחלף לקוח' : priceList ? `המחירון עכשיו "${priceList.name}"` : 'בלי מחירון';
+    setReprice({ why, changes });
+  }, [priceSig.join('|'), catalog]); // eslint-disable-line react-hooks/exhaustive-deps
+  const applyReprice = (keys: string[]) => {
+    const by = new Map(reprice!.changes.map((x) => [x.key, x]));
+    setLines((ls) => ls.map((l) => { const x = keys.includes(l.key) ? by.get(l.key) : undefined; return x ? { ...l, unitPrice: x.to, manualPrice: undefined, pText: undefined, ...(x.itemId ? { itemId: x.itemId } : {}) } : l; }));
+    toast({ message: <>עודכנו <Ltr>{keys.length}</Ltr> מחירים</> });
+    setReprice(null);
+  };
   const past = !eo && !!date && date < today; // תאריך שעבר – הזמנה לתיעוד בלבד (לא בעריכה)
   const real = lines.filter((l) => !isBlank(l)); // השורה הריקה שבסוף הטבלה לא נחשבת
   const linesTotal = roundMoney(real.reduce((t, l) => t + l.qty * l.unitPrice, 0));
@@ -294,7 +321,7 @@ function NewOrderForm({ initial, onClose }: { initial: NewOrderRequest; onClose:
     const el = k === 'branch' ? root.querySelector<HTMLElement>('.bpick__trigger')
       : k === 'amount' && totalOnly ? root.querySelector<HTMLElement>('[data-field="final"]')
       /* פריטים: שורת הטיוטה בטבלה הפתוחה; בלשונית הפיצות – שורת התוספת הריקה בסוג הפתוח, ואם אין סוג עדיין – "+ סוג פיצה" */
-      : k === 'contents' || k === 'amount' ? root.querySelector<HTMLElement>('.ib [data-draft] input, .pgs section.pg [data-line].is-draft input[data-col="tops"], .pgs__foot .btn')
+      : k === 'contents' || k === 'amount' ? root.querySelector<HTMLElement>('.ib [data-draft] input, .pgs section.pg [data-line].is-draft input[data-col="tops"], .pgs__foot .btn, .pkl [data-bad] input, .mpk [data-step="type"] button')
       : root.querySelector<HTMLElement>(`[data-field="${k}"]`);
     el?.scrollIntoView({ block: 'center', behavior: reduce ? 'auto' : 'smooth' });
     el?.focus({ preventScroll: true });
@@ -306,8 +333,9 @@ function NewOrderForm({ initial, onClose }: { initial: NewOrderRequest; onClose:
       // הסמן לשגיאה החוסמת הראשונה לפי סדר הטופס. שורה לא שלמה בפריטים – עוברים ללשונית שלה
       requestAnimationFrame(() => {
         const root = formRef.current; if (!root) return;
-        const first = [...root.querySelectorAll<HTMLElement>('[data-field], .ib')].find((el) => (el.classList.contains('ib') ? !!e.amount : !!e[el.dataset.field ?? '']));
-        if (first?.classList.contains('ib')) { setReveal((n) => n + 1); return; }
+        const isItems = (el: HTMLElement) => el.classList.contains('ib') || el.classList.contains('pkl');
+        const first = [...root.querySelectorAll<HTMLElement>('[data-field], .ib, .pkl')].find((el) => (isItems(el) ? !!e.amount : !!e[el.dataset.field ?? '']));
+        if (first && isItems(first)) { setReveal((n) => n + 1); return; }
         first?.scrollIntoView({ block: 'center', behavior: reduce ? 'auto' : 'smooth' });
         first?.focus({ preventScroll: true });
       });
@@ -396,6 +424,18 @@ function NewOrderForm({ initial, onClose }: { initial: NewOrderRequest; onClose:
       instructions: '',
     } : undefined;
     setBusy(true);
+    if (fq) {
+      // ההצעה כבר הפכה להזמנה (בחלון אחר / משתמש אחר) – פותחים את ההזמנה הקיימת במקום ליצור כפולה
+      const was = await quoteOrderedAs(fq.id).catch(() => undefined);
+      if (was) {
+        setBusy(false);
+        toast({ message: <>הצעה <Ltr>{fq.id}</Ltr> כבר הפכה להזמנה{was > 0 && <> <Ltr>{was}</Ltr></>} – לא נוצרה הזמנה נוספת</> });
+        onClose();
+        if (was > 0) panel.open(was);
+        return;
+      }
+      input.quoteId = fq.id;
+    }
     try {
       const n = await createOrder(input, draft);
       if (c && ((saveContact && newContact) || (saveAddress && newAddress))) {
@@ -520,6 +560,49 @@ function NewOrderForm({ initial, onClose }: { initial: NewOrderRequest; onClose:
     </>
   );
 
+  /* ---------- הבוחר והרשימה החיה (שלב 12) ---------- */
+  const [load, setLoad] = useState<PickerLoad | null>(null);
+  const loadN = useRef(0);
+  const [sheet, setSheet] = useState(false); // טלפון: הרשימה בגיליון מהפס התחתון
+  const usedPrices = pricesUsed(real);
+  const touch = () => { clearErr('amount', 'contents'); markDirty(); };
+  const patchLine = (key: string, patch: Partial<Line>) => { setLines((ls) => ls.map((l) => (l.key === key ? { ...l, ...patch } : l))); touch(); };
+  const pickRows: PickedRow[] = real.map((l) => {
+    const cat = categoryOf(l);
+    const src = lineSource(menu, catalog, { ...l, manual: l.manualPrice });
+    return {
+      key: l.key, group: cat, name: l.name.trim(), qty: l.qty, unitPrice: l.unitPrice, free: l.free,
+      // כמו בפירוט לסניף: פיצה בלי תוספות – "ללא תוספת"
+      detail: [toppingText(l) || (cat === PIZZA && l.menuId ? 'ללא תוספת' : ''), l.detail?.trim()].filter(Boolean).join(' · '),
+      // בהזמנה בלי מחירים בכלל (סכום כולל בלבד) – בלי תג "חסר מחיר" בכל שורה
+      source: src === 'missing' && !usedPrices ? undefined : src,
+      fromMenu: !!l.menuId,
+      oldGroup: cat === OTHER && l.group && l.group !== 'כללי' && l.group !== OTHER ? l.group : undefined,
+      tops: l.menuId || l.parts?.length ? undefined : cat === PIZZA || l.toppings?.length ? (l.toppings ?? []).join(', ') : undefined,
+      problem: lineProblem(l) ? (!l.name.trim() ? 'חסר שם מוצר' : 'חסרה כמות') : undefined,
+    };
+  });
+  const list = (
+    <PickedList rows={pickRows} reveal={reveal} editingKey={load?.as === 'edit' ? load.line.key : null}
+      onQty={(key, qty) => patchLine(key, { qty })}
+      onPrice={(key, unit) => { const l = lines.find((x) => x.key === key); const hit = l ? matchLine(menu, catalog, l) : {}; patchLine(key, { unitPrice: unit, pText: undefined, free: undefined, manualPrice: unit > 0 && unit !== hit.unit ? true : undefined }); }}
+      onFree={(key, free) => patchLine(key, free ? { free: true, unitPrice: 0, manualPrice: undefined, pText: undefined } : { free: undefined })}
+      onEdit={(key) => { const l = lines.find((x) => x.key === key); if (l) { setSheet(false); setLoad({ line: l, as: 'edit', n: ++loadN.current }); } }}
+      onDup={(key) => {
+        const l = lines.find((x) => x.key === key); if (!l) return;
+        // מהתפריט – עותק נפתח בבוחר לשינוי ו"הוסף"; שורה חופשית – משוכפלת מיד מתחתיה
+        if (l.menuId) { setSheet(false); setLoad({ line: { ...l, key: newId() }, as: 'copy', n: ++loadN.current }); return; }
+        setLines((ls) => { const i = ls.findIndex((x) => x.key === key); const n = [...ls]; n.splice(i + 1, 0, { ...l, key: newId() }); return n; }); touch();
+      }}
+      onRemove={(key) => {
+        const before = lines; const l = lines.find((x) => x.key === key);
+        setLines((ls) => ls.filter((x) => x.key !== key)); if (load?.line.key === key) setLoad(null); touch();
+        toast({ message: <>"{l?.name.trim() || 'שורה'}" הוסרה</>, onUndo: () => setLines(before) });
+      }}
+      onInline={(key, { name, tops }) => patchLine(key, { name, ...(tops !== undefined ? { toppings: splitPart(tops) } : {}) })}
+      empty="בוחרים מנה בבוחר – היא נכנסת לכאן" title="פריטים בהזמנה" />
+  );
+
   const legacyContents = eo?.contents?.trim() ? <p className="no-pricenote" role="note"><b>פירוט ישן (טקסט):</b> {eo.contents}</p> : null;
   const itemsSection = (
     <Section title="פריטים ומחיר">
@@ -527,6 +610,7 @@ function NewOrderForm({ initial, onClose }: { initial: NewOrderRequest; onClose:
       {/* מקור המחיר: מחירון (של הלקוח, כללי, או בלי); משלוח/איסוף נקבע בחלק "אספקה" */}
       {legacyContents}
       <PriceSource lists={priceLists} customer={c} value={plId} onChange={setPlSel} delivery={delivery} />
+      <div className={picker ? 'no-build' : undefined}>
       {picker && <MenuPicker catalog={catalog} onCategory={setPickCat} counts={(n) => real.filter((l) => categoryOf(l) === n).reduce((t, l) => t + l.qty, 0)} other
         fee={delivery === 'delivery' ? {
           options: feeTiers, amount: fee,
@@ -534,8 +618,11 @@ function NewOrderForm({ initial, onClose }: { initial: NewOrderRequest; onClose:
           onPick: (o) => { setFeeTier(o?.id); setFee(o?.price ? String(o.price) : ''); markDirty(); },
           onAmount: (t) => { setFeeTier(undefined); setFee(t); markDirty(); },
         } : undefined}
-        onAdd={(l) => { setLines((ls) => [...ls, l]); clearErr('amount', 'contents'); markDirty(); }} />}
-      <ItemsBuilder lines={lines} setLines={setLines} catalog={catalog} onTouched={() => clearErr('amount', 'contents')} revealProblems={reveal} noHints={picker} tab={picker ? pickCat : undefined} />
+        load={load} onCancelLoad={() => setLoad(null)}
+        onUpdate={(key, l) => { setLines((ls) => ls.map((x) => (x.key === key ? { ...l, key } : x))); touch(); }}
+        onAdd={(l) => { setLines((ls) => [...ls, l]); touch(); }} />}
+      {picker ? list : <ItemsBuilder lines={lines} setLines={setLines} catalog={catalog} onTouched={() => clearErr('amount', 'contents')} revealProblems={reveal} noHints={picker} tab={undefined} />}
+      </div>
       {errors.contents && real.length === 0 && <p className="no-items-empty is-err">חסרים פריטים</p>}
       {err('amount')}
       {/* סיכום בשורה אחת: פריטים · דמי משלוח · סה"כ. שינוי הסכום הסופי – רק כשצריך */}
@@ -638,9 +725,9 @@ function NewOrderForm({ initial, onClose }: { initial: NewOrderRequest; onClose:
     <Dialog.Root open onOpenChange={(o) => !o && requestClose()}>
       <Dialog.Portal>
         <Dialog.Overlay className="cmd-overlay" />
-        <Dialog.Content className={`cform norder norder--${mode}`} dir="rtl" aria-describedby={undefined} onPointerDownOutside={keepOpenOnToast} onInteractOutside={keepOpenOnToast} onEscapeKeyDown={(e) => {
+        <Dialog.Content className={`cform norder norder--${mode} ${picker ? 'norder--build' : ''}`} dir="rtl" aria-describedby={undefined} onPointerDownOutside={keepOpenOnToast} onInteractOutside={keepOpenOnToast} onEscapeKeyDown={(e) => {
             if (askClose) { e.preventDefault(); setAskClose(false); return; } // Escape בשאלה – חוזרים לעריכה
-            if ((document.activeElement as HTMLElement | null)?.closest('.ib-table, .pgs')) e.preventDefault();
+            if ((document.activeElement as HTMLElement | null)?.closest('.ib-table, .pgs, .pkl, .mpk')) e.preventDefault();
           }}
           onChangeCapture={markDirty} onInputCapture={markDirty}
           onKeyDown={(e) => { if (e.key === 'Enter' && (e.ctrlKey || e.metaKey)) { e.preventDefault(); submit(); } }}>
@@ -783,6 +870,14 @@ function NewOrderForm({ initial, onClose }: { initial: NewOrderRequest; onClose:
               {similar.length > 0 && <li><CircleAlert size={16} aria-hidden="true" /><span><b>לקוח דומה כבר קיים</b> ({similar[0].c.name}) – השמירה תפתח לקוח חדש.</span></li>}
             </ul>
           )}
+          {picker && real.length > 0 && (
+            <button type="button" className="no-itemsbar" aria-expanded={sheet} aria-controls="no-sheet" onClick={() => setSheet((x) => !x)}>
+              <span><Ltr>{real.reduce((t, l) => t + l.qty, 0)}</Ltr> פריטים · <Ltr>{fmtMoney(finalAmount)}</Ltr></span>
+              <span className="no-itemsbar__go">{sheet ? 'סגור' : 'פירוט'}</span>
+            </button>
+          )}
+          {picker && sheet && <div className="no-sheet" id="no-sheet">{list}</div>}
+          {reprice && <RepriceDialog why={reprice.why} changes={reprice.changes} onApply={applyReprice} onClose={() => setReprice(null)} />}
           {askClose ? (
             <div className="cform__foot no-confirm" role="alertdialog" aria-labelledby="no-confirm-q">
               <span id="no-confirm-q" className="no-confirm__q"><CircleAlert size={16} aria-hidden="true" /> {eo ? 'השינויים עוד לא נשמרו' : 'ההזמנה עוד לא נשמרה'}. לסגור בלי לשמור?</span>

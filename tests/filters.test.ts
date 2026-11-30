@@ -206,7 +206,9 @@ describe('בוחר מדורג', () => {
   it('טקסט התוספות', () => {
     expect(pickedToppings('ללא', 'without', 'זיתים')).toEqual([]);
     expect(pickedToppings('עם תוספת', 'with', 'זיתים, בצל')).toEqual(['זיתים', 'בצל']);
-    expect(pickedToppings('בשרית', 'meat', 'פפרוני')).toEqual(['בשרית', 'פפרוני']);
+    // שלב 12: סוג התוספת (רמת המחיר) לא נכתב לסניף – רק התוספות; סוג עם הרכב קבוע (MIX) – שם הסוג
+    expect(pickedToppings('בשרית', 'meat', 'פפרוני')).toEqual(['פפרוני']);
+    expect(pickedToppings('תוספת MIX בשרי', 'mix', '', true)).toEqual(['תוספת MIX בשרי']);
   });
 });
 describe('בוחר מדורג – מקרי קצה', () => {
@@ -233,7 +235,10 @@ describe('בוחר בהצעות ובמחירונים (7ד)', () => {
   it('קטגוריה לפי מזהה גם כשהשם בתפריט שונה', () => {
     expect(fixedCategory({ id: 'pizza', name: 'פיצות משפחתיות' })).toBe('פיצות');
     expect(fixedCategory({ id: 'zz', name: 'משקאות' })).toBe('משקאות');
-    expect(fixedCategory({ id: 'zz', name: 'מבצעים' })).toBe('אחר');
+    // שלב 12: קטגוריה שנוספה בתפריט נשמרת בשמה (לפני כן – "אחר", ולכן נעלמה מהבוחר בהצעה). שמות שמורים – "אחר"
+    expect(fixedCategory({ id: 'zz', name: 'מבצעים' })).toBe('מבצעים');
+    expect(fixedCategory({ id: 'zz', name: 'משלוח' })).toBe('אחר');
+    expect(fixedCategory({ id: 'zz', name: ' ' })).toBe('אחר');
   });
 });
 describe('בוחר – וריאציות במחירון (7ד)', () => {
