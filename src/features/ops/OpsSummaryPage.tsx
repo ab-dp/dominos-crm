@@ -24,7 +24,7 @@ export const rangeText = (from: string, to: string) => (from === to
   : `${weekday(from)} ${dm(from)} – ${weekday(to)} ${fmtDate(to)}`);
 
 export function OpsSummaryPage() {
-  const { orders, now, channels } = useStore();
+  const { orders, now, channels, clusterMap } = useStore();
   const toast = useToast();
   const [mode, setMode] = useState<Mode>(() => (now.getDay() === 4 ? 'weekend' : 'tomorrow'));
   const [custom, setCustom] = useState(() => tomorrowRange(now));
@@ -52,9 +52,9 @@ export function OpsSummaryPage() {
   const showAll = () => { setMany({ cluster: null, branch: null, channel: null, customer: null }); requestAnimationFrame(() => custRef.current?.focus()); };
 
   const inDates = useMemo(() => (bad ? [] : orders.filter((o) => inRange(o, from, to) && inSummary(o))), [orders, from, to, bad]);
-  const dims = useMemo(() => filterOptions(inDates, ['cluster', 'branch', 'channel'], fv).map((d) => (d.key === 'cluster' ? { ...d, clears: ['branch'] } : d)), [inDates, fv, channels]); // eslint-disable-line react-hooks/exhaustive-deps
+  const dims = useMemo(() => filterOptions(inDates, ['cluster', 'branch', 'channel'], fv).map((d) => (d.key === 'cluster' ? { ...d, clears: ['branch'] } : d)), [inDates, fv, channels, clusterMap]); // eslint-disable-line react-hooks/exhaustive-deps
   const q = cust.trim();
-  const clusters = useMemo(() => groupByCluster(inDates.filter((o) => matchesFilters(o, fv) && (!q || o.customerName.includes(q)))), [inDates, fv, q, channels]); // eslint-disable-line react-hooks/exhaustive-deps
+  const clusters = useMemo(() => groupByCluster(inDates.filter((o) => matchesFilters(o, fv) && (!q || o.customerName.includes(q)))), [inDates, fv, q, channels, clusterMap]); // eslint-disable-line react-hooks/exhaustive-deps
   const filterText = [filtersText(fv), q && `לקוח "${q}"`].filter(Boolean).join(' · ');
 
   const pdf = async (list: ClusterGroup[], name: string) => {

@@ -1,5 +1,6 @@
 /* סיכום תקופה – דוח להנהלה. פונקציות טהורות: מהזמנות לטבלאות, שמשמשות גם את המסך וגם את קובץ האקסל.
    כלל אחיד כמו בשאר הדוחות: לפי תאריך אספקה וסכום Q (ואם לא הוקלד – הסכום לחיוב). סכומים בלי הזמנות שבוטלו. */
+import { clusterLabel } from '../../data/clusterLabel';
 import { OUTCOME_LABEL, methodText, PIZZA, STAGE_LABEL, categoryOf, stageOf, type Order } from '../../data/types';
 import { channelLabel, channelLegacyText } from '../../data/channels';
 import { addDays, roundMoney, toISODate } from '../../lib/format';
@@ -55,7 +56,7 @@ export function ordersTable(all: Order[]): STable {
     ],
     ids: list.map((o) => o.id),
     rows: list.map((o) => [
-      o.date, o.time || null, o.id, o.customerName, o.branchName, o.cluster || null, channelLabel(o) || null, channelLegacyText(o) || null, itemCount(o), o.qNumber || null,
+      o.date, o.time || null, o.id, o.customerName, o.branchName, clusterLabel(o) || null, channelLabel(o) || null, channelLegacyText(o) || null, itemCount(o), o.qNumber || null,
       o.qAmount ?? null, methodText(o), statusText(o),
       o.late ? (o.late.minutes || 'לא צוין') : null,
     ]),
@@ -138,7 +139,7 @@ export function summary(all: Order[], from: string, to: string): Summary {
     total: ['סה"כ הזמנות', all.length, null, null],
   };
 
-  const branchAgg = aggregate(all, (o) => o.branchName, (o) => o.cluster);
+  const branchAgg = aggregate(all, (o) => o.branchName, (o) => clusterLabel(o));
   const lateBranches: STable = {
     id: 'late', title: 'איפה היו איחורים',
     note: late.length ? undefined : 'לא היו איחורים בתקופה',
@@ -160,7 +161,7 @@ export function summary(all: Order[], from: string, to: string): Summary {
     total: ['סה"כ', total, total ? 1 : null, l.length, frac(closed.length - late.length, closed.length)],
   };
 
-  const clAgg = aggregate(all, (o) => o.cluster);
+  const clAgg = aggregate(all, (o) => clusterLabel(o));
   const clusters: STable = {
     id: 'clusters', title: 'אשכולות',
     cols: [{ label: 'אשכול', kind: 'text', width: 30 }, { label: 'הכנסות', kind: 'money', width: 14 }, { label: 'מההכנסות', kind: 'pct', width: 14 }, { label: 'הזמנות', kind: 'num', width: 16 }, { label: 'סופקו בזמן', kind: 'pct', width: 14 }],

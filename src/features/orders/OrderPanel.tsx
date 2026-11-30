@@ -2,6 +2,7 @@
    הערות להזמנה בתיבה חמה (רק כשיש) ← גיליון אחד עם אזורים זה מתחת לזה, בלי לשוניות שמחביאות דברים:
    להעברה לקופה (עם שורת Q) · הצעד הבא · תשלום ומסמכים · פרטים נוספים · היסטוריה (מקופלת) · תיעוד טיפול (בתחתית).
    כל ערך עדיין נערך בלחיצה ונשמר מיד (עד שהעריכה המרכזית תחליף את זה). */
+import { clusterLabel } from '../../data/clusterLabel';
 import { useEffect, useMemo, useRef, useState, type ReactNode } from 'react';
 import { useNavigate } from 'react-router-dom';
 import * as Dialog from '@radix-ui/react-dialog';
@@ -282,7 +283,7 @@ function PanelBody({ o, full, setFull }: { o: OrderView; full: boolean; setFull:
               <Kv k="מטפל" v={<HandlerEdit o={o} />} />
               <Kv k="נוצר ע״י" v={<>{o.createdBy} · <Ltr>{fmtDate(o.createdAt)}</Ltr></>} />
               {o.branchPhone && <Kv k="טלפון הסניף" v={<Ltr>{fmtPhone(o.branchPhone)}</Ltr>} />}
-              {o.cluster && <Kv k="אשכול" v={o.cluster} />}
+              {clusterLabel(o) && <Kv k="אשכול" v={clusterLabel(o)} />}
               {/* פנימי להנהלת החשבונות (למשל למי לשלוח חשבונית בסוף החודש) – נפרד מ"הערות להזמנה" שלמעלה,
                   ולא מופיע בהעברה לקופה ובסיכום לתפעול. נטען מ"הנחיות חיוב" של הלקוח ביצירה */}
               <EditKv k="הערות להנהלת חשבונות" kind="textarea" value={o.billingNote ?? ''} placeholder="אין" onSave={(v) => save({ billingNote: v || undefined }, 'ההערות להנהלת חשבונות')} />

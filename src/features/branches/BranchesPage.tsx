@@ -2,7 +2,7 @@
    עריכה בתוך השורה: Enter שומר, Esc מבטל. אין מחיקה – רק "לא פעיל". */
 import { useMemo, useRef, useState, type KeyboardEvent } from 'react';
 import { AnimatePresence, motion, useReducedMotion } from 'motion/react';
-import { Check, Layers, Pencil, Plus, Search, Store, X } from 'lucide-react';
+import { Check, ChevronDown, Layers, Pencil, Plus, Search, Store, X } from 'lucide-react';
 import { addBranch, addCluster, updateBranch, updateCluster, useBranches, useClusters, type Branch, type Cluster } from '../../data/branches';
 import { Button, EmptyState, Skeleton, Tip } from '../../design/components';
 import { useToast } from '../../design/Toast';
@@ -17,6 +17,8 @@ export function BranchesPage() {
   const [selected, setSelected] = useState<string | null>(null);
   const [showInactive, setShowInactive] = useState(false);
   const [query, setQuery] = useState('');
+  /* סדר הסניפים: לפי אשכול (ברירת מחדל) או לפי שם הסניף – לחיצה על כותרת העמודה */
+  const [sortBy, setSortBy] = useState<SortBy>('cluster');
 
   const countBy = useMemo(() => {
     const m: Record<string, number> = {};
@@ -27,7 +29,8 @@ export function BranchesPage() {
   const visibleBranches = branches.items
     .filter((b) => showInactive || b.active)
     .filter((b) => !selected || b.clusterId === selected)
-    .filter((b) => !query.trim() || b.name.includes(query.trim()) || (!!query.trim() && (b.number ?? '').includes(query.trim())));
+    .filter((b) => !query.trim() || b.name.includes(query.trim()) || (!!query.trim() && (b.number ?? '').includes(query.trim())))
+    .sort(sortBy === 'cluster' ? byCluster(clusters.items) : (a, b) => a.name.localeCompare(b.name, 'he'));
 
   const error = clusters.error || branches.error;
 
@@ -60,12 +63,21 @@ export function BranchesPage() {
             setShowInactive={setShowInactive}
             query={query}
             setQuery={setQuery}
+            sortBy={sortBy}
+            setSortBy={setSortBy}
           />
         </div>
       )}
     </div>
   );
 }
+
+type SortBy = 'cluster' | 'name';
+/* לפי שם האשכול, ובתוך האשכול לפי שם הסניף */
+const byCluster = (clusters: Cluster[]) => {
+  const name = new Map(clusters.map((c) => [c.id, c.name]));
+  return (a: Branch, b: Branch) => (name.get(a.clusterId) ?? '').localeCompare(name.get(b.clusterId) ?? '', 'he') || a.name.localeCompare(b.name, 'he');
+};
 
 /* ================= אשכולות ================= */
 function ClustersCard({ clusters, loading, countBy, selected, onSelect }: {
@@ -158,9 +170,10 @@ function ClustersCard({ clusters, loading, countBy, selected, onSelect }: {
 }
 
 /* ================= סניפים ================= */
-function BranchesCard({ clusters, allBranches, branches, loading, selected, onClearSelected, showInactive, setShowInactive, query, setQuery }: {
+function BranchesCard({ clusters, allBranches, branches, loading, selected, onClearSelected, showInactive, setShowInactive, query, setQuery, sortBy, setSortBy }: {
   clusters: Cluster[]; allBranches: Branch[]; branches: Branch[]; loading: boolean; selected: string | null; onClearSelected: () => void;
   showInactive: boolean; setShowInactive: (v: boolean) => void; query: string; setQuery: (v: string) => void;
+  sortBy: SortBy; setSortBy: (v: SortBy) => void;
 }) {
   const toast = useToast();
   const [adding, setAdding] = useState(false);
@@ -195,7 +208,12 @@ function BranchesCard({ clusters, allBranches, branches, loading, selected, onCl
         <table className="otable otable--dense br-table">
           <caption className="sr-only">סניפים{selected ? ` באשכול ${selectedName}` : ''}</caption>
           <thead>
-            <tr><th>שם הסניף</th><th>מספר סניף</th><th>אשכול</th><th>מצב</th><th><span className="sr-only">פעולות</span></th></tr>
+            <tr>
+              <th aria-sort={sortBy === 'name' ? 'ascending' : undefined}><SortHead on={sortBy === 'name'} onClick={() => setSortBy('name')}>שם הסניף</SortHead></th>
+              <th>מספר סניף</th>
+              <th aria-sort={sortBy === 'cluster' ? 'ascending' : undefined}><SortHead on={sortBy === 'cluster'} onClick={() => setSortBy('cluster')}>אשכול</SortHead></th>
+              <th>מצב</th><th><span className="sr-only">פעולות</span></th>
+            </tr>
           </thead>
           <tbody>
             {adding && (
@@ -223,7 +241,7 @@ function BranchesCard({ clusters, allBranches, branches, loading, selected, onCl
                     if (v.number !== (b.number ?? '')) patch.number = v.number;
                     if (Object.keys(patch).length) {
                       await updateBranch(b, patch);
-                      toast({ message: patch.clusterId ? <>"{v.name}" הועבר לאשכול {clusterName(v.clusterId)} · משפיע רק על הזמנות חדשות</> : 'הסניף עודכן' });
+                      toast({ message: patch.clusterId ? <>"{v.name}" הועבר לאשכול {clusterName(v.clusterId)} · גם בהזמנות קיימות</> : 'הסניף עודכן' });
                     }
                     setEditing(null);
                   }}
@@ -384,3 +402,11 @@ function ActiveSwitch({ active, label, onChange }: { active: boolean; label: str
   );
 }
 
+/* כותרת עמודה שממיינת – החץ מסמן לפי מה הסדר עכשיו */
+function SortHead({ on, onClick, children }: { on: boolean; onClick: () => void; children: string }) {
+  return (
+    <button type="button" className={`br-sort ${on ? 'is-on' : ''}`} onClick={onClick} aria-label={on ? `${children} – ממוין לפי עמודה זו` : `מיין לפי ${children}`}>
+      {children}<ChevronDown size={14} aria-hidden="true" />
+    </button>
+  );
+}

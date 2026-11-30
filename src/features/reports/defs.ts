@@ -1,5 +1,6 @@
 /* הגדרות הדוחות (אפיון 10). כל דוח: פונקציה טהורה מהזמנות לשורות וסיכום – קל לבדוק מול חישוב ידני.
    כלל אחיד: לפי תאריך אספקה וסכום Q (ואם לא הועברה – סכום לחיוב). סכומים בלי הזמנות שבוטלו; הביטולים נספרים בנפרד. */
+import { clusterLabel } from '../../data/clusterLabel';
 import { OUTCOME_LABEL, methodText, PAYMENT_LABEL, PIZZA, categoryOf, itemsText, outcomeOf, type Order, type Outcome } from '../../data/types';
 import { channelLabel, channelLegacyText, getChannels, UNCLASSIFIED } from '../../data/channels';
 import { LATE_SPLIT_HINT, ON_TIME_HINT, isDelivered, isLive, lateSplit, onTime, pctOf, revenue, revenueOf } from '../../data/metrics';
@@ -57,7 +58,7 @@ export const REPORTS: ReportDef[] = [
       const rows = [...all].sort((a, b) => (a.date + a.time).localeCompare(b.date + b.time)).map((o) => ({
         id: String(o.id), orders: [o],
         cells: {
-          date: fmtDate(o.date), time: o.time, id: o.id, customer: o.customerName, branch: o.branchName, cluster: o.cluster, channel: channelLabel(o), channelLegacy: channelLegacyText(o), callRef: o.callRef ?? '',
+          date: fmtDate(o.date), time: o.time, id: o.id, customer: o.customerName, branch: o.branchName, cluster: clusterLabel(o), channel: channelLabel(o), channelLegacy: channelLegacyText(o), callRef: o.callRef ?? '',
           handler: o.handler || o.createdBy, items: orderItemsText(o), amount: o.amount, q: o.qNumber ?? '', qAmount: o.qAmount ?? '',
           method: methodText(o), payment: PAYMENT_LABEL[o.payment], outcome: deliveryText(o),
           lateMin: o.late?.minutes || '', reason: o.status === 'cancelled' ? [o.cancelReason, o.cancelNote].filter(Boolean).join(' · ') : o.status === 'partial' ? o.partialNote ?? '' : '',
@@ -106,7 +107,7 @@ export const REPORTS: ReportDef[] = [
     compute: (all) => {
       const rows = [...groupBy(all, (o) => o.branchName).entries()].map(([name, list]) => {
         const l = live(list); const t = onTime(list);
-        return { id: name, orders: list, cells: { cluster: list[0].cluster || '—', name, count: l.length, sum: sum(l), avg: avg(l), ontime: onTimeCell(list), late: t.late, lateMajor: t.lateMajor, partial: t.partial, cancelled: list.length - l.length } };
+        return { id: name, orders: list, cells: { cluster: clusterLabel(list[0]) || '—', name, count: l.length, sum: sum(l), avg: avg(l), ontime: onTimeCell(list), late: t.late, lateMajor: t.lateMajor, partial: t.partial, cancelled: list.length - l.length } };
       }).sort((a, b) => String(a.cells.cluster).localeCompare(String(b.cells.cluster), 'he') || (b.cells.sum as number) - (a.cells.sum as number));
       const l = live(all); const t = onTime(all);
       return {

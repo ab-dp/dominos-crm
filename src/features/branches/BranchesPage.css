@@ -78,3 +78,11 @@
 .switch.is-on .switch__track { background: var(--gray-700); }
 .switch.is-on .switch__label { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
 .switch:not(.is-on) .switch__label { color: var(--urgent-fg); font-weight: 500; }
+
+/* כותרת עמודה שממיינת (שם הסניף / אשכול) */
+.br-sort { display: inline-flex; align-items: center; gap: 4px; padding: 2px 4px; margin: -2px -4px; border: 0; border-radius: 6px; background: none; font: inherit; color: inherit; cursor: pointer; }
+.br-sort svg { opacity: 0; transition: opacity 120ms; }
+.br-sort:hover svg, .br-sort:focus-visible svg { opacity: .5; }
+.br-sort.is-on svg { opacity: 1; }
+.br-sort:focus-visible { outline: none; box-shadow: var(--focus-ring); }
+@media (prefers-reduced-motion: reduce) { .br-sort svg { transition: none; } }

@@ -37,7 +37,7 @@ const dayDiff = (a: string, b: string) => Math.round((new Date(b + 'T12:00').get
 const monthStart = (iso: string, back: number) => { const d = new Date(iso + 'T12:00'); return toISODate(new Date(d.getFullYear(), d.getMonth() - back, 1)); };
 
 export function OrdersPage() {
-  const { orders, now, loading, error, thresholds, channels } = useStore();
+  const { orders, now, loading, error, thresholds, channels, clusterMap } = useStore();
   const [params, setParams] = useSearchParams();
   // ערך לא מוכר בכתובת (קישור ישן או שגוי) – "היום", ולא מסך שבור
   const raw = params.get('tab') as Tab | null;
@@ -85,12 +85,12 @@ export function OrdersPage() {
   const q = query.trim().toLowerCase();
   const pass = (o: OrderView) => (!filter || filter.test(o)) && matchesFilters(o, dimValues)
     && (!q || o.customerName.toLowerCase().includes(q) || String(o.id).includes(q) || (o.qNumber ?? '').toLowerCase().includes(q) || o.branchName.includes(q) || callRefMatch(o, q));
-  const rows = useMemo(() => lists[tab].filter(pass), [lists, tab, filter, q, dimValues, channels]); // eslint-disable-line react-hooks/exhaustive-deps
+  const rows = useMemo(() => lists[tab].filter(pass), [lists, tab, filter, q, dimValues, channels, clusterMap]); // eslint-disable-line react-hooks/exhaustive-deps
   /* היום: ההזמנות של היום שנסגרו – מתחת לפס "נסגרו". צ'יפ של הזמנות פתוחות (Q, אשראי, חריג) מסתיר אותן;
      "סופקו באיחור" מציג רק אותן, והפס נפתח */
   const [closedPref, setClosedPref] = usePref('orders:closedOpen', false);
   const closedRows = useMemo(() => (tab !== 'today' || (filter && filterKey !== 'late') ? [] : lists.todayClosed.filter(pass)),
-    [lists, tab, filter, filterKey, q, dimValues, channels]); // eslint-disable-line react-hooks/exhaustive-deps
+    [lists, tab, filter, filterKey, q, dimValues, channels, clusterMap]); // eslint-disable-line react-hooks/exhaustive-deps
   // עם "סופקו באיחור" הפס נפתח מעצמו, ועדיין אפשר לסגור אותו (בלי לשנות את ההעדפה הקבועה)
   const [lateOpen, setLateOpen] = useState(true);
   useEffect(() => setLateOpen(true), [filterKey]);
@@ -103,7 +103,7 @@ export function OrdersPage() {
     else if (filterKey && !filters[filterKey]) set('filter', null);
   }, [filterKey, tab]); // eslint-disable-line react-hooks/exhaustive-deps
   const dims = useMemo(() => filterOptions(lists[tab], dimKeys, dimValues).map((d) => (d.key === 'cluster' ? { ...d, clears: ['branch'] } : d)),
-    [lists, tab, dimValues, channels]); // eslint-disable-line react-hooks/exhaustive-deps
+    [lists, tab, dimValues, channels, clusterMap]); // eslint-disable-line react-hooks/exhaustive-deps
   const dimText = filtersText(dimValues);
   // הסיכום למעלה – כל מה שבתצוגה, גם מה שנסגר היום; "דורשות טיפול" – רק הפתוחות
   const inView = [...rows, ...closedRows];

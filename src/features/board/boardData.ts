@@ -1,5 +1,6 @@
 /* חישובי הבורד – פונקציות טהורות, בלי תצוגה. סכומים לפי תאריך אספקה ובלי ביטולים (אלא אם נאמר אחרת).
    הכנסות, "סופקו בזמן" והתקופות – מ-data/metrics.ts, כמו בדוחות, כדי שהבורד והדוח יציגו אותו מספר. */
+import { clusterLabel } from '../../data/clusterLabel';
 import type { OrderView } from '../../data/store';
 import { WAITING, isExpired, type Quote } from '../../data/quotes';
 import { CLOSED, PIZZA, categoryOf } from '../../data/types';
@@ -45,7 +46,7 @@ export function periodRanges(p: Period, now: Date, custom: Range): { cur: Range;
 export type Filters = { cluster: string; branch: string; handler: string; method: string };
 export const NO_FILTERS: Filters = { cluster: '', branch: '', handler: '', method: '' };
 export const applyFilters = (orders: OrderView[], f: Filters) => orders.filter((o) =>
-  (!f.cluster || o.cluster === f.cluster) && (!f.branch || o.branchName === f.branch) && (!f.handler || o.handler === f.handler) && (!f.method || o.method === f.method));
+  (!f.cluster || clusterLabel(o) === f.cluster) && (!f.branch || o.branchName === f.branch) && (!f.handler || o.handler === f.handler) && (!f.method || o.method === f.method));
 
 const inRange = (o: { date: string }, r: Range) => o.date >= r.from && o.date <= r.to;
 const live = (o: OrderView) => o.status !== 'cancelled';
@@ -168,7 +169,7 @@ function rankChannels(list: OrderView[]): ChannelRanked[] {
 }
 export function rankings(orders: OrderView[], r: Range) {
   const list = orders.filter((o) => inRange(o, r) && live(o));
-  return { customers: rank(list, (o) => o.customerName), clusters: rank(list, (o) => o.cluster), branches: rank(list, (o) => o.branchName), team: rank(list, (o) => o.handler), channels: rankChannels(list) };
+  return { customers: rank(list, (o) => o.customerName), clusters: rank(list, (o) => clusterLabel(o)), branches: rank(list, (o) => o.branchName), team: rank(list, (o) => o.handler), channels: rankChannels(list) };
 }
 
 /* ---------- הצעות מחיר ---------- */

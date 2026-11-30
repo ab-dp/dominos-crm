@@ -1,6 +1,7 @@
 /* בורד הנהלה (שלב 9 – בנוי מחדש בהיררכיה): פס "תמונת מצב" בכחול-לילה עם ארבעה מספרים, ואז כרטיסים שכל אחד נפתח
    במספר-תשובה או במשפט, ומתחתיו הנתונים והקישור לרשימה. כולם רואים. יעד מוצג רק כשהוגדר (הגדרות ← יעדים).
    מכסת קריאות: בלי האזנה חדשה. תקופה שמתחילה לפני החודש הקודם נטענת פעם אחת, עם "רענן". */
+import { clusterLabel } from '../../data/clusterLabel';
 import { useEffect, useMemo, useRef, useState, type ReactNode } from 'react';
 import { useNavigate } from 'react-router-dom';
 import * as Popover from '@radix-ui/react-popover';
@@ -109,7 +110,7 @@ function Answer({ value, children }: { value: ReactNode; children?: ReactNode })
 }
 
 export function BoardPage() {
-  const { orders, now, quotes, loading, quoteFollowups, channels } = useStore();
+  const { orders, now, quotes, loading, quoteFollowups, channels, clusterMap } = useStore();
   const goals = useGoals();
   const nav = useNavigate();
   const [period, setPeriod] = usePref<Period>('board:period', 'month');
@@ -129,10 +130,10 @@ export function BoardPage() {
 
   const options = useMemo(() => {
     const uniq = (f: (o: OrderView) => string) => [...new Set(orders.concat(source).map(f).filter(Boolean))].sort((a, b) => a.localeCompare(b, 'he'));
-    return { clusters: uniq((o) => o.cluster), branches: uniq((o) => o.branchName), handlers: uniq((o) => o.handler), methods: uniq((o) => o.method) };
-  }, [orders, source]);
-  const scoped = useMemo(() => applyFilters(source, filters), [source, filters]);
-  const scopedLive = useMemo(() => applyFilters(orders, filters), [orders, filters]);
+    return { clusters: uniq((o) => clusterLabel(o)), branches: uniq((o) => o.branchName), handlers: uniq((o) => o.handler), methods: uniq((o) => o.method) };
+  }, [orders, source, clusterMap]); // eslint-disable-line react-hooks/exhaustive-deps
+  const scoped = useMemo(() => applyFilters(source, filters), [source, filters, clusterMap]); // eslint-disable-line react-hooks/exhaustive-deps
+  const scopedLive = useMemo(() => applyFilters(orders, filters), [orders, filters, clusterMap]); // eslint-disable-line react-hooks/exhaustive-deps
 
   const h = useMemo(() => horizon(scopedLive, now), [scopedLive, now]);
   const s = useMemo(() => sales(scoped, cur), [scoped, cur.from, cur.to]); // eslint-disable-line react-hooks/exhaustive-deps
@@ -141,8 +142,8 @@ export function BoardPage() {
   const sv = useMemo(() => service(scoped, cur, now), [scoped, cur.from, cur.to, now]); // eslint-disable-line react-hooks/exhaustive-deps
   const svp = useMemo(() => service(scoped, prev, now), [scoped, prev.from, prev.to, now]); // eslint-disable-line react-hooks/exhaustive-deps
   const col = useMemo(() => collections(scopedLive, now), [scopedLive, now]);
-  const rk = useMemo(() => rankings(scoped, cur), [scoped, cur.from, cur.to, channels]); // eslint-disable-line react-hooks/exhaustive-deps
-  const rkp = useMemo(() => rankings(scoped, prev), [scoped, prev.from, prev.to, channels]); // eslint-disable-line react-hooks/exhaustive-deps
+  const rk = useMemo(() => rankings(scoped, cur), [scoped, cur.from, cur.to, channels, clusterMap]); // eslint-disable-line react-hooks/exhaustive-deps
+  const rkp = useMemo(() => rankings(scoped, prev), [scoped, prev.from, prev.to, channels, clusterMap]); // eslint-disable-line react-hooks/exhaustive-deps
   /* השוואה לשנה שעברה ומגמה חודשית (שלב 13ג) – סכום לחודש רק דרך monthTotal: ידני עד אוקטובר 2026, אחר כך נתוני אמת.
      חודשי אמת ישנים (מנובמבר 2026, לפני החודש הקודם) שלא ננעלו – נטענים פעם אחת */
   const { isAdmin } = useAuth();
@@ -245,7 +246,7 @@ export function BoardPage() {
                   </select></label>
                 <label className="field"><span className="field__label">סניף</span>
                   <select className="input" value={filters.branch} onChange={(e) => setFilters({ ...filters, branch: e.target.value })}>
-                    <option value="">כל הסניפים</option>{options.branches.filter((b) => !filters.cluster || orders.concat(source).some((o) => o.branchName === b && o.cluster === filters.cluster)).map((b) => <option key={b} value={b}>{b}</option>)}
+                    <option value="">כל הסניפים</option>{options.branches.filter((b) => !filters.cluster || orders.concat(source).some((o) => o.branchName === b && clusterLabel(o) === filters.cluster)).map((b) => <option key={b} value={b}>{b}</option>)}
                   </select></label>
                 <label className="field"><span className="field__label">נציג</span>
                   <select className="input" value={filters.handler} onChange={(e) => setFilters({ ...filters, handler: e.target.value })}>

@@ -14,6 +14,8 @@ import { useThresholds, type Thresholds } from './thresholds';
 import { setLateSplit } from './metrics';
 import { DEFAULT_LISTS, useLists, type ListItem } from './lists';
 import { setChannels } from './channels';
+import { buildClusterMap, setClusterMap, type ClusterMap } from './clusterLabel';
+import { useBranches, useClusters } from './branches';
 import { useOpenTasks, type Task } from './tasks';
 import { callDue, needsFollowup, useQuotes, type Quote } from './quotes';
 import { toISODate } from '../lib/format';
@@ -71,6 +73,8 @@ type Store = {
   lockedMonths: string[];
   /* רשימת הערוצים הנוכחית – זהות המערך משתנה כשהרשימה משתנה; להוסיף ל-useMemo שמחשב שמות ערוצים (channelLabel) */
   channels: ListItem[];
+  /* סניף → שם האשכול הנוכחי – זהות משתנה כששיוך או שם משתנים; להוסיף ל-useMemo שמחשב לפי אשכול (clusterLabel) */
+  clusterMap: ClusterMap;
   lockFix: LockFixRequest | null;
   confirmLockFix: (reason: string) => void;
   endLockFix: () => void;
@@ -93,6 +97,11 @@ export function StoreProvider({ children }: { children: ReactNode }) {
   const { lists } = useLists();
   const channels = (lists ?? DEFAULT_LISTS).channels;
   setChannels(channels);
+  // שם האשכול לפי השיוך הנוכחי של הסניף (data/clusterLabel.ts) – גם להזמנות עבר; נקבע ברינדור
+  const { items: branchItems } = useBranches();
+  const { items: clusterItems } = useClusters();
+  const clusterMap = useMemo(() => buildClusterMap(branchItems, clusterItems), [branchItems, clusterItems]);
+  setClusterMap(clusterMap);
   // קטגוריות שנוספו בתפריט (שלב 12) – כולל מושבתות, כדי ששורות ישנות שלהן יוצגו בקטגוריה ולא ב"אחר"
   const { menu } = useMenu();
   setMenuCategories(menu.categories.map(fixedCategory));
@@ -229,7 +238,7 @@ export function StoreProvider({ children }: { children: ReactNode }) {
   const quoteFollowups = useMemo(() => quotes.filter((q) => callDue(q, today) || needsFollowup(q, now, thresholds.quoteFollowupHours)), [quotes, now, today, thresholds.quoteFollowupHours]);
 
   // ערך קבוע בין רינדורים כשדבר לא השתנה – כדי שכל מי שקורא מה-store לא יתרנדר סתם
-  const value = useMemo(() => ({ channels, now, orders, loading, error, update, updateMany, newOrder, openNewOrder, closeNewOrder, requestStatus, closing, endClosing, thresholds, tasks, dueTasks, quotes, quoteFollowups, conflict, resolveConflict, requestChange, changeReq, endChange, lockedMonths, lockFix, confirmLockFix, endLockFix }), [channels, now, orders, loading, error, update, updateMany, newOrder, openNewOrder, closeNewOrder, requestStatus, closing, endClosing, thresholds, tasks, dueTasks, quotes, quoteFollowups, conflict, resolveConflict, requestChange, changeReq, endChange, lockedMonths, lockFix, confirmLockFix, endLockFix]);
+  const value = useMemo(() => ({ channels, clusterMap, now, orders, loading, error, update, updateMany, newOrder, openNewOrder, closeNewOrder, requestStatus, closing, endClosing, thresholds, tasks, dueTasks, quotes, quoteFollowups, conflict, resolveConflict, requestChange, changeReq, endChange, lockedMonths, lockFix, confirmLockFix, endLockFix }), [channels, clusterMap, now, orders, loading, error, update, updateMany, newOrder, openNewOrder, closeNewOrder, requestStatus, closing, endClosing, thresholds, tasks, dueTasks, quotes, quoteFollowups, conflict, resolveConflict, requestChange, changeReq, endChange, lockedMonths, lockFix, confirmLockFix, endLockFix]);
 
   return (
     <Ctx.Provider value={value}>

@@ -1,5 +1,6 @@
 /* עריכה בתוך תיק ההזמנה (אפיון 6.3): לוחצים על ערך, משנים, Enter או יציאה מהשדה – נשמר.
    Esc מבטל. כל שמירה נרשמת ביומן עם הערך הקודם, ומוצגת הודעה עם "בטל". */
+import { clusterLabel } from '../../data/clusterLabel';
 import { useEffect, useRef, useState, type ReactNode } from 'react';
 import { Check, Pencil } from 'lucide-react';
 import { useBranches, useClusters } from '../../data/branches';
@@ -154,13 +155,13 @@ export function BranchEdit({ o, readOnly }: { o: OrderView; readOnly?: boolean }
   const { items: branches } = useBranches();
   const { items: clusters } = useClusters();
   const [open, setOpen] = useState(false);
-  if (readOnly) return <div className="kv"><span className="kv__k">סניף</span><span className="kv__v">{o.branchId ? <>{o.branchName} <span className="muted">· אשכול {o.cluster}</span></> : <Missing />}</span></div>;
+  if (readOnly) return <div className="kv"><span className="kv__k">סניף</span><span className="kv__v">{o.branchId ? <>{o.branchName} <span className="muted">· אשכול {clusterLabel(o)}</span></> : <Missing />}</span></div>;
   if (!open) {
     return (
       <div className="kv kv--edit">
         <span className="kv__k">סניף</span>
         <button type="button" className="kv__v kv__btn" onClick={() => setOpen(true)} aria-label={`סניף: ${o.branchName || "חסר"}. לחץ לשינוי`}>
-          <span className="kv__val">{o.branchId ? <>{o.branchName} <span className="muted">· אשכול {o.cluster}</span></> : <Missing />}</span>
+          <span className="kv__val">{o.branchId ? <>{o.branchName} <span className="muted">· אשכול {clusterLabel(o)}</span></> : <Missing />}</span>
           <Pencil size={14} className="kv__pen" aria-hidden="true" />
         </button>
       </div>

@@ -1,6 +1,7 @@
 /* סגירת חודש (אפיון 4.8, 7) – מסך אחד, ארבעה שלבים עם מונה התקדמות:
    1. השלמת חוסרים · 2. בדיקת הקפות · 3. העברה להנהלת חשבונות · 4. נעילה.
    כל שלב מחושב מהנתונים החיים, כך שאפשר לעצור באמצע, ומשתמש אחר ממשיך בדיוק מאותו מקום. */
+import { clusterLabel } from '../../data/clusterLabel';
 import { useMemo, useState, type FormEvent, type ReactNode } from 'react';
 import { Link, useSearchParams } from 'react-router-dom';
 import { Check, CircleCheckBig, Download, Lock, LockOpen, ReceiptText, TriangleAlert, Wallet } from 'lucide-react';
@@ -183,7 +184,7 @@ function Export({ ym, orders, month, locked }: { ym: string; orders: Order[]; mo
             { label: 'מצב תשלום', kind: 'text', width: 14 }, { label: "מס' Q", kind: 'code', width: 11 }, { label: 'סכום הזמנה', kind: 'money', width: 13 }, { label: 'סכום Q', kind: 'money', width: 12 },
             { label: 'תעודת רכש', kind: 'code', width: 13 }, { label: 'הערות להנהלת חשבונות', kind: 'text', width: 30 }, { label: 'תיקון לאחר סגירה', kind: 'text', width: 24 },
           ],
-          rows: sorted.map((o) => [o.id, o.date, o.customerName, o.branchName, o.cluster, closeLabel(o), methodText(o),
+          rows: sorted.map((o) => [o.id, o.date, o.customerName, o.branchName, clusterLabel(o), closeLabel(o), methodText(o),
             o.accountPhone ? fmtPhone(o.accountPhone) : '', PAYMENT_LABEL[o.payment], o.qNumber ?? '', o.amount, o.qAmount ?? '', o.poNumber ?? '', o.billingNote ?? '', o.postCloseFix?.reason ?? '']),
           rowStyle: sorted.map((o) => (o.status === 'cancelled' ? 'muted' : undefined)),
         }],

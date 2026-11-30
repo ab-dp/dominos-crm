@@ -1,6 +1,7 @@
 /* סינון הזמנות – הגדרה אחת לכל המסכים (הזמנות, דוח מפורט, ובהמשך סיכום לתפעול).
    כל ממד: מה לוקחים מההזמנה, ואיך מציגים את הערך. הערכים נשמרים בכתובת הדף (אותם מפתחות בכל מסך). */
 import { UNCLASSIFIED, UNCLASSIFIED_TEXT, channelLabel, getChannels } from './channels';
+import { clusterLabel } from './clusterLabel';
 import { METHOD_LABEL, OUTCOME_LABEL, STAGE_LABEL, outcomeOf, stageOf, type Order, type Outcome, type Stage } from './types';
 
 export type FilterKey = 'cluster' | 'branch' | 'channel' | 'method' | 'handler' | 'outcome' | 'stage';
@@ -12,7 +13,7 @@ const channelRank = (label: string) => { if (label === UNCLASSIFIED) return 1e6;
 const STAGE_ORDER: Stage[] = ['open', 'in_q', 'delivered', 'partial', 'cancelled'];
 
 export const FILTER_DEFS: Record<FilterKey, { label: string; all: string; get: (o: Order) => string; text: (v: string) => string }> = {
-  cluster: { label: 'אשכול', all: 'כל האשכולות', get: (o) => o.cluster, text: (v) => v },
+  cluster: { label: 'אשכול', all: 'כל האשכולות', get: (o) => clusterLabel(o), text: (v) => v },
   branch: { label: 'סניף', all: 'כל הסניפים', get: (o) => o.branchName, text: (v) => v },
   channel: { label: 'ערוץ', all: 'כל הערוצים', get: (o) => channelLabel(o), text: (v) => (v === UNCLASSIFIED ? UNCLASSIFIED_TEXT : v) },
   method: { label: 'אמצעי תשלום', all: 'כל אמצעי התשלום', get: (o) => o.method, text: (v) => METHOD_LABEL[v] ?? v },
@@ -30,7 +31,7 @@ export function matchesFilters(o: Order, f: FilterValues): boolean {
 export function filterOptions(orders: Order[], keys: FilterKey[], f: FilterValues) {
   return keys.map((key) => {
     const def = FILTER_DEFS[key];
-    const pool = key === 'branch' && f.cluster ? orders.filter((o) => o.cluster === f.cluster) : orders;
+    const pool = key === 'branch' && f.cluster ? orders.filter((o) => clusterLabel(o) === f.cluster) : orders;
     let values = [...new Set(pool.map(def.get).filter(Boolean))];
     values = key === 'outcome' ? OUTCOME_ORDER.filter((v) => values.includes(v))
       : key === 'stage' ? STAGE_ORDER.filter((v) => values.includes(v))
