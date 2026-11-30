@@ -1,0 +1,64 @@
+[     613ms] [INFO] %cDownload the React DevTools for a better development experience: https://reactjs.org/link/react-devtools font-weight:bold @ http://localhost:5174/dominos-crm/node_modules/.vite/deps/chunk-U4OSBCAA.js?v=6fdae2f5:21551
+[    1203ms] [WARNING] ⚠️ React Router Future Flag Warning: React Router will begin wrapping state updates in `React.startTransition` in v7. You can use the `v7_startTransition` future flag to opt-in early. For more information, see https://reactrouter.com/v6/upgrading/future#v7_starttransition. @ http://localhost:5174/dominos-crm/node_modules/.vite/deps/react-router-dom.js?v=6fdae2f5:4417
+[    1203ms] [WARNING] ⚠️ React Router Future Flag Warning: Relative route resolution within Splat routes is changing in v7. You can use the `v7_relativeSplatPath` future flag to opt-in early. For more information, see https://reactrouter.com/v6/upgrading/future#v7_relativesplatpath. @ http://localhost:5174/dominos-crm/node_modules/.vite/deps/react-router-dom.js?v=6fdae2f5:4417
+[   45916ms] TypeError: Cannot read properties of undefined (reading 'filter')
+    at http://localhost:5174/dominos-crm/src/features/orders/OrdersPage.tsx?t=1794507171812:65:22
+    at updateMemo (http://localhost:5174/dominos-crm/node_modules/.vite/deps/chunk-U4OSBCAA.js?v=6fdae2f5:12210:27)
+    at Object.useMemo (http://localhost:5174/dominos-crm/node_modules/.vite/deps/chunk-U4OSBCAA.js?v=6fdae2f5:12726:24)
+    at useMemo (http://localhost:5174/dominos-crm/node_modules/.vite/deps/chunk-ZMV3MJRW.js?v=6fdae2f5:1094:29)
+    at OrdersPage (http://localhost:5174/dominos-crm/src/features/orders/OrdersPage.tsx?t=1794507171812:64:16)
+    at renderWithHooks (http://localhost:5174/dominos-crm/node_modules/.vite/deps/chunk-U4OSBCAA.js?v=6fdae2f5:11548:26)
+    at updateFunctionComponent (http://localhost:5174/dominos-crm/node_modules/.vite/deps/chunk-U4OSBCAA.js?v=6fdae2f5:14582:28)
+    at beginWork (http://localhost:5174/dominos-crm/node_modules/.vite/deps/chunk-U4OSBCAA.js?v=6fdae2f5:15924:22)
+    at HTMLUnknownElement.callCallback2 (http://localhost:5174/dominos-crm/node_modules/.vite/deps/chunk-U4OSBCAA.js?v=6fdae2f5:3674:22)
+    at Object.invokeGuardedCallbackDev (http://localhost:5174/dominos-crm/node_modules/.vite/deps/chunk-U4OSBCAA.js?v=6fdae2f5:3699:24)
+[   45938ms] TypeError: Cannot read properties of undefined (reading 'filter')
+    at http://localhost:5174/dominos-crm/src/features/orders/OrdersPage.tsx?t=1794507171812:65:22
+    at updateMemo (http://localhost:5174/dominos-crm/node_modules/.vite/deps/chunk-U4OSBCAA.js?v=6fdae2f5:12210:27)
+    at Object.useMemo (http://localhost:5174/dominos-crm/node_modules/.vite/deps/chunk-U4OSBCAA.js?v=6fdae2f5:12726:24)
+    at useMemo (http://localhost:5174/dominos-crm/node_modules/.vite/deps/chunk-ZMV3MJRW.js?v=6fdae2f5:1094:29)
+    at OrdersPage (http://localhost:5174/dominos-crm/src/features/orders/OrdersPage.tsx?t=1794507171812:64:16)
+    at renderWithHooks (http://localhost:5174/dominos-crm/node_modules/.vite/deps/chunk-U4OSBCAA.js?v=6fdae2f5:11548:26)
+    at updateFunctionComponent (http://localhost:5174/dominos-crm/node_modules/.vite/deps/chunk-U4OSBCAA.js?v=6fdae2f5:14582:28)
+    at beginWork (http://localhost:5174/dominos-crm/node_modules/.vite/deps/chunk-U4OSBCAA.js?v=6fdae2f5:15924:22)
+    at HTMLUnknownElement.callCallback2 (http://localhost:5174/dominos-crm/node_modules/.vite/deps/chunk-U4OSBCAA.js?v=6fdae2f5:3674:22)
+    at Object.invokeGuardedCallbackDev (http://localhost:5174/dominos-crm/node_modules/.vite/deps/chunk-U4OSBCAA.js?v=6fdae2f5:3699:24)
+[   45943ms] [ERROR] The above error occurred in the <OrdersPage> component:
+
+    at OrdersPage (http://localhost:5174/dominos-crm/src/features/orders/OrdersPage.tsx?t=1794507171812:42:43)
+    at RenderedRoute (http://localhost:5174/dominos-crm/node_modules/.vite/deps/react-router-dom.js?v=6fdae2f5:4112:5)
+    at Routes (http://localhost:5174/dominos-crm/node_modules/.vite/deps/react-router-dom.js?v=6fdae2f5:4582:5)
+    at Suspense
+    at ScreenBoundary (http://localhost:5174/dominos-crm/src/app/ErrorBoundary.tsx?t=1794507171812:10:5)
+    at div
+    at MotionDOMComponent (http://localhost:5174/dominos-crm/node_modules/.vite/deps/motion_react.js?v=6fdae2f5:11671:22)
+    at main
+    at div
+    at AppShell (http://localhost:5174/dominos-crm/src/app/AppShell.tsx?t=1794510510642:64:28)
+    at Router (http://localhost:5174/dominos-crm/node_modules/.vite/deps/react-router-dom.js?v=6fdae2f5:4525:15)
+    at HashRouter (http://localhost:5174/dominos-crm/node_modules/.vite/deps/react-router-dom.js?v=6fdae2f5:5299:5)
+    at PanelProvider (http://localhost:5174/dominos-crm/src/app/PanelContext.tsx:27:33)
+    at StoreProvider (http://localhost:5174/dominos-crm/src/data/store.tsx?t=1794507171812:41:33)
+    at Gate (http://localhost:5174/dominos-crm/src/App.tsx?t=1794510510642:142:21)
+    at AuthProvider (http://localhost:5174/dominos-crm/src/auth/AuthContext.tsx:52:32)
+    at ToastProvider (http://localhost:5174/dominos-crm/src/design/Toast.tsx:31:33)
+    at Provider (http://localhost:5174/dominos-crm/node_modules/.vite/deps/chunk-ENE5KSVX.js?v=6fdae2f5:144:15)
+    at TooltipProvider (http://localhost:5174/dominos-crm/node_modules/.vite/deps/@radix-ui_react-tooltip.js?v=6fdae2f5:82:5)
+    at MotionConfig (http://localhost:5174/dominos-crm/node_modules/.vite/deps/motion_react.js?v=6fdae2f5:11222:25)
+    at App
+
+React will try to recreate this component tree from scratch using the error boundary you provided, ScreenBoundary. @ http://localhost:5174/dominos-crm/node_modules/.vite/deps/chunk-U4OSBCAA.js?v=6fdae2f5:14032
+[   45943ms] [ERROR] screen error TypeError: Cannot read properties of undefined (reading 'filter')
+    at http://localhost:5174/dominos-crm/src/features/orders/OrdersPage.tsx?t=1794507171812:65:22
+    at updateMemo (http://localhost:5174/dominos-crm/node_modules/.vite/deps/chunk-U4OSBCAA.js?v=6fdae2f5:12210:27)
+    at Object.useMemo (http://localhost:5174/dominos-crm/node_modules/.vite/deps/chunk-U4OSBCAA.js?v=6fdae2f5:12726:24)
+    at useMemo (http://localhost:5174/dominos-crm/node_modules/.vite/deps/chunk-ZMV3MJRW.js?v=6fdae2f5:1094:29)
+    at OrdersPage (http://localhost:5174/dominos-crm/src/features/orders/OrdersPage.tsx?t=1794507171812:64:16)
+    at renderWithHooks (http://localhost:5174/dominos-crm/node_modules/.vite/deps/chunk-U4OSBCAA.js?v=6fdae2f5:11548:26)
+    at updateFunctionComponent (http://localhost:5174/dominos-crm/node_modules/.vite/deps/chunk-U4OSBCAA.js?v=6fdae2f5:14582:28)
+    at beginWork (http://localhost:5174/dominos-crm/node_modules/.vite/deps/chunk-U4OSBCAA.js?v=6fdae2f5:15924:22)
+    at beginWork$1 (http://localhost:5174/dominos-crm/node_modules/.vite/deps/chunk-U4OSBCAA.js?v=6fdae2f5:19753:22)
+    at performUnitOfWork (http://localhost:5174/dominos-crm/node_modules/.vite/deps/chunk-U4OSBCAA.js?v=6fdae2f5:19198:20) @ http://localhost:5174/dominos-crm/src/app/ErrorBoundary.tsx?t=1794507171812:20
+[   72800ms] [INFO] %cDownload the React DevTools for a better development experience: https://reactjs.org/link/react-devtools font-weight:bold @ http://localhost:5174/dominos-crm/node_modules/.vite/deps/chunk-U4OSBCAA.js?v=6fdae2f5:21551
+[   73261ms] [WARNING] ⚠️ React Router Future Flag Warning: React Router will begin wrapping state updates in `React.startTransition` in v7. You can use the `v7_startTransition` future flag to opt-in early. For more information, see https://reactrouter.com/v6/upgrading/future#v7_starttransition. @ http://localhost:5174/dominos-crm/node_modules/.vite/deps/react-router-dom.js?v=6fdae2f5:4417
+[   73261ms] [WARNING] ⚠️ React Router Future Flag Warning: Relative route resolution within Splat routes is changing in v7. You can use the `v7_relativeSplatPath` future flag to opt-in early. For more information, see https://reactrouter.com/v6/upgrading/future#v7_relativesplatpath. @ http://localhost:5174/dominos-crm/node_modules/.vite/deps/react-router-dom.js?v=6fdae2f5:4417

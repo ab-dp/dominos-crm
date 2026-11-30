@@ -1,0 +1,254 @@
+- generic:
+  - generic:
+    - generic:
+      - link [aria-hidden]:
+        - /url: "#main"
+        - text: דלג לתוכן
+      - banner [aria-hidden]:
+        - button:
+          - generic: "חיפוש: הזמנה, לקוח, מס' Q, ח.פ, טלפון…"
+          - generic: /
+        - generic:
+          - button:
+            - generic: הזמנה חדשה
+            - generic [aria-hidden]: "N"
+          - generic:
+            - generic [aria-hidden]: א
+            - generic:
+              - generic: אלון ברגר
+              - generic: מנהל מערכת
+            - button:
+              - generic: התנתק
+      - navigation [aria-hidden]:
+        - link:
+          - /url: "#/today"
+        - generic:
+          - generic:
+            - paragraph: עבודה יומית
+            - list:
+              - listitem:
+                - link:
+                  - /url: "#/today"
+                  - generic: היום
+                  - generic: "9"
+              - listitem:
+                - link:
+                  - /url: "#/orders"
+                  - generic: הזמנות
+              - listitem:
+                - link:
+                  - /url: "#/board"
+                  - generic: בורד
+              - listitem:
+                - link:
+                  - /url: "#/quotes"
+                  - generic: הצעות מחיר
+                  - generic: "1"
+              - listitem:
+                - link:
+                  - /url: "#/ops"
+                  - generic: סיכום לתפעול
+              - listitem:
+                - link:
+                  - /url: "#/exceptions"
+                  - generic: חריגים ומשימות
+                  - generic: "2"
+          - generic:
+            - paragraph: מאגרים
+            - list:
+              - listitem:
+                - link:
+                  - /url: "#/customers"
+                  - generic: לקוחות
+              - listitem:
+                - link:
+                  - /url: "#/leads"
+                  - generic: לקוחות פוטנציאליים
+                  - generic: "1"
+              - listitem:
+                - link:
+                  - /url: "#/pricelists"
+                  - generic: מחירונים
+              - listitem:
+                - link:
+                  - /url: "#/branches"
+                  - generic: סניפים ואשכולות
+          - generic:
+            - paragraph: ניהול
+            - list:
+              - listitem:
+                - link:
+                  - /url: "#/reports"
+                  - generic: דוחות
+              - listitem:
+                - link:
+                  - /url: "#/settings"
+                  - generic: הגדרות
+                  - generic: "1"
+        - generic:
+          - link:
+            - /url: "#/styleguide"
+            - generic: מדריך סגנון
+          - button [expanded]:
+            - generic: קפל תפריט
+      - main:
+        - generic:
+          - generic:
+            - generic [aria-hidden]:
+              - generic:
+                - heading [level=1]: מחירונים
+                - paragraph: מוצרים ומחירים לפי קטגוריה. המחירים כוללים מע"מ.
+              - generic:
+                - button:
+                  - generic: מחירון חדש
+            - generic:
+              - region [aria-hidden]:
+                - generic:
+                  - heading [level=2]: מחירונים
+                  - generic: "2"
+                - list:
+                  - listitem:
+                    - button [pressed]:
+                      - generic: מחירון עסקי 2026
+                      - generic: 6 מוצרים · 4 לקוחות
+                  - listitem:
+                    - button:
+                      - generic: מחירון עסקים
+                      - generic: 5 מוצרים · 0 לקוחות
+              - region "מחירון עסקי 2026":
+                - generic:
+                  - heading [level=2] [aria-hidden]: מחירון עסקי 2026
+                  - button [aria-hidden]
+                  - generic:
+                    - button [aria-hidden]:
+                      - generic: שכפל
+                    - button [aria-hidden]:
+                      - generic: סמן כלא פעיל
+                    - button [aria-hidden]:
+                      - generic: מחק
+                - generic [aria-hidden]:
+                  - generic:
+                    - generic: תנאי המחירון (לא חובה)
+                    - textbox:
+                      - /placeholder: "למשל: המחירים תקפים מ-10 פיצות משפחתיות ומעלה"
+                  - generic:
+                    - generic: מינימום פיצות
+                    - textbox:
+                      - /placeholder: —
+                  - paragraph: כשבהצעה יש פחות פיצות מהמינימום – מופיעה אזהרה. התנאי לא מופיע בדף שהלקוח מקבל.
+                - generic [aria-hidden]:
+                  - tablist:
+                    - tab [selected]:
+                      - text: פיצות
+                      - generic: "4"
+                    - tab:
+                      - text: ליד הפיצה
+                      - generic: "1"
+                    - tab: כריכים
+                    - tab: קינוחים
+                    - tab:
+                      - text: משקאות
+                      - generic: "1"
+                    - tab: משלוח
+                  - group:
+                    - generic [aria-hidden]:
+                      - generic:
+                        - text: מוצר
+                        - generic: כמו שיופיע בהצעה
+                      - generic:
+                        - text: מחיר משלוח
+                        - generic: ₪ כולל מע"מ
+                      - generic:
+                        - text: מחיר איסוף
+                        - generic: ריק = כמו משלוח
+                    - generic:
+                      - generic:
+                        - textbox: משפחתיות – רגילה
+                        - textbox:
+                          - /placeholder: —
+                          - text: "62"
+                        - textbox:
+                          - /placeholder: ₪62
+                          - text: "55"
+                        - button
+                    - generic:
+                      - generic:
+                        - textbox: משפחתיות – עם תוספת
+                        - textbox:
+                          - /placeholder: —
+                          - text: "70"
+                        - textbox:
+                          - /placeholder: ₪70
+                          - text: "63"
+                        - button
+                    - generic:
+                      - generic:
+                        - textbox: אישיות – רגילה
+                        - textbox:
+                          - /placeholder: —
+                          - text: "32"
+                        - textbox:
+                          - /placeholder: ₪32
+                        - button
+                    - generic:
+                      - generic:
+                        - textbox: מגש פסטה
+                        - textbox:
+                          - /placeholder: —
+                          - text: "89"
+                        - textbox:
+                          - /placeholder: ₪89
+                        - button
+                    - generic:
+                      - generic:
+                        - textbox:
+                          - /placeholder: "למשל: פיצה משפחתית עם תוספת"
+                        - textbox:
+                          - /placeholder: —
+                        - textbox:
+                          - /placeholder: —
+                    - button: שורה
+                  - paragraph
+                - generic [aria-hidden]:
+                  - heading [level=3]:
+                    - text: לקוחות משויכים ·
+                    - generic: "4"
+                    - button:
+                      - generic: שייך לקוחות
+                  - list:
+                    - listitem:
+                      - link:
+                        - /url: "#/customers/c1"
+                        - text: אלפא מערכות בע"מ
+                      - button
+                    - listitem:
+                      - link:
+                        - /url: "#/customers/c3"
+                        - text: בית ספר נווה עוז
+                      - button
+                    - listitem:
+                      - link:
+                        - /url: "#/customers/c5"
+                        - text: מרכז רפואי שקד
+                      - button
+                    - listitem:
+                      - link:
+                        - /url: "#/customers/c2"
+                        - text: קבוצת רימון הייטק
+                      - button
+    - status
+  - dialog "מחיקת המחירון \"מחירון עסקי 2026\"" [ref=e5509]:
+    - generic [ref=e5510]:
+      - heading "מחיקת המחירון \"מחירון עסקי 2026\"" [level=2] [ref=e5511]
+      - button "סגור" [ref=e5512] [cursor=pointer]
+    - paragraph [ref=e5516]: המחירון והמוצרים שלו יימחקו. הזמנות והצעות קיימות לא משתנות – המחיר שמור בתוכן. ביומן תישאר רשומה עם הסיבה.
+    - generic [ref=e5517]:
+      - paragraph [ref=e5518]:
+        - generic [ref=e5524]: "4 לקוחות משויכים למחירון ויישארו בלי מחירון: אלפא מערכות בע\"מ, בית ספר נווה עוז, מרכז רפואי שקד, קבוצת רימון הייטק"
+      - generic [ref=e5525]:
+        - generic [ref=e5526]: סיבת המחיקה חובה
+        - textbox "סיבת המחיקה חובה" [active] [ref=e5527]:
+          - /placeholder: "למשל: מחירון ישן, הוחלף במחירון 2027"
+      - generic [ref=e5528]:
+        - button "מחק מחירון" [ref=e5529] [cursor=pointer]
+        - button "ביטול" [ref=e5531] [cursor=pointer]

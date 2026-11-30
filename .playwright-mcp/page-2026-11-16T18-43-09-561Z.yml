@@ -1,0 +1,194 @@
+- generic [ref=e2]:
+  - generic [ref=e9]:
+    - link "דלג לתוכן" [ref=e10] [cursor=pointer]:
+      - /url: "#main"
+    - banner [ref=e11]:
+      - 'button "חיפוש: הזמנה, לקוח, מס'' Q, ח.פ, טלפון (/)" [ref=e12]':
+        - generic [ref=e16]: "חיפוש: הזמנה, לקוח, מס' Q, ח.פ, טלפון…"
+        - generic [ref=e17]: /
+      - generic [ref=e18]:
+        - button "הזמנה חדשה" [ref=e19] [cursor=pointer]:
+          - generic [aria-hidden] [ref=e22]: "N"
+        - generic [ref=e23]:
+          - generic [aria-hidden] [ref=e24]: א
+          - generic [ref=e25]:
+            - generic [ref=e26]: אלון ברגר
+            - generic [ref=e27]: מנהל מערכת
+          - button "התנתק" [ref=e28] [cursor=pointer]
+    - navigation "ניווט ראשי" [ref=e33]:
+      - link "Domino's CRM – חזרה למסך היום" [ref=e34] [cursor=pointer]:
+        - /url: "#/today"
+      - generic [ref=e35]:
+        - generic [ref=e36]:
+          - paragraph [ref=e37]: עבודה יומית
+          - list [ref=e38]:
+            - listitem [ref=e39]:
+              - link "היום 9" [ref=e40] [cursor=pointer]:
+                - /url: "#/today"
+                - generic [ref=e45]: היום
+                - generic [ref=e46]: "9"
+            - listitem [ref=e47]:
+              - link "הזמנות" [ref=e48] [cursor=pointer]:
+                - /url: "#/orders"
+            - listitem [ref=e54]:
+              - link "בורד" [ref=e55] [cursor=pointer]:
+                - /url: "#/board"
+            - listitem [ref=e63]:
+              - link "הצעות מחיר 1" [ref=e64] [cursor=pointer]:
+                - /url: "#/quotes"
+                - generic [ref=e69]: הצעות מחיר
+                - generic [ref=e70]: "1"
+            - listitem [ref=e71]:
+              - link "סיכום לתפעול" [ref=e72] [cursor=pointer]:
+                - /url: "#/ops"
+            - listitem [ref=e80]:
+              - link "חריגים ומשימות 2" [ref=e2953] [cursor=pointer]:
+                - /url: "#/exceptions"
+                - generic [ref=e85]: חריגים ומשימות
+                - generic [ref=e86]: "2"
+        - generic [ref=e87]:
+          - paragraph [ref=e88]: מאגרים
+          - list [ref=e89]:
+            - listitem [ref=e90]:
+              - link "לקוחות" [ref=e91] [cursor=pointer]:
+                - /url: "#/customers"
+            - listitem [ref=e99]:
+              - link "לקוחות פוטנציאליים 3" [ref=e100] [cursor=pointer]:
+                - /url: "#/leads"
+                - generic [ref=e106]: לקוחות פוטנציאליים
+                - generic [ref=e107]: "3"
+            - listitem [ref=e108]:
+              - link "מחירונים" [ref=e109] [cursor=pointer]:
+                - /url: "#/pricelists"
+            - listitem [ref=e116]:
+              - link "סניפים ואשכולות" [ref=e117] [cursor=pointer]:
+                - /url: "#/branches"
+        - generic [ref=e124]:
+          - paragraph [ref=e125]: ניהול
+          - list [ref=e126]:
+            - listitem [ref=e127]:
+              - link "דוחות" [ref=e128] [cursor=pointer]:
+                - /url: "#/reports"
+            - listitem [ref=e133]:
+              - link "הגדרות 1" [ref=e134] [cursor=pointer]:
+                - /url: "#/settings"
+                - generic [ref=e139]: הגדרות
+                - generic [ref=e140]: "1"
+      - generic [ref=e141]:
+        - link "מדריך סגנון" [ref=e142] [cursor=pointer]:
+          - /url: "#/styleguide"
+        - button "קפל תפריט" [expanded] [ref=e151] [cursor=pointer]
+    - main [ref=e157]:
+      - generic [ref=e3506]:
+        - generic [ref=e3507]:
+          - generic [ref=e3508]:
+            - heading "לקוחות פוטנציאליים" [level=1] [ref=e3509]
+            - paragraph [ref=e3510]: לכל ליד פתוח – צעד הבא עם תאריך.
+          - generic [ref=e3511]:
+            - generic [ref=e3512]:
+              - term [ref=e3513]: לידים פתוחים
+              - definition [ref=e3514]: "5"
+            - generic [ref=e3515]:
+              - term [ref=e3516]: צעדים להיום
+              - definition [ref=e3517]: "3"
+            - generic [ref=e3518]:
+              - term [ref=e3519]: פוטנציאל בחודש
+              - definition [ref=e3520]: ₪34,500
+            - generic [ref=e3521]:
+              - term [ref=e3522]: הפכו ללקוח החודש
+              - definition [ref=e3523]: "0"
+        - generic [ref=e3524]:
+          - group "תצוגה" [ref=e3525]:
+            - button "לוח" [pressed] [ref=e3526] [cursor=pointer]
+            - button "טבלה" [ref=e3528] [cursor=pointer]
+            - button "המשימות שלי היום" [ref=e3531] [cursor=pointer]
+          - button "ליד חדש" [ref=e3536] [cursor=pointer]
+        - generic [ref=e3539]:
+          - region "חדש" [ref=e3540]:
+            - generic [ref=e3541]:
+              - heading "חדש" [level=2] [ref=e3542]
+              - generic [ref=e3543]: "1"
+              - generic [ref=e3544]: ₪6,000
+            - list [ref=e3545]:
+              - listitem [ref=e3546]:
+                - article [ref=e3547]:
+                  - 'button "סייברטק פתרונות, חדש, צעד הבא: שיחת היכרות עם מנהלת המשרד" [ref=e3548] [cursor=pointer]':
+                    - generic [ref=e3549]: סייברטק פתרונות
+                    - generic [ref=e3550]:
+                      - generic [ref=e3551]: · הייטק
+                      - generic [ref=e3552]: · שירן גולן
+                      - generic [ref=e3553]: · ₪6,000 בחודש
+                    - generic [ref=e3554]:
+                      - generic [ref=e3559]: שיחת היכרות עם מנהלת המשרד
+                      - generic [ref=e3560]: היום
+                  - 'button "העבר שלב: סייברטק פתרונות" [ref=e3561] [cursor=pointer]'
+          - region "נוצר קשר" [ref=e3564]:
+            - generic [ref=e3565]:
+              - heading "נוצר קשר" [level=2] [ref=e3566]
+              - generic [ref=e3567]: "2"
+              - generic [ref=e3568]: ₪12,000
+            - list [ref=e3569]:
+              - listitem [ref=e3570]:
+                - article [ref=e3571]:
+                  - 'button "עיריית גבעתיים – מחלקת חינוך, נוצר קשר, צעד הבא: לשלוח הצעת מחיר לאירוע סוף שנה" [ref=e3572] [cursor=pointer]':
+                    - generic [ref=e3573]: עיריית גבעתיים – מחלקת חינוך
+                    - generic [ref=e3574]:
+                      - generic [ref=e3575]: · רשות מקומית
+                      - generic [ref=e3576]: · אבי מזרחי
+                      - generic [ref=e3577]: · ₪9,000 בחודש
+                    - generic [ref=e3578]:
+                      - generic [ref=e3583]: לשלוח הצעת מחיר לאירוע סוף שנה
+                      - generic [ref=e3584]: באיחור · 14.11.2026
+                  - 'button "העבר שלב: עיריית גבעתיים – מחלקת חינוך" [ref=e3585] [cursor=pointer]'
+              - listitem [ref=e3588]:
+                - article [ref=e3589]:
+                  - 'button "גלובל לוגיסטיקה, נוצר קשר, צעד הבא: לקבוע פגישה" [ref=e3590] [cursor=pointer]':
+                    - generic [ref=e3591]: גלובל לוגיסטיקה
+                    - generic [ref=e3592]:
+                      - generic [ref=e3593]: · תעשייה
+                      - generic [ref=e3594]: · מור אלון
+                      - generic [ref=e3595]: · ₪3,000 בחודש
+                    - generic [ref=e3596]:
+                      - generic [ref=e3601]: לקבוע פגישה
+                      - generic [ref=e3602]: 20.11.2026
+                  - 'button "העבר שלב: גלובל לוגיסטיקה" [ref=e3603] [cursor=pointer]'
+          - region "הוצגה הצעה" [ref=e3606]:
+            - generic [ref=e3607]:
+              - heading "הוצגה הצעה" [level=2] [ref=e3608]
+              - generic [ref=e3609]: "1"
+              - generic [ref=e3610]: ₪12,000
+            - list [ref=e3611]:
+              - listitem [ref=e3612]:
+                - article [ref=e3613]:
+                  - 'button "מכללת אופק, הוצגה הצעה, צעד הבא: לבדוק אם אישרו את ההצעה" [ref=e3614] [cursor=pointer]':
+                    - generic [ref=e3615]: מכללת אופק
+                    - generic [ref=e3616]:
+                      - generic [ref=e3617]: · חינוך
+                      - generic [ref=e3618]: · יעל שמש
+                      - generic [ref=e3619]: · ₪12,000 בחודש
+                    - generic [ref=e3620]:
+                      - generic [ref=e3625]: לבדוק אם אישרו את ההצעה
+                      - generic [ref=e3626]: 17.11.2026
+                  - 'button "העבר שלב: מכללת אופק" [ref=e3627] [cursor=pointer]'
+          - region "הזמנת ניסיון" [ref=e3630]:
+            - generic [ref=e3631]:
+              - heading "הזמנת ניסיון" [level=2] [ref=e3632]
+              - generic [ref=e3633]: "1"
+              - generic [ref=e3634]: ₪4,500
+            - list [ref=e3635]:
+              - listitem [ref=e3636]:
+                - article [ref=e3637]:
+                  - 'button "בית חולים הדסה – מחלקה פנימית, הזמנת ניסיון, צעד הבא: להתקשר אחרי הזמנת הניסיון" [ref=e3638] [cursor=pointer]':
+                    - generic [ref=e3639]: בית חולים הדסה – מחלקה פנימית
+                    - generic [ref=e3640]:
+                      - generic [ref=e3641]: · בריאות
+                      - generic [ref=e3642]: · ד"ר רון כץ
+                      - generic [ref=e3643]: · ₪4,500 בחודש
+                    - generic [ref=e3644]:
+                      - generic [ref=e3649]: להתקשר אחרי הזמנת הניסיון
+                      - generic [ref=e3650]: היום
+                  - 'button "העבר שלב: בית חולים הדסה – מחלקה פנימית" [ref=e3651] [cursor=pointer]'
+  - status:
+    - generic [ref=e3487]:
+      - generic [ref=e3491]: מירי שחר הוסר
+      - button "סגור הודעה" [ref=e3492] [cursor=pointer]

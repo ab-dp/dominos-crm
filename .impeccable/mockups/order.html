@@ -1,0 +1,185 @@
+<!doctype html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>הדמיה – כרטיס הזמנה v2</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Hebrew:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="v2.css">
+<style>
+  .bg-list { filter: saturate(.9); }
+  .scrim { position: fixed; inset: 0; background: rgb(11 35 64 / .32); z-index: 10; }
+  .panel { position: fixed; top: 0; bottom: 0; left: 0; width: min(780px, 100vw); background: var(--zone); box-shadow: var(--shadow-panel); z-index: 20; display: flex; flex-direction: column; }
+  .p-head { background: #fff; border-bottom: 1px solid var(--line); padding: 16px 20px 14px; box-shadow: var(--shadow-sticky); }
+  .p-head__row { display: flex; align-items: flex-start; gap: 12px; }
+  .p-head h1 { font-size: 22px; font-weight: 600; margin: 0; letter-spacing: -.012em; }
+  .p-head h1 .ltr { color: var(--gray-600); font-weight: 500; }
+  .p-meta { display: flex; flex-wrap: wrap; gap: 6px 16px; margin-top: 8px; font-size: 14px; color: var(--gray-700); }
+  .p-meta span { display: inline-flex; align-items: center; gap: 6px; }
+  .p-meta svg { color: var(--gray-500); }
+  .p-head__side { margin-inline-start: auto; display: flex; gap: 8px; align-items: center; }
+  .p-strip { display: flex; align-items: center; gap: 12px; margin-top: 14px; flex-wrap: wrap; }
+  .p-amount { margin-inline-start: auto; text-align: left; }
+  .p-amount small { display: block; font-size: 12px; color: var(--gray-600); font-weight: 500; }
+  .p-amount b { font-size: 24px; font-weight: 600; }
+  .p-body { overflow: auto; padding: 16px 20px 32px; display: grid; gap: 14px; align-content: start; }
+  .remind { display: flex; align-items: center; gap: 8px; font-size: 13px; color: var(--urgent-fg); background: var(--urgent-bg); border-radius: 6px; padding: 0 10px; height: 28px; font-weight: 500; }
+  .addr { display: flex; align-items: center; gap: 10px; padding: 10px 12px; border: 1px solid var(--line); border-radius: 8px; background: var(--gray-50); margin-top: 12px; }
+  .addr svg { color: var(--brand-700); }
+  .qrow { display: flex; align-items: center; gap: 10px; padding: 10px 12px; border-radius: 8px; background: var(--ok-bg); color: var(--ok-fg); font-size: 14px; font-weight: 500; margin-top: 12px; }
+  .collapsed { display: flex; align-items: center; gap: 10px; padding: 0 16px; min-height: 52px; }
+  .care-row { display: flex; align-items: center; gap: 12px; padding: 14px 16px; }
+  .care-row__txt { font-size: 14px; }
+  .care-row__txt b { font-weight: 600; }
+  .care-entry { display: grid; grid-template-columns: auto 1fr auto; gap: 10px; align-items: start; padding: 12px 16px; border-top: 1px solid var(--line); font-size: 14px; }
+  .lbl-new { position: absolute; }
+  @media (max-width: 700px) {
+    .panel { width: 100vw; }
+    .p-head { padding: 12px 16px; }
+    .p-head h1 { font-size: 18px; }
+    .p-body { padding: 12px 12px 80px; }
+    .p-head__side .btn span { display: none; }
+    .g3 { grid-template-columns: 1fr 1fr; }
+    .p-amount { margin-inline-start: 0; width: 100%; display: flex; justify-content: space-between; align-items: baseline; }
+  }
+</style>
+</head>
+<body data-active="orders">
+<div class="shell">
+  <aside class="rail"></aside>
+  <main class="main bg-list">
+    <div class="topbar"><div class="search"><i data-lucide="search" class="i"></i>חיפוש: הזמנה, לקוח, מס' קריאה, Q, טלפון…<span class="kbd">/</span></div>
+      <button class="btn btn--primary" style="margin-inline-start:auto"><i data-lucide="plus" class="i"></i>הזמנה חדשה</button></div>
+    <div class="page"><h2 style="margin:0 0 16px;font-size:22px">הזמנות</h2><div class="card" style="height:640px"></div></div>
+  </main>
+</div>
+<div class="scrim"></div>
+
+<section class="panel" aria-label="כרטיס הזמנה">
+  <header class="p-head">
+    <div class="p-head__row">
+      <div>
+        <h1>חברת אלפא טכנולוגיות <span class="ltr">#1024</span></h1>
+        <div class="p-meta">
+          <span><i data-lucide="calendar" class="i i-sm"></i>יום ה׳ <span class="ltr">27.11</span> · <span class="ltr">12:30</span></span>
+          <span><i data-lucide="store" class="i i-sm"></i>רמת גן – ביאליק</span>
+          <span><i data-lucide="bike" class="i i-sm"></i>משלוח</span>
+          <span><i data-lucide="radio-tower" class="i i-sm"></i>ערוץ: מכירות</span>
+          <span><i data-lucide="user-round" class="i i-sm"></i>מטפל: דנה</span>
+        </div>
+      </div>
+      <div class="p-head__side">
+        <button class="btn"><i data-lucide="pencil" class="i"></i><span>עריכה</span></button>
+        <button class="icon-btn" aria-label="פעולות נוספות"><i data-lucide="ellipsis" class="i"></i></button>
+        <button class="icon-btn" aria-label="סגירה"><i data-lucide="x" class="i"></i></button>
+      </div>
+    </div>
+    <div class="p-strip">
+      <div class="steps" aria-label="שלב">
+        <span class="step step--now"><i data-lucide="circle-dot" class="i i-sm"></i>פתוחה</span><span class="steps__sep"></span>
+        <span class="step">הוקלד ל-Q</span><span class="steps__sep"></span>
+        <span class="step">סופקה</span>
+      </div>
+      <span class="remind"><i data-lucide="bell-ring" class="i i-sm"></i>נכנסה אחרי <span class="ltr">18:00</span> – לעדכן בתפעול</span>
+      <div class="p-amount"><small>סכום לחיוב</small><b class="ltr">₪—</b></div>
+    </div>
+  </header>
+
+  <div class="p-body">
+    <!-- 1. הערות – ראשון ובולט -->
+    <div class="note">
+      <span class="note__ico"><i data-lucide="sticky-note" class="i"></i></span>
+      <div><p class="note__title">הערות להזמנה</p>
+        <p class="note__text">לחתוך כל פיצה ל-12 משולשים. להתקשר לאיש הקשר 10 דקות לפני ההגעה, כניסה מהחניון.</p></div>
+    </div>
+
+    <!-- 2. להעברה לקופה -->
+    <section class="topic">
+      <div class="topic__head">
+        <span class="topic__ico"><i data-lucide="monitor-check" class="i"></i></span>
+        <h2 class="topic__title">להעברה לקופה</h2>
+        <div class="topic__act"><button class="link"><i data-lucide="copy" class="i i-sm"></i>העתק הכל</button></div>
+      </div>
+      <div class="sub">
+        <p class="sub__title"><i data-lucide="user-round" class="i i-sm"></i>לקוח ואיש קשר</p>
+        <div class="grid g3">
+          <div class="kv"><span class="kv__l">לקוח</span><span class="kv__v">חברת אלפא טכנולוגיות</span></div>
+          <div class="kv"><span class="kv__l">איש קשר</span><span class="kv__v">יואב כהן</span></div>
+          <div class="kv"><span class="kv__l">טלפון</span><span class="kv__v ltr">050-0000000</span></div>
+        </div>
+      </div>
+      <div class="sub">
+        <p class="sub__title"><i data-lucide="map-pin" class="i i-sm"></i>אספקה וכתובת</p>
+        <div class="grid g3">
+          <div class="kv"><span class="kv__l">סוג</span><span class="kv__v">משלוח</span></div>
+          <div class="kv"><span class="kv__l">מועד</span><span class="kv__v"><span class="ltr">27.11.2026</span> · <span class="ltr">12:30</span></span></div>
+          <div class="kv"><span class="kv__l">סניף</span><span class="kv__v">רמת גן – ביאליק</span></div>
+        </div>
+        <div class="addr"><i data-lucide="map-pin" class="i i-lg"></i><div><div class="kv__v kv__v--big">ז׳בוטינסקי 7, רמת גן</div><div class="muted" style="font-size:13px">קומה 12 · מגדל משרדים</div></div></div>
+      </div>
+      <div class="sub">
+        <p class="sub__title"><i data-lucide="pizza" class="i i-sm"></i>פריטים <span class="muted" style="font-weight:500">· 18 פיצות</span></p>
+        <table class="items">
+          <tr class="grp"><td colspan="3">פיצות</td></tr>
+          <tr><td class="q ltr">×10</td><td>משפחתית · עם תוספת<div class="tops">זיתים, פטריות</div></td><td class="p ltr">₪—</td></tr>
+          <tr><td class="q ltr">×6</td><td>משפחתית דקה · בשרית<div class="tops">חצי פפרוני / חצי ללא</div></td><td class="p ltr">₪—</td></tr>
+          <tr><td class="q ltr">×2</td><td>צ׳יזי קראסט · ללא תוספת</td><td class="p ltr">₪—</td></tr>
+          <tr class="grp"><td colspan="3">משקאות</td></tr>
+          <tr><td class="q ltr">×10</td><td>שתייה 1.5 ל׳</td><td class="p ltr">₪—</td></tr>
+        </table>
+      </div>
+      <div class="sub">
+        <div class="sum"><span class="kv__l" style="font-size:13px">סכום לחיוב · כולל משלוח</span><span class="sum__big ltr">₪—</span></div>
+        <div class="grid g3" style="margin-top:10px">
+          <div class="kv"><span class="kv__l">אמצעי תשלום</span><span class="kv__v">הקפה</span></div>
+          <div class="kv"><span class="kv__l">טלפון הקפה</span><span class="kv__v ltr">050-0000000</span></div>
+          <div class="kv"><span class="kv__l">מס' Q</span><span class="kv__v muted" style="font-weight:500">עוד לא הוקלד</span></div>
+        </div>
+        <div style="display:flex;gap:8px;margin-top:12px"><button class="btn btn--primary"><i data-lucide="keyboard" class="i"></i>רישום Q</button><button class="btn"><i data-lucide="pause" class="i"></i>השהה</button></div>
+      </div>
+    </section>
+
+    <!-- 3. תשלום ומסמכים -->
+    <section class="topic">
+      <div class="topic__head"><span class="topic__ico"><i data-lucide="receipt" class="i"></i></span><h2 class="topic__title">תשלום ומסמכים</h2>
+        <span class="tag tag--urgent tag--sm">חסרה תעודת רכש</span>
+        <div class="topic__act"><button class="btn btn--sm"><i data-lucide="paperclip" class="i i-sm"></i>צירוף מסמך</button></div></div>
+      <div class="topic__body grid g3">
+        <div class="kv"><span class="kv__l">מצב תשלום</span><span class="kv__v">ממתין</span></div>
+        <div class="kv"><span class="kv__l">תעודת רכש</span><span class="kv__v" style="color:var(--urgent-fg)">חסרה</span></div>
+        <div class="kv"><span class="kv__l">מסמכים</span><span class="kv__v">אין</span></div>
+      </div>
+    </section>
+
+    <!-- 4. פרטים נוספים -->
+    <section class="topic">
+      <div class="topic__head"><span class="topic__ico"><i data-lucide="info" class="i"></i></span><h2 class="topic__title">פרטים נוספים</h2></div>
+      <div class="topic__body">
+        <div class="grid g3">
+          <div class="kv"><span class="kv__l">ערוץ</span><span class="kv__v">מכירות</span></div>
+          <div class="kv"><span class="kv__l">מספר קריאה</span><span class="kv__v ltr">—</span></div>
+          <div class="kv"><span class="kv__l">מטפל</span><span class="kv__v">דנה</span></div>
+        </div>
+        <div class="kv" style="margin-top:14px"><span class="kv__l">הערות להנהלת חשבונות</span><span class="kv__v" style="font-weight:400">לציין בחשבונית את מספר ההזמנה של הלקוח.</span></div>
+      </div>
+    </section>
+
+    <!-- 5. היסטוריה מקופלת -->
+    <section class="topic">
+      <div class="collapsed"><span class="topic__ico"><i data-lucide="history" class="i"></i></span><h2 class="topic__title">היסטוריה</h2><span class="topic__meta">6 שינויים · אחרון היום <span class="ltr">09:12</span></span><i data-lucide="chevron-down" class="i" style="margin-inline-start:auto;color:var(--gray-500)"></i></div>
+    </section>
+
+    <!-- 6. תיעוד טיפול – בתחתית -->
+    <section class="topic">
+      <div class="topic__head"><span class="topic__ico"><i data-lucide="headset" class="i"></i></span><h2 class="topic__title">תיעוד טיפול</h2><span class="topic__meta">נפתח אחרי סימון סטטוס אספקה</span></div>
+      <div class="care-row"><i data-lucide="lock" class="i" style="color:var(--gray-400)"></i><span class="care-row__txt muted">אין תיעודים. אפשר להוסיף תיעוד שיחה אחרי שההזמנה תסומן כסופקה.</span></div>
+    </section>
+  </div>
+</section>
+<nav class="bottombar"></nav>
+<div class="mock-label">הדמיה בסיסית – לא סופית</div>
+<script src="https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js"></script>
+<script src="shell.js"></script>
+</body>
+</html>

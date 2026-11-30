@@ -1,0 +1,159 @@
+- generic [ref=e2]:
+  - generic [ref=e9]:
+    - link "דלג לתוכן" [ref=e10] [cursor=pointer]:
+      - /url: "#main"
+    - banner [ref=e11]:
+      - 'button "חיפוש: הזמנה, לקוח, מס'' Q, ח.פ, טלפון (/)" [ref=e12]':
+        - generic [ref=e16]: "חיפוש: הזמנה, לקוח, מס' Q, ח.פ, טלפון…"
+        - generic [ref=e17]: /
+      - generic [ref=e18]:
+        - button "הזמנה חדשה" [ref=e19] [cursor=pointer]:
+          - generic [aria-hidden] [ref=e22]: "N"
+        - generic [ref=e23]:
+          - generic [aria-hidden] [ref=e24]: א
+          - generic [ref=e25]:
+            - generic [ref=e26]: אלון ברגר
+            - generic [ref=e27]: מנהל מערכת
+          - button "התנתק" [ref=e28] [cursor=pointer]
+    - navigation "ניווט ראשי" [ref=e33]:
+      - link "Domino's CRM – חזרה למסך היום" [ref=e34] [cursor=pointer]:
+        - /url: "#/today"
+      - generic [ref=e35]:
+        - generic [ref=e36]:
+          - paragraph [ref=e37]: עבודה יומית
+          - list [ref=e38]:
+            - listitem [ref=e39]:
+              - link "היום 9" [ref=e40] [cursor=pointer]:
+                - /url: "#/today"
+                - generic [ref=e45]: היום
+                - generic [ref=e46]: "9"
+            - listitem [ref=e47]:
+              - link "הזמנות" [ref=e48] [cursor=pointer]:
+                - /url: "#/orders"
+            - listitem [ref=e54]:
+              - link "בורד" [ref=e55] [cursor=pointer]:
+                - /url: "#/board"
+            - listitem [ref=e63]:
+              - link "הצעות מחיר 1" [ref=e64] [cursor=pointer]:
+                - /url: "#/quotes"
+                - generic [ref=e69]: הצעות מחיר
+                - generic [ref=e70]: "1"
+            - listitem [ref=e71]:
+              - link "סיכום לתפעול" [ref=e72] [cursor=pointer]:
+                - /url: "#/ops"
+            - listitem [ref=e80]:
+              - link "חריגים ומשימות 2" [ref=e2953] [cursor=pointer]:
+                - /url: "#/exceptions"
+                - generic [ref=e85]: חריגים ומשימות
+                - generic [ref=e86]: "2"
+        - generic [ref=e87]:
+          - paragraph [ref=e88]: מאגרים
+          - list [ref=e89]:
+            - listitem [ref=e90]:
+              - link "לקוחות" [ref=e91] [cursor=pointer]:
+                - /url: "#/customers"
+            - listitem [ref=e99]:
+              - link "לקוחות פוטנציאליים 3" [ref=e100] [cursor=pointer]:
+                - /url: "#/leads"
+                - generic [ref=e106]: לקוחות פוטנציאליים
+                - generic [ref=e107]: "3"
+            - listitem [ref=e108]:
+              - link "מחירונים" [ref=e109] [cursor=pointer]:
+                - /url: "#/pricelists"
+            - listitem [ref=e116]:
+              - link "סניפים ואשכולות" [ref=e117] [cursor=pointer]:
+                - /url: "#/branches"
+        - generic [ref=e124]:
+          - paragraph [ref=e125]: ניהול
+          - list [ref=e126]:
+            - listitem [ref=e127]:
+              - link "דוחות" [ref=e128] [cursor=pointer]:
+                - /url: "#/reports"
+            - listitem [ref=e133]:
+              - link "הגדרות 1" [ref=e134] [cursor=pointer]:
+                - /url: "#/settings"
+                - generic [ref=e139]: הגדרות
+                - generic [ref=e140]: "1"
+      - generic [ref=e141]:
+        - link "מדריך סגנון" [ref=e142] [cursor=pointer]:
+          - /url: "#/styleguide"
+        - button "קפל תפריט" [expanded] [ref=e151] [cursor=pointer]
+    - main [ref=e157]:
+      - generic [ref=e4373]:
+        - button "לקוחות פוטנציאליים" [ref=e4374] [cursor=pointer]
+        - generic [ref=e4377]:
+          - generic [ref=e4378]:
+            - generic [aria-hidden] [ref=e4379]: ס
+            - generic [ref=e4380]:
+              - heading "סייברטק פתרונות" [level=1] [ref=e4381]
+              - paragraph [ref=e4382]:
+                - generic [ref=e4383]: חדש
+                - generic [ref=e4384]: הייטק
+                - generic [ref=e4385]: רמת החייל, תל אביב
+                - generic [ref=e4389]: "מקור: המלצה"
+                - generic [ref=e4390]: "מטפל: אלון ברגר"
+            - generic [ref=e4391]:
+              - button "תיעוד פעילות" [ref=e4392] [cursor=pointer]
+              - button "הפוך ללקוח" [ref=e4396] [cursor=pointer]
+              - button "עריכה" [ref=e4402] [cursor=pointer]
+              - button "פעולות נוספות" [ref=e4407] [cursor=pointer]
+          - generic [ref=e4412]:
+            - list "שלב המכירה" [ref=e4413]:
+              - listitem [ref=e4414]: חדש
+              - listitem [ref=e4415]: נוצר קשר
+              - listitem [ref=e4416]: הוצגה הצעה
+              - listitem [ref=e4417]: הזמנת ניסיון
+            - button "העבר שלב" [ref=e4418] [cursor=pointer]
+          - generic [ref=e4422]:
+            - generic [ref=e4427]:
+              - generic [ref=e4428]: צעד הבא
+              - generic [ref=e4429]:
+                - generic [ref=e4430]: שיחת היכרות עם מנהלת המשרד
+                - generic [ref=e4431]: היום
+            - button "עדכן צעד" [ref=e4432] [cursor=pointer]
+        - generic [ref=e4437]:
+          - complementary [ref=e4438]:
+            - heading "פרטים" [level=2] [ref=e4440]
+            - generic [ref=e4441]:
+              - generic [ref=e4442]:
+                - generic [ref=e4443]:
+                  - term [ref=e4444]: פוטנציאל
+                  - definition [ref=e4445]: ₪6,000 בחודש · 4 הזמנות
+                - generic [ref=e4446]:
+                  - term [ref=e4447]: עובדים
+                  - definition [ref=e4448]: "120"
+                - generic [ref=e4449]:
+                  - term [ref=e4450]: סניף קרוב
+                  - definition [ref=e4451]: תל אביב – אבן גבירול
+                - generic [ref=e4452]:
+                  - term [ref=e4453]: ח.פ
+                  - definition [ref=e4454]: —
+                - generic [ref=e4455]:
+                  - term [ref=e4456]: תגיות
+                  - definition [ref=e4457]:
+                    - generic [ref=e4458]: ישיבות צוות
+              - heading "אנשי קשר" [level=3] [ref=e4459]
+              - list [ref=e4460]:
+                - listitem [ref=e4461]:
+                  - generic [ref=e4462]:
+                    - text: שירן גולן
+                    - generic [ref=e4463]: מקבל החלטות
+                  - generic [ref=e4466]: מנהלת משרד
+                  - generic [ref=e4467]:
+                    - link "052-7001001" [ref=e4468] [cursor=pointer]:
+                      - /url: tel:0527001001
+                    - link "shiran@cybertech.co.il" [ref=e4472] [cursor=pointer]:
+                      - /url: mailto:shiran@cybertech.co.il
+          - generic [ref=e4477]:
+            - tablist "תיק ליד" [ref=e4478]:
+              - tab "פעילות 0" [selected] [ref=e4479] [cursor=pointer]:
+                - text: פעילות
+                - generic [ref=e4480]: "0"
+              - tab "היסטוריה" [ref=e4481] [cursor=pointer]
+            - tabpanel [ref=e4482]:
+              - list [ref=e4483]:
+                - listitem [ref=e4484]: עוד אין פעילות. כל שיחה, הודעה או פגישה נרשמת כאן – עם הצעד הבא.
+  - status:
+    - generic [ref=e4041]:
+      - generic [ref=e4045]: ליד סריקה 1 הוא עכשיו לקוח – כל הפעילות עברה לתיק שלו
+      - button "סגור הודעה" [ref=e4046] [cursor=pointer]

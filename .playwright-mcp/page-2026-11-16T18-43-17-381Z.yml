@@ -1,0 +1,311 @@
+- generic:
+  - generic:
+    - generic [aria-hidden]:
+      - link:
+        - /url: "#main"
+        - text: דלג לתוכן
+      - banner:
+        - button:
+          - generic: "חיפוש: הזמנה, לקוח, מס' Q, ח.פ, טלפון…"
+          - generic: /
+        - generic:
+          - button:
+            - generic: הזמנה חדשה
+            - generic [aria-hidden]: "N"
+          - generic:
+            - generic [aria-hidden]: א
+            - generic:
+              - generic: אלון ברגר
+              - generic: מנהל מערכת
+            - button:
+              - generic: התנתק
+      - navigation:
+        - link:
+          - /url: "#/today"
+        - generic:
+          - generic:
+            - paragraph: עבודה יומית
+            - list:
+              - listitem:
+                - link:
+                  - /url: "#/today"
+                  - generic: היום
+                  - generic: "9"
+              - listitem:
+                - link:
+                  - /url: "#/orders"
+                  - generic: הזמנות
+              - listitem:
+                - link:
+                  - /url: "#/board"
+                  - generic: בורד
+              - listitem:
+                - link:
+                  - /url: "#/quotes"
+                  - generic: הצעות מחיר
+                  - generic: "1"
+              - listitem:
+                - link:
+                  - /url: "#/ops"
+                  - generic: סיכום לתפעול
+              - listitem:
+                - link:
+                  - /url: "#/exceptions"
+                  - generic: חריגים ומשימות
+                  - generic: "2"
+          - generic:
+            - paragraph: מאגרים
+            - list:
+              - listitem:
+                - link:
+                  - /url: "#/customers"
+                  - generic: לקוחות
+              - listitem:
+                - link:
+                  - /url: "#/leads"
+                  - generic: לקוחות פוטנציאליים
+                  - generic: "3"
+              - listitem:
+                - link:
+                  - /url: "#/pricelists"
+                  - generic: מחירונים
+              - listitem:
+                - link:
+                  - /url: "#/branches"
+                  - generic: סניפים ואשכולות
+          - generic:
+            - paragraph: ניהול
+            - list:
+              - listitem:
+                - link:
+                  - /url: "#/reports"
+                  - generic: דוחות
+              - listitem:
+                - link:
+                  - /url: "#/settings"
+                  - generic: הגדרות
+                  - generic: "1"
+        - generic:
+          - link:
+            - /url: "#/styleguide"
+            - generic: מדריך סגנון
+          - button [expanded]:
+            - generic: קפל תפריט
+      - main:
+        - generic:
+          - generic:
+            - generic:
+              - generic:
+                - heading [level=1]: לקוחות פוטנציאליים
+                - paragraph: לכל ליד פתוח – צעד הבא עם תאריך.
+              - generic:
+                - generic:
+                  - term: לידים פתוחים
+                  - definition: "5"
+                - generic:
+                  - term: צעדים להיום
+                  - definition: "3"
+                - generic:
+                  - term: פוטנציאל בחודש
+                  - definition: ₪34,500
+                - generic:
+                  - term: הפכו ללקוח החודש
+                  - definition: "0"
+            - generic:
+              - group:
+                - button [pressed]: לוח
+                - button: טבלה
+                - button: המשימות שלי היום
+              - generic:
+                - button:
+                  - generic: ליד חדש
+            - generic:
+              - region:
+                - generic:
+                  - heading [level=2]: חדש
+                  - generic: "1"
+                  - generic: ₪6,000
+                - list:
+                  - listitem:
+                    - article:
+                      - button:
+                        - generic: סייברטק פתרונות
+                        - generic:
+                          - generic: · הייטק
+                          - generic: · שירן גולן
+                          - generic: · ₪6,000 בחודש
+                        - generic:
+                          - generic: שיחת היכרות עם מנהלת המשרד
+                          - generic: היום
+                      - button
+              - region:
+                - generic:
+                  - heading [level=2]: נוצר קשר
+                  - generic: "2"
+                  - generic: ₪12,000
+                - list:
+                  - listitem:
+                    - article:
+                      - button:
+                        - generic: עיריית גבעתיים – מחלקת חינוך
+                        - generic:
+                          - generic: · רשות מקומית
+                          - generic: · אבי מזרחי
+                          - generic: · ₪9,000 בחודש
+                        - generic:
+                          - generic: לשלוח הצעת מחיר לאירוע סוף שנה
+                          - generic: באיחור · 14.11.2026
+                      - button
+                  - listitem:
+                    - article:
+                      - button:
+                        - generic: גלובל לוגיסטיקה
+                        - generic:
+                          - generic: · תעשייה
+                          - generic: · מור אלון
+                          - generic: · ₪3,000 בחודש
+                        - generic:
+                          - generic: לקבוע פגישה
+                          - generic: 20.11.2026
+                      - button
+              - region:
+                - generic:
+                  - heading [level=2]: הוצגה הצעה
+                  - generic: "1"
+                  - generic: ₪12,000
+                - list:
+                  - listitem:
+                    - article:
+                      - button:
+                        - generic: מכללת אופק
+                        - generic:
+                          - generic: · חינוך
+                          - generic: · יעל שמש
+                          - generic: · ₪12,000 בחודש
+                        - generic:
+                          - generic: לבדוק אם אישרו את ההצעה
+                          - generic: 17.11.2026
+                      - button
+              - region:
+                - generic:
+                  - heading [level=2]: הזמנת ניסיון
+                  - generic: "1"
+                  - generic: ₪4,500
+                - list:
+                  - listitem:
+                    - article:
+                      - button:
+                        - generic: בית חולים הדסה – מחלקה פנימית
+                        - generic:
+                          - generic: · בריאות
+                          - generic: · ד"ר רון כץ
+                          - generic: · ₪4,500 בחודש
+                        - generic:
+                          - generic: להתקשר אחרי הזמנת הניסיון
+                          - generic: היום
+                      - button
+    - status
+  - dialog "ליד חדש" [ref=e3655]:
+    - generic [ref=e3656]:
+      - heading "ליד חדש" [level=2] [ref=e3657]
+      - button "סגור" [ref=e3658] [cursor=pointer]
+    - generic [ref=e3662]:
+      - group "העסק" [ref=e3663]:
+        - generic [ref=e3666]:
+          - generic [ref=e3667]: שם העסקחובה
+          - textbox "שם העסקחובה" [active] [ref=e3668]
+        - generic [ref=e3669]:
+          - generic [ref=e3670]:
+            - generic [ref=e3671]: תחום
+            - combobox "תחום" [ref=e3672]:
+              - option "—" [selected]
+              - option "הייטק"
+              - option "חינוך"
+              - option "בריאות"
+              - option "רשות מקומית"
+              - option "ביטחון"
+              - option "תעשייה"
+              - option "משרדים"
+              - option "אירועים"
+              - option "אחר"
+          - generic [ref=e3673]:
+            - generic [ref=e3674]: מקור הליד
+            - combobox "מקור הליד" [ref=e3675]:
+              - option "—" [selected]
+              - option "המלצה"
+              - option "אירוע"
+              - option "פנייה יזומה"
+              - option "אתר"
+              - option "פנה אלינו"
+        - generic [ref=e3676]:
+          - generic [ref=e3677]:
+            - generic [ref=e3678]: אזור / כתובת
+            - textbox "אזור / כתובת" [ref=e3679]:
+              - /placeholder: "למשל: רמת החייל, תל אביב"
+          - generic [ref=e3680]:
+            - generic [ref=e3681]: הסניף הקרוב
+            - combobox "הסניף הקרוב" [ref=e3682]:
+              - option "—" [selected]
+              - option "באר שבע – רגר"
+              - option "חיפה – חורב"
+              - option "ירושלים – תלפיות"
+              - option "פתח תקווה – סגולה"
+              - option "רמת גן – ביאליק"
+              - option "תל אביב – אבן גבירול"
+        - generic [ref=e3683]:
+          - generic [ref=e3684]:
+            - generic [ref=e3685]: ח.פ / ע.מ
+            - textbox "ח.פ / ע.מ" [ref=e3686]
+          - generic [ref=e3687]:
+            - generic [ref=e3688]: מספר עובדים
+            - textbox "מספר עובדים" [ref=e3689]:
+              - /placeholder: "0"
+      - group "אנשי קשר" [ref=e3690]:
+        - generic [ref=e3692]:
+          - generic [ref=e3693]:
+            - generic [ref=e3694]:
+              - generic [ref=e3695]: שם
+              - textbox "שם" [ref=e3696]
+            - generic [ref=e3697]:
+              - generic [ref=e3698]: תפקיד
+              - textbox "תפקיד" [ref=e3699]:
+                - /placeholder: מנהלת משרד, רכש
+          - generic [ref=e3700]:
+            - generic [ref=e3701]:
+              - generic [ref=e3702]: טלפון
+              - textbox "טלפון" [ref=e3703]:
+                - /placeholder: 05X-XXXXXXX
+            - generic [ref=e3704]:
+              - generic [ref=e3705]: מייל
+              - textbox "מייל" [ref=e3706]
+          - button "מקבל החלטות" [pressed] [ref=e3708] [cursor=pointer]
+        - button "איש קשר נוסף" [ref=e3711] [cursor=pointer]
+      - group "פוטנציאל" [ref=e3714]:
+        - generic [ref=e3716]:
+          - generic [ref=e3717]:
+            - generic [ref=e3718]: הזמנות בחודש (הערכה)
+            - textbox "הזמנות בחודש (הערכה)" [ref=e3719]:
+              - /placeholder: "0"
+          - generic [ref=e3720]:
+            - generic [ref=e3721]: ₪ בחודש (הערכה)
+            - textbox "₪ בחודש (הערכה)" [ref=e3722]:
+              - /placeholder: "0"
+        - generic [ref=e3724]:
+          - generic [ref=e3725]: תגיות
+          - textbox "תגיות" [ref=e3726]:
+            - /placeholder: "מופרדות בפסיק: כשר, ישיבות צוות, אירוע שנתי"
+        - generic [ref=e3727]:
+          - generic [ref=e3728]: הערות
+          - textbox "הערות" [ref=e3729]
+      - group "מה עושים עכשיו" [ref=e3730]:
+        - group "צעד הבא חובה" [ref=e3732]:
+          - textbox "מה הצעד הבא" [ref=e3734]:
+            - /placeholder: "למשל: לשלוח הצעת מחיר, להתקשר לסגור טעימה"
+          - generic [ref=e3735]:
+            - textbox "תאריך הצעד הבא" [ref=e3736]
+            - button "מחר" [ref=e3737] [cursor=pointer]
+            - button "בעוד 3 ימים" [ref=e3738] [cursor=pointer]
+            - button "בעוד שבוע" [ref=e3739] [cursor=pointer]
+    - generic [ref=e3740]:
+      - button "הוסף ליד" [ref=e3741] [cursor=pointer]
+      - button "ביטול" [ref=e3743] [cursor=pointer]

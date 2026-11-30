@@ -1,0 +1,297 @@
+- generic [active] [ref=f64e1]:
+  - generic [ref=f64e2]:
+    - complementary [ref=f64e3]:
+      - generic [ref=f64e4]:
+        - generic [ref=f64e5]: Domino's CRM
+        - navigation "ראשי" [ref=f64e14]:
+          - generic [ref=f64e15]: עבודה יומית
+          - link "היום 9" [ref=f64e16] [cursor=pointer]:
+            - /url: "#"
+            - text: היום
+            - generic [ref=f64e20]: "9"
+          - link "הזמנות" [ref=f64e21] [cursor=pointer]:
+            - /url: "#"
+          - link "סיכום לתפעול" [ref=f64e25] [cursor=pointer]:
+            - /url: "#"
+          - link "משימות וחריגים 4" [ref=f64e31] [cursor=pointer]:
+            - /url: "#"
+            - text: משימות וחריגים
+            - generic [ref=f64e35]: "4"
+          - generic [ref=f64e36]: לקוחות ומכירות
+          - link "לקוחות" [ref=f64e37] [cursor=pointer]:
+            - /url: "#"
+          - link "הצעות מחיר 2" [ref=f64e42] [cursor=pointer]:
+            - /url: "#"
+            - text: הצעות מחיר
+            - generic [ref=f64e46]: "2"
+          - link "לקוחות פוטנציאליים 3" [ref=f64e47] [cursor=pointer]:
+            - /url: "#"
+            - text: לקוחות פוטנציאליים
+            - generic [ref=f64e52]: "3"
+          - generic [ref=f64e53]: קטלוג
+          - link "תפריט ומחירונים" [ref=f64e54] [cursor=pointer]:
+            - /url: "#"
+          - link "סניפים ואשכולות" [ref=f64e57] [cursor=pointer]:
+            - /url: "#"
+          - generic [ref=f64e63]: ניהול
+          - link "בורד" [ref=f64e64] [cursor=pointer]:
+            - /url: "#"
+          - link "דוחות" [ref=f64e70] [cursor=pointer]:
+            - /url: "#"
+          - link "הגדרות" [ref=f64e73] [cursor=pointer]:
+            - /url: "#"
+        - generic [ref=f64e77]:
+          - generic [ref=f64e78]: ד
+          - generic [ref=f64e79]:
+            - generic [ref=f64e80]: דנה לוי
+            - text: מנהלת מערכת
+          - button "יציאה" [ref=f64e81] [cursor=pointer]
+    - main [ref=f64e85]:
+      - generic [ref=f64e87]:
+        - generic [ref=f64e91]: "חיפוש: הזמנה, לקוח, מס׳ קריאה, Q, טלפון"
+        - generic [ref=f64e92]: /
+      - generic [ref=f64e93]:
+        - generic [ref=f64e94]:
+          - heading "הזמנה חדשה" [level=1] [ref=f64e96]
+          - radiogroup "סוג לקוח" [ref=f64e97]:
+            - radio "לקוח קיים" [checked] [ref=f64e98] [cursor=pointer]
+            - radio "לקוח חדש" [ref=f64e99] [cursor=pointer]
+        - generic [ref=f64e100]:
+          - generic [ref=f64e101]:
+            - generic [ref=f64e102]:
+              - heading "לקוח" [level=2] [ref=f64e104]
+              - generic [ref=f64e105]:
+                - generic [ref=f64e106]:
+                  - generic [ref=f64e107]: לקוח*
+                  - generic [ref=f64e108]:
+                    - generic [ref=f64e113]: חברת אלפא טכנולוגיות
+                    - generic [ref=f64e114]: הקפה
+                - generic [ref=f64e115]:
+                  - generic [ref=f64e116]: איש קשר
+                  - combobox "איש קשר" [ref=f64e117]:
+                    - option "יואב כהן, 050-0000000" [selected]
+                    - option "רונית לוי"
+            - generic [ref=f64e118]:
+              - heading "מועד, סניף וערוץ" [level=2] [ref=f64e120]
+              - generic [ref=f64e121]:
+                - generic [ref=f64e122]:
+                  - generic [ref=f64e123]: תאריך*
+                  - textbox "תאריך*" [ref=f64e124]: 27.11.2026
+                - generic [ref=f64e125]:
+                  - generic [ref=f64e126]: שעה*
+                  - textbox "שעה*" [ref=f64e127]: 12:30
+                - generic [ref=f64e128]:
+                  - generic [ref=f64e129]: ערוץ*
+                  - combobox "ערוץ*" [ref=f64e130]:
+                    - option "טלפון" [selected]
+                    - option "וואטסאפ"
+                    - option "מייל"
+                    - option "מכירות"
+                - generic [ref=f64e131]:
+                  - generic [ref=f64e132]: מספר קריאה
+                  - textbox "מספר קריאה" [ref=f64e133]:
+                    - /placeholder: לא חובה
+            - generic [ref=f64e134]:
+              - generic [ref=f64e135]:
+                - heading "אספקה וכתובת" [level=2] [ref=f64e136]
+                - radiogroup "סוג אספקה" [ref=f64e138]:
+                  - button "משלוח" [ref=f64e139] [cursor=pointer]
+                  - button "איסוף עצמי" [ref=f64e140] [cursor=pointer]
+              - generic [ref=f64e141]:
+                - generic [ref=f64e142]:
+                  - generic [ref=f64e143]: כתובת*
+                  - combobox "כתובת*" [ref=f64e144]:
+                    - option "ז׳בוטינסקי 7, רמת גן, קומה 12" [selected]
+                    - option "הברזל 30, תל אביב"
+                - generic [ref=f64e145]:
+                  - generic [ref=f64e146]: סניף*
+                  - combobox "סניף*" [ref=f64e147]:
+                    - option "רמת גן – ביאליק" [selected]
+            - generic [ref=f64e148]:
+              - generic [ref=f64e149]:
+                - heading "פריטים" [level=2] [ref=f64e150]
+                - generic [ref=f64e151]: 16 פיצות, 10 משקאות
+                - generic [ref=f64e153]:
+                  - generic [ref=f64e154]: מחירון
+                  - combobox "מחירון" [ref=f64e155]:
+                    - option "מחירון עסקי 2026" [selected]
+                    - option "בלי מחירון"
+              - tablist "קטגוריה" [ref=f64e156]:
+                - tab "פיצות 2" [selected] [ref=f64e157] [cursor=pointer]:
+                  - text: פיצות
+                  - generic [ref=f64e158]: "2"
+                - tab "ליד הפיצה" [ref=f64e159] [cursor=pointer]
+                - tab "כריכים" [ref=f64e160] [cursor=pointer]
+                - tab "קינוחים" [ref=f64e161] [cursor=pointer]
+                - tab "משקאות 1" [ref=f64e162] [cursor=pointer]:
+                  - text: משקאות
+                  - generic [ref=f64e163]: "1"
+                - tab "משלוח" [ref=f64e164] [cursor=pointer]
+                - tab "שונות" [ref=f64e165] [cursor=pointer]
+              - generic [ref=f64e166]:
+                - generic [ref=f64e167]:
+                  - generic [ref=f64e168]: סוג פיצה
+                  - generic [ref=f64e171]:
+                    - button "אישית 1" [ref=f64e172] [cursor=pointer]:
+                      - text: אישית
+                      - generic [ref=f64e173]: "1"
+                    - button "משפחתית 2" [ref=f64e174] [cursor=pointer]:
+                      - text: משפחתית
+                      - generic [ref=f64e175]: "2"
+                    - button "משפחתית עבה 3" [ref=f64e176] [cursor=pointer]:
+                      - text: משפחתית עבה
+                      - generic [ref=f64e177]: "3"
+                    - button "משפחתית דקה 4" [ref=f64e178] [cursor=pointer]:
+                      - text: משפחתית דקה
+                      - generic [ref=f64e179]: "4"
+                    - button "וולקנו 5" [ref=f64e180] [cursor=pointer]:
+                      - text: וולקנו
+                      - generic [ref=f64e181]: "5"
+                    - button "אקסטרה 6" [ref=f64e182] [cursor=pointer]:
+                      - text: אקסטרה
+                      - generic [ref=f64e183]: "6"
+                    - button "צ׳יזי קראסט 7" [ref=f64e184] [cursor=pointer]:
+                      - text: צ׳יזי קראסט
+                      - generic [ref=f64e185]: "7"
+                    - button "אחר…" [ref=f64e186] [cursor=pointer]
+                - generic [ref=f64e187]:
+                  - generic [ref=f64e188]: וריאציה
+                  - generic [ref=f64e191]:
+                    - button "קלאסי 1" [ref=f64e192] [cursor=pointer]:
+                      - text: קלאסי
+                      - generic [ref=f64e193]: "1"
+                    - button "חלפיניו 2" [ref=f64e194] [cursor=pointer]:
+                      - text: חלפיניו
+                      - generic [ref=f64e195]: "2"
+                - generic [ref=f64e196]:
+                  - generic [ref=f64e197]: סוג תוספת
+                  - generic [ref=f64e200]:
+                    - button "עם תוספת 1" [ref=f64e201] [cursor=pointer]:
+                      - text: עם תוספת
+                      - generic [ref=f64e202]: "1"
+                    - button "ללא תוספת 2" [ref=f64e203] [cursor=pointer]:
+                      - text: ללא תוספת
+                      - generic [ref=f64e204]: "2"
+                    - button "בשרית 3" [ref=f64e205] [cursor=pointer]:
+                      - text: בשרית
+                      - generic [ref=f64e206]: "3"
+                    - button "מיקס 4" [ref=f64e207] [cursor=pointer]:
+                      - text: מיקס
+                      - generic [ref=f64e208]: "4"
+                - generic [ref=f64e209]:
+                  - generic [ref=f64e210]: תוספות וחלוקה
+                  - generic [ref=f64e211]:
+                    - generic [ref=f64e212]:
+                      - generic [ref=f64e213]:
+                        - generic [ref=f64e214]: תוספות
+                        - textbox "תוספות" [ref=f64e215]: זיתים, בצל סגול
+                      - generic [ref=f64e216]:
+                        - generic [ref=f64e217]: חלוקה
+                        - generic [ref=f64e218]:
+                          - button "שלם" [ref=f64e219] [cursor=pointer]
+                          - button "חצי" [ref=f64e220] [cursor=pointer]
+                          - button "רבע" [ref=f64e221] [cursor=pointer]
+                      - generic [ref=f64e222]:
+                        - generic [ref=f64e223]: כמות
+                        - textbox "כמות" [ref=f64e224]: "4"
+                      - generic [ref=f64e225]:
+                        - generic [ref=f64e226]: מחיר ליח׳
+                        - generic [ref=f64e227]:
+                          - generic [ref=f64e228]: מחירון
+                          - generic [ref=f64e229]: ₪—
+                      - button "הוסף" [ref=f64e230] [cursor=pointer]
+                    - paragraph [ref=f64e232]:
+                      - generic [ref=f64e233]: Enter
+                      - text: הוספה
+                      - generic [ref=f64e234]: Esc
+                      - text: שלב אחורה
+                      - button "התחלה מחדש" [ref=f64e235] [cursor=pointer]
+              - generic [ref=f64e236]:
+                - generic [ref=f64e237]:
+                  - text: פיצות
+                  - generic [ref=f64e238]: "16"
+                - generic [ref=f64e239]:
+                  - generic [ref=f64e240]: ×10
+                  - generic [ref=f64e241]:
+                    - text: משפחתיתעם תוספת
+                    - generic [ref=f64e242]: זיתים, פטריות
+                  - generic [ref=f64e243]: ₪—
+                  - generic [ref=f64e244]:
+                    - button "עריכת שורה" [ref=f64e245] [cursor=pointer]
+                    - button "מחיקת שורה" [ref=f64e249] [cursor=pointer]
+                - generic [ref=f64e253]:
+                  - generic [ref=f64e254]: ×6
+                  - generic [ref=f64e255]:
+                    - text: משפחתית דקהמיקס
+                    - generic [ref=f64e256]: חצי פפרוני, חצי ללא
+                  - generic [ref=f64e257]: ₪—
+                  - generic [ref=f64e258]:
+                    - button "עריכת שורה" [ref=f64e259] [cursor=pointer]
+                    - button "מחיקת שורה" [ref=f64e263] [cursor=pointer]
+                - generic [ref=f64e267]:
+                  - text: משקאות
+                  - generic [ref=f64e268]: "10"
+                - generic [ref=f64e269]:
+                  - generic [ref=f64e270]: ×10
+                  - generic [ref=f64e271]:
+                    - text: שתייה קלה
+                    - generic [ref=f64e272]: 1.5 ליטר
+                  - generic [ref=f64e273]: ₪—
+                  - generic [ref=f64e274]:
+                    - button "עריכת שורה" [ref=f64e275] [cursor=pointer]
+                    - button "מחיקת שורה" [ref=f64e279] [cursor=pointer]
+            - generic [ref=f64e283]:
+              - heading "תשלום" [level=2] [ref=f64e285]
+              - generic [ref=f64e286]:
+                - generic [ref=f64e287]:
+                  - generic [ref=f64e288]: אמצעי תשלום
+                  - generic [ref=f64e289]:
+                    - button "אשראי" [ref=f64e290] [cursor=pointer]
+                    - button "הקפה" [ref=f64e291] [cursor=pointer]
+                    - button "מזומן" [ref=f64e292] [cursor=pointer]
+                    - button "אחר" [ref=f64e293] [cursor=pointer]
+                - generic [ref=f64e294]:
+                  - generic [ref=f64e295]: טלפון להקפה
+                  - textbox "טלפון להקפה" [ref=f64e296]: 050-0000000
+                - generic [ref=f64e297]:
+                  - generic [ref=f64e298]: תעודת רכש
+                  - textbox "תעודת רכש" [ref=f64e299]:
+                    - /placeholder: לא נדרשת
+            - generic [ref=f64e300]:
+              - heading "הערות" [level=2] [ref=f64e302]
+              - generic [ref=f64e303]:
+                - generic [ref=f64e304]:
+                  - generic [ref=f64e305]: הערות להזמנה
+                  - textbox "הערות להזמנה" [ref=f64e306]: לחתוך כל פיצה ל-12 משולשים.
+                - button "הערות להנהלת חשבונות" [ref=f64e307] [cursor=pointer]
+          - complementary "סיכום" [ref=f64e310]:
+            - heading "סיכום" [level=2] [ref=f64e311]
+            - generic [ref=f64e312]:
+              - generic [ref=f64e313]: לקוח
+              - generic [ref=f64e314]: חברת אלפא טכנולוגיות
+            - generic [ref=f64e315]:
+              - generic [ref=f64e316]: מועד
+              - generic [ref=f64e317]: מחר, 12:30
+            - generic [ref=f64e318]:
+              - generic [ref=f64e319]: סניף
+              - generic [ref=f64e320]: רמת גן – ביאליק
+            - generic [ref=f64e321]:
+              - generic [ref=f64e322]: ערוץ
+              - generic [ref=f64e323]: טלפון
+            - generic [ref=f64e324]:
+              - generic [ref=f64e325]: אספקה
+              - generic [ref=f64e326]: משלוח
+            - generic [ref=f64e327]:
+              - generic [ref=f64e328]: פריטים
+              - generic [ref=f64e329]: 16 פיצות, 10 משקאות
+            - generic [ref=f64e330]:
+              - generic [ref=f64e331]: סה״כ לחיוב
+              - generic [ref=f64e332]: ₪—
+            - list "חסר בהזמנה" [ref=f64e333]:
+              - listitem [ref=f64e334]: שורת פיצה פתוחה, עוד לא נוספה
+            - generic [ref=f64e335]:
+              - button "שמירת הזמנה Ctrl S" [ref=f64e336] [cursor=pointer]:
+                - text: שמירת הזמנה
+                - generic [ref=f64e339]: Ctrl S
+              - button "ביטול" [ref=f64e340] [cursor=pointer]
+  - generic [ref=f64e341]: הדמיה v3

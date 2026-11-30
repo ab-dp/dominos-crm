@@ -1,0 +1,327 @@
+- generic [ref=f2e2]:
+  - generic [ref=f2e3]:
+    - link "דלג לתוכן" [ref=f2e4] [cursor=pointer]:
+      - /url: "#main"
+    - banner [ref=f2e5]:
+      - link "Domino's CRM – חזרה למסך היום" [ref=f2e1234] [cursor=pointer]:
+        - /url: "#/today"
+      - 'button "חיפוש: הזמנה, לקוח, מס'' Q, ח.פ, טלפון (/)" [ref=f2e6]':
+        - generic [aria-hidden] [ref=f2e1235]: חיפוש הזמנה או לקוח
+      - generic [ref=f2e12]:
+        - button "הזמנה חדשה" [ref=f2e13] [cursor=pointer]
+        - 'button "התראות: 12 חדשות" [ref=f2e17] [cursor=pointer]':
+          - generic [ref=f2e21]: "12"
+        - button "אלון ברגר – תפריט משתמש" [ref=f2e1236] [cursor=pointer]: א
+    - navigation "ניווט ראשי" [ref=f2e32]:
+      - generic [ref=f2e34]:
+        - list [ref=f2e37]:
+          - listitem [ref=f2e38]:
+            - link "היום 9" [ref=f2e39] [cursor=pointer]:
+              - /url: "#/today"
+              - generic [ref=f2e44]: היום
+              - generic [ref=f2e45]: "9"
+          - listitem [ref=f2e46]:
+            - link "הזמנות" [ref=f2e47] [cursor=pointer]:
+              - /url: "#/orders"
+          - listitem [ref=f2e53]:
+            - link "בורד" [ref=f2e54] [cursor=pointer]:
+              - /url: "#/board"
+          - listitem [ref=f2e79]:
+            - link "חריגים ומשימות 17" [ref=f2e80] [cursor=pointer]:
+              - /url: "#/exceptions"
+              - generic [ref=f2e84]:
+                - generic [ref=f2e1237]: חריגים ומשימות
+                - text: חריגים
+              - generic [ref=f2e85]: "17"
+        - button "עוד" [ref=f2e1238] [cursor=pointer]
+    - main [ref=f2e156]:
+      - generic [ref=f2e158]:
+        - generic [ref=f2e159]:
+          - generic [ref=f2e160]:
+            - heading "בורד" [level=1] [ref=f2e161]
+            - paragraph [ref=f2e162]: נכון ל-21:12 · סכומים לפי תאריך אספקה, בלי ביטולים.
+          - button "התאם תצוגה" [ref=f2e164] [cursor=pointer]
+        - generic [ref=f2e167]:
+          - group "תקופה" [ref=f2e168]:
+            - button "השבוע" [ref=f2e169] [cursor=pointer]
+            - button "החודש" [ref=f2e170] [cursor=pointer]
+            - button "החודש הקודם" [ref=f2e171] [cursor=pointer]
+            - button "30 יום" [ref=f2e172] [cursor=pointer]
+            - button "טווח" [active] [pressed] [ref=f2e173] [cursor=pointer]
+          - generic [ref=f2e1246]:
+            - textbox "מתאריך" [ref=f2e1247]: 2026-10-27
+            - text: –
+            - textbox "עד תאריך" [ref=f2e1248]: 2026-11-09
+          - generic [ref=f2e174]: לעומת 14 הימים שלפני
+          - button "סינון 1" [ref=f2e1218] [cursor=pointer]:
+            - generic [ref=f2e178]:
+              - text: סינון
+              - generic [ref=f2e1219]: "1"
+        - generic "סינון פעיל" [ref=f2e1221]:
+          - 'button "הסר סינון אשכול: מרכז" [ref=f2e1222] [cursor=pointer]': "אשכול: מרכז"
+        - generic [ref=f2e179]:
+          - region "הזמנות קרובות" [ref=f2e820]:
+            - generic [ref=f2e821]:
+              - heading "הזמנות קרובות" [level=2] [ref=f2e822]
+              - generic [ref=f2e823]: 7 הימים הקרובים
+            - generic [ref=f2e824]:
+              - paragraph [ref=f2e825]: בשבוע הקרוב 13 הזמנות בסך ₪15,752, 46 פיצות.
+              - paragraph [ref=f2e826]: "עוד לא מוכנות: 3 ממתינות לאישור הלקוח, 5 לא עודכנו בתפעול."
+            - list [ref=f2e827]:
+              - 'listitem "היום 09.11: 2 הזמנות" [ref=f2e828] [cursor=pointer]':
+                - generic [ref=f2e829]: היום
+                - generic [ref=f2e830]: "09.11"
+                - generic [ref=f2e831]: "2"
+                - generic [ref=f2e832]: ₪2,480
+              - 'listitem "מחר 10.11: 5 הזמנות" [ref=f2e1226] [cursor=pointer]':
+                - generic [ref=f2e837]: מחר
+                - generic [ref=f2e838]: "10.11"
+                - generic [ref=f2e839]: "5"
+                - generic [ref=f2e840]: ₪5,332
+              - 'listitem "רביעי 11.11: 0 הזמנות" [ref=f2e846] [cursor=pointer]':
+                - generic [ref=f2e847]: רביעי
+                - generic [ref=f2e848]: "11.11"
+                - generic [ref=f2e849]: —
+              - 'listitem "חמישי 12.11: 1 הזמנות" [ref=f2e850] [cursor=pointer]':
+                - generic [ref=f2e851]: חמישי
+                - generic [ref=f2e852]: "12.11"
+                - generic [ref=f2e853]: "1"
+                - generic [ref=f2e854]: ₪1,240
+              - 'listitem "שישי 13.11: 2 הזמנות" [ref=f2e1227] [cursor=pointer]':
+                - generic [ref=f2e859]:
+                  - text: שישי
+                  - generic [ref=f2e860]: סופ"ש
+                - generic [ref=f2e861]: "13.11"
+                - generic [ref=f2e862]: "2"
+                - generic [ref=f2e863]: ₪3,460
+                - generic [ref=f2e864]: 30 פיצות
+              - 'listitem "שבת 14.11: 2 הזמנות" [ref=f2e868] [cursor=pointer]':
+                - generic [ref=f2e869]:
+                  - text: שבת
+                  - generic [ref=f2e870]: סופ"ש
+                - generic [ref=f2e871]: "14.11"
+                - generic [ref=f2e872]: "2"
+                - generic [ref=f2e873]: ₪2,000
+                - generic [ref=f2e874]: 16 פיצות
+              - 'listitem "ראשון 15.11: 1 הזמנות" [ref=f2e878] [cursor=pointer]':
+                - generic [ref=f2e879]: ראשון
+                - generic [ref=f2e880]: "15.11"
+                - generic [ref=f2e881]: "1"
+                - generic [ref=f2e882]: ₪1,240
+              - listitem [ref=f2e886] [cursor=pointer]:
+                - generic [ref=f2e887]: אחר כך
+                - generic [ref=f2e888]: מעבר לשבוע
+                - generic [ref=f2e889]: —
+            - list "מקרא מוכנות" [ref=f2e890]:
+              - listitem [ref=f2e891]: מוכנה
+              - listitem [ref=f2e893]: ממתינה לאישור הלקוח
+              - listitem [ref=f2e895]: לא עודכנה בתפעול
+          - region "מכירות" [ref=f2e898]:
+            - generic [ref=f2e899]:
+              - heading "מכירות" [level=2] [ref=f2e900]
+              - generic [ref=f2e901]: 27.10.2026–09.11.2026
+            - generic [ref=f2e902]:
+              - generic [ref=f2e903]:
+                - paragraph [ref=f2e904]: ₪6,200
+                - paragraph [ref=f2e905]: מ-5 הזמנות
+                - paragraph [ref=f2e906]:
+                  - generic [ref=f2e907]: אין נתונים להשוואה מול 14 הימים שלפני
+                - generic [ref=f2e908]:
+                  - generic [ref=f2e909]:
+                    - term [ref=f2e910]: ממוצע להזמנה
+                    - definition [ref=f2e911]:
+                      - generic [ref=f2e912]: ₪1,240
+                      - generic [ref=f2e913]: —
+                  - generic [ref=f2e914]:
+                    - term [ref=f2e915]: הזמנות
+                    - definition [ref=f2e916]:
+                      - generic [ref=f2e917]: "5"
+                      - generic [ref=f2e918]: —
+                  - generic [ref=f2e919]:
+                    - term [ref=f2e920]: פיצות
+                    - definition [ref=f2e921]:
+                      - generic [ref=f2e922]: "0"
+                      - generic [ref=f2e923]: —
+                  - generic [ref=f2e924]:
+                    - term [ref=f2e925]: לקוחות שהזמינו
+                    - definition [ref=f2e926]:
+                      - generic [ref=f2e927]: "2"
+                      - generic [ref=f2e928]: —
+              - generic [ref=f2e929]:
+                - generic [ref=f2e930]:
+                  - group "מה להציג בגרף" [ref=f2e931]:
+                    - button "הכנסות" [pressed] [ref=f2e932] [cursor=pointer]
+                    - button "הזמנות" [ref=f2e933] [cursor=pointer]
+                  - list [ref=f2e934]:
+                    - listitem [ref=f2e935]: התקופה
+                    - listitem [ref=f2e937]: 14 הימים שלפני
+                - generic [ref=f2e939]:
+                  - generic [aria-hidden]:
+                    - generic: ₪0
+                    - generic: ₪1,000
+                    - generic: ₪2,000
+                    - generic: ₪3,000
+                  - img "הכנסות לפי יום, מול 14 הימים שלפני" [ref=f2e1249]:
+                    - generic [ref=f2e976]: "27.10"
+                    - generic [ref=f2e989]: "02.11"
+                    - generic [ref=f2e1004]: "08.11"
+                - group [ref=f2e1011]:
+                  - generic "הצג כטבלה" [ref=f2e1012] [cursor=pointer]
+          - region "עמידה בזמנים" [ref=f2e1014]:
+            - generic [ref=f2e1015]:
+              - heading "עמידה בזמנים" [level=2] [ref=f2e1016]
+              - generic [ref=f2e1017]: 27.10.2026–09.11.2026
+            - generic [ref=f2e1018]:
+              - paragraph [ref=f2e1019]:
+                - generic [ref=f2e1020]: 50%
+                - text: מההזמנות סופקו בזמן
+              - paragraph [ref=f2e1022]: מתוך 2 הזמנות שסופקו
+            - img "בזמן 1, באיחור 1, חלקית 0, בוטלו 1" [ref=f2e1228]
+            - list [ref=f2e1028]:
+              - listitem [ref=f2e1029]:
+                - text: בזמן
+                - generic [ref=f2e1031]: "1"
+                - generic [ref=f2e1032]: 33%
+              - listitem [ref=f2e1034]:
+                - text: באיחור
+                - generic [ref=f2e1036]: "1"
+                - generic [ref=f2e1037]: 33%
+              - listitem [ref=f2e1039]:
+                - text: חלקית
+                - generic [ref=f2e1041]: "0"
+                - generic [ref=f2e1042]: 0%
+              - listitem [ref=f2e1044]:
+                - text: בוטלו
+                - generic [ref=f2e1046]: "1"
+                - generic [ref=f2e1047]: 33%
+            - generic [ref=f2e1049]:
+              - paragraph [ref=f2e1050]: איפה היו איחורים
+              - list [ref=f2e1051]:
+                - listitem [ref=f2e1052]:
+                  - generic [ref=f2e1053]: רמת גן – ביאליק
+                  - generic [ref=f2e1054]: איחור אחד מתוך 1
+            - button "הזמנה אחת שעבר מועדה עוד לא נסגרה" [ref=f2e1055] [cursor=pointer]
+          - region "גבייה ובקרת קופה" [ref=f2e1057]:
+            - generic [ref=f2e1058]:
+              - heading "גבייה ובקרת קופה" [level=2] [ref=f2e1059]
+              - generic [ref=f2e1060]: מצב נוכחי
+            - generic [ref=f2e1061]:
+              - paragraph [ref=f2e1062]:
+                - generic [ref=f2e1063]: ₪3,720
+                - text: בהקפה ממתינים לגבייה
+              - paragraph [ref=f2e1064]: "מ-3 הזמנות, לפי ותק:"
+            - img "עד 30 יום ₪3,720, 31–60 יום ₪0, מעל 60 יום ₪0" [ref=f2e1065]
+            - list [ref=f2e1067]:
+              - listitem [ref=f2e1068]:
+                - text: עד 30 יום
+                - generic [ref=f2e1070]: ₪3,720
+                - generic [ref=f2e1071]: 3 הזמנות
+              - listitem [ref=f2e1072]:
+                - text: 31–60 יום
+                - generic [ref=f2e1074]: ₪0
+                - generic [ref=f2e1075]: 0 הזמנות
+              - listitem [ref=f2e1076]:
+                - text: מעל 60 יום
+                - generic [ref=f2e1078]: ₪0
+                - generic [ref=f2e1079]: 0 הזמנות
+            - list [ref=f2e1080]:
+              - listitem [ref=f2e1081]:
+                - button "פערים בין ההזמנה לקופה (Q) הזמנה אחת · ₪60" [ref=f2e1082] [cursor=pointer]:
+                  - generic [ref=f2e1083]: פערים בין ההזמנה לקופה (Q)
+                  - generic [ref=f2e1084]: הזמנה אחת · ₪60
+              - listitem [ref=f2e1085]:
+                - button "חיובי אשראי שנכשלו אין" [ref=f2e1086] [cursor=pointer]:
+                  - generic [ref=f2e1087]: חיובי אשראי שנכשלו
+                  - generic [ref=f2e1088]: אין
+              - listitem [ref=f2e1089]:
+                - button "דוח הקפות מלא לדוח" [ref=f2e1090] [cursor=pointer]:
+                  - generic [ref=f2e1091]: דוח הקפות מלא
+                  - generic [ref=f2e1092]: לדוח
+          - region "לקוחות" [ref=f2e1094]:
+            - generic [ref=f2e1095]:
+              - heading "לקוחות" [level=2] [ref=f2e1096]
+              - generic [ref=f2e1097]: 27.10.2026–09.11.2026
+            - generic [ref=f2e1098]:
+              - paragraph [ref=f2e1099]:
+                - text: קבוצת רימון הייטק הוא הלקוח הגדול בתקופה, עם
+                - generic [ref=f2e1100]: 60%
+                - text: מההכנסות.
+              - paragraph [ref=f2e1101]: 2 לקוחות הזמינו בתקופה.
+            - list [ref=f2e1102]:
+              - listitem [ref=f2e1103]:
+                - generic "קבוצת רימון הייטק" [ref=f2e1104]
+                - generic [ref=f2e1105]: ₪3,720
+                - generic [ref=f2e1108]:
+                  - generic [ref=f2e1109]: 60%
+                  - text: מההכנסות · 3 הזמנות
+              - listitem [ref=f2e1110]:
+                - generic "אלפא מערכות בע\"מ" [ref=f2e1111]
+                - generic [ref=f2e1112]: ₪2,480
+                - generic [ref=f2e1115]:
+                  - generic [ref=f2e1116]: 40%
+                  - text: מההכנסות · 2 הזמנות
+          - region "סניפים ואשכולות" [ref=f2e1125]:
+            - generic [ref=f2e1126]:
+              - heading "סניפים ואשכולות" [level=2] [ref=f2e1127]
+              - generic [ref=f2e1128]: 27.10.2026–09.11.2026
+              - group "פילוח" [ref=f2e1130]:
+                - button "אשכולות" [pressed] [ref=f2e1131] [cursor=pointer]
+                - button "סניפים" [ref=f2e1132] [cursor=pointer]
+            - paragraph [ref=f2e1134]:
+              - text: אשכול מרכז מוביל, עם
+              - generic [ref=f2e1135]: 100%
+              - text: מההכנסות.
+            - list [ref=f2e1136]:
+              - listitem [ref=f2e1137]:
+                - generic "מרכז" [ref=f2e1138]
+                - generic [ref=f2e1139]: ₪6,200
+                - generic [ref=f2e1142]:
+                  - generic [ref=f2e1143]: 100%
+                  - text: מההכנסות · 5 הזמנות ·
+                  - generic [ref=f2e1144]: 50%
+                  - text: בזמן
+          - region "צוות" [ref=f2e1154]:
+            - generic [ref=f2e1155]:
+              - heading "צוות" [level=2] [ref=f2e1156]
+              - generic [ref=f2e1157]: 27.10.2026–09.11.2026
+            - paragraph [ref=f2e1159]: "הכי הרבה הכנסות בתקופה: אלון ברגר – 5 הזמנות, ₪6,200."
+            - table [ref=f2e1161]:
+              - rowgroup [ref=f2e1162]:
+                - row [ref=f2e1163]:
+                  - columnheader "נציג" [ref=f2e1164]
+                  - columnheader "הזמנות" [ref=f2e1165]
+                  - columnheader "הכנסות" [ref=f2e1166]
+                  - columnheader "חלק מההכנסות" [ref=f2e1167]
+                  - columnheader "סופקו בזמן" [ref=f2e1168]
+                  - columnheader "עם פרטים חסרים" [ref=f2e1169]
+              - rowgroup [ref=f2e1170]:
+                - row [ref=f2e1229]:
+                  - cell "אלון ברגר" [ref=f2e1172]
+                  - cell "5" [ref=f2e1230]
+                  - cell "₪6,200" [ref=f2e1231]
+                  - cell "100%" [ref=f2e1175]
+                  - cell "50%" [ref=f2e1232]
+                  - cell "1" [ref=f2e1179]
+          - region "הצעות מחיר" [ref=f2e1182]:
+            - generic [ref=f2e1183]:
+              - heading "הצעות מחיר" [level=2] [ref=f2e1184]
+              - generic [ref=f2e1185]: 27.10.2026–09.11.2026
+            - generic [ref=f2e1186]:
+              - paragraph [ref=f2e1187]: 2 הצעות פתוחות בשווי ₪1,698.
+              - paragraph [ref=f2e1188]:
+                - generic [ref=f2e1189]: 0%
+                - text: מההצעות שנשלחו בתקופה הפכו להזמנה (0 מתוך 2).
+            - list [ref=f2e1190]:
+              - listitem [ref=f2e1191]:
+                - button "אושרו וממתינות להזמנה 1" [ref=f2e1192] [cursor=pointer]:
+                  - generic [ref=f2e1193]: אושרו וממתינות להזמנה
+                  - generic [ref=f2e1194]: "1"
+              - listitem [ref=f2e1195]:
+                - button "לחזור ללקוח – אין מענה 1" [ref=f2e1196] [cursor=pointer]:
+                  - generic [ref=f2e1197]: לחזור ללקוח – אין מענה
+                  - generic [ref=f2e1198]: "1"
+              - listitem [ref=f2e1199]:
+                - button "תוקפן נגמר בשלושה ימים 0" [ref=f2e1200] [cursor=pointer]:
+                  - generic [ref=f2e1201]: תוקפן נגמר בשלושה ימים
+                  - generic [ref=f2e1202]: "0"
+  - status

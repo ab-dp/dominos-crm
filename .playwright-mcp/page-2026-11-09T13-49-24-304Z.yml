@@ -1,0 +1,208 @@
+- generic [ref=f7e2]:
+  - generic [ref=f7e3]:
+    - link "דלג לתוכן" [ref=f7e4] [cursor=pointer]:
+      - /url: "#main"
+    - banner [ref=f7e5]:
+      - 'button "חיפוש: הזמנה, לקוח, מס'' Q, ח.פ, טלפון (/)" [ref=f7e6]':
+        - generic [ref=f7e10]: "חיפוש: הזמנה, לקוח, מס' Q, ח.פ, טלפון…"
+        - generic [ref=f7e11]: /
+      - generic [ref=f7e12]:
+        - button "הזמנה חדשה" [ref=f7e13] [cursor=pointer]:
+          - generic [aria-hidden] [ref=f7e16]: "N"
+        - 'button "התראות: 12 חדשות" [ref=f7e17] [cursor=pointer]':
+          - generic [ref=f7e21]: "12"
+        - generic [ref=f7e22]:
+          - generic [aria-hidden] [ref=f7e23]: א
+          - generic [ref=f7e24]:
+            - generic [ref=f7e25]: אלון ברגר
+            - generic [ref=f7e26]: מנהל מערכת
+          - button "התנתק" [ref=f7e27] [cursor=pointer]
+    - navigation "ניווט ראשי" [ref=f7e32]:
+      - link "Domino's CRM – חזרה למסך היום" [ref=f7e33] [cursor=pointer]:
+        - /url: "#/today"
+      - generic [ref=f7e34]:
+        - generic [ref=f7e35]:
+          - paragraph [ref=f7e36]: עבודה יומית
+          - list [ref=f7e37]:
+            - listitem [ref=f7e38]:
+              - link "היום 9" [ref=f7e39] [cursor=pointer]:
+                - /url: "#/today"
+                - generic [ref=f7e44]: היום
+                - generic [ref=f7e45]: "9"
+            - listitem [ref=f7e46]:
+              - link "הזמנות" [ref=f7e47] [cursor=pointer]:
+                - /url: "#/orders"
+            - listitem [ref=f7e53]:
+              - link "בורד" [ref=f7e54] [cursor=pointer]:
+                - /url: "#/board"
+            - listitem [ref=f7e62]:
+              - link "הצעות מחיר 1" [ref=f7e63] [cursor=pointer]:
+                - /url: "#/quotes"
+                - generic [ref=f7e68]: הצעות מחיר
+                - generic [ref=f7e69]: "1"
+            - listitem [ref=f7e70]:
+              - link "סיכום לתפעול" [ref=f7e71] [cursor=pointer]:
+                - /url: "#/ops"
+            - listitem [ref=f7e79]:
+              - link "חריגים ומשימות 20" [ref=f7e80] [cursor=pointer]:
+                - /url: "#/exceptions"
+                - generic [ref=f7e84]: חריגים ומשימות
+                - generic [ref=f7e85]: "20"
+        - generic [ref=f7e86]:
+          - paragraph [ref=f7e87]: מאגרים
+          - list [ref=f7e88]:
+            - listitem [ref=f7e89]:
+              - link "לקוחות" [ref=f7e90] [cursor=pointer]:
+                - /url: "#/customers"
+            - listitem [ref=f7e98]:
+              - link "לקוחות פוטנציאליים 3" [ref=f7e99] [cursor=pointer]:
+                - /url: "#/leads"
+                - generic [ref=f7e105]: לקוחות פוטנציאליים
+                - generic [ref=f7e106]: "3"
+            - listitem [ref=f7e107]:
+              - link "מחירונים" [ref=f7e108] [cursor=pointer]:
+                - /url: "#/pricelists"
+            - listitem [ref=f7e115]:
+              - link "סניפים ואשכולות" [ref=f7e116] [cursor=pointer]:
+                - /url: "#/branches"
+        - generic [ref=f7e123]:
+          - paragraph [ref=f7e124]: ניהול
+          - list [ref=f7e125]:
+            - listitem [ref=f7e126]:
+              - link "דוחות" [ref=f7e127] [cursor=pointer]:
+                - /url: "#/reports"
+            - listitem [ref=f7e132]:
+              - link "הגדרות 1" [ref=f7e133] [cursor=pointer]:
+                - /url: "#/settings"
+                - generic [ref=f7e138]: הגדרות
+                - generic [ref=f7e139]: "1"
+      - generic [ref=f7e140]:
+        - link "מדריך סגנון" [ref=f7e141] [cursor=pointer]:
+          - /url: "#/styleguide"
+        - button "קפל תפריט" [expanded] [ref=f7e150] [cursor=pointer]
+    - main [ref=f7e156]:
+      - generic [ref=f7e158]:
+        - button "דוחות" [ref=f7e159] [cursor=pointer]
+        - generic [ref=f7e162]:
+          - generic [ref=f7e163]:
+            - heading "לפי לקוח" [level=1] [ref=f7e164]
+            - paragraph [ref=f7e165]: מי מזמין הכי הרבה – הזמנות, סך, ממוצע וחלק מהסך · 01.11.2026 עד 30.11.2026
+          - generic [ref=f7e166]:
+            - button "רענן" [ref=f7e167] [cursor=pointer]
+            - button "ייצוא לאקסל" [ref=f7e174] [cursor=pointer]
+        - generic [ref=f7e179]:
+          - group "טווח" [ref=f7e180]:
+            - button "השבוע" [ref=f7e181] [cursor=pointer]
+            - button "החודש" [pressed] [ref=f7e182] [cursor=pointer]
+            - button "החודש הקודם" [ref=f7e183] [cursor=pointer]
+            - button "30 ימים" [ref=f7e184] [cursor=pointer]
+            - button "3 חודשים" [ref=f7e185] [cursor=pointer]
+            - button "מותאם" [ref=f7e186] [cursor=pointer]
+          - combobox "אשכול" [ref=f7e187]:
+            - option "כל האשכולות" [selected]
+            - option "ירושלים"
+            - option "מרכז"
+          - combobox "סניף" [ref=f7e188]:
+            - option "כל הסניפים" [selected]
+            - option "ירושלים – תלפיות"
+            - option "פתח תקווה – סגולה"
+            - option "רמת גן – ביאליק"
+            - option "תל אביב – אבן גבירול"
+          - combobox "אמצעי תשלום" [ref=f7e189]:
+            - option "כל אמצעי התשלום" [selected]
+            - option "הקפה"
+            - option "אשראי"
+          - combobox "סטטוס אספקה" [ref=f7e190]:
+            - option "כל הסטטוסים" [selected]
+            - option "סופקה"
+            - option "סופקה באיחור"
+            - option "סופקה חלקית"
+            - option "בוטלה"
+            - option "פתוחה"
+          - combobox "מטפל" [ref=f7e191]:
+            - option "כל המטפלים" [selected]
+            - option "אלון ברגר"
+          - textbox "סינון לפי לקוח" [ref=f7e192]:
+            - /placeholder: לקוח
+        - region "סך לפי לקוח" [ref=f7e193]:
+          - generic [ref=f7e194]:
+            - heading "סך לפי לקוח" [level=2] [ref=f7e195]
+            - group "תצוגה" [ref=f7e196]:
+              - button "גרף" [pressed] [ref=f7e197] [cursor=pointer]
+              - button "הצג כטבלה" [ref=f7e198] [cursor=pointer]
+          - list "גרף פסים" [ref=f7e199]:
+            - listitem [ref=f7e200]:
+              - 'button "אלפא מערכות בע\"מ: ₪7,440" [ref=f7e201] [cursor=pointer]':
+                - generic [ref=f7e202]: אלפא מערכות בע"מ
+                - generic [ref=f7e205]: ₪7,440
+            - listitem [ref=f7e206]:
+              - 'button "קבוצת רימון הייטק: ₪5,940" [ref=f7e207] [cursor=pointer]':
+                - generic [ref=f7e208]: קבוצת רימון הייטק
+                - generic [ref=f7e211]: ₪5,940
+            - listitem [ref=f7e212]:
+              - 'button "מרכז רפואי שקד: ₪4,916" [ref=f7e213] [cursor=pointer]':
+                - generic [ref=f7e214]: מרכז רפואי שקד
+                - generic [ref=f7e217]: ₪4,916
+            - listitem [ref=f7e218]:
+              - 'button "בית ספר נווה עוז: ₪3,660" [ref=f7e219] [cursor=pointer]':
+                - generic [ref=f7e220]: בית ספר נווה עוז
+                - generic [ref=f7e223]: ₪3,660
+            - listitem [ref=f7e224]:
+              - 'button "סטודיו קו ישר: ₪2,372" [ref=f7e225] [cursor=pointer]':
+                - generic [ref=f7e226]: סטודיו קו ישר
+                - generic [ref=f7e229]: ₪2,372
+        - table [ref=f7e232]:
+          - caption [ref=f7e233]: לפי לקוח
+          - rowgroup [ref=f7e234]:
+            - row [ref=f7e235]:
+              - columnheader "לקוח" [ref=f7e236]
+              - columnheader "הזמנות" [ref=f7e237]
+              - columnheader "סך" [ref=f7e238]
+              - columnheader "ממוצע" [ref=f7e239]
+              - columnheader "חלק מהסך" [ref=f7e240]
+              - columnheader "הזמנה אחרונה" [ref=f7e241]
+          - rowgroup [ref=f7e242]:
+            - row "אלפא מערכות בע\"מ – הצג את ההזמנות" [ref=f7e243] [cursor=pointer]:
+              - cell "אלפא מערכות בע\"מ" [ref=f7e244]
+              - cell "5" [ref=f7e245]
+              - cell "₪7,440" [ref=f7e246]
+              - cell "₪1,488" [ref=f7e247]
+              - cell "30.6%" [ref=f7e248]
+              - cell "13.11.2026" [ref=f7e249]
+            - row "קבוצת רימון הייטק – הצג את ההזמנות" [ref=f7e250] [cursor=pointer]:
+              - cell "קבוצת רימון הייטק" [ref=f7e251]
+              - cell "5" [ref=f7e252]
+              - cell "₪5,940" [ref=f7e253]
+              - cell "₪1,188" [ref=f7e254]
+              - cell "24.4%" [ref=f7e255]
+              - cell "13.11.2026" [ref=f7e256]
+            - row "מרכז רפואי שקד – הצג את ההזמנות" [ref=f7e257] [cursor=pointer]:
+              - cell "מרכז רפואי שקד" [ref=f7e258]
+              - cell "4" [ref=f7e259]
+              - cell "₪4,916" [ref=f7e260]
+              - cell "₪1,229" [ref=f7e261]
+              - cell "20.2%" [ref=f7e262]
+              - cell "13.11.2026" [ref=f7e263]
+            - row "בית ספר נווה עוז – הצג את ההזמנות" [ref=f7e264] [cursor=pointer]:
+              - cell "בית ספר נווה עוז" [ref=f7e265]
+              - cell "3" [ref=f7e266]
+              - cell "₪3,660" [ref=f7e267]
+              - cell "₪1,220" [ref=f7e268]
+              - cell "15%" [ref=f7e269]
+              - cell "14.11.2026" [ref=f7e270]
+            - row "סטודיו קו ישר – הצג את ההזמנות" [ref=f7e271] [cursor=pointer]:
+              - cell "סטודיו קו ישר" [ref=f7e272]
+              - cell "3" [ref=f7e273]
+              - cell "₪2,372" [ref=f7e274]
+              - cell "₪791" [ref=f7e275]
+              - cell "9.8%" [ref=f7e276]
+              - cell "15.11.2026" [ref=f7e277]
+          - rowgroup [ref=f7e278]:
+            - row [ref=f7e279]:
+              - cell "סה\"כ" [ref=f7e280]
+              - cell "20" [ref=f7e281]
+              - cell "₪24,328" [ref=f7e282]
+              - cell "₪1,216" [ref=f7e283]
+              - cell "100%" [ref=f7e284]
+              - cell [ref=f7e285]
+  - status

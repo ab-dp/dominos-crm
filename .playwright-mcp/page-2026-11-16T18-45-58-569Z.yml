@@ -1,0 +1,251 @@
+- generic [ref=e2]:
+  - generic [ref=e9]:
+    - link "דלג לתוכן" [ref=e10] [cursor=pointer]:
+      - /url: "#main"
+    - banner [ref=e11]:
+      - 'button "חיפוש: הזמנה, לקוח, מס'' Q, ח.פ, טלפון (/)" [ref=e12]':
+        - generic [ref=e16]: "חיפוש: הזמנה, לקוח, מס' Q, ח.פ, טלפון…"
+        - generic [ref=e17]: /
+      - generic [ref=e18]:
+        - button "הזמנה חדשה" [ref=e19] [cursor=pointer]:
+          - generic [aria-hidden] [ref=e22]: "N"
+        - generic [ref=e23]:
+          - generic [aria-hidden] [ref=e24]: א
+          - generic [ref=e25]:
+            - generic [ref=e26]: אלון ברגר
+            - generic [ref=e27]: מנהל מערכת
+          - button "התנתק" [ref=e28] [cursor=pointer]
+    - navigation "ניווט ראשי" [ref=e33]:
+      - link "Domino's CRM – חזרה למסך היום" [ref=e34] [cursor=pointer]:
+        - /url: "#/today"
+      - generic [ref=e35]:
+        - generic [ref=e36]:
+          - paragraph [ref=e37]: עבודה יומית
+          - list [ref=e38]:
+            - listitem [ref=e39]:
+              - link "היום 9" [ref=e40] [cursor=pointer]:
+                - /url: "#/today"
+                - generic [ref=e45]: היום
+                - generic [ref=e46]: "9"
+            - listitem [ref=e47]:
+              - link "הזמנות" [ref=e48] [cursor=pointer]:
+                - /url: "#/orders"
+            - listitem [ref=e54]:
+              - link "בורד" [ref=e55] [cursor=pointer]:
+                - /url: "#/board"
+            - listitem [ref=e63]:
+              - link "הצעות מחיר 1" [ref=e64] [cursor=pointer]:
+                - /url: "#/quotes"
+                - generic [ref=e69]: הצעות מחיר
+                - generic [ref=e70]: "1"
+            - listitem [ref=e71]:
+              - link "סיכום לתפעול" [ref=e72] [cursor=pointer]:
+                - /url: "#/ops"
+            - listitem [ref=e80]:
+              - link "חריגים ומשימות 2" [ref=e2953] [cursor=pointer]:
+                - /url: "#/exceptions"
+                - generic [ref=e85]: חריגים ומשימות
+                - generic [ref=e86]: "2"
+        - generic [ref=e87]:
+          - paragraph [ref=e88]: מאגרים
+          - list [ref=e89]:
+            - listitem [ref=e90]:
+              - link "לקוחות" [ref=e91] [cursor=pointer]:
+                - /url: "#/customers"
+            - listitem [ref=e99]:
+              - link "לקוחות פוטנציאליים 1" [ref=e4888] [cursor=pointer]:
+                - /url: "#/leads"
+                - generic [ref=e106]: לקוחות פוטנציאליים
+                - generic [ref=e107]: "1"
+            - listitem [ref=e108]:
+              - link "מחירונים" [ref=e109] [cursor=pointer]:
+                - /url: "#/pricelists"
+            - listitem [ref=e116]:
+              - link "סניפים ואשכולות" [ref=e117] [cursor=pointer]:
+                - /url: "#/branches"
+        - generic [ref=e124]:
+          - paragraph [ref=e125]: ניהול
+          - list [ref=e126]:
+            - listitem [ref=e127]:
+              - link "דוחות" [ref=e128] [cursor=pointer]:
+                - /url: "#/reports"
+            - listitem [ref=e133]:
+              - link "הגדרות 1" [ref=e134] [cursor=pointer]:
+                - /url: "#/settings"
+                - generic [ref=e139]: הגדרות
+                - generic [ref=e140]: "1"
+      - generic [ref=e141]:
+        - link "מדריך סגנון" [ref=e142] [cursor=pointer]:
+          - /url: "#/styleguide"
+        - button "קפל תפריט" [expanded] [ref=e151] [cursor=pointer]
+    - main [ref=e157]:
+      - generic [ref=e5122]:
+        - generic [ref=e5123]:
+          - generic [ref=e5124]:
+            - heading "סיכום לתפעול" [level=1] [ref=e5125]
+            - paragraph [ref=e5126]: דף לכל אשכול – לצילום מסך או PDF.
+          - button "PDF לכל האשכולות" [ref=e5128] [cursor=pointer]
+        - generic [ref=e5133]:
+          - group "תאריכים" [ref=e5134]:
+            - button "מחר" [pressed] [ref=e5135] [cursor=pointer]
+            - button "סופ\"ש · שישי ושבת" [ref=e5136] [cursor=pointer]
+            - button "טווח תאריכים" [ref=e5137] [cursor=pointer]
+          - generic [ref=e5138]: יום שלישי 17.11.2026
+        - alert [ref=e5139]:
+          - paragraph [ref=e5140]: "שים לב: יש 2 הזמנות בתאריכים שנבחרו שעוד לא אושרו על ידי הלקוח. הן לא נכנסות לסיכום – יש לבדוק אותן קודם."
+          - list [ref=e5143]:
+            - listitem [ref=e5144]:
+              - button "בית ספר נווה עוז · שלישי 17.11 02:30 · פתח תקווה – סגולה" [ref=e5145] [cursor=pointer]:
+                - text: בית ספר נווה עוז · שלישי
+                - generic [ref=e5146]: 17.11 02:30
+                - text: · פתח תקווה – סגולה
+            - listitem [ref=e5147]:
+              - button "מרכז רפואי שקד · שלישי 17.11 13:00 · ירושלים – תלפיות" [ref=e5148] [cursor=pointer]:
+                - text: מרכז רפואי שקד · שלישי
+                - generic [ref=e5149]: 17.11 13:00
+                - text: · ירושלים – תלפיות
+        - region "אשכול ירושלים" [ref=e5150]:
+          - generic [ref=e5151]:
+            - heading "ירושלים" [level=2] [ref=e5152]
+            - generic [ref=e5153]: עוד לא נשלח
+            - generic [ref=e5154]:
+              - button "PDF" [ref=e5155] [cursor=pointer]
+              - button "סמן שנשלח" [ref=e5160] [cursor=pointer]
+          - article [ref=e5166]:
+            - generic [ref=e5167]:
+              - generic [ref=e5168]:
+                - generic [ref=e5169]: קבוצת תפעול
+                - heading "ירושלים" [level=1] [ref=e5170]
+              - generic [ref=e5171]:
+                - paragraph [ref=e5172]: סיכום הזמנות לתפעול
+                - paragraph [ref=e5173]: יום שלישי 17.11.2026
+              - generic [ref=e5174]:
+                - generic [ref=e5175]:
+                  - generic [ref=e5176]: "1"
+                  - generic [ref=e5177]: סניף
+                - generic [ref=e5178]:
+                  - generic [ref=e5179]: "1"
+                  - generic [ref=e5180]: הזמנה
+                - generic [ref=e5181]:
+                  - generic [ref=e5182]: "18"
+                  - generic [ref=e5183]: פיצות
+                - generic [ref=e5184]:
+                  - generic [ref=e5185]: ₪1,240
+                  - generic [ref=e5186]: סה"כ
+              - img "Domino's Pizza" [ref=e5187]
+            - table [ref=e5188]:
+              - rowgroup [ref=e5196]:
+                - row [ref=e5197]:
+                  - columnheader "שעה" [ref=e5198]
+                  - columnheader "פיצות" [ref=e5199]
+                  - columnheader "לקוח ואיש קשר" [ref=e5200]
+                  - columnheader "פירוט ההזמנה" [ref=e5201]
+                  - columnheader "אספקה" [ref=e5202]
+                  - columnheader "סכום" [ref=e5203]
+              - rowgroup [ref=e5204]:
+                - row [ref=e5205]:
+                  - cell "ירושלים – תלפיות הזמנה אחת · 18 פיצות · ₪1,240" [ref=e5206]:
+                    - paragraph [ref=e5208]:
+                      - generic [ref=e5209]: ירושלים – תלפיות
+                      - generic [ref=e5210]: הזמנה אחת · 18 פיצות · ₪1,240
+                - row [ref=e5211]:
+                  - cell "01:30" [ref=e5212]
+                  - cell "18" [ref=e5214]
+                  - cell "מרכז רפואי שקד ד\"ר נועם פרץ · 054-6505051" [ref=e5216]:
+                    - text: מרכז רפואי שקד
+                    - generic [ref=e5217]: ד"ר נועם פרץ · 054-6505051
+                  - cell "18× פיצה משפחתית, 10× שתייה 1.5 ל׳" [ref=e5218]
+                  - cell "דרך חברון 101, ירושלים" [ref=e5219]
+                  - cell "₪1,240" [ref=e5220]
+            - paragraph [ref=e5221]:
+              - text: הופק
+              - generic [ref=e5222]: 16.11.2026 20:45
+              - text: · רק הזמנות שאושרו על ידי הלקוח · הסכומים כוללים מע"מ ומשלוח
+        - region "אשכול מרכז" [ref=e5223]:
+          - generic [ref=e5224]:
+            - heading "מרכז" [level=2] [ref=e5225]
+            - generic [ref=e5226]: נשלח 16.11 20:45 · אלון ברגר
+            - generic [ref=e5227]:
+              - button "PDF" [ref=e5228] [cursor=pointer]
+              - button "סמן שנשלח שוב" [active] [ref=e5323] [cursor=pointer]
+          - article [ref=e5239]:
+            - generic [ref=e5240]:
+              - generic [ref=e5241]:
+                - generic [ref=e5242]: קבוצת תפעול
+                - heading "מרכז" [level=1] [ref=e5243]
+              - generic [ref=e5244]:
+                - paragraph [ref=e5245]: סיכום הזמנות לתפעול
+                - paragraph [ref=e5246]: יום שלישי 17.11.2026
+              - generic [ref=e5247]:
+                - generic [ref=e5248]:
+                  - generic [ref=e5249]: "2"
+                  - generic [ref=e5250]: סניפים
+                - generic [ref=e5251]:
+                  - generic [ref=e5252]: "3"
+                  - generic [ref=e5253]: הזמנות
+                - generic [ref=e5254]:
+                  - generic [ref=e5255]: "36"
+                  - generic [ref=e5256]: פיצות
+                - generic [ref=e5257]:
+                  - generic [ref=e5258]: ₪2,852
+                  - generic [ref=e5259]: סה"כ
+              - img "Domino's Pizza" [ref=e5260]
+            - table [ref=e5261]:
+              - rowgroup [ref=e5269]:
+                - row [ref=e5270]:
+                  - columnheader "שעה" [ref=e5271]
+                  - columnheader "פיצות" [ref=e5272]
+                  - columnheader "לקוח ואיש קשר" [ref=e5273]
+                  - columnheader "פירוט ההזמנה" [ref=e5274]
+                  - columnheader "אספקה" [ref=e5275]
+                  - columnheader "סכום" [ref=e5276]
+              - rowgroup [ref=e5277]:
+                - row [ref=e5278]:
+                  - cell "רמת גן – ביאליק הזמנה אחת · 18 פיצות · ₪1,240" [ref=e5279]:
+                    - paragraph [ref=e5281]:
+                      - generic [ref=e5282]: רמת גן – ביאליק
+                      - generic [ref=e5283]: הזמנה אחת · 18 פיצות · ₪1,240
+                - row [ref=e5284]:
+                  - cell "10:30" [ref=e5285]
+                  - cell "18" [ref=e5287]
+                  - cell "קבוצת רימון הייטק יואב שגיא · 054-6202021" [ref=e5289]:
+                    - text: קבוצת רימון הייטק
+                    - generic [ref=e5290]: יואב שגיא · 054-6202021
+                  - cell "18× פיצה משפחתית, 10× שתייה 1.5 ל׳" [ref=e5291]
+                  - cell "ז׳בוטינסקי 7, רמת גן" [ref=e5292]
+                  - cell "₪1,240" [ref=e5293]
+                - row [ref=e5294]:
+                  - cell "תל אביב – אבן גבירול 2 הזמנות · 18 פיצות · ₪1,612" [ref=e5295]:
+                    - paragraph [ref=e5297]:
+                      - generic [ref=e5298]: תל אביב – אבן גבירול
+                      - generic [ref=e5299]: 2 הזמנות · 18 פיצות · ₪1,612
+                - row [ref=e5300]:
+                  - cell "00:30" [ref=e5301]
+                  - cell [ref=e5303]
+                  - cell "סטודיו קו ישר עדי ברק · 054-6404041" [ref=e5304]:
+                    - text: סטודיו קו ישר
+                    - generic [ref=e5305]: עדי ברק · 054-6404041
+                  - cell "6 משפחתיות, 2 לחם שום" [ref=e5306]
+                  - cell "החשמונאים 90, תל אביב" [ref=e5307]
+                  - cell "₪372" [ref=e5308]
+                - row [ref=e5309]:
+                  - cell "12:00" [ref=e5310]
+                  - cell "18" [ref=e5312]
+                  - cell "אלפא מערכות בע\"מ מיכל אברהם · 054-6101011" [ref=e5314]:
+                    - text: אלפא מערכות בע"מ
+                    - generic [ref=e5315]: מיכל אברהם · 054-6101011
+                  - cell "18× פיצה משפחתית" [ref=e5316]
+                  - cell "הברזל 30, תל אביב" [ref=e5317]
+                  - cell "₪1,240" [ref=e5318]
+            - paragraph [ref=e5319]:
+              - text: הופק
+              - generic [ref=e5320]: 16.11.2026 20:45
+              - text: · רק הזמנות שאושרו על ידי הלקוח · הסכומים כוללים מע"מ ומשלוח
+  - status:
+    - generic [ref=e5326]:
+      - generic [ref=e5330]: סומן שהסיכום של מרכז נשלח
+      - button "סגור הודעה" [ref=e5331] [cursor=pointer]
+    - generic [ref=e5335]:
+      - generic [ref=e5339]: עודכן בתפעול · 2 הזמנות
+      - button "בטל" [ref=e5340] [cursor=pointer]
+      - button "סגור הודעה" [ref=e5344] [cursor=pointer]

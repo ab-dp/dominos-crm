@@ -1,0 +1,282 @@
+- generic [active]:
+  - generic:
+    - generic:
+      - link [aria-hidden]:
+        - /url: "#main"
+        - text: דלג לתוכן
+      - banner [aria-hidden]:
+        - button:
+          - generic: "חיפוש: הזמנה, לקוח, מס' Q, מס' קריאה, ח.פ, טלפון…"
+        - generic:
+          - button:
+            - generic: הזמנה חדשה
+          - generic:
+            - generic [aria-hidden]: א
+            - generic:
+              - generic: אלון ברגר
+              - generic: מנהל מערכת
+            - button:
+              - generic: התנתק
+      - navigation [aria-hidden]:
+        - link:
+          - /url: "#/today"
+        - generic:
+          - generic:
+            - paragraph: עבודה יומית
+            - list:
+              - listitem:
+                - link:
+                  - /url: "#/today"
+                  - generic: היום
+                  - generic: "6"
+              - listitem:
+                - link:
+                  - /url: "#/orders"
+                  - generic: הזמנות
+              - listitem:
+                - link:
+                  - /url: "#/ops"
+                  - generic: סיכום לתפעול
+              - listitem:
+                - link:
+                  - /url: "#/exceptions"
+                  - generic: משימות וחריגים
+                  - generic: "4"
+          - generic:
+            - paragraph: לקוחות ומכירות
+            - list:
+              - listitem:
+                - link:
+                  - /url: "#/customers"
+                  - generic: לקוחות
+              - listitem:
+                - link:
+                  - /url: "#/quotes"
+                  - generic: הצעות מחיר
+                  - generic: "2"
+              - listitem:
+                - link:
+                  - /url: "#/leads"
+                  - generic: לקוחות פוטנציאליים
+                  - generic: "3"
+          - generic:
+            - paragraph: קטלוג
+            - list:
+              - listitem:
+                - link:
+                  - /url: "#/pricelists"
+                  - generic: תפריט ומחירונים
+              - listitem:
+                - link:
+                  - /url: "#/branches"
+                  - generic: סניפים ואשכולות
+          - generic:
+            - paragraph: ניהול
+            - list:
+              - listitem:
+                - link:
+                  - /url: "#/board"
+                  - generic: בורד
+              - listitem:
+                - link:
+                  - /url: "#/reports"
+                  - generic: דוחות
+              - listitem:
+                - link:
+                  - /url: "#/settings"
+                  - generic: הגדרות
+                  - generic: "1"
+        - generic:
+          - link:
+            - /url: "#/styleguide"
+            - generic: מדריך סגנון
+          - button [expanded]:
+            - generic: קפל תפריט
+      - main
+    - status:
+      - generic [ref=f2e1404]:
+        - generic [ref=f2e1408]: לא שונה דבר · הזמנה 1002
+        - button "סגור הודעה" [ref=f2e1409] [cursor=pointer]
+  - 'dialog "קבוצת רימון הייטק #1002" [ref=f2e1413]':
+    - generic [ref=f2e1415]:
+      - generic [ref=f2e1416]:
+        - 'heading "קבוצת רימון הייטק #1002" [level=2] [ref=f2e1417]':
+          - generic [ref=f2e1418]: קבוצת רימון הייטק
+          - generic [ref=f2e1419]: "#1002"
+        - 'img "חריגה: לא הועברה ל-Q" [ref=f2e1421]':
+          - generic [ref=f2e1422]: חריגה
+        - generic [ref=f2e1423]:
+          - button "עריכה" [ref=f2e1424] [cursor=pointer]
+          - button "ביטול הזמנה" [ref=f2e1429] [cursor=pointer]
+          - button "עוד פעולות להזמנה" [ref=f2e1434] [cursor=pointer]
+        - button "מסך מלא" [ref=f2e1440] [cursor=pointer]
+        - button "סגור תיק הזמנה" [ref=f2e1446] [cursor=pointer]
+      - generic [ref=f2e1450]:
+        - generic [ref=f2e1451]:
+          - term [ref=f2e1452]: מועד
+          - definition [ref=f2e1453]:
+            - text: שני
+            - generic [ref=f2e1454]: "30.11"
+            - text: ","
+            - generic [ref=f2e1455]: 02:15
+        - generic [ref=f2e1456]:
+          - term [ref=f2e1457]: סניף · אספקה
+          - definition [ref=f2e1458]:
+            - generic "רמת גן – ביאליק" [ref=f2e1459]
+            - text: · משלוח
+        - generic [ref=f2e1460]:
+          - term [ref=f2e1461]: איש קשר
+          - definition [ref=f2e1462]:
+            - generic "יואב שגיא" [ref=f2e1463]
+            - link "054-6202021" [ref=f2e1464] [cursor=pointer]:
+              - /url: tel:0546202021
+        - generic [ref=f2e1465]:
+          - term [ref=f2e1466]: תשלום
+          - definition [ref=f2e1467]:
+            - text: הקפה ·
+            - generic [ref=f2e1468]: 054-6202020
+      - generic [ref=f2e1469]:
+        - list "ציר ההזמנה" [ref=f2e1471]:
+          - listitem [ref=f2e1472]:
+            - generic [ref=f2e1475]:
+              - text: פתוחה
+              - generic [ref=f2e1476]: – הושלם
+          - listitem [ref=f2e1478]:
+            - generic [aria-hidden] [ref=f2e1479]: "2"
+            - generic [ref=f2e1481]:
+              - text: הוקלד ל-Q
+              - generic [ref=f2e1482]: – שלב נוכחי
+          - listitem [ref=f2e1484]:
+            - generic [aria-hidden] [ref=f2e1485]: "3"
+            - generic [ref=f2e1486]: סופקה
+        - button "לרישום Q" [ref=f2e1489] [cursor=pointer]
+        - generic [ref=f2e1491]:
+          - generic [ref=f2e1492]: סכום לחיוב
+          - generic [ref=f2e1493]: ₪1,240
+    - region "תוכן תיק ההזמנה" [ref=f2e1494]:
+      - generic [ref=f2e1495]:
+        - region "להעברה לקופה" [ref=f2e1496]:
+          - generic [ref=f2e1497]:
+            - heading "להעברה לקופה" [level=3] [ref=f2e1498]
+            - generic [ref=f2e1499]:
+              - button "השהה" [ref=f2e1500] [cursor=pointer]
+              - button "העתק הכל" [ref=f2e1504] [cursor=pointer]
+          - generic [ref=f2e1509]:
+            - generic [ref=f2e1510]:
+              - generic [ref=f2e1511]: תאריך
+              - generic [ref=f2e1512]: שני 30.11.2026
+            - generic [ref=f2e1513]:
+              - generic [ref=f2e1514]: שעה
+              - generic [ref=f2e1515]: 02:15
+            - generic [ref=f2e1516]:
+              - generic [ref=f2e1517]: סניף
+              - generic [ref=f2e1518]:
+                - text: רמת גן – ביאליק
+                - generic [ref=f2e1519]: · אשכול מרכז
+            - generic [ref=f2e1520]:
+              - generic [ref=f2e1521]: לקוח
+              - generic [ref=f2e1522]: קבוצת רימון הייטק
+            - generic [ref=f2e1523]:
+              - generic [ref=f2e1524]: אמצעי תשלום
+              - generic [ref=f2e1525]: הקפה
+            - generic [ref=f2e1526]:
+              - generic [ref=f2e1527]: טלפון הקפה
+              - generic [ref=f2e1528]: 054-6202020
+            - generic [ref=f2e1529]:
+              - generic [ref=f2e1530]: איש קשר לקבלה
+              - generic [ref=f2e1531]: יואב שגיא
+            - generic [ref=f2e1532]:
+              - generic [ref=f2e1533]: טלפון איש הקשר
+              - generic [ref=f2e1534]: 054-6202021
+            - generic [ref=f2e1535]:
+              - generic [ref=f2e1536]: סוג
+              - generic [ref=f2e1537]: משלוח
+            - generic [ref=f2e1539]:
+              - generic [ref=f2e1540]: כתובת
+              - generic [ref=f2e1541]: ז׳בוטינסקי 7, רמת גן
+          - generic [ref=f2e1542]:
+            - generic [ref=f2e1543]: תכולת ההזמנה
+            - paragraph [ref=f2e1545]: 18× פיצה משפחתית
+            - group [ref=f2e1546]:
+              - generic "מחירים לפי שורה" [ref=f2e1547] [cursor=pointer]
+          - generic [ref=f2e1549]:
+            - generic [ref=f2e1550]: הערות להזמנה
+            - generic [ref=f2e1551]: —
+          - generic [ref=f2e1552]:
+            - generic [ref=f2e1553]: סכום לחיוב
+            - generic [ref=f2e1554]: ₪1,240
+          - form "העברה ל-Q" [ref=f2e1555]:
+            - generic [ref=f2e1556]:
+              - generic [ref=f2e1557]: מס' הזמנה ב-Q
+              - textbox "מס' הזמנה ב-Q" [ref=f2e1558]
+            - generic [ref=f2e1559]:
+              - generic [ref=f2e1560]: הסכום שירד ב-Q (₪)
+              - textbox "הסכום שירד ב-Q (₪)" [ref=f2e1561]
+            - button "הועבר ל-Q" [ref=f2e1563] [cursor=pointer]
+        - region "תשלום ומסמכים" [ref=f2e1566]:
+          - heading "תשלום ומסמכים" [level=3] [ref=f2e1568]
+          - generic [ref=f2e1569]:
+            - generic [ref=f2e1570]:
+              - generic [ref=f2e1571]: מצב תשלום
+              - generic [ref=f2e1572]: ממתין לתשלום
+            - generic [ref=f2e1573]:
+              - generic [ref=f2e1574]: תעודת רכש
+              - generic [ref=f2e1576]:
+                - generic [ref=f2e1577]: לא נרשם
+                - button "הוסף" [ref=f2e1578] [cursor=pointer]
+            - generic [ref=f2e1579]:
+              - generic [ref=f2e1580]:
+                - generic [ref=f2e1581]: סכום לחיוב
+                - generic [ref=f2e1582]: ₪1,240
+              - generic [ref=f2e1583]:
+                - generic [ref=f2e1584]: סכום Q
+                - generic [ref=f2e1585]: —
+            - generic [ref=f2e1586]:
+              - generic [ref=f2e1587]: מסמכים
+              - generic [ref=f2e1589]:
+                - generic [ref=f2e1590]:
+                  - generic [ref=f2e1591]: סוג מסמך
+                  - combobox "סוג מסמך" [ref=f2e1592]:
+                    - option "תעודת רכש" [selected]
+                    - option "הצעת מחיר"
+                    - option "חשבונית"
+                    - option "הסכם / טופס הקפה"
+                    - option "אחר"
+                - generic [ref=f2e1593]:
+                  - generic [ref=f2e1596]: גרור לכאן קובץ, או
+                  - button "צרף תעודת רכש" [ref=f2e1597] [cursor=pointer]
+                  - generic [ref=f2e1599]: PDF או תמונה, עד 2MB
+        - region "פרטים נוספים" [ref=f2e1600]:
+          - heading "פרטים נוספים" [level=3] [ref=f2e1602]
+          - generic [ref=f2e1603]:
+            - generic [ref=f2e1604]:
+              - generic [ref=f2e1605]: לקוח
+              - button "קבוצת רימון הייטק · לתיק הלקוח" [ref=f2e1607] [cursor=pointer]
+            - generic [ref=f2e1608]:
+              - generic [ref=f2e1609]: ערוץ
+              - generic [ref=f2e1610]:
+                - text: לא מסווג
+                - generic [ref=f2e1611]: "היה: וואטסאפ"
+            - generic [ref=f2e1612]:
+              - generic [ref=f2e1613]: מספר קריאה
+              - generic [ref=f2e1614]: —
+            - generic [ref=f2e1615]:
+              - generic [ref=f2e1616]: מטפל
+              - generic [ref=f2e1618]:
+                - text: אלון ברגר
+                - button "שנה מטפל" [ref=f2e1619] [cursor=pointer]
+            - generic [ref=f2e1620]:
+              - generic [ref=f2e1621]: נוצר ע״י
+              - generic [ref=f2e1622]: מאיה כהן · 30.11.2026
+            - generic [ref=f2e1623]:
+              - generic [ref=f2e1624]: טלפון הסניף
+              - generic [ref=f2e1625]: 053-5001101
+            - generic [ref=f2e1626]:
+              - generic [ref=f2e1627]: אשכול
+              - generic [ref=f2e1628]: מרכז
+            - generic [ref=f2e1629]:
+              - generic [ref=f2e1630]: הערות להנהלת חשבונות
+              - 'button "הערות להנהלת חשבונות: ריק. לחץ לעריכה" [ref=f2e1631]':
+                - generic [ref=f2e1632]: אין
+        - group [ref=f2e1636]:
+          - heading "היסטוריה" [level=3] [ref=f2e1638] [cursor=pointer]

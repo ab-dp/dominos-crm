@@ -1,0 +1,125 @@
+[     567ms] [INFO] %cDownload the React DevTools for a better development experience: https://reactjs.org/link/react-devtools font-weight:bold @ http://localhost:5174/dominos-crm/node_modules/.vite/deps/chunk-U4OSBCAA.js?v=3721eed4:21551
+[    1153ms] [WARNING] ⚠️ React Router Future Flag Warning: React Router will begin wrapping state updates in `React.startTransition` in v7. You can use the `v7_startTransition` future flag to opt-in early. For more information, see https://reactrouter.com/v6/upgrading/future#v7_starttransition. @ http://localhost:5174/dominos-crm/node_modules/.vite/deps/react-router-dom.js?v=3721eed4:4417
+[    1154ms] [WARNING] ⚠️ React Router Future Flag Warning: Relative route resolution within Splat routes is changing in v7. You can use the `v7_relativeSplatPath` future flag to opt-in early. For more information, see https://reactrouter.com/v6/upgrading/future#v7_relativesplatpath. @ http://localhost:5174/dominos-crm/node_modules/.vite/deps/react-router-dom.js?v=3721eed4:4417
+[  142915ms] [ERROR] Warning: React has detected a change in the order of Hooks called by %s. This will lead to bugs and errors if not fixed. For more information, read the Rules of Hooks: https://reactjs.org/link/rules-of-hooks
+
+   Previous render            Next render
+   ------------------------------------------------------
+%s   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+%s CustomersPage 1. useSyncExternalStore       useSyncExternalStore
+2. useState                   useState
+3. useState                   useState
+4. useState                   useState
+5. useEffect                  useEffect
+6. useSyncExternalStore       useSyncExternalStore
+7. useContext                 useContext
+8. useContext                 useContext
+9. useContext                 useContext
+10. useContext                useContext
+11. useContext                useContext
+12. useContext                useContext
+13. useContext                useContext
+14. useRef                    useRef
+15. useContext                useContext
+16. useLayoutEffect           useLayoutEffect
+17. useCallback               useCallback
+18. useState                  useState
+19. useCallback               useCallback
+20. useRef                    useRef
+21. useRef                    useRef
+22. useContext                useContext
+23. useContext                useContext
+24. useMemo                   useMemo
+25. useContext                useContext
+26. useContext                useContext
+27. useContext                useContext
+28. useContext                useContext
+29. useContext                useContext
+30. useContext                useContext
+31. useContext                useContext
+32. useRef                    useRef
+33. useContext                useContext
+34. useLayoutEffect           useLayoutEffect
+35. useCallback               useCallback
+36. useCallback               useCallback
+37. useState                  useContext
+ 
+    at CustomersPage (http://localhost:5174/dominos-crm/src/features/customers/CustomersPage.tsx?t=1795683276988:35:37)
+    at RenderedRoute (http://localhost:5174/dominos-crm/node_modules/.vite/deps/react-router-dom.js?v=3721eed4:4112:5)
+    at Routes (http://localhost:5174/dominos-crm/node_modules/.vite/deps/react-router-dom.js?v=3721eed4:4582:5)
+    at Suspense
+    at ScreenBoundary (http://localhost:5174/dominos-crm/src/app/ErrorBoundary.tsx:10:5)
+    at div
+    at MotionDOMComponent (http://localhost:5174/dominos-crm/node_modules/.vite/deps/motion_react.js?v=3721eed4:11671:22)
+    at main
+    at div
+    at AppShell (http://localhost:5174/dominos-crm/src/app/AppShell.tsx?t=1795683098595:66:28)
+    at Router (http://localhost:5174/dominos-crm/node_modules/.vite/deps/react-router-dom.js?v=3721eed4:4525:15)
+    at HashRouter (http://localhost:5174/dominos-crm/node_modules/.vite/deps/react-router-dom.js?v=3721eed4:5299:5)
+    at PanelProvider (http://localhost:5174/dominos-crm/src/app/PanelContext.tsx:27:33)
+    at StoreProvider (http://localhost:5174/dominos-crm/src/data/store.tsx?t=1795681008652:78:33)
+    at Gate (http://localhost:5174/dominos-crm/src/App.tsx?t=1795683117897:171:21)
+    at AuthProvider (http://localhost:5174/dominos-crm/src/auth/AuthContext.tsx:52:32)
+    at ToastProvider (http://localhost:5174/dominos-crm/src/design/Toast.tsx:31:33)
+    at Provider (http://localhost:5174/dominos-crm/node_modules/.vite/deps/chunk-ENE5KSVX.js?v=3721eed4:144:15)
+    at TooltipProvider (http://localhost:5174/dominos-crm/node_modules/.vite/deps/@radix-ui_react-tooltip.js?v=3721eed4:82:5)
+    at MotionConfig (http://localhost:5174/dominos-crm/node_modules/.vite/deps/motion_react.js?v=3721eed4:11222:25)
+    at App @ http://localhost:5174/dominos-crm/node_modules/.vite/deps/chunk-U4OSBCAA.js?v=3721eed4:521
+[  142911ms] Error: Should have a queue. This is likely a bug in React. Please file an issue.
+    at updateReducer (http://localhost:5174/dominos-crm/node_modules/.vite/deps/chunk-U4OSBCAA.js?v=3721eed4:11730:19)
+    at updateState (http://localhost:5174/dominos-crm/node_modules/.vite/deps/chunk-U4OSBCAA.js?v=3721eed4:12021:18)
+    at Object.useState (http://localhost:5174/dominos-crm/node_modules/.vite/deps/chunk-U4OSBCAA.js?v=3721eed4:12753:24)
+    at useState (http://localhost:5174/dominos-crm/node_modules/.vite/deps/chunk-ZMV3MJRW.js?v=3721eed4:1066:29)
+    at usePref (http://localhost:5174/dominos-crm/src/lib/prefs.ts:11:29)
+    at CustomersPage (http://localhost:5174/dominos-crm/src/features/customers/CustomersPage.tsx?t=1795683276988:45:35)
+    at renderWithHooks (http://localhost:5174/dominos-crm/node_modules/.vite/deps/chunk-U4OSBCAA.js?v=3721eed4:11548:26)
+    at updateFunctionComponent (http://localhost:5174/dominos-crm/node_modules/.vite/deps/chunk-U4OSBCAA.js?v=3721eed4:14582:28)
+    at beginWork (http://localhost:5174/dominos-crm/node_modules/.vite/deps/chunk-U4OSBCAA.js?v=3721eed4:15924:22)
+    at HTMLUnknownElement.callCallback2 (http://localhost:5174/dominos-crm/node_modules/.vite/deps/chunk-U4OSBCAA.js?v=3721eed4:3674:22)
+[  142913ms] Error: Should have a queue. This is likely a bug in React. Please file an issue.
+    at updateReducer (http://localhost:5174/dominos-crm/node_modules/.vite/deps/chunk-U4OSBCAA.js?v=3721eed4:11730:19)
+    at updateState (http://localhost:5174/dominos-crm/node_modules/.vite/deps/chunk-U4OSBCAA.js?v=3721eed4:12021:18)
+    at Object.useState (http://localhost:5174/dominos-crm/node_modules/.vite/deps/chunk-U4OSBCAA.js?v=3721eed4:12753:24)
+    at useState (http://localhost:5174/dominos-crm/node_modules/.vite/deps/chunk-ZMV3MJRW.js?v=3721eed4:1066:29)
+    at usePref (http://localhost:5174/dominos-crm/src/lib/prefs.ts:11:29)
+    at CustomersPage (http://localhost:5174/dominos-crm/src/features/customers/CustomersPage.tsx?t=1795683276988:45:35)
+    at renderWithHooks (http://localhost:5174/dominos-crm/node_modules/.vite/deps/chunk-U4OSBCAA.js?v=3721eed4:11548:26)
+    at updateFunctionComponent (http://localhost:5174/dominos-crm/node_modules/.vite/deps/chunk-U4OSBCAA.js?v=3721eed4:14582:28)
+    at beginWork (http://localhost:5174/dominos-crm/node_modules/.vite/deps/chunk-U4OSBCAA.js?v=3721eed4:15924:22)
+    at HTMLUnknownElement.callCallback2 (http://localhost:5174/dominos-crm/node_modules/.vite/deps/chunk-U4OSBCAA.js?v=3721eed4:3674:22)
+[  142921ms] [ERROR] The above error occurred in the <CustomersPage> component:
+
+    at CustomersPage (http://localhost:5174/dominos-crm/src/features/customers/CustomersPage.tsx?t=1795683276988:35:37)
+    at RenderedRoute (http://localhost:5174/dominos-crm/node_modules/.vite/deps/react-router-dom.js?v=3721eed4:4112:5)
+    at Routes (http://localhost:5174/dominos-crm/node_modules/.vite/deps/react-router-dom.js?v=3721eed4:4582:5)
+    at Suspense
+    at ScreenBoundary (http://localhost:5174/dominos-crm/src/app/ErrorBoundary.tsx:10:5)
+    at div
+    at MotionDOMComponent (http://localhost:5174/dominos-crm/node_modules/.vite/deps/motion_react.js?v=3721eed4:11671:22)
+    at main
+    at div
+    at AppShell (http://localhost:5174/dominos-crm/src/app/AppShell.tsx?t=1795683098595:66:28)
+    at Router (http://localhost:5174/dominos-crm/node_modules/.vite/deps/react-router-dom.js?v=3721eed4:4525:15)
+    at HashRouter (http://localhost:5174/dominos-crm/node_modules/.vite/deps/react-router-dom.js?v=3721eed4:5299:5)
+    at PanelProvider (http://localhost:5174/dominos-crm/src/app/PanelContext.tsx:27:33)
+    at StoreProvider (http://localhost:5174/dominos-crm/src/data/store.tsx?t=1795681008652:78:33)
+    at Gate (http://localhost:5174/dominos-crm/src/App.tsx?t=1795683117897:171:21)
+    at AuthProvider (http://localhost:5174/dominos-crm/src/auth/AuthContext.tsx:52:32)
+    at ToastProvider (http://localhost:5174/dominos-crm/src/design/Toast.tsx:31:33)
+    at Provider (http://localhost:5174/dominos-crm/node_modules/.vite/deps/chunk-ENE5KSVX.js?v=3721eed4:144:15)
+    at TooltipProvider (http://localhost:5174/dominos-crm/node_modules/.vite/deps/@radix-ui_react-tooltip.js?v=3721eed4:82:5)
+    at MotionConfig (http://localhost:5174/dominos-crm/node_modules/.vite/deps/motion_react.js?v=3721eed4:11222:25)
+    at App
+
+React will try to recreate this component tree from scratch using the error boundary you provided, ScreenBoundary. @ http://localhost:5174/dominos-crm/node_modules/.vite/deps/chunk-U4OSBCAA.js?v=3721eed4:14032
+[  142922ms] [ERROR] screen error Error: Should have a queue. This is likely a bug in React. Please file an issue.
+    at updateReducer (http://localhost:5174/dominos-crm/node_modules/.vite/deps/chunk-U4OSBCAA.js?v=3721eed4:11730:19)
+    at updateState (http://localhost:5174/dominos-crm/node_modules/.vite/deps/chunk-U4OSBCAA.js?v=3721eed4:12021:18)
+    at Object.useState (http://localhost:5174/dominos-crm/node_modules/.vite/deps/chunk-U4OSBCAA.js?v=3721eed4:12753:24)
+    at useState (http://localhost:5174/dominos-crm/node_modules/.vite/deps/chunk-ZMV3MJRW.js?v=3721eed4:1066:29)
+    at usePref (http://localhost:5174/dominos-crm/src/lib/prefs.ts:11:29)
+    at CustomersPage (http://localhost:5174/dominos-crm/src/features/customers/CustomersPage.tsx?t=1795683276988:45:35)
+    at renderWithHooks (http://localhost:5174/dominos-crm/node_modules/.vite/deps/chunk-U4OSBCAA.js?v=3721eed4:11548:26)
+    at updateFunctionComponent (http://localhost:5174/dominos-crm/node_modules/.vite/deps/chunk-U4OSBCAA.js?v=3721eed4:14582:28)
+    at beginWork (http://localhost:5174/dominos-crm/node_modules/.vite/deps/chunk-U4OSBCAA.js?v=3721eed4:15924:22)
+    at beginWork$1 (http://localhost:5174/dominos-crm/node_modules/.vite/deps/chunk-U4OSBCAA.js?v=3721eed4:19753:22) @ http://localhost:5174/dominos-crm/src/app/ErrorBoundary.tsx:20

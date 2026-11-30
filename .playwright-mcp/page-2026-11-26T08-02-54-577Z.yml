@@ -1,0 +1,380 @@
+- generic:
+  - generic:
+    - generic:
+      - link [aria-hidden]:
+        - /url: "#main"
+        - text: דלג לתוכן
+      - banner [aria-hidden]:
+        - button:
+          - generic: "חיפוש: הזמנה, לקוח, מס' Q, מס' קריאה, ח.פ, טלפון…"
+          - generic: /
+        - generic:
+          - button:
+            - generic: הזמנה חדשה
+            - generic [aria-hidden]: "N"
+          - generic:
+            - generic [aria-hidden]: א
+            - generic:
+              - generic: אלון ברגר
+              - generic: מנהל מערכת
+            - button:
+              - generic: התנתק
+      - navigation [aria-hidden]:
+        - link:
+          - /url: "#/today"
+        - generic:
+          - generic:
+            - paragraph: עבודה יומית
+            - list:
+              - listitem:
+                - link:
+                  - /url: "#/today"
+                  - generic: היום
+                  - generic: "7"
+              - listitem:
+                - link:
+                  - /url: "#/orders"
+                  - generic: הזמנות
+              - listitem:
+                - link:
+                  - /url: "#/board"
+                  - generic: בורד
+              - listitem:
+                - link:
+                  - /url: "#/quotes"
+                  - generic: הצעות מחיר
+                  - generic: "2"
+              - listitem:
+                - link:
+                  - /url: "#/ops"
+                  - generic: סיכום לתפעול
+              - listitem:
+                - link:
+                  - /url: "#/exceptions"
+                  - generic: חריגים ומשימות
+                  - generic: "3"
+          - generic:
+            - paragraph: מאגרים
+            - list:
+              - listitem:
+                - link:
+                  - /url: "#/customers"
+                  - generic: לקוחות
+              - listitem:
+                - link:
+                  - /url: "#/leads"
+                  - generic: לקוחות פוטנציאליים
+                  - generic: "3"
+              - listitem:
+                - link:
+                  - /url: "#/pricelists"
+                  - generic: מחירונים
+              - listitem:
+                - link:
+                  - /url: "#/branches"
+                  - generic: סניפים ואשכולות
+          - generic:
+            - paragraph: ניהול
+            - list:
+              - listitem:
+                - link:
+                  - /url: "#/reports"
+                  - generic: דוחות
+              - listitem:
+                - link:
+                  - /url: "#/settings"
+                  - generic: הגדרות
+                  - generic: "1"
+        - generic:
+          - link:
+            - /url: "#/styleguide"
+            - generic: מדריך סגנון
+          - button [expanded]:
+            - generic: קפל תפריט
+      - main:
+        - generic:
+          - generic:
+            - button [aria-hidden]: הצעות מחיר
+            - generic [aria-hidden]:
+              - generic:
+                - heading [level=1]: הצעה 1004 · מרכז רפואי שקד
+                - paragraph:
+                  - generic: אין מענה
+                  - text: "· נוצרה ב-23.11.2026 · מטפל: אלון ברגר"
+              - generic:
+                - button:
+                  - generic: שכפל
+                - button:
+                  - generic: אשר והפוך להזמנה
+            - generic:
+              - generic:
+                - region [aria-hidden]:
+                  - generic:
+                    - heading [level=2]: מעקב
+                    - generic: אין מענה
+                    - status: אין עדכון כבר יום – כדאי לחזור ללקוח
+                  - generic:
+                    - generic: "מטפל: אלון ברגר"
+                    - button:
+                      - generic: העבר לטיפול…
+                  - group:
+                    - button:
+                      - generic: אין מענה
+                    - button:
+                      - generic: ממתין להחלטה
+                    - button:
+                      - generic: נשלחה שוב
+                    - button:
+                      - generic: לחזור בתאריך…
+                    - button
+                  - generic:
+                    - textbox:
+                      - /placeholder: הערת מעקב
+                    - button:
+                      - generic: הוסף הערה
+                  - list:
+                    - listitem:
+                      - generic: 25.11 04:02 · מאיה כהן
+                      - generic: "סומנה: אין מענה"
+                - group [aria-hidden]:
+                  - region:
+                    - heading [level=2]:
+                      - generic: "1"
+                      - text: מחירים לפי
+                    - generic:
+                      - radiogroup:
+                        - radio: מחירים ידניים
+                        - radio [checked]: מחירון
+                      - combobox
+                      - radiogroup:
+                        - radio [checked]: משלוח
+                        - radio: איסוף עצמי
+                    - paragraph: "תנאי המחירון: המחירים תקפים מ-10 פיצות משפחתיות ומעלה"
+                  - region:
+                    - heading [level=2]:
+                      - generic: "2"
+                      - text: פריטים
+                    - tablist:
+                      - tab [selected]:
+                        - text: פיצות
+                        - generic: "12"
+                      - tab: ליד הפיצה
+                      - tab: כריכים
+                      - tab: קינוחים
+                      - tab:
+                        - text: משקאות
+                        - generic: "6"
+                    - group:
+                      - generic: "מהמחירון:"
+                      - button:
+                        - text: פיצה משפחתית ללא תוספות ·
+                        - generic: ₪50
+                      - button:
+                        - text: פיצה משפחתית עם תוספת ·
+                        - generic: ₪60
+                      - button: פיצה ללא גלוטן
+                    - group:
+                      - generic [aria-hidden]:
+                        - generic: מוצר כמו שיופיע בהצעה
+                        - generic: מחיר ליחידה
+                        - generic: כמות
+                        - generic: סה"כ
+                      - generic:
+                        - generic:
+                          - combobox: פיצה משפחתית עם תוספת
+                          - generic:
+                            - textbox:
+                              - /placeholder: ₪
+                              - text: "60"
+                          - textbox: "12"
+                          - generic: ₪720
+                          - button
+                      - generic:
+                        - generic:
+                          - combobox
+                          - generic:
+                            - textbox:
+                              - /placeholder: ₪
+                          - textbox
+                          - generic: —
+                    - paragraph:
+                      - generic: "סה״כ פיצות: 12"
+                  - region:
+                    - heading [level=2]:
+                      - generic: "3"
+                      - text: דמי משלוח
+                    - radiogroup:
+                      - radio:
+                        - text: משלוח עד 8 פריטים ·
+                        - generic: ₪20
+                      - radio [checked]:
+                        - text: משלוח עד 24 פריטים ·
+                        - generic: ₪45
+                        - generic: מוצע
+                      - radio:
+                        - text: משלוח רכב ·
+                        - generic: ₪150
+                      - radio: בלי דמי משלוח
+                    - generic:
+                      - generic:
+                        - generic: שם בשורת המשלוח
+                        - textbox:
+                          - /placeholder: משלוח
+                          - text: משלוח עד 24 פריטים
+                      - generic:
+                        - generic: דמי משלוח (₪)
+                        - textbox:
+                          - /placeholder: "0"
+                          - text: "45"
+                    - paragraph: בוחרים מדרגה מהמחירון או מקלידים סכום.
+                  - region:
+                    - heading [level=2]:
+                      - generic: "4"
+                      - text: לקוח ואספקה
+                      - generic: הכל לא חובה – מה שתמלאו יופיע בהצעה
+                    - paragraph:
+                      - text: מקושר ללקוח
+                      - link:
+                        - /url: "#/customers/c3"
+                        - text: בית ספר נווה עוז
+                      - text: "· מחירון: מחירון עסקי 2026"
+                      - button: נתק
+                    - generic:
+                      - generic:
+                        - generic: שם הלקוח / החברה
+                        - textbox:
+                          - /placeholder: הקלידו – לקוח קיים יוצע לבד
+                          - text: מרכז רפואי שקד
+                      - generic:
+                        - generic: איש קשר
+                        - textbox: דנה
+                      - generic:
+                        - generic: טלפון
+                        - textbox:
+                          - /placeholder: 05X-XXXXXXX
+                          - text: "0523334455"
+                      - generic:
+                        - generic: אימייל
+                        - textbox
+                      - generic:
+                        - generic: ח.פ / ע.מ
+                        - textbox
+                      - generic:
+                        - generic: תאריך אספקה
+                        - textbox
+                      - generic:
+                        - generic: שעה
+                        - textbox
+                      - generic:
+                        - generic: כתובת לאספקה
+                        - textbox:
+                          - /placeholder: רחוב, מספר, עיר
+                  - region:
+                    - heading [level=2]:
+                      - generic: "5"
+                      - text: תוקף והערות
+                    - generic:
+                      - generic: תוקף ההצעה
+                      - radiogroup:
+                        - radio: 7 ימים
+                        - radio [checked]: 14 ימים
+                        - radio: 30 ימים
+                      - generic: עד 07.12.2026
+                    - generic:
+                      - generic: הערות בהצעה (יופיעו בדף)
+                      - textbox:
+                        - /placeholder: "למשל: כולל כלים חד-פעמיים ומפיות"
+                - generic:
+                  - generic [aria-hidden]:
+                    - text: סה"כ לתשלום
+                    - generic: ₪849
+                    - text: כולל מע"מ
+                  - button [aria-hidden]:
+                    - generic: נשמר
+                  - button [aria-hidden]:
+                    - generic: הורדת PDF
+              - generic [aria-hidden]:
+                - generic:
+                  - generic:
+                    - article:
+                      - generic:
+                        - generic:
+                          - heading [level=1]: הצעת מחיר 1004
+                          - generic:
+                            - generic: תאריך
+                            - generic: 23.11.2026
+                            - generic: בתוקף עד
+                            - generic: 07.12.2026
+                      - generic:
+                        - generic:
+                          - paragraph: לכבוד
+                          - paragraph:
+                            - generic: מרכז רפואי שקד
+                            - generic: דנה · 052-3334455
+                        - generic:
+                          - paragraph: פרטי האספקה
+                          - paragraph: משלוח
+                      - table:
+                        - rowgroup:
+                          - row:
+                            - columnheader: "#"
+                            - columnheader: פריט
+                            - columnheader: כמות
+                            - columnheader: מחיר ליחידה
+                            - columnheader: סה"כ
+                        - rowgroup:
+                          - row:
+                            - cell: "1"
+                            - cell: פיצה משפחתית עם תוספת
+                            - cell: "12"
+                            - cell: ₪60
+                            - cell: ₪720
+                          - row:
+                            - cell: "2"
+                            - cell: שתייה גדולה
+                            - cell: "6"
+                            - cell: ₪14
+                            - cell: ₪84
+                      - generic:
+                        - generic:
+                          - generic: סה"כ מוצרים
+                          - generic: ₪804
+                        - generic:
+                          - generic: משלוח עד 24 פריטים
+                          - generic: ₪45
+                        - generic:
+                          - generic: סה"כ לתשלום
+                          - generic: ₪849
+                        - paragraph: המחירים כוללים מע"מ
+                      - generic:
+                        - paragraph: תנאים
+                        - list:
+                          - listitem: הצעה זו בתוקף עד 07.12.2026.
+                          - listitem: כל המחירים בהצעה כוללים מע"מ.
+                          - listitem: ההזמנה תבוצע לאחר אישור ההצעה ותיאום מועד האספקה.
+                          - listitem: שינוי בכמויות או בהרכב המוצרים עשוי לשנות את המחיר.
+                      - generic:
+                        - paragraph: תודה שבחרתם ב-Domino's Pizza · נשמח לעמוד לשירותכם
+    - status
+  - dialog "התקשרתי – אין מענה" [ref=f106e10]:
+    - generic [ref=f106e11]:
+      - heading "התקשרתי – אין מענה" [level=2] [ref=f106e12]
+      - button "סגור" [ref=f106e13] [cursor=pointer]
+    - paragraph [ref=f106e17]: הצעה 1004 · מרכז רפואי שקד
+    - generic [ref=f106e18]:
+      - generic [ref=f106e19]:
+        - generic [ref=f106e20]: לחזור ללקוח (לא חובה)
+        - radiogroup "לחזור ללקוח (לא חובה)" [ref=f106e21]:
+          - radio "בלי" [ref=f106e22] [cursor=pointer]
+          - radio "מחר" [checked] [ref=f106e23] [cursor=pointer]
+          - radio "בעוד יומיים" [ref=f106e24] [cursor=pointer]
+          - radio "בעוד שבוע" [ref=f106e25] [cursor=pointer]
+          - textbox "תאריך אחר" [active] [ref=f106e26]: 2026-11-27
+        - generic [ref=f106e27]: תופיע משימה במסך היום ב-27.11
+      - generic [ref=f106e28]:
+        - generic [ref=f106e29]: הערה (לא חובה)
+        - textbox "הערה (לא חובה)" [ref=f106e30]:
+          - /placeholder: "למשל: השארתי הודעה"
+      - generic [ref=f106e31]:
+        - button "שמור" [ref=f106e32] [cursor=pointer]
+        - button "ביטול" [ref=f106e34] [cursor=pointer]

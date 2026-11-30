@@ -1,0 +1,351 @@
+- generic [ref=f158e2]:
+  - generic [ref=f158e3]:
+    - link "דלג לתוכן" [ref=f158e4] [cursor=pointer]:
+      - /url: "#main"
+    - banner [ref=f158e5]:
+      - 'button "חיפוש: הזמנה, לקוח, מס'' Q, מס'' קריאה, ח.פ, טלפון" [ref=f158e6]':
+        - generic [ref=f158e10]: "חיפוש: הזמנה, לקוח, מס' Q, מס' קריאה, ח.פ, טלפון…"
+      - generic [ref=f158e11]:
+        - button "הזמנה חדשה" [ref=f158e12] [cursor=pointer]
+        - generic [ref=f158e15]:
+          - generic [aria-hidden] [ref=f158e16]: א
+          - generic [ref=f158e17]:
+            - generic [ref=f158e18]: אלון ברגר
+            - generic [ref=f158e19]: מנהל מערכת
+          - button "התנתק" [ref=f158e20] [cursor=pointer]
+    - navigation "ניווט ראשי" [ref=f158e25]:
+      - link "Domino's CRM – חזרה למסך היום" [ref=f158e26] [cursor=pointer]:
+        - /url: "#/today"
+      - generic [ref=f158e27]:
+        - generic [ref=f158e28]:
+          - paragraph [ref=f158e29]: עבודה יומית
+          - list [ref=f158e30]:
+            - listitem [ref=f158e31]:
+              - link "היום 6" [ref=f158e32] [cursor=pointer]:
+                - /url: "#/today"
+                - generic [ref=f158e37]: היום
+                - generic [ref=f158e38]: "6"
+            - listitem [ref=f158e39]:
+              - link "הזמנות" [ref=f158e40] [cursor=pointer]:
+                - /url: "#/orders"
+            - listitem [ref=f158e46]:
+              - link "סיכום לתפעול" [ref=f158e47] [cursor=pointer]:
+                - /url: "#/ops"
+            - listitem [ref=f158e55]:
+              - link "משימות וחריגים 5" [ref=f158e56] [cursor=pointer]:
+                - /url: "#/exceptions"
+                - generic [ref=f158e60]: משימות וחריגים
+                - generic [ref=f158e61]: "5"
+        - generic [ref=f158e62]:
+          - paragraph [ref=f158e63]: לקוחות ומכירות
+          - list [ref=f158e64]:
+            - listitem [ref=f158e65]:
+              - link "לקוחות" [ref=f158e66] [cursor=pointer]:
+                - /url: "#/customers"
+            - listitem [ref=f158e74]:
+              - link "הצעות מחיר 2" [ref=f158e75] [cursor=pointer]:
+                - /url: "#/quotes"
+                - generic [ref=f158e80]: הצעות מחיר
+                - generic [ref=f158e81]: "2"
+            - listitem [ref=f158e82]:
+              - link "לקוחות פוטנציאליים 3" [ref=f158e83] [cursor=pointer]:
+                - /url: "#/leads"
+                - generic [ref=f158e89]: לקוחות פוטנציאליים
+                - generic [ref=f158e90]: "3"
+        - generic [ref=f158e91]:
+          - paragraph [ref=f158e92]: קטלוג
+          - list [ref=f158e93]:
+            - listitem [ref=f158e94]:
+              - link "תפריט ומחירונים" [ref=f158e95] [cursor=pointer]:
+                - /url: "#/pricelists"
+            - listitem [ref=f158e102]:
+              - link "סניפים ואשכולות" [ref=f158e103] [cursor=pointer]:
+                - /url: "#/branches"
+        - generic [ref=f158e110]:
+          - paragraph [ref=f158e111]: ניהול
+          - list [ref=f158e112]:
+            - listitem [ref=f158e113]:
+              - link "בורד" [ref=f158e114] [cursor=pointer]:
+                - /url: "#/board"
+            - listitem [ref=f158e122]:
+              - link "דוחות" [ref=f158e123] [cursor=pointer]:
+                - /url: "#/reports"
+            - listitem [ref=f158e128]:
+              - link "הגדרות 1" [ref=f158e129] [cursor=pointer]:
+                - /url: "#/settings"
+                - generic [ref=f158e134]: הגדרות
+                - generic [ref=f158e135]: "1"
+      - generic [ref=f158e136]:
+        - link "מדריך סגנון" [ref=f158e137] [cursor=pointer]:
+          - /url: "#/styleguide"
+        - button "קפל תפריט" [expanded] [ref=f158e146] [cursor=pointer]
+    - main [ref=f158e152]:
+      - generic [ref=f158e154]:
+        - button "לקוחות" [ref=f158e155] [cursor=pointer]
+        - generic [ref=f158e158]:
+          - generic [ref=f158e159]:
+            - generic [aria-hidden] [ref=f158e160]: א
+            - generic [ref=f158e161]:
+              - heading "אלפא מערכות בע\"מ" [level=1] [ref=f158e162]
+              - paragraph [ref=f158e163]:
+                - generic [ref=f158e164]: קבוע
+                - generic [ref=f158e165]:
+                  - text: ח.פ
+                  - generic [ref=f158e166]: "514000001"
+            - generic [ref=f158e167]:
+              - button "הזמנה" [ref=f158e168] [cursor=pointer]
+              - button "תיעוד שיחה" [active] [ref=f158e171] [cursor=pointer]
+              - button "הצעת מחיר" [ref=f158e175] [cursor=pointer]
+              - button "עריכה" [ref=f158e180] [cursor=pointer]
+              - button "פעולות נוספות" [ref=f158e185] [cursor=pointer]
+          - generic [ref=f158e190]:
+            - generic [ref=f158e191]:
+              - text: מיכל אברהם
+              - generic [ref=f158e195]: · מנהלת משרד
+              - link "054-6101011" [ref=f158e196] [cursor=pointer]:
+                - /url: tel:0546101011
+              - link "michal@alpha.co.il" [ref=f158e200] [cursor=pointer]:
+                - /url: mailto:michal@alpha.co.il
+            - generic [ref=f158e205]: הקפה
+            - generic [ref=f158e209]:
+              - text: טלפון הקפה
+              - generic [ref=f158e210]: 054-6101010
+              - text: · ייעודי
+            - generic [ref=f158e211]: "מחירון: מחירון עסקי 2026"
+            - generic [ref=f158e212]: תעודת רכש נדרשת
+          - note [ref=f158e217]:
+            - generic [ref=f158e218]: הנחיות קבועות
+            - generic [ref=f158e219]: להגיע לשער האחורי, להתקשר 10 דקות לפני
+          - generic "מדדים – 12 חודשים" [ref=f158e220]:
+            - generic [ref=f158e221]:
+              - term [ref=f158e222]: הזמנות ב-12 חודשים
+              - definition [ref=f158e223]: "3"
+            - generic [ref=f158e224]:
+              - term [ref=f158e225]: סך הזמנות
+              - definition [ref=f158e226]: ₪3,380
+            - generic [ref=f158e227]:
+              - term [ref=f158e228]: הזמנה אחרונה
+              - definition [ref=f158e229]: 27.11.2026
+            - generic [ref=f158e230]:
+              - term [ref=f158e231]: סופקו בזמן
+              - definition [ref=f158e232]:
+                - generic [ref=f158e233]: 100%
+            - generic [ref=f158e234]:
+              - term [ref=f158e235]: פתוח לתשלום
+              - definition [ref=f158e236]: ₪2,140
+        - tablist "תיק לקוח" [ref=f158e237]:
+          - tab "ציר זמן" [selected] [ref=f158e238] [cursor=pointer]
+          - tab "הזמנות 9 פתוחות" [ref=f158e239] [cursor=pointer]:
+            - text: הזמנות
+            - generic "9 פתוחות" [ref=f158e240]: "9"
+          - tab "הצעות מחיר" [ref=f158e241] [cursor=pointer]
+          - tab "פרטים ומחירון" [ref=f158e242] [cursor=pointer]
+          - tab "נתונים" [ref=f158e243] [cursor=pointer]
+        - tabpanel "ציר זמן" [ref=f158e244]:
+          - generic [ref=f158e245]:
+            - generic [ref=f158e246]:
+              - generic [ref=f158e247]:
+                - group "סוג" [ref=f158e248]:
+                  - button "הערה" [ref=f158e249] [cursor=pointer]
+                  - button "שיחה" [pressed] [ref=f158e250] [cursor=pointer]
+                  - button "משימת חזרה" [ref=f158e251] [cursor=pointer]
+                - textbox "תוכן" [ref=f158e252]:
+                  - /placeholder: מה סוכם בשיחה?
+                - generic [ref=f158e253]:
+                  - generic [ref=f158e254]:
+                    - generic [ref=f158e255]: קשור ל
+                    - combobox "קשור ל" [ref=f158e256]:
+                      - option "—" [selected]
+                      - option "הזמנה 1001 · 26.11.2026 · הוקלד ל-Q"
+                      - option "הזמנה 1008 · 28.11.2026 · פתוחה"
+                      - option "הזמנה 1011 · 30.11.2026 · פתוחה"
+                      - option "הזמנה 1013 · 04.12.2026 · פתוחה"
+                      - option "הזמנה 1023 · 27.11.2026 · הוקלד ל-Q"
+                      - option "הזמנה 1028 · 04.12.2026 · פתוחה"
+                      - option "הזמנה 1032 · 05.12.2026 · פתוחה"
+                      - option "הזמנה 1036 · 04.12.2026 · פתוחה"
+                      - option "הזמנה 1040 · 04.12.2026 · פתוחה"
+                      - option "הזמנה 1020 · 22.11.2026 · סופקה"
+                  - button "שמירה" [ref=f158e257] [cursor=pointer]
+              - group "הצג" [ref=f158e259]:
+                - generic [aria-hidden] [ref=f158e260]: "הצג:"
+                - button "הכל" [pressed] [ref=f158e261] [cursor=pointer]
+                - button "הזמנות 10" [ref=f158e262] [cursor=pointer]:
+                  - text: הזמנות
+                  - generic [ref=f158e263]: "10"
+              - heading "ציר זמן" [level=2] [ref=f158e264]
+              - list [ref=f158e265]:
+                - listitem [ref=f158e266]:
+                  - heading "היום" [level=3] [ref=f158e267]
+                  - list [ref=f158e268]:
+                    - listitem [ref=f158e269]:
+                      - generic [ref=f158e273]:
+                        - generic [ref=f158e274]:
+                          - button "הזמנה 1040" [ref=f158e275] [cursor=pointer]
+                          - generic [ref=f158e276]: 17:15 · מאיה כהן
+                        - generic [ref=f158e277]:
+                          - generic [ref=f158e278]:
+                            - text: מועד
+                            - generic [ref=f158e279]: 04.12.2026 13:00
+                          - generic [ref=f158e280]: רמת גן – ביאליק
+                          - generic [ref=f158e281]: ₪2,260
+                          - generic [ref=f158e282]: פתוחה
+                    - listitem [ref=f158e283]:
+                      - generic [ref=f158e287]:
+                        - generic [ref=f158e288]:
+                          - button "הזמנה 1036" [ref=f158e289] [cursor=pointer]
+                          - generic [ref=f158e290]: 17:15 · מאיה כהן
+                        - generic [ref=f158e291]:
+                          - generic [ref=f158e292]:
+                            - text: מועד
+                            - generic [ref=f158e293]: 04.12.2026 18:00
+                          - generic [ref=f158e294]: פתח תקווה – סגולה
+                          - generic [ref=f158e295]: ₪1,740
+                          - generic [ref=f158e296]: פתוחה
+                    - listitem [ref=f158e297]:
+                      - generic [ref=f158e301]:
+                        - generic [ref=f158e302]:
+                          - button "הזמנה 1032" [ref=f158e303] [cursor=pointer]
+                          - generic [ref=f158e304]: 17:15 · מאיה כהן
+                        - generic [ref=f158e305]:
+                          - generic [ref=f158e306]:
+                            - text: מועד
+                            - generic [ref=f158e307]: 05.12.2026 14:00
+                          - generic [ref=f158e308]: תל אביב – אבן גבירול
+                          - generic [ref=f158e309]: ₪1,220
+                          - generic [ref=f158e310]: פתוחה
+                    - listitem [ref=f158e311]:
+                      - generic [ref=f158e315]:
+                        - generic [ref=f158e316]:
+                          - button "הזמנה 1028" [ref=f158e317] [cursor=pointer]
+                          - generic [ref=f158e318]: 17:15 · מאיה כהן
+                        - generic [ref=f158e319]:
+                          - generic [ref=f158e320]:
+                            - text: מועד
+                            - generic [ref=f158e321]: 04.12.2026 10:00
+                          - generic [ref=f158e322]: רמת גן – ביאליק
+                          - generic [ref=f158e323]: ₪700
+                          - generic [ref=f158e324]: פתוחה
+                    - listitem [ref=f158e325]:
+                      - generic [ref=f158e329]:
+                        - generic [ref=f158e330]:
+                          - button "הזמנה 1023" [ref=f158e331] [cursor=pointer]
+                          - generic [ref=f158e332]: 17:15 · מאיה כהן
+                        - generic [ref=f158e333]:
+                          - generic [ref=f158e334]:
+                            - text: מועד
+                            - generic [ref=f158e335]: 27.11.2026 19:45
+                          - generic [ref=f158e336]: תל אביב – אבן גבירול
+                          - generic [ref=f158e337]: ₪900
+                          - generic [ref=f158e338]: הוקלד ל-Q
+                    - listitem [ref=f158e339]:
+                      - generic [ref=f158e343]:
+                        - generic [ref=f158e344]:
+                          - button "הזמנה 1020" [ref=f158e345] [cursor=pointer]
+                          - generic [ref=f158e346]: 17:15 · מאיה כהן
+                        - generic [ref=f158e347]:
+                          - generic [ref=f158e348]:
+                            - text: מועד
+                            - generic [ref=f158e349]: 22.11.2026 13:00
+                          - generic [ref=f158e350]: תל אביב – אבן גבירול
+                          - generic [ref=f158e351]: ₪1,240
+                          - generic [ref=f158e352]: סופקה
+                    - listitem [ref=f158e353]:
+                      - generic [ref=f158e357]:
+                        - generic [ref=f158e358]:
+                          - button "הזמנה 1013" [ref=f158e359] [cursor=pointer]
+                          - generic [ref=f158e360]: 17:15 · מאיה כהן
+                        - generic [ref=f158e361]:
+                          - generic [ref=f158e362]:
+                            - text: מועד
+                            - generic [ref=f158e363]: 04.12.2026 12:30
+                          - generic [ref=f158e364]: תל אביב – אבן גבירול
+                          - generic [ref=f158e365]: ₪2,480
+                          - generic [ref=f158e366]: פתוחה
+                    - listitem [ref=f158e367]:
+                      - generic [ref=f158e371]:
+                        - generic [ref=f158e372]:
+                          - button "הזמנה 1011" [ref=f158e373] [cursor=pointer]
+                          - generic [ref=f158e374]: 17:15 · מאיה כהן
+                        - generic [ref=f158e375]:
+                          - generic [ref=f158e376]:
+                            - text: מועד
+                            - generic [ref=f158e377]: 30.11.2026 12:00
+                          - generic [ref=f158e378]: תל אביב – אבן גבירול
+                          - generic [ref=f158e379]: ₪1,240
+                          - generic [ref=f158e380]: פתוחה
+                    - listitem [ref=f158e381]:
+                      - generic [ref=f158e385]:
+                        - generic [ref=f158e386]:
+                          - button "הזמנה 1008" [ref=f158e387] [cursor=pointer]
+                          - generic [ref=f158e388]: 17:15 · מאיה כהן
+                        - generic [ref=f158e389]:
+                          - generic [ref=f158e390]:
+                            - text: מועד
+                            - generic [ref=f158e391]: 28.11.2026 12:00
+                          - generic [ref=f158e392]: תל אביב – אבן גבירול
+                          - generic [ref=f158e393]: ₪1,240
+                          - generic [ref=f158e394]: פתוחה
+                    - listitem [ref=f158e395]:
+                      - generic [ref=f158e399]:
+                        - generic [ref=f158e400]:
+                          - button "הזמנה 1001" [ref=f158e401] [cursor=pointer]
+                          - generic [ref=f158e402]: 17:15 · מאיה כהן
+                        - generic [ref=f158e403]:
+                          - generic [ref=f158e404]:
+                            - text: מועד
+                            - generic [ref=f158e405]: 26.11.2026 12:30
+                          - generic [ref=f158e406]: תל אביב – אבן גבירול
+                          - generic [ref=f158e407]: ₪1,240
+                          - generic [ref=f158e408]: הוקלד ל-Q
+            - region "פתוח עכשיו" [ref=f158e409]:
+              - heading "פתוח עכשיו" [level=2] [ref=f158e410]
+              - list [ref=f158e411]:
+                - listitem [ref=f158e412]:
+                  - button "הזמנה 1001 · 26.11.2026 12:30 הוקלד ל-Q" [ref=f158e413] [cursor=pointer]:
+                    - generic [ref=f158e414]: הזמנה 1001 · 26.11.2026 12:30
+                    - generic [ref=f158e415]: הוקלד ל-Q
+                - listitem [ref=f158e416]:
+                  - button "הזמנה 1023 · 27.11.2026 19:45 הוקלד ל-Q" [ref=f158e417] [cursor=pointer]:
+                    - generic [ref=f158e418]: הזמנה 1023 · 27.11.2026 19:45
+                    - generic [ref=f158e419]: הוקלד ל-Q
+                - listitem [ref=f158e420]:
+                  - button "הזמנה 1008 · 28.11.2026 12:00 פתוחה" [ref=f158e421] [cursor=pointer]:
+                    - generic [ref=f158e422]: הזמנה 1008 · 28.11.2026 12:00
+                    - generic [ref=f158e423]: פתוחה
+                - listitem [ref=f158e424]:
+                  - button "הזמנה 1011 · 30.11.2026 12:00 פתוחה" [ref=f158e425] [cursor=pointer]:
+                    - generic [ref=f158e426]: הזמנה 1011 · 30.11.2026 12:00
+                    - generic [ref=f158e427]: פתוחה
+                - listitem [ref=f158e428]:
+                  - button "הזמנה 1028 · 04.12.2026 10:00 פתוחה" [ref=f158e429] [cursor=pointer]:
+                    - generic [ref=f158e430]: הזמנה 1028 · 04.12.2026 10:00
+                    - generic [ref=f158e431]: פתוחה
+              - button "עוד 4" [ref=f158e432] [cursor=pointer]
+            - complementary "פרטי קשר" [ref=f158e433]:
+              - generic [ref=f158e434]:
+                - heading "אנשי קשר" [level=2] [ref=f158e435]
+                - list [ref=f158e436]:
+                  - listitem [ref=f158e437]:
+                    - generic [ref=f158e438]:
+                      - text: מיכל אברהם
+                      - generic [ref=f158e439]: · מנהלת משרד
+                    - link "054-6101011" [ref=f158e440] [cursor=pointer]:
+                      - /url: tel:0546101011
+                  - listitem [ref=f158e441]:
+                    - generic [ref=f158e442]:
+                      - text: אורי טל
+                      - generic [ref=f158e443]: · קבלה
+                    - link "054-6101012" [ref=f158e444] [cursor=pointer]:
+                      - /url: tel:0546101012
+              - generic [ref=f158e445]:
+                - heading "כתובות" [level=2] [ref=f158e446]
+                - list [ref=f158e447]:
+                  - listitem [ref=f158e448]:
+                    - generic [ref=f158e452]:
+                      - generic [ref=f158e453]: משרדים ·
+                      - text: הברזל 30, תל אביב
+              - generic [ref=f158e454]:
+                - heading "הנחיות חיוב" [level=2] [ref=f158e455]
+                - paragraph [ref=f158e456]: חשבונית למחלקת כספים
+  - status

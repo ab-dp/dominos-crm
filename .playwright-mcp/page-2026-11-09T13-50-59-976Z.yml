@@ -1,0 +1,141 @@
+- generic [ref=f8e2]:
+  - generic [ref=f8e3]:
+    - link "דלג לתוכן" [ref=f8e4] [cursor=pointer]:
+      - /url: "#main"
+    - banner [ref=f8e5]:
+      - 'button "חיפוש: הזמנה, לקוח, מס'' Q, ח.פ, טלפון (/)" [ref=f8e6]':
+        - generic [ref=f8e10]: "חיפוש: הזמנה, לקוח, מס' Q, ח.פ, טלפון…"
+        - generic [ref=f8e11]: /
+      - generic [ref=f8e12]:
+        - button "הזמנה חדשה" [ref=f8e13] [cursor=pointer]:
+          - generic [aria-hidden] [ref=f8e16]: "N"
+        - 'button "התראות: 12 חדשות" [ref=f8e17] [cursor=pointer]':
+          - generic [ref=f8e21]: "12"
+        - generic [ref=f8e22]:
+          - generic [aria-hidden] [ref=f8e23]: א
+          - generic [ref=f8e24]:
+            - generic [ref=f8e25]: אלון ברגר
+            - generic [ref=f8e26]: מנהל מערכת
+          - button "התנתק" [ref=f8e27] [cursor=pointer]
+    - navigation "ניווט ראשי" [ref=f8e32]:
+      - link "Domino's CRM – חזרה למסך היום" [ref=f8e33] [cursor=pointer]:
+        - /url: "#/today"
+      - generic [ref=f8e34]:
+        - generic [ref=f8e35]:
+          - paragraph [ref=f8e36]: עבודה יומית
+          - list [ref=f8e37]:
+            - listitem [ref=f8e38]:
+              - link "היום 9" [ref=f8e39] [cursor=pointer]:
+                - /url: "#/today"
+                - generic [ref=f8e44]: היום
+                - generic [ref=f8e45]: "9"
+            - listitem [ref=f8e46]:
+              - link "הזמנות" [ref=f8e47] [cursor=pointer]:
+                - /url: "#/orders"
+            - listitem [ref=f8e53]:
+              - link "בורד" [ref=f8e54] [cursor=pointer]:
+                - /url: "#/board"
+            - listitem [ref=f8e62]:
+              - link "הצעות מחיר 1" [ref=f8e63] [cursor=pointer]:
+                - /url: "#/quotes"
+                - generic [ref=f8e68]: הצעות מחיר
+                - generic [ref=f8e69]: "1"
+            - listitem [ref=f8e70]:
+              - link "סיכום לתפעול" [ref=f8e71] [cursor=pointer]:
+                - /url: "#/ops"
+            - listitem [ref=f8e79]:
+              - link "חריגים ומשימות 20" [ref=f8e80] [cursor=pointer]:
+                - /url: "#/exceptions"
+                - generic [ref=f8e84]: חריגים ומשימות
+                - generic [ref=f8e85]: "20"
+        - generic [ref=f8e86]:
+          - paragraph [ref=f8e87]: מאגרים
+          - list [ref=f8e88]:
+            - listitem [ref=f8e89]:
+              - link "לקוחות" [ref=f8e90] [cursor=pointer]:
+                - /url: "#/customers"
+            - listitem [ref=f8e98]:
+              - link "לקוחות פוטנציאליים 3" [ref=f8e99] [cursor=pointer]:
+                - /url: "#/leads"
+                - generic [ref=f8e105]: לקוחות פוטנציאליים
+                - generic [ref=f8e106]: "3"
+            - listitem [ref=f8e107]:
+              - link "מחירונים" [ref=f8e108] [cursor=pointer]:
+                - /url: "#/pricelists"
+            - listitem [ref=f8e115]:
+              - link "סניפים ואשכולות" [ref=f8e116] [cursor=pointer]:
+                - /url: "#/branches"
+        - generic [ref=f8e123]:
+          - paragraph [ref=f8e124]: ניהול
+          - list [ref=f8e125]:
+            - listitem [ref=f8e126]:
+              - link "דוחות" [ref=f8e127] [cursor=pointer]:
+                - /url: "#/reports"
+            - listitem [ref=f8e132]:
+              - link "הגדרות 1" [ref=f8e133] [cursor=pointer]:
+                - /url: "#/settings"
+                - generic [ref=f8e138]: הגדרות
+                - generic [ref=f8e139]: "1"
+      - generic [ref=f8e140]:
+        - link "מדריך סגנון" [ref=f8e141] [cursor=pointer]:
+          - /url: "#/styleguide"
+        - button "קפל תפריט" [expanded] [ref=f8e150] [cursor=pointer]
+    - main [ref=f8e156]:
+      - generic [ref=f8e1818]:
+        - generic [ref=f8e1819]:
+          - generic [ref=f8e1820]:
+            - heading "סגירת חודש" [level=1] [ref=f8e1821]
+            - paragraph [ref=f8e1822]:
+              - text: חודש 11.2026 · 22 הזמנות ·
+              - generic [ref=f8e1823]: פתוח · 1/4 שלבים הושלמו
+          - generic [ref=f8e1825]:
+            - generic [ref=f8e1826]: חודש
+            - combobox "חודש" [ref=f8e1827]:
+              - option "11.2026" [selected]
+              - option "10.2026"
+              - option "09.2026"
+              - option "08.2026"
+              - option "07.2026"
+              - option "06.2026"
+              - option "05.2026"
+              - option "04.2026"
+              - option "03.2026"
+              - option "02.2026"
+              - option "01.2026"
+              - option "12.2025"
+              - option "11.2025"
+        - list "שלבי סגירת החודש" [ref=f8e1828]:
+          - listitem [ref=f8e1829]:
+            - button "השלמת חוסרים 17 הזמנות" [ref=f8e1885] [cursor=pointer]:
+              - generic [aria-hidden] [ref=f8e1831]: "1"
+              - generic [ref=f8e1834]:
+                - generic [ref=f8e1835]: השלמת חוסרים
+                - generic [ref=f8e1836]: 17 הזמנות
+          - listitem [ref=f8e1840]:
+            - button "בדיקת הקפות 14 לא שולמו" [ref=f8e1886] [cursor=pointer]:
+              - generic [aria-hidden] [ref=f8e1842]: "2"
+              - generic [ref=f8e1845]:
+                - generic [ref=f8e1846]: בדיקת הקפות
+                - generic [ref=f8e1847]: 14 לא שולמו
+          - listitem [ref=f8e1852]:
+            - button "העברה להנה\"ח יוצא 09.11 15:50" [ref=f8e2121] [cursor=pointer]:
+              - generic [ref=f8e1855]:
+                - generic [ref=f8e1856]: העברה להנה"ח
+                - generic [ref=f8e1857]: יוצא 09.11 15:50
+          - listitem [ref=f8e1861]:
+            - button "נעילה פתוח" [ref=f8e1862] [cursor=pointer]:
+              - generic [aria-hidden] [ref=f8e1863]: "4"
+              - generic [ref=f8e1864]:
+                - generic [ref=f8e1865]: נעילה
+                - generic [ref=f8e1866]: פתוח
+        - generic [ref=f8e1887]:
+          - paragraph [ref=f8e2108]: הועבר להנהלת חשבונות 09.11 15:50 · אלון ברגר. אפשר לייצא שוב בכל עת.
+          - generic [ref=f8e2109]:
+            - generic [ref=f8e2113]:
+              - generic [ref=f8e2114]: קובץ להנהלת חשבונות
+              - generic [ref=f8e2115]: 22 הזמנות · חודש 11.2026
+            - button "ייצוא מחדש" [ref=f8e2127] [cursor=pointer]
+  - status:
+    - generic [ref=f8e2131]:
+      - generic [ref=f8e2135]: החודש סומן "הועבר להנהלת חשבונות" · 22 הזמנות
+      - button "סגור הודעה" [ref=f8e2136] [cursor=pointer]

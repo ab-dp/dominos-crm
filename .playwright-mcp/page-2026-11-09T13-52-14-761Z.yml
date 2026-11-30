@@ -1,0 +1,173 @@
+- generic [ref=f9e2]:
+  - generic [ref=f9e3]:
+    - link "דלג לתוכן" [ref=f9e4] [cursor=pointer]:
+      - /url: "#main"
+    - banner [ref=f9e5]:
+      - link "Domino's CRM – חזרה למסך היום" [ref=f9e1122] [cursor=pointer]:
+        - /url: "#/today"
+      - 'button "חיפוש: הזמנה, לקוח, מס'' Q, ח.פ, טלפון (/)" [ref=f9e6]':
+        - generic [aria-hidden] [ref=f9e1123]: חיפוש הזמנה או לקוח
+      - generic [ref=f9e12]:
+        - button "הזמנה חדשה" [ref=f9e13] [cursor=pointer]
+        - 'button "התראות: 12 חדשות" [ref=f9e17] [cursor=pointer]':
+          - generic [ref=f9e21]: "12"
+        - button "אלון ברגר – תפריט משתמש" [ref=f9e1124] [cursor=pointer]: א
+    - navigation "ניווט ראשי" [ref=f9e32]:
+      - generic [ref=f9e34]:
+        - list [ref=f9e37]:
+          - listitem [ref=f9e38]:
+            - link "היום 9" [ref=f9e39] [cursor=pointer]:
+              - /url: "#/today"
+              - generic [ref=f9e44]: היום
+              - generic [ref=f9e45]: "9"
+          - listitem [ref=f9e46]:
+            - link "הזמנות" [ref=f9e47] [cursor=pointer]:
+              - /url: "#/orders"
+          - listitem [ref=f9e53]:
+            - link "בורד" [ref=f9e54] [cursor=pointer]:
+              - /url: "#/board"
+          - listitem [ref=f9e79]:
+            - link "חריגים ומשימות 20" [ref=f9e80] [cursor=pointer]:
+              - /url: "#/exceptions"
+              - generic [ref=f9e84]:
+                - generic [ref=f9e1125]: חריגים ומשימות
+                - text: חריגים
+              - generic [ref=f9e85]: "20"
+        - button "עוד" [ref=f9e1126] [cursor=pointer]
+    - main [ref=f9e156]:
+      - generic [ref=f9e1176]:
+        - button "דוחות" [ref=f9e1177] [cursor=pointer]
+        - generic [ref=f9e1180]:
+          - generic [ref=f9e1181]:
+            - heading "לפי סניף ואשכול" [level=1] [ref=f9e1182]
+            - paragraph [ref=f9e1183]: "הזמנות וסך לכל סניף, ואיכות האספקה: בזמן, באיחור, חלקית ובוטלו · 01.11.2026 עד 30.11.2026"
+          - generic [ref=f9e1184]:
+            - button "רענן" [ref=f9e1185] [cursor=pointer]
+            - button "ייצוא לאקסל" [ref=f9e1192] [cursor=pointer]
+        - generic [ref=f9e1197]:
+          - group "טווח" [ref=f9e1198]:
+            - button "השבוע" [ref=f9e1199] [cursor=pointer]
+            - button "החודש" [pressed] [ref=f9e1200] [cursor=pointer]
+            - button "החודש הקודם" [ref=f9e1201] [cursor=pointer]
+            - button "30 ימים" [ref=f9e1202] [cursor=pointer]
+            - button "3 חודשים" [ref=f9e1203] [cursor=pointer]
+            - button "מותאם" [ref=f9e1204] [cursor=pointer]
+          - combobox "אשכול" [ref=f9e1205]:
+            - option "כל האשכולות" [selected]
+            - option "ירושלים"
+            - option "מרכז"
+          - combobox "סניף" [ref=f9e1206]:
+            - option "כל הסניפים" [selected]
+            - option "ירושלים – תלפיות"
+            - option "פתח תקווה – סגולה"
+            - option "רמת גן – ביאליק"
+            - option "תל אביב – אבן גבירול"
+          - combobox "אמצעי תשלום" [ref=f9e1207]:
+            - option "כל אמצעי התשלום" [selected]
+            - option "הקפה"
+            - option "אשראי"
+          - combobox "סטטוס אספקה" [ref=f9e1208]:
+            - option "כל הסטטוסים" [selected]
+            - option "סופקה"
+            - option "סופקה באיחור"
+            - option "סופקה חלקית"
+            - option "בוטלה"
+            - option "פתוחה"
+          - combobox "מטפל" [ref=f9e1209]:
+            - option "כל המטפלים" [selected]
+            - option "אלון ברגר"
+          - textbox "סינון לפי לקוח" [ref=f9e1210]:
+            - /placeholder: לקוח
+        - region "סך לפי סניף" [ref=f9e1211]:
+          - generic [ref=f9e1212]:
+            - heading "סך לפי סניף" [level=2] [ref=f9e1213]
+            - group "תצוגה" [ref=f9e1214]:
+              - button "גרף" [pressed] [ref=f9e1215] [cursor=pointer]
+              - button "הצג כטבלה" [ref=f9e1216] [cursor=pointer]
+          - list "גרף פסים" [ref=f9e1217]:
+            - listitem [ref=f9e1218]:
+              - 'button "תל אביב – אבן גבירול: ₪9,812" [ref=f9e1219] [cursor=pointer]':
+                - generic [ref=f9e1220]: תל אביב – אבן גבירול
+                - generic [ref=f9e1223]: ₪9,812
+            - listitem [ref=f9e1224]:
+              - 'button "רמת גן – ביאליק: ₪5,940" [ref=f9e1225] [cursor=pointer]':
+                - generic [ref=f9e1226]: רמת גן – ביאליק
+                - generic [ref=f9e1229]: ₪5,940
+            - listitem [ref=f9e1230]:
+              - 'button "ירושלים – תלפיות: ₪4,916" [ref=f9e1231] [cursor=pointer]':
+                - generic [ref=f9e1232]: ירושלים – תלפיות
+                - generic [ref=f9e1235]: ₪4,916
+            - listitem [ref=f9e1236]:
+              - 'button "פתח תקווה – סגולה: ₪3,660" [ref=f9e1237] [cursor=pointer]':
+                - generic [ref=f9e1238]: פתח תקווה – סגולה
+                - generic [ref=f9e1241]: ₪3,660
+        - region [ref=f9e1242]:
+          - generic [ref=f9e1243]:
+            - heading "פירוט" [level=2] [ref=f9e1244]
+            - generic [ref=f9e1245]: 4 שורות
+          - table [ref=f9e1247]:
+            - caption [ref=f9e1248]: לפי סניף ואשכול
+            - rowgroup [ref=f9e1249]:
+              - row [ref=f9e1250]:
+                - columnheader "אשכול" [ref=f9e1251]
+                - columnheader "סניף" [ref=f9e1252]
+                - columnheader "הזמנות" [ref=f9e1253]
+                - columnheader "סך" [ref=f9e1254]
+                - columnheader "ממוצע" [ref=f9e1255]
+                - columnheader "בזמן" [ref=f9e1256]
+                - columnheader "באיחור" [ref=f9e1257]
+                - columnheader "חלקית" [ref=f9e1258]
+                - columnheader "בוטלו" [ref=f9e1259]
+            - rowgroup [ref=f9e1260]:
+              - row "ירושלים – הצג את ההזמנות" [ref=f9e1261] [cursor=pointer]:
+                - cell "ירושלים" [ref=f9e1262]
+                - cell "ירושלים – תלפיות" [ref=f9e1263]
+                - cell "4" [ref=f9e1264]
+                - cell "₪4,916" [ref=f9e1265]
+                - cell "₪1,229" [ref=f9e1266]
+                - cell "0%" [ref=f9e1267]
+                - cell "0" [ref=f9e1268]
+                - cell "1" [ref=f9e1269]
+                - cell "0" [ref=f9e1270]
+              - row "מרכז – הצג את ההזמנות" [ref=f9e1271] [cursor=pointer]:
+                - cell "מרכז" [ref=f9e1272]
+                - cell "תל אביב – אבן גבירול" [ref=f9e1273]
+                - cell "8" [ref=f9e1274]
+                - cell "₪9,812" [ref=f9e1275]
+                - cell "₪1,227" [ref=f9e1276]
+                - cell "100%" [ref=f9e1277]
+                - cell "0" [ref=f9e1278]
+                - cell "0" [ref=f9e1279]
+                - cell "0" [ref=f9e1280]
+              - row "מרכז – הצג את ההזמנות" [ref=f9e1281] [cursor=pointer]:
+                - cell "מרכז" [ref=f9e1282]
+                - cell "רמת גן – ביאליק" [ref=f9e1283]
+                - cell "5" [ref=f9e1284]
+                - cell "₪5,940" [ref=f9e1285]
+                - cell "₪1,188" [ref=f9e1286]
+                - cell "0%" [ref=f9e1287]
+                - cell "1" [ref=f9e1288]
+                - cell "0" [ref=f9e1289]
+                - cell "0" [ref=f9e1290]
+              - row "מרכז – הצג את ההזמנות" [ref=f9e1291] [cursor=pointer]:
+                - cell "מרכז" [ref=f9e1292]
+                - cell "פתח תקווה – סגולה" [ref=f9e1293]
+                - cell "3" [ref=f9e1294]
+                - cell "₪3,660" [ref=f9e1295]
+                - cell "₪1,220" [ref=f9e1296]
+                - cell "0%" [ref=f9e1297]
+                - cell "0" [ref=f9e1298]
+                - cell "0" [ref=f9e1299]
+                - cell "2" [ref=f9e1300]
+            - rowgroup [ref=f9e1301]:
+              - row [ref=f9e1302]:
+                - cell "סה\"כ" [ref=f9e1303]
+                - cell [ref=f9e1304]
+                - cell "20" [ref=f9e1305]
+                - cell "₪24,328" [ref=f9e1306]
+                - cell "₪1,216" [ref=f9e1307]
+                - cell "33.3%" [ref=f9e1308]
+                - cell "1" [ref=f9e1309]
+                - cell "1" [ref=f9e1310]
+                - cell "2" [ref=f9e1311]
+  - status

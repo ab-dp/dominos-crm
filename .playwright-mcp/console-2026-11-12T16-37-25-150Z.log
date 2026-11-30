@@ -1,0 +1,221 @@
+[    2678ms] [INFO] %cDownload the React DevTools for a better development experience: https://reactjs.org/link/react-devtools font-weight:bold @ http://localhost:5174/dominos-crm/node_modules/.vite/deps/chunk-U4OSBCAA.js?v=6fdae2f5:21551
+[    3086ms] [WARNING] ⚠️ React Router Future Flag Warning: React Router will begin wrapping state updates in `React.startTransition` in v7. You can use the `v7_startTransition` future flag to opt-in early. For more information, see https://reactrouter.com/v6/upgrading/future#v7_starttransition. @ http://localhost:5174/dominos-crm/node_modules/.vite/deps/react-router-dom.js?v=6fdae2f5:4417
+[    3087ms] [WARNING] ⚠️ React Router Future Flag Warning: Relative route resolution within Splat routes is changing in v7. You can use the `v7_relativeSplatPath` future flag to opt-in early. For more information, see https://reactrouter.com/v6/upgrading/future#v7_relativesplatpath. @ http://localhost:5174/dominos-crm/node_modules/.vite/deps/react-router-dom.js?v=6fdae2f5:4417
+[  181253ms] Error: useStore outside provider
+    at useStore (http://localhost:5174/dominos-crm/src/data/store.tsx?t=1794501581312:37:17)
+    at AppShell (http://localhost:5174/dominos-crm/src/app/AppShell.tsx?t=1794501581312:66:82)
+    at renderWithHooks (http://localhost:5174/dominos-crm/node_modules/.vite/deps/chunk-U4OSBCAA.js?v=6fdae2f5:11548:26)
+    at mountIndeterminateComponent (http://localhost:5174/dominos-crm/node_modules/.vite/deps/chunk-U4OSBCAA.js?v=6fdae2f5:14926:21)
+    at beginWork (http://localhost:5174/dominos-crm/node_modules/.vite/deps/chunk-U4OSBCAA.js?v=6fdae2f5:15914:22)
+    at HTMLUnknownElement.callCallback2 (http://localhost:5174/dominos-crm/node_modules/.vite/deps/chunk-U4OSBCAA.js?v=6fdae2f5:3674:22)
+    at Object.invokeGuardedCallbackDev (http://localhost:5174/dominos-crm/node_modules/.vite/deps/chunk-U4OSBCAA.js?v=6fdae2f5:3699:24)
+    at invokeGuardedCallback (http://localhost:5174/dominos-crm/node_modules/.vite/deps/chunk-U4OSBCAA.js?v=6fdae2f5:3733:39)
+    at beginWork$1 (http://localhost:5174/dominos-crm/node_modules/.vite/deps/chunk-U4OSBCAA.js?v=6fdae2f5:19765:15)
+    at performUnitOfWork (http://localhost:5174/dominos-crm/node_modules/.vite/deps/chunk-U4OSBCAA.js?v=6fdae2f5:19198:20)
+[  181257ms] Error: useStore outside provider
+    at useStore (http://localhost:5174/dominos-crm/src/data/store.tsx?t=1794501581312:37:17)
+    at AppShell (http://localhost:5174/dominos-crm/src/app/AppShell.tsx?t=1794501581312:66:82)
+    at renderWithHooks (http://localhost:5174/dominos-crm/node_modules/.vite/deps/chunk-U4OSBCAA.js?v=6fdae2f5:11548:26)
+    at mountIndeterminateComponent (http://localhost:5174/dominos-crm/node_modules/.vite/deps/chunk-U4OSBCAA.js?v=6fdae2f5:14926:21)
+    at beginWork (http://localhost:5174/dominos-crm/node_modules/.vite/deps/chunk-U4OSBCAA.js?v=6fdae2f5:15914:22)
+    at HTMLUnknownElement.callCallback2 (http://localhost:5174/dominos-crm/node_modules/.vite/deps/chunk-U4OSBCAA.js?v=6fdae2f5:3674:22)
+    at Object.invokeGuardedCallbackDev (http://localhost:5174/dominos-crm/node_modules/.vite/deps/chunk-U4OSBCAA.js?v=6fdae2f5:3699:24)
+    at invokeGuardedCallback (http://localhost:5174/dominos-crm/node_modules/.vite/deps/chunk-U4OSBCAA.js?v=6fdae2f5:3733:39)
+    at beginWork$1 (http://localhost:5174/dominos-crm/node_modules/.vite/deps/chunk-U4OSBCAA.js?v=6fdae2f5:19765:15)
+    at performUnitOfWork (http://localhost:5174/dominos-crm/node_modules/.vite/deps/chunk-U4OSBCAA.js?v=6fdae2f5:19198:20)
+[  181262ms] [ERROR] The above error occurred in the <AppShell> component:
+
+    at AppShell (http://localhost:5174/dominos-crm/src/app/AppShell.tsx?t=1794501581312:64:28)
+    at Router (http://localhost:5174/dominos-crm/node_modules/.vite/deps/react-router-dom.js?v=6fdae2f5:4525:15)
+    at HashRouter (http://localhost:5174/dominos-crm/node_modules/.vite/deps/react-router-dom.js?v=6fdae2f5:5299:5)
+    at PanelProvider (http://localhost:5174/dominos-crm/src/app/PanelContext.tsx:27:33)
+    at StoreProvider (http://localhost:5174/dominos-crm/src/data/store.tsx?t=1794501625978:41:33)
+    at Gate (http://localhost:5174/dominos-crm/src/App.tsx?t=1794501581312:142:21)
+    at AuthProvider (http://localhost:5174/dominos-crm/src/auth/AuthContext.tsx:52:32)
+    at ToastProvider (http://localhost:5174/dominos-crm/src/design/Toast.tsx:31:33)
+    at Provider (http://localhost:5174/dominos-crm/node_modules/.vite/deps/chunk-ENE5KSVX.js?v=6fdae2f5:144:15)
+    at TooltipProvider (http://localhost:5174/dominos-crm/node_modules/.vite/deps/@radix-ui_react-tooltip.js?v=6fdae2f5:82:5)
+    at MotionConfig (http://localhost:5174/dominos-crm/node_modules/.vite/deps/motion_react.js?v=6fdae2f5:11222:25)
+    at App
+
+Consider adding an error boundary to your tree to customize error handling behavior.
+Visit https://reactjs.org/link/error-boundaries to learn more about error boundaries. @ http://localhost:5174/dominos-crm/node_modules/.vite/deps/chunk-U4OSBCAA.js?v=6fdae2f5:14032
+[  181262ms] Error: useStore outside provider
+    at useStore (http://localhost:5174/dominos-crm/src/data/store.tsx?t=1794501581312:37:17)
+    at AppShell (http://localhost:5174/dominos-crm/src/app/AppShell.tsx?t=1794501581312:66:82)
+    at renderWithHooks (http://localhost:5174/dominos-crm/node_modules/.vite/deps/chunk-U4OSBCAA.js?v=6fdae2f5:11548:26)
+    at mountIndeterminateComponent (http://localhost:5174/dominos-crm/node_modules/.vite/deps/chunk-U4OSBCAA.js?v=6fdae2f5:14926:21)
+    at beginWork (http://localhost:5174/dominos-crm/node_modules/.vite/deps/chunk-U4OSBCAA.js?v=6fdae2f5:15914:22)
+    at beginWork$1 (http://localhost:5174/dominos-crm/node_modules/.vite/deps/chunk-U4OSBCAA.js?v=6fdae2f5:19753:22)
+    at performUnitOfWork (http://localhost:5174/dominos-crm/node_modules/.vite/deps/chunk-U4OSBCAA.js?v=6fdae2f5:19198:20)
+    at workLoopSync (http://localhost:5174/dominos-crm/node_modules/.vite/deps/chunk-U4OSBCAA.js?v=6fdae2f5:19137:13)
+    at renderRootSync (http://localhost:5174/dominos-crm/node_modules/.vite/deps/chunk-U4OSBCAA.js?v=6fdae2f5:19116:15)
+    at recoverFromConcurrentError (http://localhost:5174/dominos-crm/node_modules/.vite/deps/chunk-U4OSBCAA.js?v=6fdae2f5:18736:28)
+[  248634ms] Error: useStore outside provider
+    at useStore (http://localhost:5174/dominos-crm/src/data/store.tsx?t=1794501625978:37:17)
+    at AppShell (http://localhost:5174/dominos-crm/src/app/AppShell.tsx?t=1794501625978:65:82)
+    at renderWithHooks (http://localhost:5174/dominos-crm/node_modules/.vite/deps/chunk-U4OSBCAA.js?v=6fdae2f5:11548:26)
+    at mountIndeterminateComponent (http://localhost:5174/dominos-crm/node_modules/.vite/deps/chunk-U4OSBCAA.js?v=6fdae2f5:14926:21)
+    at beginWork (http://localhost:5174/dominos-crm/node_modules/.vite/deps/chunk-U4OSBCAA.js?v=6fdae2f5:15914:22)
+    at HTMLUnknownElement.callCallback2 (http://localhost:5174/dominos-crm/node_modules/.vite/deps/chunk-U4OSBCAA.js?v=6fdae2f5:3674:22)
+    at Object.invokeGuardedCallbackDev (http://localhost:5174/dominos-crm/node_modules/.vite/deps/chunk-U4OSBCAA.js?v=6fdae2f5:3699:24)
+    at invokeGuardedCallback (http://localhost:5174/dominos-crm/node_modules/.vite/deps/chunk-U4OSBCAA.js?v=6fdae2f5:3733:39)
+    at beginWork$1 (http://localhost:5174/dominos-crm/node_modules/.vite/deps/chunk-U4OSBCAA.js?v=6fdae2f5:19765:15)
+    at performUnitOfWork (http://localhost:5174/dominos-crm/node_modules/.vite/deps/chunk-U4OSBCAA.js?v=6fdae2f5:19198:20)
+[  248636ms] Error: useStore outside provider
+    at useStore (http://localhost:5174/dominos-crm/src/data/store.tsx?t=1794501625978:37:17)
+    at AppShell (http://localhost:5174/dominos-crm/src/app/AppShell.tsx?t=1794501625978:65:82)
+    at renderWithHooks (http://localhost:5174/dominos-crm/node_modules/.vite/deps/chunk-U4OSBCAA.js?v=6fdae2f5:11548:26)
+    at mountIndeterminateComponent (http://localhost:5174/dominos-crm/node_modules/.vite/deps/chunk-U4OSBCAA.js?v=6fdae2f5:14926:21)
+    at beginWork (http://localhost:5174/dominos-crm/node_modules/.vite/deps/chunk-U4OSBCAA.js?v=6fdae2f5:15914:22)
+    at HTMLUnknownElement.callCallback2 (http://localhost:5174/dominos-crm/node_modules/.vite/deps/chunk-U4OSBCAA.js?v=6fdae2f5:3674:22)
+    at Object.invokeGuardedCallbackDev (http://localhost:5174/dominos-crm/node_modules/.vite/deps/chunk-U4OSBCAA.js?v=6fdae2f5:3699:24)
+    at invokeGuardedCallback (http://localhost:5174/dominos-crm/node_modules/.vite/deps/chunk-U4OSBCAA.js?v=6fdae2f5:3733:39)
+    at beginWork$1 (http://localhost:5174/dominos-crm/node_modules/.vite/deps/chunk-U4OSBCAA.js?v=6fdae2f5:19765:15)
+    at performUnitOfWork (http://localhost:5174/dominos-crm/node_modules/.vite/deps/chunk-U4OSBCAA.js?v=6fdae2f5:19198:20)
+[  248636ms] [ERROR] The above error occurred in the <AppShell> component:
+
+    at AppShell (http://localhost:5174/dominos-crm/src/app/AppShell.tsx?t=1794501625978:63:28)
+    at Router (http://localhost:5174/dominos-crm/node_modules/.vite/deps/react-router-dom.js?v=6fdae2f5:4525:15)
+    at HashRouter (http://localhost:5174/dominos-crm/node_modules/.vite/deps/react-router-dom.js?v=6fdae2f5:5299:5)
+    at PanelProvider (http://localhost:5174/dominos-crm/src/app/PanelContext.tsx:27:33)
+    at StoreProvider (http://localhost:5174/dominos-crm/src/data/store.tsx?t=1794501693341:41:33)
+    at Gate (http://localhost:5174/dominos-crm/src/App.tsx?t=1794501625978:142:21)
+    at AuthProvider (http://localhost:5174/dominos-crm/src/auth/AuthContext.tsx:52:32)
+    at ToastProvider (http://localhost:5174/dominos-crm/src/design/Toast.tsx:31:33)
+    at Provider (http://localhost:5174/dominos-crm/node_modules/.vite/deps/chunk-ENE5KSVX.js?v=6fdae2f5:144:15)
+    at TooltipProvider (http://localhost:5174/dominos-crm/node_modules/.vite/deps/@radix-ui_react-tooltip.js?v=6fdae2f5:82:5)
+    at MotionConfig (http://localhost:5174/dominos-crm/node_modules/.vite/deps/motion_react.js?v=6fdae2f5:11222:25)
+    at App
+
+Consider adding an error boundary to your tree to customize error handling behavior.
+Visit https://reactjs.org/link/error-boundaries to learn more about error boundaries. @ http://localhost:5174/dominos-crm/node_modules/.vite/deps/chunk-U4OSBCAA.js?v=6fdae2f5:14032
+[  248638ms] Error: useStore outside provider
+    at useStore (http://localhost:5174/dominos-crm/src/data/store.tsx?t=1794501625978:37:17)
+    at AppShell (http://localhost:5174/dominos-crm/src/app/AppShell.tsx?t=1794501625978:65:82)
+    at renderWithHooks (http://localhost:5174/dominos-crm/node_modules/.vite/deps/chunk-U4OSBCAA.js?v=6fdae2f5:11548:26)
+    at mountIndeterminateComponent (http://localhost:5174/dominos-crm/node_modules/.vite/deps/chunk-U4OSBCAA.js?v=6fdae2f5:14926:21)
+    at beginWork (http://localhost:5174/dominos-crm/node_modules/.vite/deps/chunk-U4OSBCAA.js?v=6fdae2f5:15914:22)
+    at beginWork$1 (http://localhost:5174/dominos-crm/node_modules/.vite/deps/chunk-U4OSBCAA.js?v=6fdae2f5:19753:22)
+    at performUnitOfWork (http://localhost:5174/dominos-crm/node_modules/.vite/deps/chunk-U4OSBCAA.js?v=6fdae2f5:19198:20)
+    at workLoopSync (http://localhost:5174/dominos-crm/node_modules/.vite/deps/chunk-U4OSBCAA.js?v=6fdae2f5:19137:13)
+    at renderRootSync (http://localhost:5174/dominos-crm/node_modules/.vite/deps/chunk-U4OSBCAA.js?v=6fdae2f5:19116:15)
+    at recoverFromConcurrentError (http://localhost:5174/dominos-crm/node_modules/.vite/deps/chunk-U4OSBCAA.js?v=6fdae2f5:18736:28)
+[  249037ms] Error: useStore outside provider
+    at useStore (http://localhost:5174/dominos-crm/src/data/store.tsx?t=1794501693422:37:17)
+    at AppShell (http://localhost:5174/dominos-crm/src/app/AppShell.tsx?t=1794501693422:66:82)
+    at renderWithHooks (http://localhost:5174/dominos-crm/node_modules/.vite/deps/chunk-U4OSBCAA.js?v=6fdae2f5:11548:26)
+    at mountIndeterminateComponent (http://localhost:5174/dominos-crm/node_modules/.vite/deps/chunk-U4OSBCAA.js?v=6fdae2f5:14926:21)
+    at beginWork (http://localhost:5174/dominos-crm/node_modules/.vite/deps/chunk-U4OSBCAA.js?v=6fdae2f5:15914:22)
+    at HTMLUnknownElement.callCallback2 (http://localhost:5174/dominos-crm/node_modules/.vite/deps/chunk-U4OSBCAA.js?v=6fdae2f5:3674:22)
+    at Object.invokeGuardedCallbackDev (http://localhost:5174/dominos-crm/node_modules/.vite/deps/chunk-U4OSBCAA.js?v=6fdae2f5:3699:24)
+    at invokeGuardedCallback (http://localhost:5174/dominos-crm/node_modules/.vite/deps/chunk-U4OSBCAA.js?v=6fdae2f5:3733:39)
+    at beginWork$1 (http://localhost:5174/dominos-crm/node_modules/.vite/deps/chunk-U4OSBCAA.js?v=6fdae2f5:19765:15)
+    at performUnitOfWork (http://localhost:5174/dominos-crm/node_modules/.vite/deps/chunk-U4OSBCAA.js?v=6fdae2f5:19198:20)
+[  249039ms] Error: useStore outside provider
+    at useStore (http://localhost:5174/dominos-crm/src/data/store.tsx?t=1794501693422:37:17)
+    at AppShell (http://localhost:5174/dominos-crm/src/app/AppShell.tsx?t=1794501693422:66:82)
+    at renderWithHooks (http://localhost:5174/dominos-crm/node_modules/.vite/deps/chunk-U4OSBCAA.js?v=6fdae2f5:11548:26)
+    at mountIndeterminateComponent (http://localhost:5174/dominos-crm/node_modules/.vite/deps/chunk-U4OSBCAA.js?v=6fdae2f5:14926:21)
+    at beginWork (http://localhost:5174/dominos-crm/node_modules/.vite/deps/chunk-U4OSBCAA.js?v=6fdae2f5:15914:22)
+    at HTMLUnknownElement.callCallback2 (http://localhost:5174/dominos-crm/node_modules/.vite/deps/chunk-U4OSBCAA.js?v=6fdae2f5:3674:22)
+    at Object.invokeGuardedCallbackDev (http://localhost:5174/dominos-crm/node_modules/.vite/deps/chunk-U4OSBCAA.js?v=6fdae2f5:3699:24)
+    at invokeGuardedCallback (http://localhost:5174/dominos-crm/node_modules/.vite/deps/chunk-U4OSBCAA.js?v=6fdae2f5:3733:39)
+    at beginWork$1 (http://localhost:5174/dominos-crm/node_modules/.vite/deps/chunk-U4OSBCAA.js?v=6fdae2f5:19765:15)
+    at performUnitOfWork (http://localhost:5174/dominos-crm/node_modules/.vite/deps/chunk-U4OSBCAA.js?v=6fdae2f5:19198:20)
+[  249039ms] [ERROR] The above error occurred in the <AppShell> component:
+
+    at AppShell (http://localhost:5174/dominos-crm/src/app/AppShell.tsx?t=1794501693422:64:28)
+    at Router (http://localhost:5174/dominos-crm/node_modules/.vite/deps/react-router-dom.js?v=6fdae2f5:4525:15)
+    at HashRouter (http://localhost:5174/dominos-crm/node_modules/.vite/deps/react-router-dom.js?v=6fdae2f5:5299:5)
+    at PanelProvider (http://localhost:5174/dominos-crm/src/app/PanelContext.tsx:27:33)
+    at StoreProvider (http://localhost:5174/dominos-crm/src/data/store.tsx?t=1794501693341:41:33)
+    at Gate (http://localhost:5174/dominos-crm/src/App.tsx?t=1794501693422:142:21)
+    at AuthProvider (http://localhost:5174/dominos-crm/src/auth/AuthContext.tsx:52:32)
+    at ToastProvider (http://localhost:5174/dominos-crm/src/design/Toast.tsx:31:33)
+    at Provider (http://localhost:5174/dominos-crm/node_modules/.vite/deps/chunk-ENE5KSVX.js?v=6fdae2f5:144:15)
+    at TooltipProvider (http://localhost:5174/dominos-crm/node_modules/.vite/deps/@radix-ui_react-tooltip.js?v=6fdae2f5:82:5)
+    at MotionConfig (http://localhost:5174/dominos-crm/node_modules/.vite/deps/motion_react.js?v=6fdae2f5:11222:25)
+    at App
+
+Consider adding an error boundary to your tree to customize error handling behavior.
+Visit https://reactjs.org/link/error-boundaries to learn more about error boundaries. @ http://localhost:5174/dominos-crm/node_modules/.vite/deps/chunk-U4OSBCAA.js?v=6fdae2f5:14032
+[  249040ms] Error: useStore outside provider
+    at useStore (http://localhost:5174/dominos-crm/src/data/store.tsx?t=1794501693422:37:17)
+    at AppShell (http://localhost:5174/dominos-crm/src/app/AppShell.tsx?t=1794501693422:66:82)
+    at renderWithHooks (http://localhost:5174/dominos-crm/node_modules/.vite/deps/chunk-U4OSBCAA.js?v=6fdae2f5:11548:26)
+    at mountIndeterminateComponent (http://localhost:5174/dominos-crm/node_modules/.vite/deps/chunk-U4OSBCAA.js?v=6fdae2f5:14926:21)
+    at beginWork (http://localhost:5174/dominos-crm/node_modules/.vite/deps/chunk-U4OSBCAA.js?v=6fdae2f5:15914:22)
+    at beginWork$1 (http://localhost:5174/dominos-crm/node_modules/.vite/deps/chunk-U4OSBCAA.js?v=6fdae2f5:19753:22)
+    at performUnitOfWork (http://localhost:5174/dominos-crm/node_modules/.vite/deps/chunk-U4OSBCAA.js?v=6fdae2f5:19198:20)
+    at workLoopSync (http://localhost:5174/dominos-crm/node_modules/.vite/deps/chunk-U4OSBCAA.js?v=6fdae2f5:19137:13)
+    at renderRootSync (http://localhost:5174/dominos-crm/node_modules/.vite/deps/chunk-U4OSBCAA.js?v=6fdae2f5:19116:15)
+    at recoverFromConcurrentError (http://localhost:5174/dominos-crm/node_modules/.vite/deps/chunk-U4OSBCAA.js?v=6fdae2f5:18736:28)
+[  249737ms] Error: useStore outside provider
+    at useStore (http://localhost:5174/dominos-crm/src/data/store.tsx?t=1794501693422:37:17)
+    at AppShell (http://localhost:5174/dominos-crm/src/app/AppShell.tsx?t=1794501693422:66:82)
+    at renderWithHooks (http://localhost:5174/dominos-crm/node_modules/.vite/deps/chunk-U4OSBCAA.js?v=6fdae2f5:11548:26)
+    at mountIndeterminateComponent (http://localhost:5174/dominos-crm/node_modules/.vite/deps/chunk-U4OSBCAA.js?v=6fdae2f5:14926:21)
+    at beginWork (http://localhost:5174/dominos-crm/node_modules/.vite/deps/chunk-U4OSBCAA.js?v=6fdae2f5:15914:22)
+    at HTMLUnknownElement.callCallback2 (http://localhost:5174/dominos-crm/node_modules/.vite/deps/chunk-U4OSBCAA.js?v=6fdae2f5:3674:22)
+    at Object.invokeGuardedCallbackDev (http://localhost:5174/dominos-crm/node_modules/.vite/deps/chunk-U4OSBCAA.js?v=6fdae2f5:3699:24)
+    at invokeGuardedCallback (http://localhost:5174/dominos-crm/node_modules/.vite/deps/chunk-U4OSBCAA.js?v=6fdae2f5:3733:39)
+    at beginWork$1 (http://localhost:5174/dominos-crm/node_modules/.vite/deps/chunk-U4OSBCAA.js?v=6fdae2f5:19765:15)
+    at performUnitOfWork (http://localhost:5174/dominos-crm/node_modules/.vite/deps/chunk-U4OSBCAA.js?v=6fdae2f5:19198:20)
+[  249737ms] Error: useStore outside provider
+    at useStore (http://localhost:5174/dominos-crm/src/data/store.tsx?t=1794501693422:37:17)
+    at AppShell (http://localhost:5174/dominos-crm/src/app/AppShell.tsx?t=1794501693422:66:82)
+    at renderWithHooks (http://localhost:5174/dominos-crm/node_modules/.vite/deps/chunk-U4OSBCAA.js?v=6fdae2f5:11548:26)
+    at mountIndeterminateComponent (http://localhost:5174/dominos-crm/node_modules/.vite/deps/chunk-U4OSBCAA.js?v=6fdae2f5:14926:21)
+    at beginWork (http://localhost:5174/dominos-crm/node_modules/.vite/deps/chunk-U4OSBCAA.js?v=6fdae2f5:15914:22)
+    at HTMLUnknownElement.callCallback2 (http://localhost:5174/dominos-crm/node_modules/.vite/deps/chunk-U4OSBCAA.js?v=6fdae2f5:3674:22)
+    at Object.invokeGuardedCallbackDev (http://localhost:5174/dominos-crm/node_modules/.vite/deps/chunk-U4OSBCAA.js?v=6fdae2f5:3699:24)
+    at invokeGuardedCallback (http://localhost:5174/dominos-crm/node_modules/.vite/deps/chunk-U4OSBCAA.js?v=6fdae2f5:3733:39)
+    at beginWork$1 (http://localhost:5174/dominos-crm/node_modules/.vite/deps/chunk-U4OSBCAA.js?v=6fdae2f5:19765:15)
+    at performUnitOfWork (http://localhost:5174/dominos-crm/node_modules/.vite/deps/chunk-U4OSBCAA.js?v=6fdae2f5:19198:20)
+[  249737ms] [ERROR] The above error occurred in the <AppShell> component:
+
+    at AppShell (http://localhost:5174/dominos-crm/src/app/AppShell.tsx?t=1794501693422:64:28)
+    at Router (http://localhost:5174/dominos-crm/node_modules/.vite/deps/react-router-dom.js?v=6fdae2f5:4525:15)
+    at HashRouter (http://localhost:5174/dominos-crm/node_modules/.vite/deps/react-router-dom.js?v=6fdae2f5:5299:5)
+    at PanelProvider (http://localhost:5174/dominos-crm/src/app/PanelContext.tsx:27:33)
+    at StoreProvider (http://localhost:5174/dominos-crm/src/data/store.tsx?t=1794501693341:41:33)
+    at Gate (http://localhost:5174/dominos-crm/src/App.tsx?t=1794501693422:142:21)
+    at AuthProvider (http://localhost:5174/dominos-crm/src/auth/AuthContext.tsx:52:32)
+    at ToastProvider (http://localhost:5174/dominos-crm/src/design/Toast.tsx:31:33)
+    at Provider (http://localhost:5174/dominos-crm/node_modules/.vite/deps/chunk-ENE5KSVX.js?v=6fdae2f5:144:15)
+    at TooltipProvider (http://localhost:5174/dominos-crm/node_modules/.vite/deps/@radix-ui_react-tooltip.js?v=6fdae2f5:82:5)
+    at MotionConfig (http://localhost:5174/dominos-crm/node_modules/.vite/deps/motion_react.js?v=6fdae2f5:11222:25)
+    at App
+
+Consider adding an error boundary to your tree to customize error handling behavior.
+Visit https://reactjs.org/link/error-boundaries to learn more about error boundaries. @ http://localhost:5174/dominos-crm/node_modules/.vite/deps/chunk-U4OSBCAA.js?v=6fdae2f5:14032
+[  249737ms] Error: useStore outside provider
+    at useStore (http://localhost:5174/dominos-crm/src/data/store.tsx?t=1794501693422:37:17)
+    at AppShell (http://localhost:5174/dominos-crm/src/app/AppShell.tsx?t=1794501693422:66:82)
+    at renderWithHooks (http://localhost:5174/dominos-crm/node_modules/.vite/deps/chunk-U4OSBCAA.js?v=6fdae2f5:11548:26)
+    at mountIndeterminateComponent (http://localhost:5174/dominos-crm/node_modules/.vite/deps/chunk-U4OSBCAA.js?v=6fdae2f5:14926:21)
+    at beginWork (http://localhost:5174/dominos-crm/node_modules/.vite/deps/chunk-U4OSBCAA.js?v=6fdae2f5:15914:22)
+    at beginWork$1 (http://localhost:5174/dominos-crm/node_modules/.vite/deps/chunk-U4OSBCAA.js?v=6fdae2f5:19753:22)
+    at performUnitOfWork (http://localhost:5174/dominos-crm/node_modules/.vite/deps/chunk-U4OSBCAA.js?v=6fdae2f5:19198:20)
+    at workLoopSync (http://localhost:5174/dominos-crm/node_modules/.vite/deps/chunk-U4OSBCAA.js?v=6fdae2f5:19137:13)
+    at renderRootSync (http://localhost:5174/dominos-crm/node_modules/.vite/deps/chunk-U4OSBCAA.js?v=6fdae2f5:19116:15)
+    at recoverFromConcurrentError (http://localhost:5174/dominos-crm/node_modules/.vite/deps/chunk-U4OSBCAA.js?v=6fdae2f5:18736:28)
+[  425539ms] [INFO] %cDownload the React DevTools for a better development experience: https://reactjs.org/link/react-devtools font-weight:bold @ http://localhost:5174/dominos-crm/node_modules/.vite/deps/chunk-U4OSBCAA.js?v=6fdae2f5:21551
+[  425920ms] [WARNING] ⚠️ React Router Future Flag Warning: React Router will begin wrapping state updates in `React.startTransition` in v7. You can use the `v7_startTransition` future flag to opt-in early. For more information, see https://reactrouter.com/v6/upgrading/future#v7_starttransition. @ http://localhost:5174/dominos-crm/node_modules/.vite/deps/react-router-dom.js?v=6fdae2f5:4417
+[  425921ms] [WARNING] ⚠️ React Router Future Flag Warning: Relative route resolution within Splat routes is changing in v7. You can use the `v7_relativeSplatPath` future flag to opt-in early. For more information, see https://reactrouter.com/v6/upgrading/future#v7_relativesplatpath. @ http://localhost:5174/dominos-crm/node_modules/.vite/deps/react-router-dom.js?v=6fdae2f5:4417
+[  427172ms] [INFO] %cDownload the React DevTools for a better development experience: https://reactjs.org/link/react-devtools font-weight:bold @ http://localhost:5174/dominos-crm/node_modules/.vite/deps/chunk-U4OSBCAA.js?v=6fdae2f5:21551
+[  427554ms] [WARNING] ⚠️ React Router Future Flag Warning: React Router will begin wrapping state updates in `React.startTransition` in v7. You can use the `v7_startTransition` future flag to opt-in early. For more information, see https://reactrouter.com/v6/upgrading/future#v7_starttransition. @ http://localhost:5174/dominos-crm/node_modules/.vite/deps/react-router-dom.js?v=6fdae2f5:4417
+[  427555ms] [WARNING] ⚠️ React Router Future Flag Warning: Relative route resolution within Splat routes is changing in v7. You can use the `v7_relativeSplatPath` future flag to opt-in early. For more information, see https://reactrouter.com/v6/upgrading/future#v7_relativesplatpath. @ http://localhost:5174/dominos-crm/node_modules/.vite/deps/react-router-dom.js?v=6fdae2f5:4417
+[  428801ms] [INFO] %cDownload the React DevTools for a better development experience: https://reactjs.org/link/react-devtools font-weight:bold @ http://localhost:5174/dominos-crm/node_modules/.vite/deps/chunk-U4OSBCAA.js?v=6fdae2f5:21551
+[  429175ms] [WARNING] ⚠️ React Router Future Flag Warning: React Router will begin wrapping state updates in `React.startTransition` in v7. You can use the `v7_startTransition` future flag to opt-in early. For more information, see https://reactrouter.com/v6/upgrading/future#v7_starttransition. @ http://localhost:5174/dominos-crm/node_modules/.vite/deps/react-router-dom.js?v=6fdae2f5:4417
+[  429175ms] [WARNING] ⚠️ React Router Future Flag Warning: Relative route resolution within Splat routes is changing in v7. You can use the `v7_relativeSplatPath` future flag to opt-in early. For more information, see https://reactrouter.com/v6/upgrading/future#v7_relativesplatpath. @ http://localhost:5174/dominos-crm/node_modules/.vite/deps/react-router-dom.js?v=6fdae2f5:4417
+[  430419ms] [INFO] %cDownload the React DevTools for a better development experience: https://reactjs.org/link/react-devtools font-weight:bold @ http://localhost:5174/dominos-crm/node_modules/.vite/deps/chunk-U4OSBCAA.js?v=6fdae2f5:21551
+[  430807ms] [WARNING] ⚠️ React Router Future Flag Warning: React Router will begin wrapping state updates in `React.startTransition` in v7. You can use the `v7_startTransition` future flag to opt-in early. For more information, see https://reactrouter.com/v6/upgrading/future#v7_starttransition. @ http://localhost:5174/dominos-crm/node_modules/.vite/deps/react-router-dom.js?v=6fdae2f5:4417
+[  430807ms] [WARNING] ⚠️ React Router Future Flag Warning: Relative route resolution within Splat routes is changing in v7. You can use the `v7_relativeSplatPath` future flag to opt-in early. For more information, see https://reactrouter.com/v6/upgrading/future#v7_relativesplatpath. @ http://localhost:5174/dominos-crm/node_modules/.vite/deps/react-router-dom.js?v=6fdae2f5:4417
+[  432069ms] [INFO] %cDownload the React DevTools for a better development experience: https://reactjs.org/link/react-devtools font-weight:bold @ http://localhost:5174/dominos-crm/node_modules/.vite/deps/chunk-U4OSBCAA.js?v=6fdae2f5:21551
+[  432439ms] [WARNING] ⚠️ React Router Future Flag Warning: React Router will begin wrapping state updates in `React.startTransition` in v7. You can use the `v7_startTransition` future flag to opt-in early. For more information, see https://reactrouter.com/v6/upgrading/future#v7_starttransition. @ http://localhost:5174/dominos-crm/node_modules/.vite/deps/react-router-dom.js?v=6fdae2f5:4417
+[  432439ms] [WARNING] ⚠️ React Router Future Flag Warning: Relative route resolution within Splat routes is changing in v7. You can use the `v7_relativeSplatPath` future flag to opt-in early. For more information, see https://reactrouter.com/v6/upgrading/future#v7_relativesplatpath. @ http://localhost:5174/dominos-crm/node_modules/.vite/deps/react-router-dom.js?v=6fdae2f5:4417
+[  433763ms] [INFO] %cDownload the React DevTools for a better development experience: https://reactjs.org/link/react-devtools font-weight:bold @ http://localhost:5174/dominos-crm/node_modules/.vite/deps/chunk-U4OSBCAA.js?v=6fdae2f5:21551
+[  434154ms] [WARNING] ⚠️ React Router Future Flag Warning: React Router will begin wrapping state updates in `React.startTransition` in v7. You can use the `v7_startTransition` future flag to opt-in early. For more information, see https://reactrouter.com/v6/upgrading/future#v7_starttransition. @ http://localhost:5174/dominos-crm/node_modules/.vite/deps/react-router-dom.js?v=6fdae2f5:4417
+[  434154ms] [WARNING] ⚠️ React Router Future Flag Warning: Relative route resolution within Splat routes is changing in v7. You can use the `v7_relativeSplatPath` future flag to opt-in early. For more information, see https://reactrouter.com/v6/upgrading/future#v7_relativesplatpath. @ http://localhost:5174/dominos-crm/node_modules/.vite/deps/react-router-dom.js?v=6fdae2f5:4417

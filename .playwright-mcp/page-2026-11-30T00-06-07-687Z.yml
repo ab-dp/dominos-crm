@@ -1,0 +1,369 @@
+- generic [ref=f4e2]:
+  - generic [ref=f4e3]:
+    - link "דלג לתוכן" [ref=f4e4] [cursor=pointer]:
+      - /url: "#main"
+    - banner [ref=f4e5]:
+      - 'button "חיפוש: הזמנה, לקוח, מס'' Q, מס'' קריאה, ח.פ, טלפון" [ref=f4e6]':
+        - generic [ref=f4e10]: "חיפוש: הזמנה, לקוח, מס' Q, מס' קריאה, ח.פ, טלפון…"
+      - generic [ref=f4e11]:
+        - button "הזמנה חדשה" [ref=f4e12] [cursor=pointer]
+        - generic [ref=f4e15]:
+          - generic [aria-hidden] [ref=f4e16]: א
+          - generic [ref=f4e17]:
+            - generic [ref=f4e18]: אלון ברגר
+            - generic [ref=f4e19]: מנהל מערכת
+          - button "התנתק" [ref=f4e20] [cursor=pointer]
+    - navigation "ניווט ראשי" [ref=f4e25]:
+      - link "Domino's CRM – חזרה למסך היום" [ref=f4e26] [cursor=pointer]:
+        - /url: "#/today"
+      - generic [ref=f4e27]:
+        - generic [ref=f4e28]:
+          - paragraph [ref=f4e29]: עבודה יומית
+          - list [ref=f4e30]:
+            - listitem [ref=f4e31]:
+              - link "היום 6" [ref=f4e32] [cursor=pointer]:
+                - /url: "#/today"
+                - generic [ref=f4e37]: היום
+                - generic [ref=f4e38]: "6"
+            - listitem [ref=f4e39]:
+              - link "הזמנות" [ref=f4e40] [cursor=pointer]:
+                - /url: "#/orders"
+            - listitem [ref=f4e46]:
+              - link "סיכום לתפעול" [ref=f4e47] [cursor=pointer]:
+                - /url: "#/ops"
+            - listitem [ref=f4e55]:
+              - link "משימות וחריגים 3" [ref=f4e56] [cursor=pointer]:
+                - /url: "#/exceptions"
+                - generic [ref=f4e60]: משימות וחריגים
+                - generic [ref=f4e61]: "3"
+        - generic [ref=f4e62]:
+          - paragraph [ref=f4e63]: לקוחות ומכירות
+          - list [ref=f4e64]:
+            - listitem [ref=f4e65]:
+              - link "לקוחות" [ref=f4e66] [cursor=pointer]:
+                - /url: "#/customers"
+            - listitem [ref=f4e74]:
+              - link "הצעות מחיר 2" [ref=f4e75] [cursor=pointer]:
+                - /url: "#/quotes"
+                - generic [ref=f4e80]: הצעות מחיר
+                - generic [ref=f4e81]: "2"
+            - listitem [ref=f4e82]:
+              - link "לקוחות פוטנציאליים 3" [ref=f4e83] [cursor=pointer]:
+                - /url: "#/leads"
+                - generic [ref=f4e89]: לקוחות פוטנציאליים
+                - generic [ref=f4e90]: "3"
+        - generic [ref=f4e91]:
+          - paragraph [ref=f4e92]: קטלוג
+          - list [ref=f4e93]:
+            - listitem [ref=f4e94]:
+              - link "תפריט ומחירונים" [ref=f4e95] [cursor=pointer]:
+                - /url: "#/pricelists"
+            - listitem [ref=f4e102]:
+              - link "סניפים ואשכולות" [ref=f4e103] [cursor=pointer]:
+                - /url: "#/branches"
+        - generic [ref=f4e110]:
+          - paragraph [ref=f4e111]: ניהול
+          - list [ref=f4e112]:
+            - listitem [ref=f4e113]:
+              - link "בורד" [ref=f4e114] [cursor=pointer]:
+                - /url: "#/board"
+            - listitem [ref=f4e122]:
+              - link "דוחות" [ref=f4e123] [cursor=pointer]:
+                - /url: "#/reports"
+            - listitem [ref=f4e128]:
+              - link "הגדרות 1" [ref=f4e129] [cursor=pointer]:
+                - /url: "#/settings"
+                - generic [ref=f4e134]: הגדרות
+                - generic [ref=f4e135]: "1"
+      - generic [ref=f4e136]:
+        - link "מדריך סגנון" [ref=f4e137] [cursor=pointer]:
+          - /url: "#/styleguide"
+        - button "קפל תפריט" [expanded] [ref=f4e146] [cursor=pointer]
+    - main [ref=f4e152]:
+      - generic [ref=f4e179]:
+        - link "מחירונים" [ref=f4e180] [cursor=pointer]:
+          - /url: "#/pricelists"
+        - generic [ref=f4e183]:
+          - generic [ref=f4e184]:
+            - heading "תפריט" [level=1] [ref=f4e185]
+            - paragraph [ref=f4e186]: קטגוריות, סוגים ושלבי בחירה
+          - button "נשמר" [disabled] [ref=f4e734]
+        - status [ref=f4e739]: "בדיקת התפריט: לא נמצא מה לתקן"
+        - generic [ref=f4e243]:
+          - region "עץ התפריט" [ref=f4e244]:
+            - generic [ref=f4e245]:
+              - paragraph [ref=f4e246]: קטגוריות
+              - list [ref=f4e247]:
+                - listitem [ref=f4e248]:
+                  - button "פיצות" [ref=f4e249] [cursor=pointer]
+                  - generic [ref=f4e250]: 9 סוגים
+                  - generic [ref=f4e251]:
+                    - 'button "הזז למעלה: פיצות" [disabled] [ref=f4e252]'
+                    - 'button "הזז למטה: פיצות" [ref=f4e255] [cursor=pointer]'
+                    - 'button "שנה שם: פיצות" [ref=f4e258] [cursor=pointer]'
+                    - 'button "השבת: פיצות" [ref=f4e262] [cursor=pointer]': השבת
+                - listitem [ref=f4e263]:
+                  - button "ליד הפיצה" [ref=f4e264] [cursor=pointer]
+                  - generic [ref=f4e265]: 14 סוגים
+                  - generic [ref=f4e266]:
+                    - 'button "הזז למעלה: ליד הפיצה" [ref=f4e267] [cursor=pointer]'
+                    - 'button "הזז למטה: ליד הפיצה" [ref=f4e270] [cursor=pointer]'
+                    - 'button "שנה שם: ליד הפיצה" [ref=f4e273] [cursor=pointer]'
+                    - 'button "השבת: ליד הפיצה" [ref=f4e277] [cursor=pointer]': השבת
+                - listitem [ref=f4e278]:
+                  - button "כריכים" [ref=f4e279] [cursor=pointer]
+                  - generic [ref=f4e280]: 2 סוגים
+                  - generic [ref=f4e281]:
+                    - 'button "הזז למעלה: כריכים" [ref=f4e282] [cursor=pointer]'
+                    - 'button "הזז למטה: כריכים" [ref=f4e285] [cursor=pointer]'
+                    - 'button "שנה שם: כריכים" [ref=f4e288] [cursor=pointer]'
+                    - 'button "השבת: כריכים" [ref=f4e292] [cursor=pointer]': השבת
+                - listitem [ref=f4e293]:
+                  - button "קינוחים" [ref=f4e294] [cursor=pointer]
+                  - generic [ref=f4e295]: 8 סוגים
+                  - generic [ref=f4e296]:
+                    - 'button "הזז למעלה: קינוחים" [ref=f4e297] [cursor=pointer]'
+                    - 'button "הזז למטה: קינוחים" [ref=f4e300] [cursor=pointer]'
+                    - 'button "שנה שם: קינוחים" [ref=f4e303] [cursor=pointer]'
+                    - 'button "השבת: קינוחים" [ref=f4e307] [cursor=pointer]': השבת
+                - listitem [ref=f4e308]:
+                  - button "משקאות" [ref=f4e309] [cursor=pointer]
+                  - generic [ref=f4e310]: 2 סוגים
+                  - generic [ref=f4e311]:
+                    - 'button "הזז למעלה: משקאות" [ref=f4e312] [cursor=pointer]'
+                    - 'button "הזז למטה: משקאות" [ref=f4e315] [cursor=pointer]'
+                    - 'button "שנה שם: משקאות" [ref=f4e318] [cursor=pointer]'
+                    - 'button "השבת: משקאות" [ref=f4e322] [cursor=pointer]': השבת
+                - listitem [ref=f4e323]:
+                  - button "רטבים ועוד" [ref=f4e324] [cursor=pointer]
+                  - generic [ref=f4e325]: 15 סוגים
+                  - generic [ref=f4e326]:
+                    - 'button "הזז למעלה: רטבים ועוד" [ref=f4e327] [cursor=pointer]'
+                    - 'button "הזז למטה: רטבים ועוד" [disabled] [ref=f4e330]'
+                    - 'button "שנה שם: רטבים ועוד" [ref=f4e333] [cursor=pointer]'
+                    - 'button "השבת: רטבים ועוד" [ref=f4e337] [cursor=pointer]': השבת
+              - generic [ref=f4e338]:
+                - textbox "קטגוריה חדשה" [ref=f4e339]
+                - button "הוסף" [disabled] [ref=f4e340]
+            - list "קטגוריות מערכת" [ref=f4e343]:
+              - listitem [ref=f4e344]: משלוח
+              - listitem [ref=f4e348]: שונות
+          - region "פיצות" [ref=f4e352]:
+            - heading "פיצות" [level=2] [ref=f4e353]
+            - group "שלבי הבחירה" [ref=f4e354]:
+              - generic [ref=f4e356] [cursor=pointer]:
+                - checkbox "וריאציה" [checked] [ref=f4e357]
+                - generic [ref=f4e358]: וריאציה
+              - generic [ref=f4e360] [cursor=pointer]:
+                - checkbox "סוג תוספת" [checked] [ref=f4e361]
+                - generic [ref=f4e362]: סוג תוספת
+              - generic [ref=f4e364] [cursor=pointer]:
+                - checkbox "טקסט תוספות" [checked] [ref=f4e365]
+                - generic [ref=f4e366]: טקסט תוספות
+              - generic [ref=f4e368] [cursor=pointer]:
+                - checkbox "חלוקה" [checked] [ref=f4e369]
+                - generic [ref=f4e370]: חלוקה
+            - generic [ref=f4e372]:
+              - paragraph [ref=f4e373]: סוגים
+              - list [ref=f4e374]:
+                - listitem [ref=f4e375]:
+                  - generic [ref=f4e376]: משפחתית
+                  - generic [ref=f4e377]: 2 וריאציות + רגיל
+                  - generic [ref=f4e378]:
+                    - button "הגדרות – משפחתית" [ref=f4e379] [cursor=pointer]: הגדרות
+                    - 'button "הזז למעלה: משפחתית" [disabled] [ref=f4e380]'
+                    - 'button "הזז למטה: משפחתית" [ref=f4e383] [cursor=pointer]'
+                    - 'button "שנה שם: משפחתית" [ref=f4e386] [cursor=pointer]'
+                    - 'button "השבת: משפחתית" [ref=f4e390] [cursor=pointer]': השבת
+                - listitem [ref=f4e391]:
+                  - generic [ref=f4e392]: משפחתית ללא גלוטן
+                  - generic [ref=f4e393]: 1 וריאציות + רגיל
+                  - generic [ref=f4e394]:
+                    - button "הגדרות – משפחתית ללא גלוטן" [ref=f4e395] [cursor=pointer]: הגדרות
+                    - 'button "הזז למעלה: משפחתית ללא גלוטן" [ref=f4e396] [cursor=pointer]'
+                    - 'button "הזז למטה: משפחתית ללא גלוטן" [ref=f4e399] [cursor=pointer]'
+                    - 'button "שנה שם: משפחתית ללא גלוטן" [ref=f4e402] [cursor=pointer]'
+                    - 'button "השבת: משפחתית ללא גלוטן" [ref=f4e406] [cursor=pointer]': השבת
+                - listitem [ref=f4e407]:
+                  - generic [ref=f4e408]: משפחתית עבה
+                  - generic [ref=f4e409]:
+                    - button "הגדרות – משפחתית עבה" [ref=f4e410] [cursor=pointer]: הגדרות
+                    - 'button "הזז למעלה: משפחתית עבה" [ref=f4e411] [cursor=pointer]'
+                    - 'button "הזז למטה: משפחתית עבה" [ref=f4e414] [cursor=pointer]'
+                    - 'button "שנה שם: משפחתית עבה" [ref=f4e417] [cursor=pointer]'
+                    - 'button "השבת: משפחתית עבה" [ref=f4e421] [cursor=pointer]': השבת
+                - listitem [ref=f4e422]:
+                  - generic [ref=f4e423]: משפחתית דקה
+                  - generic [ref=f4e424]: 1 וריאציות + רגיל
+                  - generic [ref=f4e425]:
+                    - button "הגדרות – משפחתית דקה" [ref=f4e426] [cursor=pointer]: הגדרות
+                    - 'button "הזז למעלה: משפחתית דקה" [ref=f4e427] [cursor=pointer]'
+                    - 'button "הזז למטה: משפחתית דקה" [ref=f4e430] [cursor=pointer]'
+                    - 'button "שנה שם: משפחתית דקה" [ref=f4e433] [cursor=pointer]'
+                    - 'button "השבת: משפחתית דקה" [ref=f4e437] [cursor=pointer]': השבת
+                - listitem [ref=f4e438]:
+                  - generic [ref=f4e439]: קריספי פיצה
+                  - generic [ref=f4e440]: 1 וריאציות + רגיל
+                  - generic [ref=f4e441]:
+                    - button "הגדרות – קריספי פיצה" [ref=f4e442] [cursor=pointer]: הגדרות
+                    - 'button "הזז למעלה: קריספי פיצה" [ref=f4e443] [cursor=pointer]'
+                    - 'button "הזז למטה: קריספי פיצה" [ref=f4e446] [cursor=pointer]'
+                    - 'button "שנה שם: קריספי פיצה" [ref=f4e449] [cursor=pointer]'
+                    - 'button "השבת: קריספי פיצה" [ref=f4e453] [cursor=pointer]': השבת
+                - listitem [ref=f4e454]:
+                  - generic [ref=f4e455]: וולקנו
+                  - generic [ref=f4e456]: 2 וריאציות
+                  - generic [ref=f4e457]:
+                    - button "הגדרות – וולקנו" [ref=f4e458] [cursor=pointer]: הגדרות
+                    - 'button "הזז למעלה: וולקנו" [ref=f4e459] [cursor=pointer]'
+                    - 'button "הזז למטה: וולקנו" [ref=f4e462] [cursor=pointer]'
+                    - 'button "שנה שם: וולקנו" [ref=f4e465] [cursor=pointer]'
+                    - 'button "השבת: וולקנו" [ref=f4e469] [cursor=pointer]': השבת
+                - listitem [ref=f4e470]:
+                  - generic [ref=f4e471]: אקסטרה
+                  - generic [ref=f4e472]: 1 וריאציות + רגיל
+                  - generic [ref=f4e473]:
+                    - button "הגדרות – אקסטרה" [ref=f4e474] [cursor=pointer]: הגדרות
+                    - 'button "הזז למעלה: אקסטרה" [ref=f4e475] [cursor=pointer]'
+                    - 'button "הזז למטה: אקסטרה" [ref=f4e478] [cursor=pointer]'
+                    - 'button "שנה שם: אקסטרה" [ref=f4e481] [cursor=pointer]'
+                    - 'button "השבת: אקסטרה" [ref=f4e485] [cursor=pointer]': השבת
+                - listitem [ref=f4e486]:
+                  - generic [ref=f4e487]: צ'יזי קראסט
+                  - generic [ref=f4e488]: 2 וריאציות
+                  - generic [ref=f4e489]:
+                    - button "הגדרות – צ'יזי קראסט" [ref=f4e490] [cursor=pointer]: הגדרות
+                    - 'button "הזז למעלה: צ''יזי קראסט" [ref=f4e491] [cursor=pointer]'
+                    - 'button "הזז למטה: צ''יזי קראסט" [ref=f4e494] [cursor=pointer]'
+                    - 'button "שנה שם: צ''יזי קראסט" [ref=f4e497] [cursor=pointer]'
+                    - 'button "השבת: צ''יזי קראסט" [ref=f4e501] [cursor=pointer]': השבת
+                - listitem [ref=f4e502]:
+                  - generic [ref=f4e503]: פיצה אישית
+                  - generic [ref=f4e504]: 1 וריאציות + רגיל
+                  - generic [ref=f4e505]:
+                    - button "הגדרות – פיצה אישית" [ref=f4e506] [cursor=pointer]: הגדרות
+                    - 'button "הזז למעלה: פיצה אישית" [ref=f4e507] [cursor=pointer]'
+                    - 'button "הזז למטה: פיצה אישית" [disabled] [ref=f4e510]'
+                    - 'button "שנה שם: פיצה אישית" [ref=f4e513] [cursor=pointer]'
+                    - 'button "השבת: פיצה אישית" [ref=f4e517] [cursor=pointer]': השבת
+              - generic [ref=f4e578]:
+                - textbox "סוג חדש" [ref=f4e579]
+                - button "הוסף" [disabled] [ref=f4e580]
+            - generic [ref=f4e583]:
+              - paragraph [ref=f4e584]: סוגי תוספת
+              - list [ref=f4e585]:
+                - listitem [ref=f4e586]:
+                  - generic [ref=f4e587]: ללא תוספת
+                  - generic [ref=f4e588]:
+                    - 'button "הזז למעלה: ללא תוספת" [disabled] [ref=f4e589]'
+                    - 'button "הזז למטה: ללא תוספת" [ref=f4e592] [cursor=pointer]'
+                    - 'button "שנה שם: ללא תוספת" [ref=f4e595] [cursor=pointer]'
+                    - 'button "השבת: ללא תוספת" [ref=f4e599] [cursor=pointer]': השבת
+                - listitem [ref=f4e600]:
+                  - generic [ref=f4e601]: תוספת צמחונית
+                  - generic [ref=f4e602]:
+                    - 'button "הזז למעלה: תוספת צמחונית" [ref=f4e603] [cursor=pointer]'
+                    - 'button "הזז למטה: תוספת צמחונית" [ref=f4e606] [cursor=pointer]'
+                    - 'button "שנה שם: תוספת צמחונית" [ref=f4e609] [cursor=pointer]'
+                    - 'button "השבת: תוספת צמחונית" [ref=f4e613] [cursor=pointer]': השבת
+                  - generic [ref=f4e614]:
+                    - checkbox "הרכב קבוע (בלי טקסט תוספות)" [ref=f4e615]
+                    - text: הרכב קבוע (בלי טקסט תוספות)
+                - listitem [ref=f4e616]:
+                  - generic [ref=f4e617]: תוספת בשרית/חלבית/דג
+                  - generic [ref=f4e618]:
+                    - 'button "הזז למעלה: תוספת בשרית/חלבית/דג" [ref=f4e619] [cursor=pointer]'
+                    - 'button "הזז למטה: תוספת בשרית/חלבית/דג" [ref=f4e622] [cursor=pointer]'
+                    - 'button "שנה שם: תוספת בשרית/חלבית/דג" [ref=f4e625] [cursor=pointer]'
+                    - 'button "השבת: תוספת בשרית/חלבית/דג" [ref=f4e629] [cursor=pointer]': השבת
+                  - generic [ref=f4e630]:
+                    - checkbox "הרכב קבוע (בלי טקסט תוספות)" [ref=f4e631]
+                    - text: הרכב קבוע (בלי טקסט תוספות)
+                - listitem [ref=f4e632]:
+                  - generic [ref=f4e633]: תוספת MIX בשרי
+                  - generic [ref=f4e634]:
+                    - 'button "הזז למעלה: תוספת MIX בשרי" [ref=f4e635] [cursor=pointer]'
+                    - 'button "הזז למטה: תוספת MIX בשרי" [ref=f4e638] [cursor=pointer]'
+                    - 'button "שנה שם: תוספת MIX בשרי" [ref=f4e641] [cursor=pointer]'
+                    - 'button "השבת: תוספת MIX בשרי" [ref=f4e645] [cursor=pointer]': השבת
+                  - generic [ref=f4e646]:
+                    - checkbox "הרכב קבוע (בלי טקסט תוספות)" [checked] [ref=f4e647]
+                    - text: הרכב קבוע (בלי טקסט תוספות)
+                - listitem [ref=f4e648]:
+                  - generic [ref=f4e649]: תוספת MIX צמחוני
+                  - generic [ref=f4e650]:
+                    - 'button "הזז למעלה: תוספת MIX צמחוני" [ref=f4e651] [cursor=pointer]'
+                    - 'button "הזז למטה: תוספת MIX צמחוני" [ref=f4e654] [cursor=pointer]'
+                    - 'button "שנה שם: תוספת MIX צמחוני" [ref=f4e657] [cursor=pointer]'
+                    - 'button "השבת: תוספת MIX צמחוני" [ref=f4e661] [cursor=pointer]': השבת
+                  - generic [ref=f4e662]:
+                    - checkbox "הרכב קבוע (בלי טקסט תוספות)" [checked] [ref=f4e663]
+                    - text: הרכב קבוע (בלי טקסט תוספות)
+                - listitem [ref=f4e664]:
+                  - generic [ref=f4e665]: תוספת MIX חלבי
+                  - generic [ref=f4e666]:
+                    - 'button "הזז למעלה: תוספת MIX חלבי" [ref=f4e667] [cursor=pointer]'
+                    - 'button "הזז למטה: תוספת MIX חלבי" [disabled] [ref=f4e670]'
+                    - 'button "שנה שם: תוספת MIX חלבי" [ref=f4e673] [cursor=pointer]'
+                    - 'button "השבת: תוספת MIX חלבי" [ref=f4e677] [cursor=pointer]': השבת
+                  - generic [ref=f4e678]:
+                    - checkbox "הרכב קבוע (בלי טקסט תוספות)" [checked] [ref=f4e679]
+                    - text: הרכב קבוע (בלי טקסט תוספות)
+              - generic [ref=f4e680]:
+                - textbox "סוג תוספת" [ref=f4e681]
+                - button "הוסף" [disabled] [ref=f4e682]
+            - generic [ref=f4e685]:
+              - generic [ref=f4e686]: רשימת תוספות לבחירה מהירה (רשות – שורה לכל תוספת; ריק = רק הקלדה)
+              - textbox "רשימת תוספות לבחירה מהירה (רשות – שורה לכל תוספת; ריק = רק הקלדה)" [ref=f4e687]:
+                - /placeholder: "פטריות\nזיתים\nבצל"
+          - complementary "תצוגה חיה של הבוחר" [ref=f4e688]:
+            - paragraph [ref=f4e689]: תצוגה חיה
+            - group "בוחר פריטים" [ref=f4e690]:
+              - generic [ref=f4e691]:
+                - tablist "קטגוריה" [ref=f4e692]:
+                  - tab "פיצות" [selected] [ref=f4e693] [cursor=pointer]
+                  - tab "ליד הפיצה" [ref=f4e694] [cursor=pointer]
+                  - tab "כריכים" [ref=f4e695] [cursor=pointer]
+                  - tab "קינוחים" [ref=f4e696] [cursor=pointer]
+                  - tab "משקאות" [ref=f4e697] [cursor=pointer]
+                  - tab "רטבים ועוד" [ref=f4e698] [cursor=pointer]
+                  - tab "אחר" [ref=f4e699] [cursor=pointer]
+                - combobox "חיפוש מנה בתפריט" [ref=f4e701]
+              - generic [ref=f4e702]:
+                - group "סוג" [ref=f4e703]:
+                  - generic [ref=f4e705]:
+                    - button "משפחתית" [pressed] [ref=f4e706] [cursor=pointer]
+                    - button "משפחתית ללא גלוטן" [ref=f4e707] [cursor=pointer]
+                    - button "משפחתית עבה" [ref=f4e708] [cursor=pointer]
+                    - button "משפחתית דקה" [ref=f4e709] [cursor=pointer]
+                    - button "קריספי פיצה" [ref=f4e710] [cursor=pointer]
+                    - button "וולקנו" [ref=f4e711] [cursor=pointer]
+                    - button "אקסטרה" [ref=f4e712] [cursor=pointer]
+                    - button "צ'יזי קראסט" [ref=f4e713] [cursor=pointer]
+                    - button "פיצה אישית" [ref=f4e714] [cursor=pointer]
+                - group "וריאציה" [ref=f4e742]:
+                  - generic [ref=f4e744]:
+                    - button "רגיל" [ref=f4e745] [cursor=pointer]
+                    - button "טבעונית" [ref=f4e746] [cursor=pointer]
+                    - button "ללא הקשה" [ref=f4e747] [cursor=pointer]
+                - group "סוג תוספת" [ref=f4e748]:
+                  - generic [ref=f4e750]:
+                    - button "ללא תוספת" [ref=f4e751] [cursor=pointer]
+                    - button "תוספת צמחונית" [ref=f4e752] [cursor=pointer]
+                    - button "תוספת בשרית/חלבית/דג" [ref=f4e753] [cursor=pointer]
+                    - button "תוספת MIX בשרי" [ref=f4e754] [cursor=pointer]
+                    - button "תוספת MIX צמחוני" [ref=f4e755] [cursor=pointer]
+                    - button "תוספת MIX חלבי" [ref=f4e756] [cursor=pointer]
+                - group "כמות ומחיר" [ref=f4e715]:
+                  - generic [ref=f4e717]:
+                    - textbox "כמות" [ref=f4e718]: "1"
+                    - generic [aria-hidden] [ref=f4e719]: ×
+                    - textbox "מחיר ליחידה" [ref=f4e720]:
+                      - /placeholder: ₪
+                    - generic [ref=f4e757]: חסר מחיר
+                    - button "הוסף 1 יחידה" [ref=f4e721] [cursor=pointer]
+              - status [ref=f4e724]
+  - status:
+    - generic [ref=f4e758]:
+      - generic [ref=f4e762]: התפריט נשמר
+      - button "סגור הודעה" [ref=f4e763] [cursor=pointer]

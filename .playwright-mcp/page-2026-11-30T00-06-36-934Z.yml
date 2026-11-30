@@ -1,0 +1,622 @@
+- generic:
+  - generic:
+    - generic [aria-hidden]:
+      - link:
+        - /url: "#main"
+        - text: דלג לתוכן
+      - banner:
+        - button:
+          - generic: "חיפוש: הזמנה, לקוח, מס' Q, מס' קריאה, ח.פ, טלפון…"
+        - generic:
+          - button:
+            - generic: הזמנה חדשה
+          - generic:
+            - generic [aria-hidden]: א
+            - generic:
+              - generic: אלון ברגר
+              - generic: מנהל מערכת
+            - button:
+              - generic: התנתק
+      - navigation:
+        - link:
+          - /url: "#/today"
+        - generic:
+          - generic:
+            - paragraph: עבודה יומית
+            - list:
+              - listitem:
+                - link:
+                  - /url: "#/today"
+                  - generic: היום
+                  - generic: "6"
+              - listitem:
+                - link:
+                  - /url: "#/orders"
+                  - generic: הזמנות
+              - listitem:
+                - link:
+                  - /url: "#/ops"
+                  - generic: סיכום לתפעול
+              - listitem:
+                - link:
+                  - /url: "#/exceptions"
+                  - generic: משימות וחריגים
+                  - generic: "3"
+          - generic:
+            - paragraph: לקוחות ומכירות
+            - list:
+              - listitem:
+                - link:
+                  - /url: "#/customers"
+                  - generic: לקוחות
+              - listitem:
+                - link:
+                  - /url: "#/quotes"
+                  - generic: הצעות מחיר
+                  - generic: "2"
+              - listitem:
+                - link:
+                  - /url: "#/leads"
+                  - generic: לקוחות פוטנציאליים
+                  - generic: "3"
+          - generic:
+            - paragraph: קטלוג
+            - list:
+              - listitem:
+                - link:
+                  - /url: "#/pricelists"
+                  - generic: תפריט ומחירונים
+              - listitem:
+                - link:
+                  - /url: "#/branches"
+                  - generic: סניפים ואשכולות
+          - generic:
+            - paragraph: ניהול
+            - list:
+              - listitem:
+                - link:
+                  - /url: "#/board"
+                  - generic: בורד
+              - listitem:
+                - link:
+                  - /url: "#/reports"
+                  - generic: דוחות
+              - listitem:
+                - link:
+                  - /url: "#/settings"
+                  - generic: הגדרות
+                  - generic: "1"
+        - generic:
+          - link:
+            - /url: "#/styleguide"
+            - generic: מדריך סגנון
+          - button [expanded]:
+            - generic: קפל תפריט
+      - main:
+        - generic:
+          - generic:
+            - link:
+              - /url: "#/pricelists"
+              - text: מחירונים
+            - generic:
+              - generic:
+                - heading [level=1]: תפריט
+                - paragraph: קטגוריות, סוגים ושלבי בחירה
+              - generic:
+                - button [disabled]:
+                  - generic: נשמר
+            - status: "בדיקת התפריט: לא נמצא מה לתקן"
+            - generic:
+              - region:
+                - generic:
+                  - paragraph: קטגוריות
+                  - list:
+                    - listitem:
+                      - button: פיצות
+                      - generic: 9 סוגים
+                      - generic:
+                        - button [disabled]
+                        - button
+                        - button
+                        - button: השבת
+                    - listitem:
+                      - button: ליד הפיצה
+                      - generic: 14 סוגים
+                      - generic:
+                        - button
+                        - button
+                        - button
+                        - button: השבת
+                    - listitem:
+                      - button: כריכים
+                      - generic: 2 סוגים
+                      - generic:
+                        - button
+                        - button
+                        - button
+                        - button: השבת
+                    - listitem:
+                      - button: קינוחים
+                      - generic: 8 סוגים
+                      - generic:
+                        - button
+                        - button
+                        - button
+                        - button: השבת
+                    - listitem:
+                      - button: משקאות
+                      - generic: 2 סוגים
+                      - generic:
+                        - button
+                        - button
+                        - button
+                        - button: השבת
+                    - listitem:
+                      - button: רטבים ועוד
+                      - generic: 15 סוגים
+                      - generic:
+                        - button
+                        - button [disabled]
+                        - button
+                        - button: השבת
+                  - generic:
+                    - textbox:
+                      - /placeholder: קטגוריה חדשה
+                    - button [disabled]:
+                      - generic: הוסף
+                - list:
+                  - listitem: משלוח
+                  - listitem: שונות
+              - region:
+                - heading [level=2]: פיצות
+                - group:
+                  - generic: שלבי הבחירה
+                  - generic:
+                    - checkbox [checked]
+                    - generic: וריאציה
+                  - generic:
+                    - checkbox [checked]
+                    - generic: סוג תוספת
+                  - generic:
+                    - checkbox [checked]
+                    - generic: טקסט תוספות
+                  - generic:
+                    - checkbox [checked]
+                    - generic: חלוקה
+                - generic:
+                  - paragraph: סוגים
+                  - list:
+                    - listitem:
+                      - generic: משפחתית
+                      - generic: 2 וריאציות + רגיל
+                      - generic:
+                        - button: הגדרות
+                        - button [disabled]
+                        - button
+                        - button
+                        - button: השבת
+                    - listitem:
+                      - generic: משפחתית ללא גלוטן
+                      - generic: 1 וריאציות + רגיל
+                      - generic:
+                        - button: הגדרות
+                        - button
+                        - button
+                        - button
+                        - button: השבת
+                    - listitem:
+                      - generic: משפחתית עבה
+                      - generic:
+                        - button: הגדרות
+                        - button
+                        - button
+                        - button
+                        - button: השבת
+                    - listitem:
+                      - generic: משפחתית דקה
+                      - generic: 1 וריאציות + רגיל
+                      - generic:
+                        - button: הגדרות
+                        - button
+                        - button
+                        - button
+                        - button: השבת
+                    - listitem:
+                      - generic: קריספי פיצה
+                      - generic: 1 וריאציות + רגיל
+                      - generic:
+                        - button: הגדרות
+                        - button
+                        - button
+                        - button
+                        - button: השבת
+                    - listitem:
+                      - generic: וולקנו
+                      - generic: 2 וריאציות
+                      - generic:
+                        - button: הגדרות
+                        - button
+                        - button
+                        - button
+                        - button: השבת
+                    - listitem:
+                      - generic: אקסטרה
+                      - generic: 1 וריאציות + רגיל
+                      - generic:
+                        - button: הגדרות
+                        - button
+                        - button
+                        - button
+                        - button: השבת
+                    - listitem:
+                      - generic: צ'יזי קראסט
+                      - generic: 2 וריאציות
+                      - generic:
+                        - button: הגדרות
+                        - button
+                        - button
+                        - button
+                        - button: השבת
+                    - listitem:
+                      - generic: פיצה אישית
+                      - generic: 1 וריאציות + רגיל
+                      - generic:
+                        - button: הגדרות
+                        - button
+                        - button [disabled]
+                        - button
+                        - button: השבת
+                  - generic:
+                    - textbox:
+                      - /placeholder: סוג חדש
+                    - button [disabled]:
+                      - generic: הוסף
+                - generic:
+                  - paragraph: סוגי תוספת
+                  - list:
+                    - listitem:
+                      - generic: ללא תוספת
+                      - generic:
+                        - button [disabled]
+                        - button
+                        - button
+                        - button: השבת
+                    - listitem:
+                      - generic: תוספת צמחונית
+                      - generic:
+                        - button
+                        - button
+                        - button
+                        - button: השבת
+                      - generic:
+                        - checkbox
+                        - text: הרכב קבוע (בלי טקסט תוספות)
+                    - listitem:
+                      - generic: תוספת בשרית/חלבית/דג
+                      - generic:
+                        - button
+                        - button
+                        - button
+                        - button: השבת
+                      - generic:
+                        - checkbox
+                        - text: הרכב קבוע (בלי טקסט תוספות)
+                    - listitem:
+                      - generic: תוספת MIX בשרי
+                      - generic:
+                        - button
+                        - button
+                        - button
+                        - button: השבת
+                      - generic:
+                        - checkbox [checked]
+                        - text: הרכב קבוע (בלי טקסט תוספות)
+                    - listitem:
+                      - generic: תוספת MIX צמחוני
+                      - generic:
+                        - button
+                        - button
+                        - button
+                        - button: השבת
+                      - generic:
+                        - checkbox [checked]
+                        - text: הרכב קבוע (בלי טקסט תוספות)
+                    - listitem:
+                      - generic: תוספת MIX חלבי
+                      - generic:
+                        - button
+                        - button [disabled]
+                        - button
+                        - button: השבת
+                      - generic:
+                        - checkbox [checked]
+                        - text: הרכב קבוע (בלי טקסט תוספות)
+                  - generic:
+                    - textbox:
+                      - /placeholder: סוג תוספת
+                    - button [disabled]:
+                      - generic: הוסף
+                - generic:
+                  - generic: רשימת תוספות לבחירה מהירה (רשות – שורה לכל תוספת; ריק = רק הקלדה)
+                  - textbox:
+                    - /placeholder: "פטריות\nזיתים\nבצל"
+              - complementary:
+                - paragraph: תצוגה חיה
+                - group:
+                  - generic:
+                    - tablist:
+                      - tab [selected]: פיצות
+                      - tab: ליד הפיצה
+                      - tab: כריכים
+                      - tab: קינוחים
+                      - tab: משקאות
+                      - tab: רטבים ועוד
+                      - tab: אחר
+                    - generic:
+                      - combobox
+                  - generic:
+                    - group:
+                      - generic: סוג
+                      - generic:
+                        - button [pressed]: משפחתית
+                        - button: משפחתית ללא גלוטן
+                        - button: משפחתית עבה
+                        - button: משפחתית דקה
+                        - button: קריספי פיצה
+                        - button: וולקנו
+                        - button: אקסטרה
+                        - button: צ'יזי קראסט
+                        - button: פיצה אישית
+                    - group:
+                      - generic: וריאציה
+                      - generic:
+                        - button: רגיל
+                        - button: טבעונית
+                        - button: ללא הקשה
+                    - group:
+                      - generic: סוג תוספת
+                      - generic:
+                        - button: ללא תוספת
+                        - button: תוספת צמחונית
+                        - button: תוספת בשרית/חלבית/דג
+                        - button: תוספת MIX בשרי
+                        - button: תוספת MIX צמחוני
+                        - button: תוספת MIX חלבי
+                    - group:
+                      - generic: כמות ומחיר
+                      - generic:
+                        - textbox: "1"
+                        - generic [aria-hidden]: ×
+                        - textbox:
+                          - /placeholder: ₪
+                        - generic: חסר מחיר
+                        - button:
+                          - generic: הוסף 1 יחידה
+                  - status
+    - status
+  - dialog "הזמנה חדשה" [ref=f4e768]:
+    - generic [ref=f4e769]:
+      - heading "הזמנה חדשה" [level=2] [ref=f4e770]
+      - tablist "סוג ההזמנה" [ref=f4e771]:
+        - tab "הזמנה" [selected] [ref=f4e772] [cursor=pointer]
+        - tab "לקוח חדש" [ref=f4e776] [cursor=pointer]
+      - button "סגור" [ref=f4e780] [cursor=pointer]
+    - generic [ref=f4e784]:
+      - group "לקוח" [ref=f4e786]:
+        - generic [ref=f4e788]:
+          - generic [ref=f4e789]: בחר לקוחחובה
+          - button "בחר לקוחחובה" [ref=f4e790] [cursor=pointer]:
+            - generic [ref=f4e791]:
+              - generic [ref=f4e792]: חברת משפחות בדיקה
+              - generic [ref=f4e793]: קבוע
+      - group "מועד וסניף" [ref=f4e796]:
+        - generic [ref=f4e798]:
+          - generic [ref=f4e799]:
+            - generic [ref=f4e800]: תאריך אספקהחובה
+            - generic [ref=f4e801]:
+              - textbox "תאריך אספקהחובה קיצור תאריך יום שני" [ref=f4e802]: 2026-11-30
+              - group "קיצור תאריך" [ref=f4e803]:
+                - button "היום" [pressed] [ref=f4e804] [cursor=pointer]
+                - button "מחר" [ref=f4e805] [cursor=pointer]
+            - generic [ref=f4e806]: יום שני
+          - generic [ref=f4e807]:
+            - generic [ref=f4e808]: שעה
+            - textbox "שעה" [ref=f4e809]
+        - generic [ref=f4e812]:
+          - generic [ref=f4e813]: סניף
+          - button "סניף" [ref=f4e814] [cursor=pointer]:
+            - generic [ref=f4e815]:
+              - generic [ref=f4e816]: תל אביב – אבן גבירול
+              - generic [ref=f4e817]: מרכז
+        - generic [ref=f4e820]:
+          - generic [ref=f4e821]:
+            - generic [ref=f4e822]: ערוץחובה
+            - combobox "ערוץחובה" [ref=f4e823] [cursor=pointer]:
+              - option "בחר ערוץ…" [selected]
+              - option "מכירות"
+              - option "קובץ פעלטון"
+              - option "מייל"
+              - option "יום הולדת"
+              - option "מוקד"
+              - option "well-b"
+          - generic [ref=f4e824]:
+            - generic [ref=f4e825]: מספר קריאה
+            - textbox "מספר קריאה" [ref=f4e826]:
+              - /placeholder: לא חובה
+      - group "אספקה" [ref=f4e827]:
+        - generic [ref=f4e830]:
+          - generic [ref=f4e831]: סוג
+          - radiogroup "משלוח או איסוף" [ref=f4e832]:
+            - radio "משלוח" [checked] [ref=f4e833] [cursor=pointer]
+            - radio "איסוף עצמי" [ref=f4e834] [cursor=pointer]
+        - group "אנשי הקשר השמורים של הלקוח" [ref=f4e835]:
+          - generic [ref=f4e836]: האם זה איש הקשר?
+          - button "נועה רז · 054-6505051" [ref=f4e837] [cursor=pointer]:
+            - text: נועה רז ·
+            - generic [ref=f4e838]: 054-6505051
+        - generic [ref=f4e839]:
+          - generic [ref=f4e840]:
+            - generic [ref=f4e841]: איש קשר לקבלת ההזמנה
+            - textbox "איש קשר לקבלת ההזמנה" [ref=f4e842]:
+              - /placeholder: מי מקבל את ההזמנה
+          - generic [ref=f4e843]:
+            - generic [ref=f4e844]: טלפון
+            - textbox "טלפון" [ref=f4e845]:
+              - /placeholder: 05X-XXXXXXX
+        - generic [ref=f4e847]:
+          - generic [ref=f4e848]: כתובת אספקה
+          - textbox "כתובת אספקה" [ref=f4e849]:
+            - /placeholder: רחוב, מספר, עיר
+            - text: הארבעה 21, תל אביב
+      - group "פריטים ומחיר" [ref=f4e850]:
+        - generic [ref=f4e852]:
+          - generic [ref=f4e853]:
+            - generic [ref=f4e854]: מחירון
+            - combobox "מחירון" [ref=f4e855]:
+              - option "בדיקה – תפריט אמיתי – של הלקוח" [selected]
+              - option "מחירון עסקי – משפחות"
+              - option "מחירון עסקי 2026"
+              - option "מחירון עסקים"
+              - option "ללא מחירון"
+          - generic [ref=f4e856]: מחירי משלוח
+        - generic [ref=f4e857]:
+          - group "בוחר פריטים" [ref=f4e858]:
+            - generic [ref=f4e859]:
+              - tablist "קטגוריה" [ref=f4e860]:
+                - tab "פיצות 7" [ref=f4e1052] [cursor=pointer]:
+                  - text: פיצות
+                  - generic [ref=f4e1007]: "7"
+                - tab "ליד הפיצה" [active] [selected] [ref=f4e862] [cursor=pointer]
+                - tab "כריכים" [ref=f4e863] [cursor=pointer]
+                - tab "קינוחים" [ref=f4e864] [cursor=pointer]
+                - tab "משקאות" [ref=f4e865] [cursor=pointer]
+                - tab "רטבים ועוד" [ref=f4e866] [cursor=pointer]
+                - tab "אחר" [ref=f4e867] [cursor=pointer]
+                - tab "משלוח" [ref=f4e868] [cursor=pointer]
+              - combobox "חיפוש מנה בתפריט" [ref=f4e870]
+            - generic [ref=f4e871]:
+              - group "סוג" [ref=f4e872]:
+                - generic [ref=f4e874]:
+                  - button "לחם שום" [ref=f4e1075] [cursor=pointer]
+                  - button "אצבעות מוצרלה" [ref=f4e1076] [cursor=pointer]
+                  - button "טבעות צ'דר" [ref=f4e1077] [cursor=pointer]
+                  - button "גאודה חלפיניו בייטס" [ref=f4e1078] [cursor=pointer]
+                  - button "תירס סטיקס" [ref=f4e1079] [cursor=pointer]
+                  - button "פוטטוס" [ref=f4e1080] [cursor=pointer]
+                  - button "הוט רולס נקניקיות" [ref=f4e1081] [cursor=pointer]
+                  - button "מקלות דאבל דיפ מלוח" [ref=f4e1082] [cursor=pointer]
+                  - button "דומינו'ס ווינגס (כנפיים)" [ref=f4e1083] [cursor=pointer]
+                  - button "צ'יקן צ'אנקס" [ref=f4e1084] [cursor=pointer]
+                  - button "מיט רולס" [ref=f4e1085] [cursor=pointer]
+                  - button "צ'יזי רולס זיתים" [ref=f4e1086] [cursor=pointer]
+                  - button "וויגן רולס (טבעוני)" [ref=f4e1087] [cursor=pointer]
+                  - button "צ'יזי רולס חמאה ועשבי תיבול" [ref=f4e1088] [cursor=pointer]
+              - group "כמות ומחיר" [ref=f4e884]:
+                - generic [ref=f4e886]:
+                  - textbox "כמות" [ref=f4e887]: "1"
+                  - generic [aria-hidden] [ref=f4e888]: ×
+                  - textbox "מחיר ליחידה" [ref=f4e889]:
+                    - /placeholder: ₪
+                  - button "הוסף 1 יחידה" [ref=f4e890] [cursor=pointer]
+            - status [ref=f4e893]: "נוסף: 3 משפחתית טבעונית"
+          - region "פריטים בהזמנה" [ref=f4e894]:
+            - generic [ref=f4e895]:
+              - heading "פריטים בהזמנה" [level=3] [ref=f4e896]
+              - generic [ref=f4e1009]: 7 יח׳ · 2 שורות
+            - region "פיצות" [ref=f4e1010]:
+              - paragraph [ref=f4e1011]:
+                - text: פיצות
+                - generic [ref=f4e1012]: · 7
+              - list [ref=f4e1013]:
+                - listitem [ref=f4e1014]:
+                  - generic [ref=f4e1015]:
+                    - generic [ref=f4e1016]: משפחתית
+                    - generic [ref=f4e1017]: תוספת MIX בשרי
+                    - generic [ref=f4e1018]: מחיר משפחה
+                  - textbox "כמות – משפחתית" [ref=f4e1019]: "4"
+                  - generic [aria-hidden] [ref=f4e1020]: ×
+                  - textbox "מחיר ליחידה – משפחתית" [ref=f4e1021]:
+                    - /placeholder: —
+                    - text: "70"
+                  - generic [ref=f4e1022]: ₪280
+                  - generic [ref=f4e1023]:
+                    - button "ערוך – משפחתית" [ref=f4e1024] [cursor=pointer]
+                    - button "שכפל – משפחתית" [ref=f4e1028] [cursor=pointer]
+                    - button "מחק – משפחתית" [ref=f4e1032] [cursor=pointer]
+                - listitem [ref=f4e1053]:
+                  - generic [ref=f4e1054]:
+                    - generic [ref=f4e1055]: משפחתית טבעונית
+                    - generic [ref=f4e1056]: פטריות, זיתים
+                    - generic [ref=f4e1057]: חריג למנה
+                  - textbox "כמות – משפחתית טבעונית" [ref=f4e1058]: "3"
+                  - generic [aria-hidden] [ref=f4e1059]: ×
+                  - textbox "מחיר ליחידה – משפחתית טבעונית" [ref=f4e1060]:
+                    - /placeholder: —
+                    - text: "64"
+                  - generic [ref=f4e1061]: ₪192
+                  - generic [ref=f4e1062]:
+                    - button "ערוך – משפחתית טבעונית" [ref=f4e1063] [cursor=pointer]
+                    - button "שכפל – משפחתית טבעונית" [ref=f4e1067] [cursor=pointer]
+                    - button "מחק – משפחתית טבעונית" [ref=f4e1071] [cursor=pointer]
+            - generic [ref=f4e1036]:
+              - text: סה״כ פריטים
+              - generic [ref=f4e1037]: ₪472
+        - generic [ref=f4e899]:
+          - generic [ref=f4e900]:
+            - text: פריטים
+            - generic [ref=f4e901]: ₪472
+          - generic [ref=f4e902]:
+            - text: דמי משלוח
+            - textbox "דמי משלוח (₪)" [ref=f4e903]:
+              - /placeholder: "0"
+          - generic [ref=f4e904]:
+            - text: סה"כ לחיוב
+            - generic [ref=f4e905]: ₪472
+          - button "שנה סכום" [ref=f4e1038] [cursor=pointer]
+      - group "תשלום" [ref=f4e906]:
+        - generic [ref=f4e908]:
+          - generic [ref=f4e909]:
+            - generic [ref=f4e910]: אמצעי תשלום
+            - radiogroup "אמצעי תשלום" [ref=f4e911]:
+              - radio "אשראי" [ref=f4e912] [cursor=pointer]
+              - radio "הקפה" [checked] [ref=f4e913] [cursor=pointer]
+              - radio "מזומן" [ref=f4e914] [cursor=pointer]
+              - radio "אחר" [ref=f4e915] [cursor=pointer]
+          - generic [ref=f4e916]:
+            - generic [ref=f4e917]: טלפון הקפה
+            - textbox "טלפון הקפה" [ref=f4e918]:
+              - /placeholder: 05X-XXXXXXX
+              - text: 054-6505050
+      - group "תעודת רכש" [ref=f4e919]:
+        - generic [ref=f4e922]:
+          - generic [ref=f4e923]: מס' תעודת רכש
+          - textbox "מס' תעודת רכש" [ref=f4e924]:
+            - /placeholder: אפשר גם אחר כך
+        - generic [ref=f4e925]:
+          - generic [ref=f4e928]: גרור לכאן קובץ, או
+          - button "צרף תעודת רכש" [ref=f4e929] [cursor=pointer]
+          - generic [ref=f4e931]: PDF או תמונה, עד 2MB
+      - group "הערות" [ref=f4e932]:
+        - generic [ref=f4e934]:
+          - generic [ref=f4e935]: הערות להזמנה
+          - textbox "הערות להזמנה" [ref=f4e936]:
+            - /placeholder: "למשל: להגיע לשער האחורי, להתקשר 10 דקות לפני"
+        - paragraph [ref=f4e937]:
+          - button "+ הערות להנהלת חשבונות" [ref=f4e938] [cursor=pointer]
+    - list "לפני השמירה" [ref=f4e939]:
+      - listitem [ref=f4e940]:
+        - generic [ref=f4e943]:
+          - text: "חובה לפני שמירה:"
+          - button "ערוץ" [ref=f4e944] [cursor=pointer]
+      - listitem [ref=f4e945]:
+        - generic [ref=f4e948]:
+          - text: "חסרים:"
+          - button "טלפון" [ref=f4e950] [cursor=pointer]
+          - generic [ref=f4e951]:
+            - text: ","
+            - button "שעה" [ref=f4e952] [cursor=pointer]
+          - text: – אפשר לשמור עכשיו, וההזמנה תסומן כחסרה עד שישלימו.
+    - generic [ref=f4e955]:
+      - button "שמור הזמנה עם 3 פרטים חסרים" [ref=f4e1039] [cursor=pointer]
+      - button "ביטול" [ref=f4e958] [cursor=pointer]
+      - generic [ref=f4e1040]: ₪472 · תל אביב – אבן גבירול

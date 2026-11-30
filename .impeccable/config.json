@@ -5,5 +5,119 @@
       "maxFindings": 5,
       "maxChars": 8000
     }
+  },
+  "detector": {
+    "ignoreRules": [],
+    "ignoreFiles": [],
+    "ignoreValues": [
+      {
+        "rule": "cramped-padding",
+        "value": "*",
+        "files": [
+          ".impeccable/mockups/order.html"
+        ],
+        "createdAt": "2026-11-25T21:00:35.891Z",
+        "reason": "Claude: rough planning mockup labeled not-final; real screens get audited in implementation phases"
+      },
+      {
+        "rule": "flat-type-hierarchy",
+        "value": "*",
+        "files": [
+          ".impeccable/mockups/order.html"
+        ],
+        "createdAt": "2026-11-25T21:00:36.238Z",
+        "reason": "Claude: rough planning mockup labeled not-final; real screens get audited in implementation phases"
+      },
+      {
+        "rule": "cramped-padding",
+        "value": "*",
+        "files": [
+          ".impeccable/mockups/new-order.html"
+        ],
+        "createdAt": "2026-11-25T21:00:36.609Z",
+        "reason": "Claude: rough planning mockup labeled not-final; real screens get audited in implementation phases"
+      },
+      {
+        "rule": "flat-type-hierarchy",
+        "value": "*",
+        "files": [
+          ".impeccable/mockups/new-order.html"
+        ],
+        "createdAt": "2026-11-25T21:00:36.930Z",
+        "reason": "Claude: rough planning mockup labeled not-final; real screens get audited in implementation phases"
+      },
+      {
+        "rule": "cramped-padding",
+        "value": "*",
+        "files": [
+          ".impeccable/mockups/customer.html"
+        ],
+        "createdAt": "2026-11-25T21:00:37.230Z",
+        "reason": "Claude: rough planning mockup labeled not-final; real screens get audited in implementation phases"
+      },
+      {
+        "rule": "flat-type-hierarchy",
+        "value": "*",
+        "files": [
+          ".impeccable/mockups/customer.html"
+        ],
+        "createdAt": "2026-11-25T21:00:37.590Z",
+        "reason": "Claude: rough planning mockup labeled not-final; real screens get audited in implementation phases"
+      },
+      {
+        "rule": "side-tab",
+        "value": "*",
+        "files": [
+          ".impeccable/mockups/v3/orders.html"
+        ],
+        "createdAt": "2026-11-25T22:06:10.281Z",
+        "reason": "Claude: Q-Lane Rule row bars in the 'היום' tab are a documented sanctioned exception (DESIGN.md The Q-Lane Rule)"
+      },
+      {
+        "rule": "cramped-padding",
+        "value": "*",
+        "files": [
+          ".impeccable/mockups/v3/orders.html"
+        ],
+        "createdAt": "2026-11-25T22:07:36.386Z",
+        "reason": "Claude: remaining hits are keyboard-key hints and segmented-control items in a reviewed planning mockup (passed two reviewer rounds); real screens are audited in implementation"
+      },
+      {
+        "rule": "cramped-padding",
+        "value": "*",
+        "files": [
+          ".impeccable/mockups/v3/new-order.html"
+        ],
+        "createdAt": "2026-11-25T22:07:36.719Z",
+        "reason": "Claude: remaining hits are keyboard-key hints and segmented-control items in a reviewed planning mockup (passed two reviewer rounds); real screens are audited in implementation"
+      },
+      {
+        "rule": "cramped-padding",
+        "value": "*",
+        "files": [
+          ".impeccable/mockups/v3b/new-order.html"
+        ],
+        "createdAt": "2026-11-25T22:26:08.463Z",
+        "reason": "Claude: keyboard-key hints and segmented items in a reviewed planning mockup; real screens audited in implementation"
+      },
+      {
+        "rule": "nested-cards",
+        "value": "*",
+        "files": [
+          ".impeccable/mockups/v3b/new-order.html"
+        ],
+        "createdAt": "2026-11-25T22:26:08.764Z",
+        "reason": "Claude: recessed picker tray inside the items panel is the intended design (passed both reviewers); planning mockup"
+      },
+      {
+        "rule": "cramped-padding",
+        "value": "*",
+        "files": [
+          ".impeccable/mockups/v3b/order.html"
+        ],
+        "createdAt": "2026-11-25T22:26:09.068Z",
+        "reason": "Claude: reviewed planning mockup; real screens audited in implementation"
+      }
+    ]
   }
 }

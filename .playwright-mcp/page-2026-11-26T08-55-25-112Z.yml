@@ -1,0 +1,120 @@
+- generic [ref=f111e2]:
+  - generic [ref=f111e9]:
+    - link "דלג לתוכן" [ref=f111e10] [cursor=pointer]:
+      - /url: "#main"
+    - banner [ref=f111e11]:
+      - 'button "חיפוש: הזמנה, לקוח, מס'' Q, מס'' קריאה, ח.פ, טלפון (/)" [ref=f111e12]':
+        - generic [ref=f111e16]: "חיפוש: הזמנה, לקוח, מס' Q, מס' קריאה, ח.פ, טלפון…"
+        - generic [ref=f111e17]: /
+      - generic [ref=f111e18]:
+        - button "הזמנה חדשה" [ref=f111e19] [cursor=pointer]:
+          - generic [aria-hidden] [ref=f111e22]: "N"
+        - generic [ref=f111e23]:
+          - generic [aria-hidden] [ref=f111e24]: א
+          - generic [ref=f111e25]:
+            - generic [ref=f111e26]: אלון ברגר
+            - generic [ref=f111e27]: מנהל מערכת
+          - button "התנתק" [ref=f111e28] [cursor=pointer]
+    - navigation "ניווט ראשי" [ref=f111e33]:
+      - link "Domino's CRM – חזרה למסך היום" [ref=f111e34] [cursor=pointer]:
+        - /url: "#/today"
+      - generic [ref=f111e35]:
+        - generic [ref=f111e36]:
+          - paragraph [ref=f111e37]: עבודה יומית
+          - list [ref=f111e38]:
+            - listitem [ref=f111e39]:
+              - link "היום 7" [ref=f111e40] [cursor=pointer]:
+                - /url: "#/today"
+                - generic [ref=f111e45]: היום
+                - generic [ref=f111e46]: "7"
+            - listitem [ref=f111e47]:
+              - link "הזמנות" [ref=f111e48] [cursor=pointer]:
+                - /url: "#/orders"
+            - listitem [ref=f111e54]:
+              - link "סיכום לתפעול" [ref=f111e55] [cursor=pointer]:
+                - /url: "#/ops"
+            - listitem [ref=f111e63]:
+              - link "משימות וחריגים 3" [ref=f111e64] [cursor=pointer]:
+                - /url: "#/exceptions"
+                - generic [ref=f111e68]: משימות וחריגים
+                - generic [ref=f111e69]: "3"
+        - generic [ref=f111e70]:
+          - paragraph [ref=f111e71]: לקוחות ומכירות
+          - list [ref=f111e72]:
+            - listitem [ref=f111e73]:
+              - link "לקוחות" [ref=f111e74] [cursor=pointer]:
+                - /url: "#/customers"
+            - listitem [ref=f111e82]:
+              - link "הצעות מחיר 2" [ref=f111e83] [cursor=pointer]:
+                - /url: "#/quotes"
+                - generic [ref=f111e88]: הצעות מחיר
+                - generic [ref=f111e89]: "2"
+            - listitem [ref=f111e90]:
+              - link "לקוחות פוטנציאליים 3" [ref=f111e91] [cursor=pointer]:
+                - /url: "#/leads"
+                - generic [ref=f111e97]: לקוחות פוטנציאליים
+                - generic [ref=f111e98]: "3"
+        - generic [ref=f111e99]:
+          - paragraph [ref=f111e100]: קטלוג
+          - list [ref=f111e101]:
+            - listitem [ref=f111e102]:
+              - link "מחירונים" [ref=f111e103] [cursor=pointer]:
+                - /url: "#/pricelists"
+            - listitem [ref=f111e110]:
+              - link "סניפים ואשכולות" [ref=f111e111] [cursor=pointer]:
+                - /url: "#/branches"
+        - generic [ref=f111e118]:
+          - paragraph [ref=f111e119]: ניהול
+          - list [ref=f111e120]:
+            - listitem [ref=f111e121]:
+              - link "בורד" [ref=f111e122] [cursor=pointer]:
+                - /url: "#/board"
+            - listitem [ref=f111e130]:
+              - link "דוחות" [ref=f111e131] [cursor=pointer]:
+                - /url: "#/reports"
+            - listitem [ref=f111e136]:
+              - link "הגדרות 1" [ref=f111e137] [cursor=pointer]:
+                - /url: "#/settings"
+                - generic [ref=f111e142]: הגדרות
+                - generic [ref=f111e143]: "1"
+      - generic [ref=f111e144]:
+        - link "מדריך סגנון" [ref=f111e145] [cursor=pointer]:
+          - /url: "#/styleguide"
+        - button "קפל תפריט" [expanded] [ref=f111e154] [cursor=pointer]
+    - main [ref=f111e160]:
+      - generic [ref=f111e162]:
+        - generic [ref=f111e163]:
+          - generic [ref=f111e164]:
+            - heading "לקוחות" [level=1] [ref=f111e165]
+            - paragraph [ref=f111e166]: 6 פעילים · 4 בהקפה
+          - generic [ref=f111e167]:
+            - button "ייצוא לאקסל" [disabled] [ref=f111e168]
+            - button "לקוח חדש" [ref=f111e173] [cursor=pointer]
+        - tablist "סוג לקוח" [ref=f111e176]:
+          - tab "קבועים 0" [selected] [ref=f111e177] [cursor=pointer]:
+            - text: קבועים
+            - generic [ref=f111e178]: "0"
+          - tab "מזדמנים 0" [ref=f111e179] [cursor=pointer]:
+            - text: מזדמנים
+            - generic [ref=f111e180]: "0"
+          - tab "הכל 0" [ref=f111e181] [cursor=pointer]:
+            - text: הכל
+            - generic [ref=f111e182]: "0"
+        - generic [ref=f111e183]:
+          - generic [ref=f111e184]:
+            - button "סינון, 1 פעילים" [ref=f111e185] [cursor=pointer]:
+              - generic [ref=f111e188]:
+                - text: סינון
+                - generic [ref=f111e189]: "1"
+            - 'button "הסר סינון סטטוס: לא פעילים" [ref=f111e191] [cursor=pointer]':
+              - generic [ref=f111e192]: "סטטוס:"
+              - text: לא פעילים
+          - button "פרטים חסרים 0" [ref=f111e196] [cursor=pointer]:
+            - text: פרטים חסרים
+            - generic [ref=f111e197]: "0"
+          - textbox "חיפוש לקוח" [ref=f111e202]:
+            - /placeholder: שם, ח.פ, טלפון, טלפון הקפה או איש קשר
+        - generic [ref=f111e204]:
+          - paragraph [ref=f111e211]: אין לקוחות בתצוגה הזו
+          - button "לקוח חדש" [ref=f111e212] [cursor=pointer]
+  - status

@@ -1,0 +1,242 @@
+- generic [ref=f92e1]:
+  - generic [ref=f92e2]:
+    - generic [ref=f92e2007]:
+      - link "דלג לתוכן" [ref=f92e2008] [cursor=pointer]:
+        - /url: "#main"
+      - banner [ref=f92e2009]:
+        - 'button "חיפוש: הזמנה, לקוח, מס'' Q, ח.פ, טלפון (/)" [ref=f92e2010]':
+          - generic [ref=f92e2014]: "חיפוש: הזמנה, לקוח, מס' Q, ח.פ, טלפון…"
+          - generic [ref=f92e2015]: /
+        - generic [ref=f92e2016]:
+          - button "הזמנה חדשה" [ref=f92e2017] [cursor=pointer]:
+            - generic [aria-hidden] [ref=f92e2020]: "N"
+          - generic [ref=f92e2021]:
+            - generic [aria-hidden] [ref=f92e2022]: א
+            - generic [ref=f92e2023]:
+              - generic [ref=f92e2024]: אלון ברגר
+              - generic [ref=f92e2025]: מנהל מערכת
+            - button "התנתק" [ref=f92e2026] [cursor=pointer]
+      - navigation "ניווט ראשי" [ref=f92e2031]:
+        - link "Domino's CRM – חזרה למסך היום" [ref=f92e2032] [cursor=pointer]:
+          - /url: "#/today"
+        - generic [ref=f92e2033]:
+          - generic [ref=f92e2034]:
+            - paragraph [ref=f92e2035]: עבודה יומית
+            - list [ref=f92e2036]:
+              - listitem [ref=f92e2037]:
+                - link "היום 10" [ref=f92e2038] [cursor=pointer]:
+                  - /url: "#/today"
+                  - generic [ref=f92e2043]: היום
+                  - generic [ref=f92e2044]: "10"
+              - listitem [ref=f92e2045]:
+                - link "הזמנות" [ref=f92e2046] [cursor=pointer]:
+                  - /url: "#/orders"
+              - listitem [ref=f92e2052]:
+                - link "בורד" [ref=f92e2053] [cursor=pointer]:
+                  - /url: "#/board"
+              - listitem [ref=f92e2061]:
+                - link "הצעות מחיר 2" [ref=f92e2062] [cursor=pointer]:
+                  - /url: "#/quotes"
+                  - generic [ref=f92e2067]: הצעות מחיר
+                  - generic [ref=f92e2068]: "2"
+              - listitem [ref=f92e2069]:
+                - link "סיכום לתפעול" [ref=f92e2070] [cursor=pointer]:
+                  - /url: "#/ops"
+              - listitem [ref=f92e2078]:
+                - link "חריגים ומשימות 4" [ref=f92e2079] [cursor=pointer]:
+                  - /url: "#/exceptions"
+                  - generic [ref=f92e2083]: חריגים ומשימות
+                  - generic [ref=f92e2084]: "4"
+          - generic [ref=f92e2085]:
+            - paragraph [ref=f92e2086]: מאגרים
+            - list [ref=f92e2087]:
+              - listitem [ref=f92e2088]:
+                - link "לקוחות" [ref=f92e2089] [cursor=pointer]:
+                  - /url: "#/customers"
+              - listitem [ref=f92e2097]:
+                - link "לקוחות פוטנציאליים 3" [ref=f92e2098] [cursor=pointer]:
+                  - /url: "#/leads"
+                  - generic [ref=f92e2104]: לקוחות פוטנציאליים
+                  - generic [ref=f92e2105]: "3"
+              - listitem [ref=f92e2106]:
+                - link "מחירונים" [ref=f92e2107] [cursor=pointer]:
+                  - /url: "#/pricelists"
+              - listitem [ref=f92e2114]:
+                - link "סניפים ואשכולות" [ref=f92e2115] [cursor=pointer]:
+                  - /url: "#/branches"
+          - generic [ref=f92e2122]:
+            - paragraph [ref=f92e2123]: ניהול
+            - list [ref=f92e2124]:
+              - listitem [ref=f92e2125]:
+                - link "דוחות" [ref=f92e2126] [cursor=pointer]:
+                  - /url: "#/reports"
+              - listitem [ref=f92e2131]:
+                - link "הגדרות 1" [ref=f92e2132] [cursor=pointer]:
+                  - /url: "#/settings"
+                  - generic [ref=f92e2137]: הגדרות
+                  - generic [ref=f92e2138]: "1"
+        - generic [ref=f92e2139]:
+          - link "מדריך סגנון" [ref=f92e2140] [cursor=pointer]:
+            - /url: "#/styleguide"
+          - button "קפל תפריט" [expanded] [ref=f92e2149] [cursor=pointer]
+      - main [ref=f92e2155]:
+        - generic [ref=f92e2822]:
+          - button "דוחות" [ref=f92e2823] [cursor=pointer]
+          - generic [ref=f92e2826]:
+            - generic [ref=f92e2827]:
+              - heading "דוח מפורט" [level=1] [ref=f92e2828]
+              - paragraph [ref=f92e2829]: כל ההזמנות בתקופה – שורה לכל הזמנה עם כל הפרטים, ולמעלה כמה סופקו, באיחור, חלקית ובוטלו · 01.11.2026 עד 26.11.2026
+            - generic [ref=f92e2830]:
+              - button "רענן" [ref=f92e2831] [cursor=pointer]
+              - button "ייצוא לאקסל" [ref=f92e2838] [cursor=pointer]
+          - generic [ref=f92e2843]:
+            - group "טווח" [ref=f92e2844]:
+              - button "השבוע" [ref=f92e2845] [cursor=pointer]
+              - button "החודש" [pressed] [ref=f92e2846] [cursor=pointer]
+              - button "החודש הקודם" [ref=f92e2847] [cursor=pointer]
+              - button "30 ימים" [ref=f92e2848] [cursor=pointer]
+              - button "3 חודשים" [ref=f92e2849] [cursor=pointer]
+              - button "תאריכים" [ref=f92e2850] [cursor=pointer]
+            - generic [ref=f92e2851]:
+              - button "סינון, 1 פעילים" [expanded] [ref=f92e2852] [cursor=pointer]:
+                - generic [ref=f92e2855]:
+                  - text: סינון
+                  - generic [ref=f92e2856]: "1"
+              - button "הסר סינון סטטוס אספקה" [ref=f92e2858] [cursor=pointer]:
+                - generic [ref=f92e2859]: "סטטוס אספקה:"
+                - text: סופקה באיחור
+              - textbox "סינון לפי לקוח" [ref=f92e2863]:
+                - /placeholder: לקוח
+          - generic [ref=f92e2864]:
+            - generic [ref=f92e2865]:
+              - term [ref=f92e2866]: הזמנות
+              - definition [ref=f92e2867]: "1"
+            - generic [ref=f92e2868]:
+              - term [ref=f92e2869]: סך (לפי Q)
+              - definition [ref=f92e2870]: ₪1,240
+            - generic [ref=f92e2871]:
+              - term [ref=f92e2872]: סופקו בזמן
+              - definition [ref=f92e2873]:
+                - text: "0"
+                - generic [ref=f92e2874]: 0%
+            - generic [ref=f92e2875]:
+              - term [ref=f92e2876]: סופקו באיחור
+              - definition [ref=f92e2877]:
+                - text: "1"
+                - generic [ref=f92e2878]: "עד 15: 0 · מעל 15: 1 · ממוצע 20 דק'"
+            - generic [ref=f92e2879]:
+              - term [ref=f92e2880]: מתוכן חלקית
+              - definition [ref=f92e2881]: "0"
+            - generic [ref=f92e2882]:
+              - term [ref=f92e2883]: בוטלו
+              - definition [ref=f92e2884]: "0"
+            - generic [ref=f92e2885]:
+              - term [ref=f92e2886]: עדיין פתוחות
+              - definition [ref=f92e2887]: "0"
+          - region "הזמנות" [ref=f92e2888]:
+            - generic [ref=f92e2889]:
+              - heading "הזמנות" [level=2] [ref=f92e2890]
+              - generic [ref=f92e2891]: 1 הזמנות
+            - paragraph [ref=f92e2892]: "\"סופקו בזמן\" – הזמנות שסופקו (מלא או חלקי) בלי איחור, מתוך כל ההזמנות שסופקו. כל איחור נספר כאיחור; הפיצול – עד 15 דקות / מעל 15 דקות (לפי מה שנרשם בסגירה)"
+            - table "דוח מפורט" [ref=f92e2894]:
+              - caption [ref=f92e2895]: דוח מפורט
+              - rowgroup [ref=f92e2896]:
+                - row [ref=f92e2897]:
+                  - columnheader "תאריך" [ref=f92e2898]
+                  - columnheader "שעה" [ref=f92e2899]
+                  - columnheader "מס' הזמנה" [ref=f92e2900]
+                  - columnheader "לקוח" [ref=f92e2901]
+                  - columnheader "סניף" [ref=f92e2902]
+                  - columnheader "אשכול" [ref=f92e2903]
+                  - columnheader "ערוץ" [ref=f92e2904]
+                  - columnheader "מטפל" [ref=f92e2905]
+                  - columnheader "פריטים" [ref=f92e2906]
+                  - columnheader "לחיוב" [ref=f92e2907]
+                  - columnheader "מס' Q" [ref=f92e2908]
+                  - columnheader "סכום Q" [ref=f92e2909]
+                  - columnheader "אמצעי תשלום" [ref=f92e2910]
+                  - columnheader "תשלום" [ref=f92e2911]
+                  - columnheader "סטטוס אספקה" [ref=f92e2912]
+                  - columnheader "דקות איחור" [ref=f92e2913]
+                  - columnheader "סיבה / מה סופק" [ref=f92e2914]
+                  - columnheader "תעודת רכש" [ref=f92e2915]
+                  - columnheader "הערות" [ref=f92e2916]
+              - rowgroup [ref=f92e2917]:
+                - row "הזמנה 1019 – פתח את תיק ההזמנה" [ref=f92e2918] [cursor=pointer]:
+                  - cell "23.11.2026" [ref=f92e2919]
+                  - cell "12:00" [ref=f92e2920]
+                  - cell "1019" [ref=f92e2921]
+                  - cell "קבוצת רימון הייטק" [ref=f92e2922]
+                  - cell "רמת גן – ביאליק" [ref=f92e2923]
+                  - cell "מרכז" [ref=f92e2924]
+                  - cell "וואטסאפ" [ref=f92e2925]
+                  - cell "אלון ברגר" [ref=f92e2926]
+                  - cell "18× פיצה משפחתית, 10× שתייה 1.5 ל׳" [ref=f92e2927]
+                  - cell "₪1,240" [ref=f92e2928]
+                  - cell "cs301" [ref=f92e2929]
+                  - cell "₪1,240" [ref=f92e2930]
+                  - cell "הקפה" [ref=f92e2931]
+                  - cell "ממתין לתשלום" [ref=f92e2932]
+                  - cell "סופקה באיחור" [ref=f92e2933]
+                  - cell "20" [ref=f92e2934]
+                  - cell [ref=f92e2935]
+                  - cell [ref=f92e2936]
+                  - cell [ref=f92e2937]
+              - rowgroup [ref=f92e2938]:
+                - row [ref=f92e2939]:
+                  - cell "סה\"כ" [ref=f92e2940]
+                  - cell [ref=f92e2941]
+                  - cell [ref=f92e2942]
+                  - cell "1 הזמנות" [ref=f92e2943]
+                  - cell [ref=f92e2944]
+                  - cell [ref=f92e2945]
+                  - cell [ref=f92e2946]
+                  - cell [ref=f92e2947]
+                  - cell [ref=f92e2948]
+                  - cell "₪1,240" [ref=f92e2949]
+                  - cell [ref=f92e2950]
+                  - cell "₪1,240" [ref=f92e2951]
+                  - cell [ref=f92e2952]
+                  - cell [ref=f92e2953]
+                  - cell "0 בזמן · 1 באיחור · מתוכן 0 חלקית" [ref=f92e2954]
+                  - cell [ref=f92e2955]
+                  - cell [ref=f92e2956]
+                  - cell [ref=f92e2957]
+                  - cell [ref=f92e2958]
+    - status
+  - dialog [ref=f92e2960]:
+    - generic [ref=f92e2961]:
+      - generic [ref=f92e2962]: אשכול
+      - combobox "אשכול" [active] [ref=f92e2963]:
+        - option "כל האשכולות" [selected]
+        - option "ירושלים"
+        - option "מרכז"
+    - generic [ref=f92e2964]:
+      - generic [ref=f92e2965]: סניף
+      - combobox "סניף" [ref=f92e2966]:
+        - option "כל הסניפים" [selected]
+        - option "ירושלים – תלפיות"
+        - option "פתח תקווה – סגולה"
+        - option "רמת גן – ביאליק"
+        - option "תל אביב – אבן גבירול"
+    - generic [ref=f92e2967]:
+      - generic [ref=f92e2968]: אמצעי תשלום
+      - combobox "אמצעי תשלום" [ref=f92e2969]:
+        - option "כל אמצעי התשלום" [selected]
+        - option "אשראי"
+        - option "הקפה"
+    - generic [ref=f92e2970]:
+      - generic [ref=f92e2971]: סטטוס אספקה
+      - combobox "סטטוס אספקה" [ref=f92e2972]:
+        - option "כל הסטטוסים"
+        - option "פתוחה"
+        - option "סופקה"
+        - option "סופקה באיחור" [selected]
+        - option "סופקה חלקית"
+        - option "בוטלה"
+    - generic [ref=f92e2973]:
+      - generic [ref=f92e2974]: מטפל
+      - combobox "מטפל" [ref=f92e2975]:
+        - option "כל המטפלים" [selected]
+        - option "אלון ברגר"
+    - button "נקה את כל הסינון" [ref=f92e2976] [cursor=pointer]

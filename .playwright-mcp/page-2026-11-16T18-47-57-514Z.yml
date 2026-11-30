@@ -1,0 +1,14 @@
+- generic [ref=f2e2]:
+  - generic [ref=f2e9]:
+    - generic [aria-hidden] [ref=f2e10]:
+      - paragraph [ref=f2e16]: מערכת CRM
+      - paragraph [ref=f2e17]: לקוחות עסקיים והזמנות
+    - main [ref=f2e18]:
+      - generic [ref=f2e20]:
+        - heading "הבקשה שלך נשלחה" [level=1] [ref=f2e25]
+        - paragraph [ref=f2e26]: הבקשה הועברה למנהל המערכת. תוכל להיכנס אחרי שתאושר – המסך הזה יתעדכן לבד ברגע האישור, אין צורך לרענן.
+        - generic [ref=f2e27]:
+          - generic [ref=f2e31]: רוני אזולאי
+          - generic [ref=f2e32]: roni@example.com
+        - button "חזרה לכניסה" [ref=f2e37] [cursor=pointer]
+  - status

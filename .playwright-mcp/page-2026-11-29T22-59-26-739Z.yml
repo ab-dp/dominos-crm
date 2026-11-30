@@ -1,0 +1,5 @@
+- generic [active] [ref=f1e1]:
+  - text: The server is configured with a public base URL of /dominos-crm/ - did you mean to visit
+  - link "/dominos-crm/@fs/C:/Users/Alon/Desktop/Projects/dominos-crm/.playwright-mcp/test-multipage.pdf" [ref=f1e2] [cursor=pointer]:
+    - /url: /dominos-crm/@fs/C:/Users/Alon/Desktop/Projects/dominos-crm/.playwright-mcp/test-multipage.pdf
+  - text: instead?

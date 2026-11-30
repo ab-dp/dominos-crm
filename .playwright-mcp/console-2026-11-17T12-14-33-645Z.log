@@ -1,0 +1,138 @@
+[   32295ms] ReferenceError: CREDIT_GRACE_MIN is not defined
+    at issuesFor (http://localhost:5174/dominos-crm/src/rules-engine/health.ts?t=1794917705565:84:90)
+    at http://localhost:5174/dominos-crm/src/data/store.tsx?t=1794917705565:67:22
+    at Array.map (<anonymous>)
+    at http://localhost:5174/dominos-crm/src/data/store.tsx?t=1794917705565:66:15
+    at updateMemo (http://localhost:5174/dominos-crm/node_modules/.vite/deps/chunk-U4OSBCAA.js?v=6fdae2f5:12210:27)
+    at Object.useMemo (http://localhost:5174/dominos-crm/node_modules/.vite/deps/chunk-U4OSBCAA.js?v=6fdae2f5:12726:24)
+    at useMemo (http://localhost:5174/dominos-crm/node_modules/.vite/deps/chunk-ZMV3MJRW.js?v=6fdae2f5:1094:29)
+    at StoreProvider (http://localhost:5174/dominos-crm/src/data/store.tsx?t=1794917705565:65:18)
+    at renderWithHooks (http://localhost:5174/dominos-crm/node_modules/.vite/deps/chunk-U4OSBCAA.js?v=6fdae2f5:11548:26)
+    at updateFunctionComponent (http://localhost:5174/dominos-crm/node_modules/.vite/deps/chunk-U4OSBCAA.js?v=6fdae2f5:14582:28)
+[   32299ms] ReferenceError: CREDIT_GRACE_MIN is not defined
+    at issuesFor (http://localhost:5174/dominos-crm/src/rules-engine/health.ts?t=1794917705565:84:90)
+    at http://localhost:5174/dominos-crm/src/data/store.tsx?t=1794917705565:67:22
+    at Array.map (<anonymous>)
+    at http://localhost:5174/dominos-crm/src/data/store.tsx?t=1794917705565:66:15
+    at updateMemo (http://localhost:5174/dominos-crm/node_modules/.vite/deps/chunk-U4OSBCAA.js?v=6fdae2f5:12210:27)
+    at Object.useMemo (http://localhost:5174/dominos-crm/node_modules/.vite/deps/chunk-U4OSBCAA.js?v=6fdae2f5:12726:24)
+    at useMemo (http://localhost:5174/dominos-crm/node_modules/.vite/deps/chunk-ZMV3MJRW.js?v=6fdae2f5:1094:29)
+    at StoreProvider (http://localhost:5174/dominos-crm/src/data/store.tsx?t=1794917705565:65:18)
+    at renderWithHooks (http://localhost:5174/dominos-crm/node_modules/.vite/deps/chunk-U4OSBCAA.js?v=6fdae2f5:11548:26)
+    at updateFunctionComponent (http://localhost:5174/dominos-crm/node_modules/.vite/deps/chunk-U4OSBCAA.js?v=6fdae2f5:14582:28)
+[   32301ms] [ERROR] The above error occurred in the <StoreProvider> component:
+
+    at StoreProvider (http://localhost:5174/dominos-crm/src/data/store.tsx?t=1794917705565:42:33)
+    at Gate (http://localhost:5174/dominos-crm/src/App.tsx:142:21)
+    at AuthProvider (http://localhost:5174/dominos-crm/src/auth/AuthContext.tsx:52:32)
+    at ToastProvider (http://localhost:5174/dominos-crm/src/design/Toast.tsx:31:33)
+    at Provider (http://localhost:5174/dominos-crm/node_modules/.vite/deps/chunk-ENE5KSVX.js?v=6fdae2f5:144:15)
+    at TooltipProvider (http://localhost:5174/dominos-crm/node_modules/.vite/deps/@radix-ui_react-tooltip.js?v=6fdae2f5:82:5)
+    at MotionConfig (http://localhost:5174/dominos-crm/node_modules/.vite/deps/motion_react.js?v=6fdae2f5:11222:25)
+    at App
+
+Consider adding an error boundary to your tree to customize error handling behavior.
+Visit https://reactjs.org/link/error-boundaries to learn more about error boundaries. @ http://localhost:5174/dominos-crm/node_modules/.vite/deps/chunk-U4OSBCAA.js?v=6fdae2f5:14032
+[   32305ms] ReferenceError: CREDIT_GRACE_MIN is not defined
+    at issuesFor (http://localhost:5174/dominos-crm/src/rules-engine/health.ts?t=1794917705565:84:90)
+    at http://localhost:5174/dominos-crm/src/data/store.tsx?t=1794917705565:67:22
+    at Array.map (<anonymous>)
+    at http://localhost:5174/dominos-crm/src/data/store.tsx?t=1794917705565:66:15
+    at updateMemo (http://localhost:5174/dominos-crm/node_modules/.vite/deps/chunk-U4OSBCAA.js?v=6fdae2f5:12210:27)
+    at Object.useMemo (http://localhost:5174/dominos-crm/node_modules/.vite/deps/chunk-U4OSBCAA.js?v=6fdae2f5:12726:24)
+    at useMemo (http://localhost:5174/dominos-crm/node_modules/.vite/deps/chunk-ZMV3MJRW.js?v=6fdae2f5:1094:29)
+    at StoreProvider (http://localhost:5174/dominos-crm/src/data/store.tsx?t=1794917705565:65:18)
+    at renderWithHooks (http://localhost:5174/dominos-crm/node_modules/.vite/deps/chunk-U4OSBCAA.js?v=6fdae2f5:11548:26)
+    at updateFunctionComponent (http://localhost:5174/dominos-crm/node_modules/.vite/deps/chunk-U4OSBCAA.js?v=6fdae2f5:14582:28)
+[   33676ms] ReferenceError: CREDIT_GRACE_MIN is not defined
+    at issuesFor (http://localhost:5174/dominos-crm/src/rules-engine/health.ts?t=1794917705565:84:90)
+    at http://localhost:5174/dominos-crm/src/data/store.tsx?t=1794917705565:67:22
+    at Array.map (<anonymous>)
+    at http://localhost:5174/dominos-crm/src/data/store.tsx?t=1794917705565:66:15
+    at updateMemo (http://localhost:5174/dominos-crm/node_modules/.vite/deps/chunk-U4OSBCAA.js?v=6fdae2f5:12210:27)
+    at Object.useMemo (http://localhost:5174/dominos-crm/node_modules/.vite/deps/chunk-U4OSBCAA.js?v=6fdae2f5:12726:24)
+    at useMemo (http://localhost:5174/dominos-crm/node_modules/.vite/deps/chunk-ZMV3MJRW.js?v=6fdae2f5:1094:29)
+    at StoreProvider (http://localhost:5174/dominos-crm/src/data/store.tsx?t=1794917705565:65:18)
+    at renderWithHooks (http://localhost:5174/dominos-crm/node_modules/.vite/deps/chunk-U4OSBCAA.js?v=6fdae2f5:11548:26)
+    at updateFunctionComponent (http://localhost:5174/dominos-crm/node_modules/.vite/deps/chunk-U4OSBCAA.js?v=6fdae2f5:14582:28)
+[   33677ms] ReferenceError: CREDIT_GRACE_MIN is not defined
+    at issuesFor (http://localhost:5174/dominos-crm/src/rules-engine/health.ts?t=1794917705565:84:90)
+    at http://localhost:5174/dominos-crm/src/data/store.tsx?t=1794917705565:67:22
+    at Array.map (<anonymous>)
+    at http://localhost:5174/dominos-crm/src/data/store.tsx?t=1794917705565:66:15
+    at updateMemo (http://localhost:5174/dominos-crm/node_modules/.vite/deps/chunk-U4OSBCAA.js?v=6fdae2f5:12210:27)
+    at Object.useMemo (http://localhost:5174/dominos-crm/node_modules/.vite/deps/chunk-U4OSBCAA.js?v=6fdae2f5:12726:24)
+    at useMemo (http://localhost:5174/dominos-crm/node_modules/.vite/deps/chunk-ZMV3MJRW.js?v=6fdae2f5:1094:29)
+    at StoreProvider (http://localhost:5174/dominos-crm/src/data/store.tsx?t=1794917705565:65:18)
+    at renderWithHooks (http://localhost:5174/dominos-crm/node_modules/.vite/deps/chunk-U4OSBCAA.js?v=6fdae2f5:11548:26)
+    at updateFunctionComponent (http://localhost:5174/dominos-crm/node_modules/.vite/deps/chunk-U4OSBCAA.js?v=6fdae2f5:14582:28)
+[   33670ms] [ERROR] The above error occurred in the <StoreProvider> component:
+
+    at StoreProvider (http://localhost:5174/dominos-crm/src/data/store.tsx?t=1794917705565:42:33)
+    at Gate (http://localhost:5174/dominos-crm/src/App.tsx?t=1794917705565:142:21)
+    at AuthProvider (http://localhost:5174/dominos-crm/src/auth/AuthContext.tsx:52:32)
+    at ToastProvider (http://localhost:5174/dominos-crm/src/design/Toast.tsx:31:33)
+    at Provider (http://localhost:5174/dominos-crm/node_modules/.vite/deps/chunk-ENE5KSVX.js?v=6fdae2f5:144:15)
+    at TooltipProvider (http://localhost:5174/dominos-crm/node_modules/.vite/deps/@radix-ui_react-tooltip.js?v=6fdae2f5:82:5)
+    at MotionConfig (http://localhost:5174/dominos-crm/node_modules/.vite/deps/motion_react.js?v=6fdae2f5:11222:25)
+    at App
+
+Consider adding an error boundary to your tree to customize error handling behavior.
+Visit https://reactjs.org/link/error-boundaries to learn more about error boundaries. @ http://localhost:5174/dominos-crm/node_modules/.vite/deps/chunk-U4OSBCAA.js?v=6fdae2f5:14032
+[   33678ms] ReferenceError: CREDIT_GRACE_MIN is not defined
+    at issuesFor (http://localhost:5174/dominos-crm/src/rules-engine/health.ts?t=1794917705565:84:90)
+    at http://localhost:5174/dominos-crm/src/data/store.tsx?t=1794917705565:67:22
+    at Array.map (<anonymous>)
+    at http://localhost:5174/dominos-crm/src/data/store.tsx?t=1794917705565:66:15
+    at updateMemo (http://localhost:5174/dominos-crm/node_modules/.vite/deps/chunk-U4OSBCAA.js?v=6fdae2f5:12210:27)
+    at Object.useMemo (http://localhost:5174/dominos-crm/node_modules/.vite/deps/chunk-U4OSBCAA.js?v=6fdae2f5:12726:24)
+    at useMemo (http://localhost:5174/dominos-crm/node_modules/.vite/deps/chunk-ZMV3MJRW.js?v=6fdae2f5:1094:29)
+    at StoreProvider (http://localhost:5174/dominos-crm/src/data/store.tsx?t=1794917705565:65:18)
+    at renderWithHooks (http://localhost:5174/dominos-crm/node_modules/.vite/deps/chunk-U4OSBCAA.js?v=6fdae2f5:11548:26)
+    at updateFunctionComponent (http://localhost:5174/dominos-crm/node_modules/.vite/deps/chunk-U4OSBCAA.js?v=6fdae2f5:14582:28)
+[   34080ms] ReferenceError: CREDIT_GRACE_MIN is not defined
+    at issuesFor (http://localhost:5174/dominos-crm/src/rules-engine/health.ts?t=1794917705565:84:90)
+    at http://localhost:5174/dominos-crm/src/data/store.tsx?t=1794917705565:67:22
+    at Array.map (<anonymous>)
+    at http://localhost:5174/dominos-crm/src/data/store.tsx?t=1794917705565:66:15
+    at updateMemo (http://localhost:5174/dominos-crm/node_modules/.vite/deps/chunk-U4OSBCAA.js?v=6fdae2f5:12210:27)
+    at Object.useMemo (http://localhost:5174/dominos-crm/node_modules/.vite/deps/chunk-U4OSBCAA.js?v=6fdae2f5:12726:24)
+    at useMemo (http://localhost:5174/dominos-crm/node_modules/.vite/deps/chunk-ZMV3MJRW.js?v=6fdae2f5:1094:29)
+    at StoreProvider (http://localhost:5174/dominos-crm/src/data/store.tsx?t=1794917705565:65:18)
+    at renderWithHooks (http://localhost:5174/dominos-crm/node_modules/.vite/deps/chunk-U4OSBCAA.js?v=6fdae2f5:11548:26)
+    at updateFunctionComponent (http://localhost:5174/dominos-crm/node_modules/.vite/deps/chunk-U4OSBCAA.js?v=6fdae2f5:14582:28)
+[   34081ms] ReferenceError: CREDIT_GRACE_MIN is not defined
+    at issuesFor (http://localhost:5174/dominos-crm/src/rules-engine/health.ts?t=1794917705565:84:90)
+    at http://localhost:5174/dominos-crm/src/data/store.tsx?t=1794917705565:67:22
+    at Array.map (<anonymous>)
+    at http://localhost:5174/dominos-crm/src/data/store.tsx?t=1794917705565:66:15
+    at updateMemo (http://localhost:5174/dominos-crm/node_modules/.vite/deps/chunk-U4OSBCAA.js?v=6fdae2f5:12210:27)
+    at Object.useMemo (http://localhost:5174/dominos-crm/node_modules/.vite/deps/chunk-U4OSBCAA.js?v=6fdae2f5:12726:24)
+    at useMemo (http://localhost:5174/dominos-crm/node_modules/.vite/deps/chunk-ZMV3MJRW.js?v=6fdae2f5:1094:29)
+    at StoreProvider (http://localhost:5174/dominos-crm/src/data/store.tsx?t=1794917705565:65:18)
+    at renderWithHooks (http://localhost:5174/dominos-crm/node_modules/.vite/deps/chunk-U4OSBCAA.js?v=6fdae2f5:11548:26)
+    at updateFunctionComponent (http://localhost:5174/dominos-crm/node_modules/.vite/deps/chunk-U4OSBCAA.js?v=6fdae2f5:14582:28)
+[   34067ms] [ERROR] The above error occurred in the <StoreProvider> component:
+
+    at StoreProvider (http://localhost:5174/dominos-crm/src/data/store.tsx?t=1794917705565:42:33)
+    at Gate (http://localhost:5174/dominos-crm/src/App.tsx?t=1794917705565:142:21)
+    at AuthProvider (http://localhost:5174/dominos-crm/src/auth/AuthContext.tsx:52:32)
+    at ToastProvider (http://localhost:5174/dominos-crm/src/design/Toast.tsx:31:33)
+    at Provider (http://localhost:5174/dominos-crm/node_modules/.vite/deps/chunk-ENE5KSVX.js?v=6fdae2f5:144:15)
+    at TooltipProvider (http://localhost:5174/dominos-crm/node_modules/.vite/deps/@radix-ui_react-tooltip.js?v=6fdae2f5:82:5)
+    at MotionConfig (http://localhost:5174/dominos-crm/node_modules/.vite/deps/motion_react.js?v=6fdae2f5:11222:25)
+    at App
+
+Consider adding an error boundary to your tree to customize error handling behavior.
+Visit https://reactjs.org/link/error-boundaries to learn more about error boundaries. @ http://localhost:5174/dominos-crm/node_modules/.vite/deps/chunk-U4OSBCAA.js?v=6fdae2f5:14032
+[   34094ms] ReferenceError: CREDIT_GRACE_MIN is not defined
+    at issuesFor (http://localhost:5174/dominos-crm/src/rules-engine/health.ts?t=1794917705565:84:90)
+    at http://localhost:5174/dominos-crm/src/data/store.tsx?t=1794917705565:67:22
+    at Array.map (<anonymous>)
+    at http://localhost:5174/dominos-crm/src/data/store.tsx?t=1794917705565:66:15
+    at updateMemo (http://localhost:5174/dominos-crm/node_modules/.vite/deps/chunk-U4OSBCAA.js?v=6fdae2f5:12210:27)
+    at Object.useMemo (http://localhost:5174/dominos-crm/node_modules/.vite/deps/chunk-U4OSBCAA.js?v=6fdae2f5:12726:24)
+    at useMemo (http://localhost:5174/dominos-crm/node_modules/.vite/deps/chunk-ZMV3MJRW.js?v=6fdae2f5:1094:29)
+    at StoreProvider (http://localhost:5174/dominos-crm/src/data/store.tsx?t=1794917705565:65:18)
+    at renderWithHooks (http://localhost:5174/dominos-crm/node_modules/.vite/deps/chunk-U4OSBCAA.js?v=6fdae2f5:11548:26)
+    at updateFunctionComponent (http://localhost:5174/dominos-crm/node_modules/.vite/deps/chunk-U4OSBCAA.js?v=6fdae2f5:14582:28)

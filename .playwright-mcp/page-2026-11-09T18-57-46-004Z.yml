@@ -1,0 +1,126 @@
+- generic [ref=e2]:
+  - generic [ref=e9]:
+    - link "דלג לתוכן" [ref=e10] [cursor=pointer]:
+      - /url: "#main"
+    - banner [ref=e11]:
+      - link "Domino's CRM – חזרה למסך היום" [ref=e173] [cursor=pointer]:
+        - /url: "#/today"
+      - 'button "חיפוש: הזמנה, לקוח, מס'' Q, ח.פ, טלפון (/)" [ref=e12]':
+        - generic [aria-hidden] [ref=e174]: חיפוש הזמנה או לקוח
+      - generic [ref=e18]:
+        - button "הזמנה חדשה" [ref=e19] [cursor=pointer]
+        - 'button "התראות: 12 חדשות" [ref=e23] [cursor=pointer]':
+          - generic [ref=e27]: "12"
+        - button "אלון ברגר – תפריט משתמש" [ref=e175] [cursor=pointer]: א
+    - navigation "ניווט ראשי" [ref=e38]:
+      - generic [ref=e40]:
+        - list [ref=e43]:
+          - listitem [ref=e44]:
+            - link "היום 9" [ref=e45] [cursor=pointer]:
+              - /url: "#/today"
+              - generic [ref=e50]: היום
+              - generic [ref=e51]: "9"
+          - listitem [ref=e52]:
+            - link "הזמנות" [ref=e53] [cursor=pointer]:
+              - /url: "#/orders"
+          - listitem [ref=e59]:
+            - link "בורד" [ref=e60] [cursor=pointer]:
+              - /url: "#/board"
+          - listitem [ref=e85]:
+            - link "חריגים ומשימות 17" [ref=e86] [cursor=pointer]:
+              - /url: "#/exceptions"
+              - generic [ref=e90]:
+                - generic [ref=e176]: חריגים ומשימות
+                - text: חריגים
+              - generic [ref=e91]: "17"
+        - button "עוד" [ref=e177] [cursor=pointer]
+    - main [ref=e162]:
+      - generic [ref=e186]:
+        - generic [ref=e187]:
+          - generic [ref=e188]:
+            - paragraph [ref=e189]:
+              - text: יום שני ·
+              - generic [ref=e190]: 09.11.2026
+            - heading "ערב טוב, אלון" [level=1] [ref=e191]
+            - paragraph [ref=e192]:
+              - generic [ref=e193]: 8 משימות פתוחות
+              - text: · 2 הזמנות היום
+          - generic [ref=e194]:
+            - group "הזמנות של" [ref=e195]:
+              - button "כולם" [pressed] [ref=e196] [cursor=pointer]
+              - button "שלי" [ref=e197] [cursor=pointer]
+            - button "הורד היום ומחר" [ref=e198] [cursor=pointer]
+        - generic [ref=e203]:
+          - region "משימות פתוחות" [ref=e204]:
+            - generic [ref=e205]:
+              - heading "משימות פתוחות" [level=2] [ref=e206]
+              - generic [ref=e207]: "8"
+            - list [ref=e208]:
+              - listitem [ref=e209]:
+                - button "לאשר מול הלקוח הזמנות של היום ומחר 2" [ref=e210] [cursor=pointer]:
+                  - generic [ref=e216]:
+                    - generic [ref=e217]: לאשר מול הלקוח
+                    - generic [ref=e218]: הזמנות של היום ומחר
+                  - generic [ref=e219]: "2"
+              - listitem [ref=e222]:
+                - button "לעדכן בתפעול הזמנות של היום ומחר 4" [ref=e223] [cursor=pointer]:
+                  - generic [ref=e229]:
+                    - generic [ref=e230]: לעדכן בתפעול
+                    - generic [ref=e231]: הזמנות של היום ומחר
+                  - generic [ref=e232]: "4"
+              - listitem [ref=e235]:
+                - button "להקליד ל-Q הזמנות של היום 1" [ref=e236] [cursor=pointer]:
+                  - generic [ref=e241]:
+                    - generic [ref=e242]: להקליד ל-Q
+                    - generic [ref=e243]: הזמנות של היום
+                  - generic [ref=e244]: "1"
+              - listitem [ref=e247]:
+                - button "לסגור הזמנות שעברו סופקה / חלקית / באיחור 1" [ref=e248] [cursor=pointer]:
+                  - generic [ref=e255]:
+                    - generic [ref=e256]: לסגור הזמנות שעברו
+                    - generic [ref=e257]: סופקה / חלקית / באיחור
+                  - generic [ref=e258]: "1"
+              - listitem [ref=e261]:
+                - button "חריגים דחופים במסך חריגים ומשימות 1" [ref=e262] [cursor=pointer]:
+                  - generic [ref=e266]:
+                    - generic [ref=e267]: חריגים דחופים
+                    - generic [ref=e268]: במסך חריגים ומשימות
+                  - generic [ref=e269]: "1"
+              - listitem [ref=e272]:
+                - button "להשלים פרטים חסרים 8" [ref=e273] [cursor=pointer]:
+                  - generic [ref=e280]: להשלים פרטים חסרים
+                  - generic [ref=e282]: "8"
+              - listitem [ref=e285]:
+                - button "לחזור על הצעות מחיר אין עדכון מהלקוח 1" [ref=e286] [cursor=pointer]:
+                  - generic [ref=e291]:
+                    - generic [ref=e292]: לחזור על הצעות מחיר
+                    - generic [ref=e293]: אין עדכון מהלקוח
+                  - generic [ref=e294]: "1"
+              - listitem [ref=e297]:
+                - button "משימות מעקב להיום 3" [ref=e298] [cursor=pointer]:
+                  - generic [ref=e303]: משימות מעקב להיום
+                  - generic [ref=e305]: "3"
+          - region "ציר הזמנות היום" [ref=e308]:
+            - generic [ref=e309]:
+              - heading "ציר הזמנות היום" [level=2] [ref=e310]
+              - generic [ref=e311]: 2 הזמנות
+            - list [ref=e312]:
+              - listitem [ref=e313]:
+                - generic [ref=e314]: 19:30
+                - button "קבוצת רימון הייטק רמת גן – ביאליק · ₪1,240" [ref=e315] [cursor=pointer]:
+                  - generic "קבוצת רימון הייטק" [ref=e316]
+                  - generic [ref=e317]: רמת גן – ביאליק · ₪1,240
+                - 'img "דחוף: שעת האספקה עברה" [ref=e318]'
+                - 'generic "שלב: הוקלד ל-Q" [ref=e319]': הוקלד ל-Q
+              - listitem "עכשיו" [ref=e326]:
+                - generic [ref=e327]: עכשיו 20:57
+              - listitem [ref=e328]:
+                - generic [ref=e329]: 22:15
+                - button "קבוצת רימון הייטק הבאה בתור · בעוד 1:18 שעות רמת גן – ביאליק · ₪1,240" [ref=e330] [cursor=pointer]:
+                  - generic "קבוצת רימון הייטק" [ref=e331]:
+                    - text: קבוצת רימון הייטק
+                    - generic [ref=e332]: הבאה בתור · בעוד 1:18 שעות
+                  - generic [ref=e333]: רמת גן – ביאליק · ₪1,240
+                - 'img "חריגה: לא הועברה ל-Q" [ref=e334]'
+                - 'generic "שלב: מאושר" [ref=e335]': מאושר
+  - status

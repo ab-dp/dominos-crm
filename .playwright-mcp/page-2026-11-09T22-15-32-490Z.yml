@@ -1,0 +1,115 @@
+- generic [active] [ref=e1]:
+  - generic [ref=e2]:
+    - generic [ref=e9]:
+      - link "דלג לתוכן" [ref=e10] [cursor=pointer]:
+        - /url: "#main"
+      - banner [ref=e11]:
+        - link "Domino's CRM – חזרה למסך היום" [ref=e299] [cursor=pointer]:
+          - /url: "#/today"
+        - 'button "חיפוש: הזמנה, לקוח, מס'' Q, ח.פ, טלפון (/)" [ref=e12]':
+          - generic [aria-hidden] [ref=e300]: חיפוש הזמנה או לקוח
+        - generic [ref=e18]:
+          - button "הזמנה חדשה" [ref=e19] [cursor=pointer]
+          - 'button "התראות: 13 חדשות" [ref=e23] [cursor=pointer]':
+            - generic [ref=e27]: "13"
+          - button "אלון ברגר – תפריט משתמש" [ref=e301] [cursor=pointer]: א
+      - navigation "ניווט ראשי" [ref=e38]:
+        - generic [ref=e40]:
+          - list [ref=e43]:
+            - listitem [ref=e44]:
+              - link "היום 9" [ref=e45] [cursor=pointer]:
+                - /url: "#/today"
+                - generic [ref=e50]: היום
+                - generic [ref=e51]: "9"
+            - listitem [ref=e52]:
+              - link "הזמנות" [ref=e53] [cursor=pointer]:
+                - /url: "#/orders"
+            - listitem [ref=e59]:
+              - link "בורד" [ref=e60] [cursor=pointer]:
+                - /url: "#/board"
+            - listitem [ref=e85]:
+              - link "חריגים ומשימות 18" [ref=e86] [cursor=pointer]:
+                - /url: "#/exceptions"
+                - generic [ref=e90]:
+                  - generic [ref=e302]: חריגים ומשימות
+                  - text: חריגים
+                - generic [ref=e91]: "18"
+          - button "עוד" [ref=e303] [cursor=pointer]
+      - main [ref=e162]:
+        - generic [ref=e312]:
+          - generic [ref=e313]:
+            - generic [ref=e314]:
+              - heading "לקוחות" [level=1] [ref=e315]
+              - paragraph [ref=e316]: לחיצה על לקוח פותחת את התיק שלו.
+            - button "לקוח חדש" [ref=e318] [cursor=pointer]
+          - generic [ref=e321]:
+            - group "סוג לקוח" [ref=e322]:
+              - button "קבועים 5" [pressed] [ref=e323] [cursor=pointer]:
+                - text: קבועים
+                - generic [ref=e324]: "5"
+              - button "מזדמנים 1" [ref=e325] [cursor=pointer]:
+                - text: מזדמנים
+                - generic [ref=e326]: "1"
+              - button "הכל" [ref=e327] [cursor=pointer]
+            - button "חסרים פרטים 4" [ref=e328] [cursor=pointer]:
+              - text: חסרים פרטים
+              - generic [ref=e329]: "4"
+            - generic [ref=e330] [cursor=pointer]:
+              - checkbox "הצג לא פעילים" [ref=e331]
+              - text: הצג לא פעילים
+            - textbox "חיפוש לקוח" [ref=e336]:
+              - /placeholder: שם, ח.פ, טלפון, טלפון הקפה או איש קשר
+          - table "לקוחות" [ref=e338]:
+            - caption [ref=e339]: לקוחות
+            - rowgroup [ref=e340]:
+              - row "אלפא מערכות בע\"מ. Enter לפתיחת התיק" [ref=e341] [cursor=pointer]:
+                - cell "אלפא מערכות בע\"מ" [ref=e342]
+                - cell "קבוע" [ref=e343]
+                - cell "514000001" [ref=e345]
+                - cell "מיכל אברהם" [ref=e346]
+                - cell "054-6101011" [ref=e347]
+                - cell "account" [ref=e348]
+                - cell "054-6101010" [ref=e349]
+                - cell "מחירון עסקי 2026" [ref=e350]
+                - cell [ref=e351]:
+                  - img "נדרשת תעודת רכש" [ref=e352]
+              - row "בית ספר נווה עוז. Enter לפתיחת התיק" [ref=e357] [cursor=pointer]:
+                - cell "בית ספר נווה עוז" [ref=e358]
+                - cell "קבוע" [ref=e359]
+                - cell "—" [ref=e361]
+                - cell "רונית דהן" [ref=e362]
+                - cell "054-6303031" [ref=e363]
+                - cell "account" [ref=e364]
+                - cell "054-6303030" [ref=e365]
+                - cell "מחירון עסקי 2026" [ref=e366]
+                - cell [ref=e367]:
+                  - img "נדרשת תעודת רכש" [ref=e368]
+              - row "לוי-כהן משרד עורכי דין. Enter לפתיחת התיק" [ref=e373] [cursor=pointer]:
+                - cell "לוי-כהן משרד עורכי דין" [ref=e374]
+                - cell "קבוע" [ref=e375]
+                - cell "—" [ref=e377]
+                - cell "—" [ref=e378]
+                - cell "—" [ref=e379]
+                - cell "credit" [ref=e380]
+                - cell "—" [ref=e381]
+                - cell "—" [ref=e382]
+              - row "מרכז רפואי שקד. Enter לפתיחת התיק" [ref=e383] [cursor=pointer]:
+                - cell "מרכז רפואי שקד" [ref=e384]
+                - cell "קבוע" [ref=e385]
+                - cell "—" [ref=e387]
+                - cell "ד\"ר נועם פרץ" [ref=e388]
+                - cell "054-6505051" [ref=e389]
+                - cell "account" [ref=e390]
+                - cell "054-6505050" [ref=e391]
+                - cell "מחירון עסקי 2026" [ref=e392]
+              - row "קבוצת רימון הייטק. Enter לפתיחת התיק" [ref=e393] [cursor=pointer]:
+                - cell "קבוצת רימון הייטק" [ref=e394]
+                - cell "קבוע" [ref=e395]
+                - cell "—" [ref=e397]
+                - cell "יואב שגיא" [ref=e398]
+                - cell "054-6202021" [ref=e399]
+                - cell "account" [ref=e400]
+                - cell "054-6202020" [ref=e401]
+                - cell "מחירון עסקי 2026" [ref=e402]
+    - status
+  - generic: undersized functional text

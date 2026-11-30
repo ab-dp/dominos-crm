@@ -1,0 +1,690 @@
+- generic [ref=f92e1]:
+  - generic [ref=f92e2]:
+    - generic [ref=f92e9]:
+      - link "דלג לתוכן" [ref=f92e10] [cursor=pointer]:
+        - /url: "#main"
+      - banner [ref=f92e11]:
+        - 'button "חיפוש: הזמנה, לקוח, מס'' Q, ח.פ, טלפון (/)" [ref=f92e12]':
+          - generic [ref=f92e16]: "חיפוש: הזמנה, לקוח, מס' Q, ח.פ, טלפון…"
+          - generic [ref=f92e17]: /
+        - generic [ref=f92e18]:
+          - button "הזמנה חדשה" [ref=f92e19] [cursor=pointer]:
+            - generic [aria-hidden] [ref=f92e22]: "N"
+          - generic [ref=f92e23]:
+            - generic [aria-hidden] [ref=f92e24]: א
+            - generic [ref=f92e25]:
+              - generic [ref=f92e26]: אלון ברגר
+              - generic [ref=f92e27]: מנהל מערכת
+            - button "התנתק" [ref=f92e28] [cursor=pointer]
+      - navigation "ניווט ראשי" [ref=f92e33]:
+        - link "Domino's CRM – חזרה למסך היום" [ref=f92e34] [cursor=pointer]:
+          - /url: "#/today"
+        - generic [ref=f92e35]:
+          - generic [ref=f92e36]:
+            - paragraph [ref=f92e37]: עבודה יומית
+            - list [ref=f92e38]:
+              - listitem [ref=f92e39]:
+                - link "היום 10" [ref=f92e40] [cursor=pointer]:
+                  - /url: "#/today"
+                  - generic [ref=f92e45]: היום
+                  - generic [ref=f92e46]: "10"
+              - listitem [ref=f92e47]:
+                - link "הזמנות" [ref=f92e48] [cursor=pointer]:
+                  - /url: "#/orders"
+              - listitem [ref=f92e54]:
+                - link "בורד" [ref=f92e55] [cursor=pointer]:
+                  - /url: "#/board"
+              - listitem [ref=f92e63]:
+                - link "הצעות מחיר 2" [ref=f92e64] [cursor=pointer]:
+                  - /url: "#/quotes"
+                  - generic [ref=f92e69]: הצעות מחיר
+                  - generic [ref=f92e70]: "2"
+              - listitem [ref=f92e71]:
+                - link "סיכום לתפעול" [ref=f92e72] [cursor=pointer]:
+                  - /url: "#/ops"
+              - listitem [ref=f92e80]:
+                - link "חריגים ומשימות 4" [ref=f92e81] [cursor=pointer]:
+                  - /url: "#/exceptions"
+                  - generic [ref=f92e85]: חריגים ומשימות
+                  - generic [ref=f92e86]: "4"
+          - generic [ref=f92e87]:
+            - paragraph [ref=f92e88]: מאגרים
+            - list [ref=f92e89]:
+              - listitem [ref=f92e90]:
+                - link "לקוחות" [ref=f92e91] [cursor=pointer]:
+                  - /url: "#/customers"
+              - listitem [ref=f92e99]:
+                - link "לקוחות פוטנציאליים 3" [ref=f92e100] [cursor=pointer]:
+                  - /url: "#/leads"
+                  - generic [ref=f92e106]: לקוחות פוטנציאליים
+                  - generic [ref=f92e107]: "3"
+              - listitem [ref=f92e108]:
+                - link "מחירונים" [ref=f92e109] [cursor=pointer]:
+                  - /url: "#/pricelists"
+              - listitem [ref=f92e116]:
+                - link "סניפים ואשכולות" [ref=f92e117] [cursor=pointer]:
+                  - /url: "#/branches"
+          - generic [ref=f92e124]:
+            - paragraph [ref=f92e125]: ניהול
+            - list [ref=f92e126]:
+              - listitem [ref=f92e127]:
+                - link "דוחות" [ref=f92e128] [cursor=pointer]:
+                  - /url: "#/reports"
+              - listitem [ref=f92e133]:
+                - link "הגדרות 1" [ref=f92e134] [cursor=pointer]:
+                  - /url: "#/settings"
+                  - generic [ref=f92e139]: הגדרות
+                  - generic [ref=f92e140]: "1"
+        - generic [ref=f92e141]:
+          - link "מדריך סגנון" [ref=f92e142] [cursor=pointer]:
+            - /url: "#/styleguide"
+          - button "קפל תפריט" [expanded] [ref=f92e151] [cursor=pointer]
+      - main [ref=f92e157]:
+        - generic [ref=f92e159]:
+          - generic [ref=f92e160]:
+            - generic [ref=f92e161]:
+              - heading "הזמנות" [level=1] [ref=f92e162]
+              - paragraph [ref=f92e163]: יום חמישי · 26.11.2026
+            - generic [ref=f92e164]:
+              - generic [ref=f92e165]:
+                - term [ref=f92e166]: הזמנות בתצוגה
+                - definition [ref=f92e167]: "25"
+              - generic [ref=f92e168]:
+                - term [ref=f92e169]: סך הכל
+                - definition [ref=f92e170]: ₪37,820
+              - generic [ref=f92e171]:
+                - term [ref=f92e172]: דורשות טיפול
+                - definition [ref=f92e173]: "16"
+          - tablist "תצוגת הזמנות" [ref=f92e174]:
+            - tab "היום 7" [ref=f92e175] [cursor=pointer]:
+              - text: היום
+              - generic [ref=f92e176]: "7"
+            - tab "מחר 20" [ref=f92e177] [cursor=pointer]:
+              - text: מחר
+              - generic [ref=f92e178]: "20"
+            - tab "עתידיות 27" [selected] [ref=f92e179] [cursor=pointer]:
+              - text: עתידיות
+              - generic [ref=f92e180]: "27"
+            - tab "פתוחות שעבר מועדן 2" [ref=f92e181] [cursor=pointer]:
+              - text: פתוחות שעבר מועדן
+              - generic [ref=f92e182]: "2"
+            - tab "לפי תאריכים" [ref=f92e183] [cursor=pointer]
+            - tab "ארכיון 7" [ref=f92e184] [cursor=pointer]:
+              - text: ארכיון
+              - generic [ref=f92e185]: "7"
+          - generic [ref=f92e186]:
+            - group "טווח ימים" [ref=f92e187]:
+              - button "3 ימים" [ref=f92e188] [cursor=pointer]
+              - button "7 ימים" [ref=f92e189] [cursor=pointer]
+              - button "14 ימים" [ref=f92e190] [cursor=pointer]
+              - button "30 ימים" [ref=f92e191] [cursor=pointer]
+              - button "הכל" [pressed] [ref=f92e192] [cursor=pointer]
+            - generic [ref=f92e193]:
+              - button "סינון, 1 פעילים" [expanded] [ref=f92e1133] [cursor=pointer]:
+                - generic [ref=f92e197]:
+                  - text: סינון
+                  - generic [ref=f92e1134]: "1"
+              - button "הסר סינון אשכול" [ref=f92e1136] [cursor=pointer]:
+                - generic [ref=f92e1137]: "אשכול:"
+                - text: מרכז
+            - group "סינון מהיר" [ref=f92e198]:
+              - button "לא עודכן בתפעול" [ref=f92e199] [cursor=pointer]
+              - button "לא הועברו ל-Q" [ref=f92e200] [cursor=pointer]
+              - button "אשראי לחייב" [ref=f92e201] [cursor=pointer]
+              - button "עם חריג" [ref=f92e202] [cursor=pointer]
+            - textbox "סינון בטבלה" [ref=f92e207]:
+              - /placeholder: "סינון בטבלה: לקוח, מס' הזמנה, Q, סניף"
+            - group "צפיפות הטבלה" [ref=f92e208]:
+              - button "צפוף" [pressed] [ref=f92e209] [cursor=pointer]
+              - button "מרווח" [ref=f92e213] [cursor=pointer]
+          - table "הזמנות – עתידיות – מרכז" [ref=f92e1141]:
+            - caption [ref=f92e219]: הזמנות – עתידיות – מרכז
+            - rowgroup [ref=f92e220]:
+              - row [ref=f92e221]:
+                - columnheader "בחר הכל" [ref=f92e222]:
+                  - checkbox "בחר הכל" [ref=f92e223] [cursor=pointer]
+                - columnheader "תקינות" [ref=f92e224]
+                - columnheader "שעה" [ref=f92e225]
+                - columnheader "תאריך" [ref=f92e226]
+                - columnheader "לקוח" [ref=f92e227]
+                - columnheader "סניף" [ref=f92e228]
+                - columnheader "סכום" [ref=f92e229]
+                - columnheader "שלב" [ref=f92e230]
+                - columnheader "אמצעי" [ref=f92e231]
+                - columnheader "מטפל" [ref=f92e232]
+                - columnheader "פעולה" [ref=f92e233]
+            - rowgroup [ref=f92e235]:
+              - 'row "הזמנה 1028, אלפא מערכות בע\"מ, 27.11.2026 10:00, לא עודכן בתפעול, חסר: תעודת רכש" [ref=f92e236] [cursor=pointer]':
+                - cell [ref=f92e237]:
+                  - checkbox "בחר הזמנה 1028" [ref=f92e238]
+                - cell [ref=f92e239]:
+                  - 'img "דחוף: לא עודכן בתפעול, חסר: תעודת רכש" [ref=f92e240]':
+                    - generic [ref=f92e241]: דחוף
+                - cell "10:00" [ref=f92e242]
+                - cell "27.11.2026" [ref=f92e243]
+                - 'cell "אלפא מערכות בע\"מ לא עודכן בתפעול · חסר: תעודת רכש" [ref=f92e244]':
+                  - generic [ref=f92e245]: אלפא מערכות בע"מ
+                  - 'generic "לא עודכן בתפעול · חסר: תעודת רכש" [ref=f92e246]'
+                - cell "רמת גן – ביאליק" [ref=f92e247]
+                - cell "₪700" [ref=f92e249]
+                - cell [ref=f92e250]:
+                  - 'generic "שלב: ממתין לעדכון בתפעול" [ref=f92e251]': ממתין לעדכון בתפעול
+                - cell "הקפה" [ref=f92e258]
+                - cell "אלון ברגר" [ref=f92e259]
+                - cell [ref=f92e260]:
+                  - generic [ref=f92e261]:
+                    - button "סמן עודכן בתפעול" [ref=f92e262]
+                    - button "פעולות נוספות – הזמנה 1028" [ref=f92e264]
+              - row "הזמנה 1009, קבוצת רימון הייטק, 27.11.2026 10:30" [ref=f92e269] [cursor=pointer]:
+                - cell [ref=f92e270]:
+                  - checkbox "בחר הזמנה 1009" [ref=f92e271]
+                - cell "תקינה" [ref=f92e272]
+                - cell "10:30" [ref=f92e274]
+                - cell "27.11.2026" [ref=f92e275]
+                - cell "קבוצת רימון הייטק" [ref=f92e276]
+                - cell "רמת גן – ביאליק" [ref=f92e278]
+                - cell "₪1,240" [ref=f92e280]
+                - cell [ref=f92e281]:
+                  - 'generic "שלב: מאושר" [ref=f92e282]': מאושר
+                - cell "הקפה" [ref=f92e289]
+                - cell "אלון ברגר" [ref=f92e290]
+                - cell [ref=f92e291]:
+                  - generic [ref=f92e292]:
+                    - button "הקלד ל-Q" [ref=f92e293]
+                    - button "פעולות נוספות – הזמנה 1009" [ref=f92e295]
+              - row "הזמנה 1015, קבוצת רימון הייטק, 27.11.2026 11:00" [ref=f92e300] [cursor=pointer]:
+                - cell [ref=f92e301]:
+                  - checkbox "בחר הזמנה 1015" [ref=f92e302]
+                - cell "תקינה" [ref=f92e303]
+                - cell "11:00" [ref=f92e305]
+                - cell "27.11.2026" [ref=f92e306]
+                - cell "קבוצת רימון הייטק" [ref=f92e307]
+                - cell "רמת גן – ביאליק" [ref=f92e309]
+                - cell "₪980" [ref=f92e311]
+                - cell [ref=f92e312]:
+                  - 'generic "שלב: מאושר" [ref=f92e313]': מאושר
+                - cell "הקפה" [ref=f92e320]
+                - cell "אלון ברגר" [ref=f92e321]
+                - cell [ref=f92e322]:
+                  - generic [ref=f92e323]:
+                    - button "הקלד ל-Q" [ref=f92e324]
+                    - button "פעולות נוספות – הזמנה 1015" [ref=f92e326]
+              - 'row "הזמנה 1038, בית ספר נווה עוז, 27.11.2026 11:00, לא עודכן בתפעול, חסר: תעודת רכש" [ref=f92e331] [cursor=pointer]':
+                - cell [ref=f92e332]:
+                  - checkbox "בחר הזמנה 1038" [ref=f92e333]
+                - cell [ref=f92e334]:
+                  - 'img "דחוף: לא עודכן בתפעול, חסר: תעודת רכש" [ref=f92e335]':
+                    - generic [ref=f92e336]: דחוף
+                - cell "11:00" [ref=f92e337]
+                - cell "27.11.2026" [ref=f92e338]
+                - 'cell "בית ספר נווה עוז לא עודכן בתפעול · חסר: תעודת רכש" [ref=f92e339]':
+                  - generic [ref=f92e340]: בית ספר נווה עוז
+                  - 'generic "לא עודכן בתפעול · חסר: תעודת רכש" [ref=f92e341]'
+                - cell "תל אביב – אבן גבירול" [ref=f92e342]
+                - cell "₪2,000" [ref=f92e344]
+                - cell [ref=f92e345]:
+                  - 'generic "שלב: ממתין לעדכון בתפעול" [ref=f92e346]': ממתין לעדכון בתפעול
+                - cell "הקפה" [ref=f92e353]
+                - cell "אלון ברגר" [ref=f92e354]
+                - cell [ref=f92e355]:
+                  - generic [ref=f92e356]:
+                    - button "סמן עודכן בתפעול" [ref=f92e357]
+                    - button "פעולות נוספות – הזמנה 1038" [ref=f92e359]
+              - row "הזמנה 1029, קבוצת רימון הייטק, 27.11.2026 11:30, לא עודכן בתפעול" [ref=f92e364] [cursor=pointer]:
+                - cell [ref=f92e365]:
+                  - checkbox "בחר הזמנה 1029" [ref=f92e366]
+                - cell [ref=f92e367]:
+                  - 'img "דחוף: לא עודכן בתפעול" [ref=f92e368]':
+                    - generic [ref=f92e369]: דחוף
+                - cell "11:30" [ref=f92e370]
+                - cell "27.11.2026" [ref=f92e371]
+                - cell "קבוצת רימון הייטק לא עודכן בתפעול" [ref=f92e372]:
+                  - generic [ref=f92e373]: קבוצת רימון הייטק
+                  - generic "לא עודכן בתפעול" [ref=f92e374]
+                - cell "תל אביב – אבן גבירול" [ref=f92e375]
+                - cell "₪830" [ref=f92e377]
+                - cell [ref=f92e378]:
+                  - 'generic "שלב: ממתין לעדכון בתפעול" [ref=f92e379]': ממתין לעדכון בתפעול
+                - cell "הקפה" [ref=f92e386]
+                - cell "אלון ברגר" [ref=f92e387]
+                - cell [ref=f92e388]:
+                  - generic [ref=f92e389]:
+                    - button "סמן עודכן בתפעול" [ref=f92e390]
+                    - button "פעולות נוספות – הזמנה 1029" [ref=f92e392]
+              - 'row "הזמנה 1008, אלפא מערכות בע\"מ, 27.11.2026 12:00, לא עודכן בתפעול, חסר: תעודת רכש" [ref=f92e397] [cursor=pointer]':
+                - cell [ref=f92e398]:
+                  - checkbox "בחר הזמנה 1008" [ref=f92e399]
+                - cell [ref=f92e400]:
+                  - 'img "דחוף: לא עודכן בתפעול, חסר: תעודת רכש" [ref=f92e401]':
+                    - generic [ref=f92e402]: דחוף
+                - cell "12:00" [ref=f92e403]
+                - cell "27.11.2026" [ref=f92e404]
+                - 'cell "אלפא מערכות בע\"מ לא עודכן בתפעול · חסר: תעודת רכש" [ref=f92e405]':
+                  - generic [ref=f92e406]: אלפא מערכות בע"מ
+                  - 'generic "לא עודכן בתפעול · חסר: תעודת רכש" [ref=f92e407]'
+                - cell "תל אביב – אבן גבירול" [ref=f92e408]
+                - cell "₪1,240" [ref=f92e410]
+                - cell [ref=f92e411]:
+                  - 'generic "שלב: ממתין לעדכון בתפעול" [ref=f92e412]': ממתין לעדכון בתפעול
+                - cell "הקפה" [ref=f92e419]
+                - cell "אלון ברגר" [ref=f92e420]
+                - cell [ref=f92e421]:
+                  - generic [ref=f92e422]:
+                    - button "סמן עודכן בתפעול" [ref=f92e423]
+                    - button "פעולות נוספות – הזמנה 1008" [ref=f92e425]
+              - row "הזמנה 1024, קבוצת רימון הייטק, 27.11.2026 12:00, פער מול Q, שונתה – לעדכן ב-Q" [ref=f92e430] [cursor=pointer]:
+                - cell [ref=f92e431]:
+                  - checkbox "בחר הזמנה 1024" [ref=f92e432]
+                - cell [ref=f92e433]:
+                  - 'img "דחוף: פער מול Q, שונתה – לעדכן ב-Q" [ref=f92e434]':
+                    - generic [ref=f92e435]: דחוף
+                - cell "12:00" [ref=f92e436]
+                - cell "27.11.2026" [ref=f92e437]
+                - cell "קבוצת רימון הייטק שונתה פער מול Q · שונתה – לעדכן ב-Q" [ref=f92e438]:
+                  - generic [ref=f92e439]:
+                    - text: קבוצת רימון הייטק
+                    - generic "שונתה לאחר אישור" [ref=f92e440]: שונתה
+                  - generic "פער מול Q · שונתה – לעדכן ב-Q" [ref=f92e441]
+                - cell "רמת גן – ביאליק" [ref=f92e442]
+                - cell "₪650" [ref=f92e444]
+                - cell [ref=f92e445]:
+                  - 'generic "שלב: הוקלד ל-Q" [ref=f92e446]': הוקלד ל-Q
+                - cell "הקפה" [ref=f92e453]
+                - cell "אלון ברגר" [ref=f92e454]
+                - cell [ref=f92e455]:
+                  - generic [ref=f92e456]:
+                    - button "בדוק פער" [ref=f92e457]
+                    - button "פעולות נוספות – הזמנה 1024" [ref=f92e459]
+              - 'row "הזמנה 1030, בית ספר נווה עוז, 27.11.2026 12:00, לא עודכן בתפעול, חסר: תעודת רכש" [ref=f92e464] [cursor=pointer]':
+                - cell [ref=f92e465]:
+                  - checkbox "בחר הזמנה 1030" [ref=f92e466]
+                - cell [ref=f92e467]:
+                  - 'img "דחוף: לא עודכן בתפעול, חסר: תעודת רכש" [ref=f92e468]':
+                    - generic [ref=f92e469]: דחוף
+                - cell "12:00" [ref=f92e470]
+                - cell "27.11.2026" [ref=f92e471]
+                - 'cell "בית ספר נווה עוז לא עודכן בתפעול · חסר: תעודת רכש" [ref=f92e472]':
+                  - generic [ref=f92e473]: בית ספר נווה עוז
+                  - 'generic "לא עודכן בתפעול · חסר: תעודת רכש" [ref=f92e474]'
+                - cell "פתח תקווה – סגולה" [ref=f92e475]
+                - cell "₪960" [ref=f92e477]
+                - cell [ref=f92e478]:
+                  - 'generic "שלב: ממתין לעדכון בתפעול" [ref=f92e479]': ממתין לעדכון בתפעול
+                - cell "הקפה" [ref=f92e486]
+                - cell "אלון ברגר" [ref=f92e487]
+                - cell [ref=f92e488]:
+                  - generic [ref=f92e489]:
+                    - button "סמן עודכן בתפעול" [ref=f92e490]
+                    - button "פעולות נוספות – הזמנה 1030" [ref=f92e492]
+              - 'row "הזמנה 1013, אלפא מערכות בע\"מ, 27.11.2026 12:30, לא עודכן בתפעול, חסר: תעודת רכש" [ref=f92e497] [cursor=pointer]':
+                - cell [ref=f92e498]:
+                  - checkbox "בחר הזמנה 1013" [ref=f92e499]
+                - cell [ref=f92e500]:
+                  - 'img "דחוף: לא עודכן בתפעול, חסר: תעודת רכש" [ref=f92e501]':
+                    - generic [ref=f92e502]: דחוף
+                - cell "12:30" [ref=f92e503]
+                - cell "27.11.2026" [ref=f92e504]
+                - 'cell "אלפא מערכות בע\"מ לא עודכן בתפעול · חסר: תעודת רכש" [ref=f92e505]':
+                  - generic [ref=f92e506]: אלפא מערכות בע"מ
+                  - 'generic "לא עודכן בתפעול · חסר: תעודת רכש" [ref=f92e507]'
+                - cell "תל אביב – אבן גבירול" [ref=f92e508]
+                - cell "₪2,480" [ref=f92e510]
+                - cell [ref=f92e511]:
+                  - 'generic "שלב: ממתין לעדכון בתפעול" [ref=f92e512]': ממתין לעדכון בתפעול
+                - cell "הקפה" [ref=f92e519]
+                - cell "אלון ברגר" [ref=f92e520]
+                - cell [ref=f92e521]:
+                  - generic [ref=f92e522]:
+                    - button "סמן עודכן בתפעול" [ref=f92e523]
+                    - button "פעולות נוספות – הזמנה 1013" [ref=f92e525]
+              - row "הזמנה 1039, סטודיו קו ישר, 27.11.2026 12:30, לא עודכן בתפעול" [ref=f92e530] [cursor=pointer]:
+                - cell [ref=f92e531]:
+                  - checkbox "בחר הזמנה 1039" [ref=f92e532]
+                - cell [ref=f92e533]:
+                  - 'img "דחוף: לא עודכן בתפעול" [ref=f92e534]':
+                    - generic [ref=f92e535]: דחוף
+                - cell "12:30" [ref=f92e536]
+                - cell "27.11.2026" [ref=f92e537]
+                - cell "סטודיו קו ישר לא עודכן בתפעול" [ref=f92e538]:
+                  - generic [ref=f92e539]: סטודיו קו ישר
+                  - generic "לא עודכן בתפעול" [ref=f92e540]
+                - cell "פתח תקווה – סגולה" [ref=f92e541]
+                - cell "₪2,130" [ref=f92e543]
+                - cell [ref=f92e544]:
+                  - 'generic "שלב: ממתין לעדכון בתפעול" [ref=f92e545]': ממתין לעדכון בתפעול
+                - cell "אשראי" [ref=f92e552]
+                - cell "אלון ברגר" [ref=f92e553]
+                - cell [ref=f92e554]:
+                  - generic [ref=f92e555]:
+                    - button "סמן עודכן בתפעול" [ref=f92e556]
+                    - button "פעולות נוספות – הזמנה 1039" [ref=f92e558]
+              - 'row "הזמנה 1040, אלפא מערכות בע\"מ, 27.11.2026 13:00, לא עודכן בתפעול, חסר: תעודת רכש" [ref=f92e597] [cursor=pointer]':
+                - cell [ref=f92e598]:
+                  - checkbox "בחר הזמנה 1040" [ref=f92e599]
+                - cell [ref=f92e600]:
+                  - 'img "דחוף: לא עודכן בתפעול, חסר: תעודת רכש" [ref=f92e601]':
+                    - generic [ref=f92e602]: דחוף
+                - cell "13:00" [ref=f92e603]
+                - cell "27.11.2026" [ref=f92e604]
+                - 'cell "אלפא מערכות בע\"מ לא עודכן בתפעול · חסר: תעודת רכש" [ref=f92e605]':
+                  - generic [ref=f92e606]: אלפא מערכות בע"מ
+                  - 'generic "לא עודכן בתפעול · חסר: תעודת רכש" [ref=f92e607]'
+                - cell "רמת גן – ביאליק" [ref=f92e608]
+                - cell "₪2,260" [ref=f92e610]
+                - cell [ref=f92e611]:
+                  - 'generic "שלב: ממתין לעדכון בתפעול" [ref=f92e612]': ממתין לעדכון בתפעול
+                - cell "הקפה" [ref=f92e619]
+                - cell "אלון ברגר" [ref=f92e620]
+                - cell [ref=f92e621]:
+                  - generic [ref=f92e622]:
+                    - button "סמן עודכן בתפעול" [ref=f92e623]
+                    - button "פעולות נוספות – הזמנה 1040" [ref=f92e625]
+              - row "הזמנה 1031, סטודיו קו ישר, 27.11.2026 13:30, לא עודכן בתפעול" [ref=f92e663] [cursor=pointer]:
+                - cell [ref=f92e664]:
+                  - checkbox "בחר הזמנה 1031" [ref=f92e665]
+                - cell [ref=f92e666]:
+                  - 'img "דחוף: לא עודכן בתפעול" [ref=f92e667]':
+                    - generic [ref=f92e668]: דחוף
+                - cell "13:30" [ref=f92e669]
+                - cell "27.11.2026" [ref=f92e670]
+                - cell "סטודיו קו ישר לא עודכן בתפעול" [ref=f92e671]:
+                  - generic [ref=f92e672]: סטודיו קו ישר
+                  - generic "לא עודכן בתפעול" [ref=f92e673]
+                - cell "רמת גן – ביאליק" [ref=f92e674]
+                - cell "₪1,090" [ref=f92e676]
+                - cell [ref=f92e677]:
+                  - 'generic "שלב: ממתין לעדכון בתפעול" [ref=f92e678]': ממתין לעדכון בתפעול
+                - cell "אשראי" [ref=f92e685]
+                - cell "אלון ברגר" [ref=f92e686]
+                - cell [ref=f92e687]:
+                  - generic [ref=f92e688]:
+                    - button "סמן עודכן בתפעול" [ref=f92e689]
+                    - button "פעולות נוספות – הזמנה 1031" [ref=f92e691]
+              - row "הזמנה 1041, קבוצת רימון הייטק, 27.11.2026 14:30, לא עודכן בתפעול" [ref=f92e696] [cursor=pointer]:
+                - cell [ref=f92e697]:
+                  - checkbox "בחר הזמנה 1041" [ref=f92e698]
+                - cell [ref=f92e699]:
+                  - 'img "דחוף: לא עודכן בתפעול" [ref=f92e700]':
+                    - generic [ref=f92e701]: דחוף
+                - cell "14:30" [ref=f92e702]
+                - cell "27.11.2026" [ref=f92e703]
+                - cell "קבוצת רימון הייטק לא עודכן בתפעול" [ref=f92e704]:
+                  - generic [ref=f92e705]: קבוצת רימון הייטק
+                  - generic "לא עודכן בתפעול" [ref=f92e706]
+                - cell "תל אביב – אבן גבירול" [ref=f92e707]
+                - cell "₪2,390" [ref=f92e709]
+                - cell [ref=f92e710]:
+                  - 'generic "שלב: ממתין לעדכון בתפעול" [ref=f92e711]': ממתין לעדכון בתפעול
+                - cell "הקפה" [ref=f92e718]
+                - cell "אלון ברגר" [ref=f92e719]
+                - cell [ref=f92e720]:
+                  - generic [ref=f92e721]:
+                    - button "סמן עודכן בתפעול" [ref=f92e722]
+                    - button "פעולות נוספות – הזמנה 1041" [ref=f92e724]
+              - row "הזמנה 1033, קבוצת רימון הייטק, 27.11.2026 15:30, לא עודכן בתפעול" [ref=f92e729] [cursor=pointer]:
+                - cell [ref=f92e730]:
+                  - checkbox "בחר הזמנה 1033" [ref=f92e731]
+                - cell [ref=f92e732]:
+                  - 'img "דחוף: לא עודכן בתפעול" [ref=f92e733]':
+                    - generic [ref=f92e734]: דחוף
+                - cell "15:30" [ref=f92e735]
+                - cell "27.11.2026" [ref=f92e736]
+                - cell "קבוצת רימון הייטק לא עודכן בתפעול" [ref=f92e737]:
+                  - generic [ref=f92e738]: קבוצת רימון הייטק
+                  - generic "לא עודכן בתפעול" [ref=f92e739]
+                - cell "פתח תקווה – סגולה" [ref=f92e740]
+                - cell "₪1,350" [ref=f92e742]
+                - cell [ref=f92e743]:
+                  - 'generic "שלב: ממתין לעדכון בתפעול" [ref=f92e744]': ממתין לעדכון בתפעול
+                - cell "הקפה" [ref=f92e751]
+                - cell "אלון ברגר" [ref=f92e752]
+                - cell [ref=f92e753]:
+                  - generic [ref=f92e754]:
+                    - button "סמן עודכן בתפעול" [ref=f92e755]
+                    - button "פעולות נוספות – הזמנה 1033" [ref=f92e757]
+              - 'row "הזמנה 1034, בית ספר נווה עוז, 27.11.2026 16:00, לא עודכן בתפעול, חסר: תעודת רכש" [ref=f92e762] [cursor=pointer]':
+                - cell [ref=f92e763]:
+                  - checkbox "בחר הזמנה 1034" [ref=f92e764]
+                - cell [ref=f92e765]:
+                  - 'img "דחוף: לא עודכן בתפעול, חסר: תעודת רכש" [ref=f92e766]':
+                    - generic [ref=f92e767]: דחוף
+                - cell "16:00" [ref=f92e768]
+                - cell "27.11.2026" [ref=f92e769]
+                - 'cell "בית ספר נווה עוז לא עודכן בתפעול · חסר: תעודת רכש" [ref=f92e770]':
+                  - generic [ref=f92e771]: בית ספר נווה עוז
+                  - 'generic "לא עודכן בתפעול · חסר: תעודת רכש" [ref=f92e772]'
+                - cell "רמת גן – ביאליק" [ref=f92e773]
+                - cell "₪1,480" [ref=f92e775]
+                - cell [ref=f92e776]:
+                  - 'generic "שלב: ממתין לעדכון בתפעול" [ref=f92e777]': ממתין לעדכון בתפעול
+                - cell "הקפה" [ref=f92e784]
+                - cell "אלון ברגר" [ref=f92e785]
+                - cell [ref=f92e786]:
+                  - generic [ref=f92e787]:
+                    - button "סמן עודכן בתפעול" [ref=f92e788]
+                    - button "פעולות נוספות – הזמנה 1034" [ref=f92e790]
+              - row "הזמנה 1043, סטודיו קו ישר, 27.11.2026 16:30, לא עודכן בתפעול" [ref=f92e795] [cursor=pointer]:
+                - cell [ref=f92e796]:
+                  - checkbox "בחר הזמנה 1043" [ref=f92e797]
+                - cell [ref=f92e798]:
+                  - 'img "דחוף: לא עודכן בתפעול" [ref=f92e799]':
+                    - generic [ref=f92e800]: דחוף
+                - cell "16:30" [ref=f92e801]
+                - cell "27.11.2026" [ref=f92e802]
+                - cell "סטודיו קו ישר לא עודכן בתפעול" [ref=f92e803]:
+                  - generic [ref=f92e804]: סטודיו קו ישר
+                  - generic "לא עודכן בתפעול" [ref=f92e805]
+                - cell "רמת גן – ביאליק" [ref=f92e806]
+                - cell "₪2,650" [ref=f92e808]
+                - cell [ref=f92e809]:
+                  - 'generic "שלב: ממתין לעדכון בתפעול" [ref=f92e810]': ממתין לעדכון בתפעול
+                - cell "אשראי" [ref=f92e817]
+                - cell "אלון ברגר" [ref=f92e818]
+                - cell [ref=f92e819]:
+                  - generic [ref=f92e820]:
+                    - button "סמן עודכן בתפעול" [ref=f92e821]
+                    - button "פעולות נוספות – הזמנה 1043" [ref=f92e823]
+              - row "הזמנה 1035, סטודיו קו ישר, 27.11.2026 17:30, לא עודכן בתפעול" [ref=f92e828] [cursor=pointer]:
+                - cell [ref=f92e829]:
+                  - checkbox "בחר הזמנה 1035" [ref=f92e830]
+                - cell [ref=f92e831]:
+                  - 'img "דחוף: לא עודכן בתפעול" [ref=f92e832]':
+                    - generic [ref=f92e833]: דחוף
+                - cell "17:30" [ref=f92e834]
+                - cell "27.11.2026" [ref=f92e835]
+                - cell "סטודיו קו ישר לא עודכן בתפעול" [ref=f92e836]:
+                  - generic [ref=f92e837]: סטודיו קו ישר
+                  - generic "לא עודכן בתפעול" [ref=f92e838]
+                - cell "תל אביב – אבן גבירול" [ref=f92e839]
+                - cell "₪1,610" [ref=f92e841]
+                - cell [ref=f92e842]:
+                  - 'generic "שלב: ממתין לעדכון בתפעול" [ref=f92e843]': ממתין לעדכון בתפעול
+                - cell "אשראי" [ref=f92e850]
+                - cell "אלון ברגר" [ref=f92e851]
+                - cell [ref=f92e852]:
+                  - generic [ref=f92e853]:
+                    - button "סמן עודכן בתפעול" [ref=f92e854]
+                    - button "פעולות נוספות – הזמנה 1035" [ref=f92e856]
+              - 'row "הזמנה 1036, אלפא מערכות בע\"מ, 27.11.2026 18:00, לא עודכן בתפעול, חסר: תעודת רכש" [ref=f92e861] [cursor=pointer]':
+                - cell [ref=f92e862]:
+                  - checkbox "בחר הזמנה 1036" [ref=f92e863]
+                - cell [ref=f92e864]:
+                  - 'img "דחוף: לא עודכן בתפעול, חסר: תעודת רכש" [ref=f92e865]':
+                    - generic [ref=f92e866]: דחוף
+                - cell "18:00" [ref=f92e867]
+                - cell "27.11.2026" [ref=f92e868]
+                - 'cell "אלפא מערכות בע\"מ לא עודכן בתפעול · חסר: תעודת רכש" [ref=f92e869]':
+                  - generic [ref=f92e870]: אלפא מערכות בע"מ
+                  - 'generic "לא עודכן בתפעול · חסר: תעודת רכש" [ref=f92e871]'
+                - cell "פתח תקווה – סגולה" [ref=f92e872]
+                - cell "₪1,740" [ref=f92e874]
+                - cell [ref=f92e875]:
+                  - 'generic "שלב: ממתין לעדכון בתפעול" [ref=f92e876]': ממתין לעדכון בתפעול
+                - cell "הקפה" [ref=f92e883]
+                - cell "אלון ברגר" [ref=f92e884]
+                - cell [ref=f92e885]:
+                  - generic [ref=f92e886]:
+                    - button "סמן עודכן בתפעול" [ref=f92e887]
+                    - button "פעולות נוספות – הזמנה 1036" [ref=f92e889]
+              - row "הזמנה 1037, קבוצת רימון הייטק, 28.11.2026 10:30, לעדכן בתפעול" [ref=f92e894] [cursor=pointer]:
+                - cell [ref=f92e895]:
+                  - checkbox "בחר הזמנה 1037" [ref=f92e896]
+                - cell "תקינה" [ref=f92e897]
+                - cell "10:30" [ref=f92e899]
+                - cell "28.11.2026" [ref=f92e900]
+                - cell "קבוצת רימון הייטק" [ref=f92e901]
+                - cell "רמת גן – ביאליק" [ref=f92e903]
+                - cell "₪1,870" [ref=f92e905]
+                - cell [ref=f92e906]:
+                  - 'generic "שלב: ממתין לעדכון בתפעול" [ref=f92e907]': ממתין לעדכון בתפעול
+                - cell "הקפה" [ref=f92e914]
+                - cell "אלון ברגר" [ref=f92e915]
+                - cell [ref=f92e916]:
+                  - generic [ref=f92e917]:
+                    - button "סמן עודכן בתפעול" [ref=f92e918]
+                    - button "פעולות נוספות – הזמנה 1037" [ref=f92e920]
+              - 'row "הזמנה 1032, אלפא מערכות בע\"מ, 28.11.2026 14:00, חסר: תעודת רכש, לעדכן בתפעול" [ref=f92e925] [cursor=pointer]':
+                - cell [ref=f92e926]:
+                  - checkbox "בחר הזמנה 1032" [ref=f92e927]
+                - cell [ref=f92e928]:
+                  - 'img "חסר: חסר: תעודת רכש, לעדכן בתפעול" [ref=f92e929]':
+                    - generic [ref=f92e930]: חסר
+                - cell "14:00" [ref=f92e931]
+                - cell "28.11.2026" [ref=f92e932]
+                - 'cell "אלפא מערכות בע\"מ חסר: תעודת רכש · לעדכן בתפעול" [ref=f92e933]':
+                  - generic [ref=f92e934]: אלפא מערכות בע"מ
+                  - 'generic "חסר: תעודת רכש · לעדכן בתפעול" [ref=f92e935]'
+                - cell "תל אביב – אבן גבירול" [ref=f92e936]
+                - cell "₪1,220" [ref=f92e938]
+                - cell [ref=f92e939]:
+                  - 'generic "שלב: ממתין לעדכון בתפעול" [ref=f92e940]': ממתין לעדכון בתפעול
+                - cell "הקפה" [ref=f92e947]
+                - cell "אלון ברגר" [ref=f92e948]
+                - cell [ref=f92e949]:
+                  - generic [ref=f92e950]:
+                    - button "סמן עודכן בתפעול" [ref=f92e951]
+                    - button "פעולות נוספות – הזמנה 1032" [ref=f92e953]
+              - 'row "הזמנה 1042, בית ספר נווה עוז, 28.11.2026 15:00, חסר: תעודת רכש, לעדכן בתפעול" [ref=f92e958] [cursor=pointer]':
+                - cell [ref=f92e959]:
+                  - checkbox "בחר הזמנה 1042" [ref=f92e960]
+                - cell [ref=f92e961]:
+                  - 'img "חסר: חסר: תעודת רכש, לעדכן בתפעול" [ref=f92e962]':
+                    - generic [ref=f92e963]: חסר
+                - cell "15:00" [ref=f92e964]
+                - cell "28.11.2026" [ref=f92e965]
+                - 'cell "בית ספר נווה עוז חסר: תעודת רכש · לעדכן בתפעול" [ref=f92e966]':
+                  - generic [ref=f92e967]: בית ספר נווה עוז
+                  - 'generic "חסר: תעודת רכש · לעדכן בתפעול" [ref=f92e968]'
+                - cell "פתח תקווה – סגולה" [ref=f92e969]
+                - cell "₪2,520" [ref=f92e971]
+                - cell [ref=f92e972]:
+                  - 'generic "שלב: ממתין לעדכון בתפעול" [ref=f92e973]': ממתין לעדכון בתפעול
+                - cell "הקפה" [ref=f92e980]
+                - cell "אלון ברגר" [ref=f92e981]
+                - cell [ref=f92e982]:
+                  - generic [ref=f92e983]:
+                    - button "סמן עודכן בתפעול" [ref=f92e984]
+                    - button "פעולות נוספות – הזמנה 1042" [ref=f92e986]
+              - row "הזמנה 1014, סטודיו קו ישר, 28.11.2026 19:00, לעדכן בתפעול" [ref=f92e991] [cursor=pointer]:
+                - cell [ref=f92e992]:
+                  - checkbox "בחר הזמנה 1014" [ref=f92e993]
+                - cell "תקינה" [ref=f92e994]
+                - cell "19:00" [ref=f92e996]
+                - cell "28.11.2026" [ref=f92e997]
+                - cell "סטודיו קו ישר" [ref=f92e998]
+                - cell "תל אביב – אבן גבירול" [ref=f92e1000]
+                - cell "₪760" [ref=f92e1002]
+                - cell [ref=f92e1003]:
+                  - 'generic "שלב: ממתין לעדכון בתפעול" [ref=f92e1004]': ממתין לעדכון בתפעול
+                - cell "אשראי" [ref=f92e1011]
+                - cell "אלון ברגר" [ref=f92e1012]
+                - cell [ref=f92e1013]:
+                  - generic [ref=f92e1014]:
+                    - button "סמן עודכן בתפעול" [ref=f92e1015]
+                    - button "פעולות נוספות – הזמנה 1014" [ref=f92e1017]
+              - 'row "הזמנה 1017, בית ספר נווה עוז, 28.11.2026 20:00, חסר: תעודת רכש, לעדכן בתפעול" [ref=f92e1022] [cursor=pointer]':
+                - cell [ref=f92e1023]:
+                  - checkbox "בחר הזמנה 1017" [ref=f92e1024]
+                - cell [ref=f92e1025]:
+                  - 'img "חסר: חסר: תעודת רכש, לעדכן בתפעול" [ref=f92e1026]':
+                    - generic [ref=f92e1027]: חסר
+                - cell "20:00" [ref=f92e1028]
+                - cell "28.11.2026" [ref=f92e1029]
+                - 'cell "בית ספר נווה עוז חסר: תעודת רכש · לעדכן בתפעול" [ref=f92e1030]':
+                  - generic [ref=f92e1031]: בית ספר נווה עוז
+                  - 'generic "חסר: תעודת רכש · לעדכן בתפעול" [ref=f92e1032]'
+                - cell "פתח תקווה – סגולה" [ref=f92e1033]
+                - cell "₪1,240" [ref=f92e1035]
+                - cell [ref=f92e1036]:
+                  - 'generic "שלב: ממתין לאישור לקוח" [ref=f92e1037]': ממתין לאישור לקוח
+                - cell "הקפה" [ref=f92e1044]
+                - cell "אלון ברגר" [ref=f92e1045]
+                - cell [ref=f92e1046]:
+                  - generic [ref=f92e1047]:
+                    - button "הלקוח אישר" [ref=f92e1048]
+                    - button "פעולות נוספות – הזמנה 1017" [ref=f92e1050]
+              - 'row "הזמנה 1011, אלפא מערכות בע\"מ, 29.11.2026 12:00, חסר: תעודת רכש, לעדכן בתפעול" [ref=f92e1055] [cursor=pointer]':
+                - cell [ref=f92e1056]:
+                  - checkbox "בחר הזמנה 1011" [ref=f92e1057]
+                - cell [ref=f92e1058]:
+                  - 'img "חסר: חסר: תעודת רכש, לעדכן בתפעול" [ref=f92e1059]':
+                    - generic [ref=f92e1060]: חסר
+                - cell "12:00" [ref=f92e1061]
+                - cell "29.11.2026" [ref=f92e1062]
+                - 'cell "אלפא מערכות בע\"מ חסר: תעודת רכש · לעדכן בתפעול" [ref=f92e1063]':
+                  - generic [ref=f92e1064]: אלפא מערכות בע"מ
+                  - 'generic "חסר: תעודת רכש · לעדכן בתפעול" [ref=f92e1065]'
+                - cell "תל אביב – אבן גבירול" [ref=f92e1066]
+                - cell "₪1,240" [ref=f92e1068]
+                - cell [ref=f92e1069]:
+                  - 'generic "שלב: ממתין לעדכון בתפעול" [ref=f92e1070]': ממתין לעדכון בתפעול
+                - cell "הקפה" [ref=f92e1077]
+                - cell "אלון ברגר" [ref=f92e1078]
+                - cell [ref=f92e1079]:
+                  - generic [ref=f92e1080]:
+                    - button "סמן עודכן בתפעול" [ref=f92e1081]
+                    - button "פעולות נוספות – הזמנה 1011" [ref=f92e1083]
+              - row "הזמנה 1012, סטודיו קו ישר, 02.12.2026 18:30, לעדכן בתפעול" [ref=f92e1088] [cursor=pointer]:
+                - cell [ref=f92e1089]:
+                  - checkbox "בחר הזמנה 1012" [ref=f92e1090]
+                - cell "תקינה" [ref=f92e1091]
+                - cell "18:30" [ref=f92e1093]
+                - cell "02.12.2026" [ref=f92e1094]
+                - cell "סטודיו קו ישר" [ref=f92e1095]
+                - cell "תל אביב – אבן גבירול" [ref=f92e1097]
+                - cell "₪1,240" [ref=f92e1099]
+                - cell [ref=f92e1100]:
+                  - 'generic "שלב: ממתין לאישור לקוח" [ref=f92e1101]': ממתין לאישור לקוח
+                - cell "אשראי" [ref=f92e1108]
+                - cell "אלון ברגר" [ref=f92e1109]
+                - cell [ref=f92e1110]:
+                  - generic [ref=f92e1111]:
+                    - button "הלקוח אישר" [ref=f92e1112]
+                    - button "פעולות נוספות – הזמנה 1012" [ref=f92e1114]
+    - status
+  - dialog [ref=f92e1120]:
+    - generic [ref=f92e1121]:
+      - generic [ref=f92e1122]: אשכול
+      - combobox "אשכול" [active] [ref=f92e1123]:
+        - option "כל האשכולות"
+        - option "ירושלים"
+        - option "מרכז" [selected]
+    - generic [ref=f92e1124]:
+      - generic [ref=f92e1125]: סניף
+      - combobox "סניף" [ref=f92e1126]:
+        - option "כל הסניפים" [selected]
+        - option "פתח תקווה – סגולה"
+        - option "רמת גן – ביאליק"
+        - option "תל אביב – אבן גבירול"
+    - generic [ref=f92e1127]:
+      - generic [ref=f92e1128]: אמצעי תשלום
+      - combobox "אמצעי תשלום" [ref=f92e1129]:
+        - option "כל אמצעי התשלום" [selected]
+        - option "אשראי"
+        - option "הקפה"
+    - generic [ref=f92e1130]:
+      - generic [ref=f92e1131]: מטפל
+      - combobox "מטפל" [ref=f92e1132]:
+        - option "כל המטפלים" [selected]
+        - option "אלון ברגר"
+    - button "נקה את כל הסינון" [ref=f92e1142] [cursor=pointer]

@@ -1,0 +1,233 @@
+- generic [active] [ref=f47e1]:
+  - main [ref=f47e3]:
+    - generic [ref=f47e4]: "חיפוש: הזמנה, לקוח, מס׳ קריאה, Q, טלפון"
+    - generic [ref=f47e10]:
+      - link "לקוחות" [ref=f47e11] [cursor=pointer]:
+        - /url: "#"
+      - generic [ref=f47e14]:
+        - generic [ref=f47e15]:
+          - generic [ref=f47e16]:
+            - heading "חברת אלפא טכנולוגיות" [level=1] [ref=f47e17]
+            - generic [ref=f47e18]:
+              - generic [ref=f47e19]:
+                - generic [ref=f47e20]: סוג
+                - generic [ref=f47e21]: לקוח קבוע
+              - generic [ref=f47e22]:
+                - generic [ref=f47e23]: איש קשר ראשי
+                - generic [ref=f47e24]: יואב כהן, 050-0000000
+              - generic [ref=f47e25]:
+                - generic [ref=f47e26]: תשלום
+                - generic [ref=f47e27]: הקפה
+              - generic [ref=f47e28]:
+                - generic [ref=f47e29]: מחירון
+                - generic [ref=f47e30]: עסקי 2026
+              - generic [ref=f47e31]:
+                - generic [ref=f47e32]: מטפל
+                - generic [ref=f47e33]: דנה לוי
+            - generic [ref=f47e34]:
+              - generic [ref=f47e35]:
+                - generic [ref=f47e36]: הזמנות ב-12 חודשים
+                - generic [ref=f47e37]: "14"
+              - generic [ref=f47e38]:
+                - generic [ref=f47e39]: סך הזמנות
+                - generic [ref=f47e40]: ₪—
+              - generic [ref=f47e41]:
+                - generic [ref=f47e42]: הזמנה אחרונה
+                - generic [ref=f47e43]: לפני 7 ימים
+              - generic [ref=f47e44]:
+                - generic [ref=f47e45]: סופקו בזמן
+                - generic [ref=f47e46]: 93%
+              - generic [ref=f47e47]:
+                - generic [ref=f47e48]: פתוח לתשלום
+                - generic [ref=f47e49]: ₪—
+          - generic [ref=f47e50]:
+            - button "הזמנה חדשה" [ref=f47e51] [cursor=pointer]
+            - button "תיעוד שיחה" [ref=f47e53] [cursor=pointer]
+            - button "הצעת מחיר" [ref=f47e56] [cursor=pointer]
+            - button "עריכה" [ref=f47e60] [cursor=pointer]
+        - navigation "תיק לקוח" [ref=f47e64]:
+          - button "ציר זמן" [ref=f47e65] [cursor=pointer]
+          - button "הזמנות 14" [ref=f47e66] [cursor=pointer]:
+            - text: הזמנות
+            - generic [ref=f47e67]: "14"
+          - button "הצעות מחיר 3" [ref=f47e68] [cursor=pointer]:
+            - text: הצעות מחיר
+            - generic [ref=f47e69]: "3"
+          - button "פרטים ומחירון" [ref=f47e70] [cursor=pointer]
+          - button "נתונים" [ref=f47e71] [cursor=pointer]
+      - generic [ref=f47e72]:
+        - region "ציר זמן" [ref=f47e73]:
+          - generic [ref=f47e74]:
+            - radiogroup "סוג תיעוד" [ref=f47e75]:
+              - button "שיחה" [ref=f47e76] [cursor=pointer]
+              - button "הערה" [ref=f47e79] [cursor=pointer]
+              - button "משימת חזרה" [ref=f47e83] [cursor=pointer]
+            - textbox "תוכן השיחה" [ref=f47e91]:
+              - /placeholder: מה נאמר בשיחה
+            - generic [ref=f47e92]:
+              - generic [ref=f47e93]: קשור ל
+              - combobox "קשור ל" [ref=f47e94]:
+                - option "בלי קישור" [selected]
+                - 'option "הזמנה #1024, מחר"'
+                - 'option "הצעה #1031"'
+              - button "שמירה" [ref=f47e95] [cursor=pointer]
+          - radiogroup "סינון לפי סוג" [ref=f47e96]:
+            - generic [ref=f47e97]: הצג
+            - button "הכל" [ref=f47e98] [cursor=pointer]
+            - button "הזמנות" [ref=f47e99] [cursor=pointer]
+            - button "הצעות" [ref=f47e100] [cursor=pointer]
+            - button "שיחות והערות" [ref=f47e101] [cursor=pointer]
+            - button "תיעודי טיפול" [ref=f47e102] [cursor=pointer]
+            - button "משימות" [ref=f47e103] [cursor=pointer]
+          - generic [ref=f47e104]:
+            - generic [ref=f47e105]:
+              - generic [ref=f47e106]:
+                - text: היום
+                - generic [ref=f47e107]: ד׳ 25.11
+              - list [ref=f47e108]:
+                - listitem [ref=f47e109]:
+                  - generic [ref=f47e118]:
+                    - generic [ref=f47e119]:
+                      - generic [ref=f47e120]: משימת חזרה
+                      - generic [ref=f47e121]:
+                        - text: לחזור לגבי הצעה
+                        - link "#1031" [ref=f47e122] [cursor=pointer]:
+                          - /url: "#"
+                      - generic [ref=f47e124]:
+                        - text: היום
+                        - generic [ref=f47e125]: 16:00
+                      - generic [ref=f47e126]: נקבע ע״י דנה לוי
+                    - generic [ref=f47e127]:
+                      - button "בוצע" [ref=f47e128] [cursor=pointer]
+                      - button "דחייה" [ref=f47e131] [cursor=pointer]
+                - listitem [ref=f47e135]:
+                  - generic [ref=f47e142]:
+                    - generic [ref=f47e143]: שיחה, אין מענה
+                    - generic [ref=f47e144]:
+                      - text: על הצעה
+                      - link "#1031" [ref=f47e145] [cursor=pointer]:
+                        - /url: "#"
+                    - generic [ref=f47e147]: ניסיון 2
+                    - generic [ref=f47e148]: 11:05 דנה לוי
+            - generic [ref=f47e149]:
+              - generic [ref=f47e150]:
+                - text: אתמול
+                - generic [ref=f47e151]: ג׳ 24.11
+              - list [ref=f47e152]:
+                - listitem [ref=f47e153]:
+                  - generic [ref=f47e158]:
+                    - generic [ref=f47e159]:
+                      - generic [ref=f47e160]: תיעוד טיפול
+                      - generic [ref=f47e161]:
+                        - text: על הזמנה
+                        - link "#1019" [ref=f47e162] [cursor=pointer]:
+                          - /url: "#"
+                      - generic [ref=f47e164]: איחור
+                      - generic [ref=f47e165]: 14:20 דנה לוי
+                    - paragraph [ref=f47e166]: הלקוח התקשר על איחור של 25 דקות. התנצלנו, בדקנו מול הסניף וסיכמנו הנחה בהזמנה הבאה.
+                    - generic [ref=f47e167]:
+                      - generic [ref=f47e168]: סניף רמת גן – ביאליק
+                      - generic [ref=f47e169]: אספקה סופקה באיחור
+                      - generic [ref=f47e170]: פיצוי הנחה בהזמנה הבאה
+                      - generic [ref=f47e171]:
+                        - text: סכום
+                        - generic [ref=f47e172]: ₪—
+                - listitem [ref=f47e173]:
+                  - generic [ref=f47e177]:
+                    - generic [ref=f47e178]:
+                      - generic [ref=f47e179]: שיחה
+                      - generic [ref=f47e180]: 09:30 יוסי מזרחי
+                    - paragraph [ref=f47e181]: ביקשו הצעה לאירוע סוף שנה, כ-40 פיצות. סיכמנו לשלוח היום.
+            - generic [ref=f47e182]:
+              - generic [ref=f47e183]:
+                - text: ב׳
+                - generic [ref=f47e184]: "23.11"
+              - list [ref=f47e185]:
+                - listitem [ref=f47e186]:
+                  - generic [ref=f47e192]:
+                    - generic [ref=f47e193]:
+                      - text: הצעת מחיר
+                      - link "#1031" [ref=f47e194] [cursor=pointer]:
+                        - /url: "#"
+                      - text: נשלחה
+                    - generic [ref=f47e196]: בתוקף עד 02.12
+                    - generic [ref=f47e197]: 10:10 יוסי מזרחי
+            - generic [ref=f47e198]:
+              - generic [ref=f47e199]:
+                - text: ד׳
+                - generic [ref=f47e200]: "18.11"
+              - list [ref=f47e201]:
+                - listitem [ref=f47e202]:
+                  - generic [ref=f47e209]:
+                    - generic [ref=f47e210]:
+                      - generic [ref=f47e211]:
+                        - text: הזמנה
+                        - link "#1019" [ref=f47e212] [cursor=pointer]:
+                          - /url: "#"
+                        - text: סופקה
+                      - generic [ref=f47e214]: באיחור
+                      - generic [ref=f47e215]: 12:55
+                    - generic [ref=f47e216]:
+                      - generic [ref=f47e217]: 18 פיצות
+                      - generic [ref=f47e219]: סניף רמת גן – ביאליק
+                      - generic [ref=f47e220]:
+                        - text: סכום
+                        - generic [ref=f47e221]: ₪—
+          - button "הצג עוד" [ref=f47e223] [cursor=pointer]
+        - complementary "פרטי הלקוח" [ref=f47e226]:
+          - generic [ref=f47e227]:
+            - generic [ref=f47e228]:
+              - heading "פתוח עכשיו" [level=2] [ref=f47e229]
+              - generic [ref=f47e230]: "3"
+            - generic [ref=f47e235]:
+              - generic [ref=f47e236]:
+                - generic [ref=f47e237]: "הזמנה #1024"
+                - generic [ref=f47e238]: לעדכן בתפעול
+              - generic [ref=f47e242]: מחר 12:30, פתוחה
+            - generic [ref=f47e243]:
+              - generic [ref=f47e247]:
+                - generic [ref=f47e248]:
+                  - generic [ref=f47e249]: "הצעה #1031"
+                  - generic [ref=f47e250]: בטיפול
+                - generic [ref=f47e251]: אירוע סוף שנה, חזרה היום
+              - button "אשר והפוך להזמנה" [ref=f47e252] [cursor=pointer]
+            - generic [ref=f47e263]:
+              - text: משימת חזרה
+              - generic [ref=f47e264]: "היום 16:00, לגבי הצעה #1031"
+          - generic [ref=f47e265]:
+            - generic [ref=f47e266]:
+              - heading "אנשי קשר" [level=2] [ref=f47e267]
+              - button "הוספה" [ref=f47e269] [cursor=pointer]
+            - generic [ref=f47e271]:
+              - generic [ref=f47e272]: י
+              - generic [ref=f47e273]:
+                - generic [ref=f47e274]: יואב כהן
+                - generic [ref=f47e275]: 050-0000000
+              - generic [ref=f47e276]: ראשי
+            - generic [ref=f47e277]:
+              - generic [ref=f47e278]: ר
+              - generic [ref=f47e279]:
+                - generic [ref=f47e280]: רונית לוי
+                - text: הנהלת חשבונות
+          - generic [ref=f47e281]:
+            - heading "כתובות" [level=2] [ref=f47e283]
+            - generic [ref=f47e284]:
+              - generic [ref=f47e285]: ז׳בוטינסקי 7, רמת גן
+              - text: ברירת מחדל, סניף רמת גן – ביאליק
+            - generic [ref=f47e286]:
+              - generic [ref=f47e287]: הברזל 30, תל אביב
+              - text: סניף רמת החייל
+          - generic [ref=f47e288]:
+            - heading "הנחיות חיוב" [level=2] [ref=f47e290]
+            - paragraph [ref=f47e291]: לציין בחשבונית את מספר ההזמנה הפנימי של הלקוח. חשבונית מרוכזת בסוף החודש.
+  - navigation "ראשי" [ref=f47e292]:
+    - link "היום" [ref=f47e293] [cursor=pointer]:
+      - /url: "#"
+    - link "הזמנות" [ref=f47e297] [cursor=pointer]:
+      - /url: "#"
+    - link "לקוחות" [ref=f47e301] [cursor=pointer]:
+      - /url: "#"
+    - link "הצעות" [ref=f47e306] [cursor=pointer]:
+      - /url: "#"
+    - link "עוד" [ref=f47e310] [cursor=pointer]:
+      - /url: "#"

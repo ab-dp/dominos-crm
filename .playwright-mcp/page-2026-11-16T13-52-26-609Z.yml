@@ -1,0 +1,267 @@
+- generic [active] [ref=e1]:
+  - generic [ref=e2]:
+    - generic [ref=e9]:
+      - link [aria-hidden] [ref=e1976] [cursor=pointer]:
+        - /url: "#main"
+        - text: דלג לתוכן
+      - banner [aria-hidden] [ref=e11]:
+        - button [ref=e1977]:
+          - generic [ref=e16]: "חיפוש: הזמנה, לקוח, מס' Q, ח.פ, טלפון…"
+          - generic [ref=e17]: /
+        - generic [ref=e18]:
+          - button [ref=e1978] [cursor=pointer]:
+            - generic [ref=e21]: הזמנה חדשה
+            - generic [aria-hidden] [ref=e22]: "N"
+          - generic [ref=e23]:
+            - generic [aria-hidden] [ref=e24]: א
+            - generic [ref=e25]:
+              - generic [ref=e26]: אלון ברגר
+              - generic [ref=e27]: מנהל מערכת
+            - button [ref=e1979] [cursor=pointer]:
+              - generic [ref=e32]: התנתק
+      - navigation [aria-hidden] [ref=e1980]:
+        - link [ref=e1981] [cursor=pointer]:
+          - /url: "#/today"
+        - generic [ref=e35]:
+          - generic [ref=e36]:
+            - paragraph [ref=e37]: עבודה יומית
+            - list [ref=e38]:
+              - listitem [ref=e39]:
+                - link [ref=e1982] [cursor=pointer]:
+                  - /url: "#/today"
+                  - generic [ref=e45]: היום
+                  - generic [ref=e46]: "9"
+              - listitem [ref=e47]:
+                - link [ref=e1983] [cursor=pointer]:
+                  - /url: "#/orders"
+                  - generic [ref=e53]: הזמנות
+              - listitem [ref=e54]:
+                - link [ref=e1984] [cursor=pointer]:
+                  - /url: "#/board"
+                  - generic [ref=e62]: בורד
+              - listitem [ref=e63]:
+                - link [ref=e1985] [cursor=pointer]:
+                  - /url: "#/quotes"
+                  - generic [ref=e69]: הצעות מחיר
+                  - generic [ref=e70]: "1"
+              - listitem [ref=e71]:
+                - link [ref=e1986] [cursor=pointer]:
+                  - /url: "#/ops"
+                  - generic [ref=e79]: סיכום לתפעול
+              - listitem [ref=e80]:
+                - link [ref=e1987] [cursor=pointer]:
+                  - /url: "#/exceptions"
+                  - generic [ref=e85]: חריגים ומשימות
+                  - generic [ref=e86]: "4"
+          - generic [ref=e87]:
+            - paragraph [ref=e88]: מאגרים
+            - list [ref=e89]:
+              - listitem [ref=e90]:
+                - link [ref=e1988] [cursor=pointer]:
+                  - /url: "#/customers"
+                  - generic [ref=e98]: לקוחות
+              - listitem [ref=e99]:
+                - link [ref=e1989] [cursor=pointer]:
+                  - /url: "#/leads"
+                  - generic [ref=e106]: לקוחות פוטנציאליים
+                  - generic [ref=e107]: "3"
+              - listitem [ref=e108]:
+                - link [ref=e1990] [cursor=pointer]:
+                  - /url: "#/pricelists"
+                  - generic [ref=e115]: מחירונים
+              - listitem [ref=e116]:
+                - link [ref=e1991] [cursor=pointer]:
+                  - /url: "#/branches"
+                  - generic [ref=e123]: סניפים ואשכולות
+          - generic [ref=e124]:
+            - paragraph [ref=e125]: ניהול
+            - list [ref=e126]:
+              - listitem [ref=e127]:
+                - link [ref=e1992] [cursor=pointer]:
+                  - /url: "#/reports"
+                  - generic [ref=e132]: דוחות
+              - listitem [ref=e133]:
+                - link [ref=e1993] [cursor=pointer]:
+                  - /url: "#/settings"
+                  - generic [ref=e139]: הגדרות
+                  - generic [ref=e140]: "1"
+        - generic [ref=e141]:
+          - link [ref=e1994] [cursor=pointer]:
+            - /url: "#/styleguide"
+            - generic [ref=e150]: מדריך סגנון
+          - button [expanded] [ref=e1995] [cursor=pointer]:
+            - generic [ref=e156]: קפל תפריט
+      - main [ref=e157]:
+        - generic "טוען מסך" [ref=e1997]
+    - status:
+      - generic [ref=e2006]:
+        - generic [ref=e2010]: "שינוי נשמר: ההערות להנהלת חשבונות · הזמנה 1013"
+        - button "בטל" [ref=e2011] [cursor=pointer]
+        - button "סגור הודעה" [ref=e2015] [cursor=pointer]
+  - dialog "הזמנה 1013 · אלפא מערכות בע\"מ" [ref=e1738]:
+    - generic [ref=e1740]:
+      - heading "הזמנה 1013 · אלפא מערכות בע\"מ" [level=2] [ref=e1741]
+      - 'img "חסר: חסר: תעודת רכש, לעדכן בתפעול" [ref=e1742]':
+        - generic [ref=e1743]: חסר
+      - button "מסך מלא" [ref=e1744] [cursor=pointer]
+      - button "סגור תיק הזמנה (Esc)" [ref=e1750] [cursor=pointer]
+    - region "תוכן תיק ההזמנה" [ref=e1754]:
+      - region "להעברה לקופה" [ref=e1755]:
+        - generic [ref=e1756]:
+          - heading "להעברה לקופה" [level=3] [ref=e1757]
+          - button "העתק הכל" [ref=e1758] [cursor=pointer]
+        - generic [ref=e1762]:
+          - generic [ref=e1763]:
+            - generic [ref=e1764]: תאריך
+            - 'button "תאריך: 2026-11-20. לחץ לעריכה" [ref=e1765]':
+              - generic [ref=e1766]: שישי 20.11.2026
+          - generic [ref=e1770]:
+            - generic [ref=e1771]: שעה
+            - 'button "שעה: 12:30. לחץ לעריכה" [ref=e1772]':
+              - generic [ref=e1773]: 12:30
+          - generic [ref=e1777]:
+            - generic [ref=e1778]: סניף
+            - 'button "סניף: תל אביב – אבן גבירול. לחץ לשינוי" [ref=e1779]':
+              - generic [ref=e1780]:
+                - text: תל אביב – אבן גבירול
+                - generic [ref=e1781]: · אשכול מרכז
+          - generic [ref=e1785]:
+            - generic [ref=e1786]: לקוח
+            - generic [ref=e1787]: אלפא מערכות בע"מ
+          - generic [ref=e1788]:
+            - generic [ref=e1789]: אמצעי תשלום
+            - radiogroup "אמצעי תשלום" [ref=e1791]:
+              - radio "אשראי" [ref=e1792] [cursor=pointer]
+              - radio "הקפה" [checked] [ref=e1793] [cursor=pointer]
+              - radio "מזומן" [ref=e1794] [cursor=pointer]
+              - radio "אחר" [ref=e1795] [cursor=pointer]
+          - generic [ref=e1796]:
+            - generic [ref=e1797]: טלפון הקפה
+            - 'button "טלפון הקפה: 054-6101010. לחץ לעריכה" [ref=e1798]':
+              - generic [ref=e1799]: 054-6101010
+          - generic [ref=e1803]:
+            - generic [ref=e1804]: איש קשר לקבלה
+            - 'button "איש קשר לקבלה: מיכל אברהם. לחץ לעריכה" [ref=e1805]':
+              - generic [ref=e1806]: מיכל אברהם
+          - generic [ref=e1810]:
+            - generic [ref=e1811]: טלפון איש הקשר
+            - 'button "טלפון איש הקשר: 054-6101011. לחץ לעריכה" [ref=e1812]':
+              - generic [ref=e1813]: 054-6101011
+          - generic [ref=e1817]:
+            - generic [ref=e1818]: סוג
+            - radiogroup "משלוח או איסוף" [ref=e1820]:
+              - radio "משלוח" [checked] [ref=e1821] [cursor=pointer]
+              - radio "איסוף עצמי" [ref=e1822] [cursor=pointer]
+          - generic [ref=e1824]:
+            - generic [ref=e1825]: כתובת
+            - 'button "כתובת: הברזל 30, תל אביב. לחץ לעריכה" [ref=e1826]':
+              - generic [ref=e1827]: הברזל 30, תל אביב
+        - generic [ref=e1831]:
+          - generic [ref=e1832]:
+            - generic [ref=e1833]: תכולת ההזמנה
+            - button "עריכה" [ref=e1834] [cursor=pointer]
+          - generic [ref=e1835]:
+            - generic [ref=e1836]:
+              - generic [ref=e1837]: פיצות 18
+              - generic [ref=e1838]:
+                - generic [ref=e1839]:
+                  - generic [ref=e1840]: 12 משפחתית
+                  - generic [ref=e1841]:
+                    - generic [ref=e1842]: 4 פטריות
+                    - generic [ref=e1843]: 3 זיתים, בצל
+                    - generic [ref=e1844]: "2 חצי-חצי: פטריות | זיתים"
+                    - generic [ref=e1845]: 3 ללא תוספת
+                - generic [ref=e1846]:
+                  - generic [ref=e1847]: 6 אישית
+                  - generic [ref=e1848]: 6 תירס
+            - generic [ref=e1850]:
+              - generic [ref=e1851]: ליד הפיצה 6
+              - generic [ref=e1852]:
+                - generic [ref=e1853]: 4 לחם שום
+                - generic [ref=e1855]:
+                  - generic [ref=e1856]: 2 סל תוספות
+                  - generic [ref=e1857]: 2 בלי רוטב
+            - generic [ref=e1859]:
+              - generic [ref=e1860]: קינוחים 6
+              - generic [ref=e1861]: 6 סופלה
+            - generic [ref=e1862]:
+              - generic [ref=e1863]: משקאות 18
+              - generic [ref=e1864]: 6 קולה 1.5 ליטר · 12 מים 0.5
+        - generic [ref=e1866]:
+          - generic [ref=e1867]: הערות להזמנה
+          - 'button "הערות להזמנה: להגיע לשער האחורי, להתקשר 10 דקות לפני. לחץ לעריכה" [ref=e1868]':
+            - generic [ref=e1869]: להגיע לשער האחורי, להתקשר 10 דקות לפני
+        - generic [ref=e1873]:
+          - generic [ref=e1874]: סכום לחיוב
+          - generic [ref=e1875]: ₪2,480
+          - generic [ref=e1876]: כולל משלוח ₪30
+        - form "העברה ל-Q" [ref=e1877]:
+          - paragraph [ref=e1878]: התפעול עוד לא עודכן. אפשר להמשיך.
+          - generic [ref=e1881]:
+            - generic [ref=e1882]: מס' הזמנה ב-Q
+            - textbox "מס' הזמנה ב-Q" [ref=e1883]
+          - generic [ref=e1884]:
+            - generic [ref=e1885]: הסכום שירד ב-Q (₪)
+            - textbox "הסכום שירד ב-Q (₪)" [ref=e1886]
+          - generic [ref=e1887] [cursor=pointer]:
+            - checkbox "נשלח בקבוצת תפעול" [ref=e1888]
+            - text: נשלח בקבוצת תפעול
+          - button "הועבר ל-Q" [ref=e1890] [cursor=pointer]
+      - generic [ref=e1892]:
+        - generic [ref=e1893]:
+          - list "ציר ההזמנה" [ref=e1894]:
+            - listitem [ref=e1895]:
+              - button "לקוח אישר – לחץ לתיקון" [ref=e1900] [cursor=pointer]: לקוח אישר
+            - listitem [ref=e1901]:
+              - generic [aria-hidden] [ref=e1902]: "2"
+              - generic [ref=e1903]: עודכן בתפעול
+            - listitem [ref=e1905]:
+              - generic [aria-hidden] [ref=e1906]: "3"
+              - generic [ref=e1907]: הוקלד ל-Q
+            - listitem [ref=e1909]:
+              - generic [aria-hidden] [ref=e1910]: "4"
+              - generic [ref=e1911]: סופקה
+          - generic [ref=e1913]:
+            - generic [ref=e1914]: הצעד הבא
+            - button "סמן עודכן בתפעול" [ref=e1915] [cursor=pointer]
+            - button "ביטול הזמנה" [ref=e1917] [cursor=pointer]
+        - generic "מה חסר" [ref=e1919]:
+          - generic [ref=e1920]:
+            - generic [ref=e1921]: "חסר: תעודת רכש"
+            - button "השלם פרטים" [ref=e1922] [cursor=pointer]
+      - tablist "עוד בתיק ההזמנה" [ref=e1924]:
+        - tab "פרטים נוספים" [selected] [ref=e1925] [cursor=pointer]
+        - tab "תשלום ומסמכים" [ref=e1926] [cursor=pointer]
+        - tab "היסטוריה" [ref=e1927] [cursor=pointer]
+      - tabpanel "פרטים נוספים" [ref=e1928]:
+        - region "פרטים נוספים" [ref=e1929]:
+          - heading "פרטים נוספים" [level=3] [ref=e1931]
+          - generic [ref=e1932]:
+            - generic [ref=e1933]:
+              - generic [ref=e1934]: לקוח
+              - button "אלפא מערכות בע\"מ · לתיק הלקוח" [ref=e1936] [cursor=pointer]
+            - generic [ref=e1937]:
+              - generic [ref=e1938]: ערוץ / מספר פניה
+              - 'button "ערוץ / מספר פניה: וואטסאפ. לחץ לעריכה" [ref=e1939]':
+                - generic [ref=e1940]: וואטסאפ
+            - generic [ref=e1944]:
+              - generic [ref=e1945]: מטפל
+              - generic [ref=e1947]:
+                - text: אלון ברגר
+                - button "שנה מטפל" [ref=e1948] [cursor=pointer]
+            - generic [ref=e1949]:
+              - generic [ref=e1950]: נוצר ע״י
+              - generic [ref=e1951]: מאיה כהן · 16.11.2026
+            - generic [ref=e1952]:
+              - generic [ref=e1953]: טלפון הסניף
+              - generic [ref=e1954]: 053-5001102
+            - generic [ref=e1955]:
+              - generic [ref=e1956]: אשכול
+              - generic [ref=e1957]: מרכז
+            - generic [ref=e1958]:
+              - generic [ref=e1959]: הערות להנהלת חשבונות
+              - 'button "הערות להנהלת חשבונות: חשבונית בסוף החודש לרחל ממחלקת כספים. לחץ לעריכה" [ref=e2019]':
+                - generic [ref=e2020]: חשבונית בסוף החודש לרחל ממחלקת כספים
+    - generic [ref=e1965]:
+      - button "מחק הזמנה" [ref=e1966] [cursor=pointer]
+      - button "חזרה לרשימה" [ref=e1970] [cursor=pointer]

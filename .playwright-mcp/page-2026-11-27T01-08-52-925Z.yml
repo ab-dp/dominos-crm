@@ -1,0 +1,387 @@
+- generic:
+  - generic:
+    - generic [aria-hidden]:
+      - link:
+        - /url: "#main"
+        - text: דלג לתוכן
+      - banner:
+        - button:
+          - generic: "חיפוש: הזמנה, לקוח, מס' Q, מס' קריאה, ח.פ, טלפון…"
+        - generic:
+          - button:
+            - generic: הזמנה חדשה
+          - generic:
+            - generic [aria-hidden]: א
+            - generic:
+              - generic: אלון ברגר
+              - generic: מנהל מערכת
+            - button:
+              - generic: התנתק
+      - navigation:
+        - link:
+          - /url: "#/today"
+        - generic:
+          - generic:
+            - paragraph: עבודה יומית
+            - list:
+              - listitem:
+                - link:
+                  - /url: "#/today"
+                  - generic: היום
+                  - generic: "6"
+              - listitem:
+                - link:
+                  - /url: "#/orders"
+                  - generic: הזמנות
+              - listitem:
+                - link:
+                  - /url: "#/ops"
+                  - generic: סיכום לתפעול
+              - listitem:
+                - link:
+                  - /url: "#/exceptions"
+                  - generic: משימות וחריגים
+                  - generic: "3"
+          - generic:
+            - paragraph: לקוחות ומכירות
+            - list:
+              - listitem:
+                - link:
+                  - /url: "#/customers"
+                  - generic: לקוחות
+              - listitem:
+                - link:
+                  - /url: "#/quotes"
+                  - generic: הצעות מחיר
+                  - generic: "2"
+              - listitem:
+                - link:
+                  - /url: "#/leads"
+                  - generic: לקוחות פוטנציאליים
+                  - generic: "3"
+          - generic:
+            - paragraph: קטלוג
+            - list:
+              - listitem:
+                - link:
+                  - /url: "#/pricelists"
+                  - generic: תפריט ומחירונים
+              - listitem:
+                - link:
+                  - /url: "#/branches"
+                  - generic: סניפים ואשכולות
+          - generic:
+            - paragraph: ניהול
+            - list:
+              - listitem:
+                - link:
+                  - /url: "#/board"
+                  - generic: בורד
+              - listitem:
+                - link:
+                  - /url: "#/reports"
+                  - generic: דוחות
+              - listitem:
+                - link:
+                  - /url: "#/settings"
+                  - generic: הגדרות
+                  - generic: "1"
+        - generic:
+          - link:
+            - /url: "#/styleguide"
+            - generic: מדריך סגנון
+          - button [expanded]:
+            - generic: קפל תפריט
+      - main:
+        - generic:
+          - generic:
+            - button: לקוחות
+            - generic:
+              - generic:
+                - generic [aria-hidden]: א
+                - generic:
+                  - heading [level=1]: אלפא מערכות בע"מ
+                  - paragraph:
+                    - generic: קבוע
+                    - generic:
+                      - text: ח.פ
+                      - generic: "514000001"
+                - generic:
+                  - button:
+                    - generic: הזמנה
+                  - button:
+                    - generic: הערה
+                  - button:
+                    - generic: עריכה
+                  - button
+              - generic:
+                - generic:
+                  - text: מיכל אברהם
+                  - generic: · מנהלת משרד
+                  - link:
+                    - /url: tel:0546101011
+                    - generic: 054-6101011
+                  - link:
+                    - /url: mailto:michal@alpha.co.il
+                    - generic: michal@alpha.co.il
+                - generic: הקפה
+                - generic:
+                  - text: טלפון הקפה
+                  - generic: 054-6101010
+                  - text: · ייעודי
+                - generic: "מחירון: מחירון עסקי 2026"
+                - generic: תעודת רכש נדרשת
+              - note:
+                - generic: הנחיות קבועות
+                - generic: להגיע לשער האחורי, להתקשר 10 דקות לפני
+            - tablist:
+              - tab [selected]: סקירה
+              - tab:
+                - text: הזמנות והצעות
+                - generic: "9"
+              - tab: פרטים ומחירון
+              - tab: פעילות
+            - tabpanel:
+              - generic:
+                - group:
+                  - button [pressed]: החודש
+                  - button: 3 חודשים
+                  - button: 12 חודשים
+                - generic:
+                  - generic:
+                    - generic: הזמנות בתקופה
+                    - generic: "3"
+                  - generic:
+                    - generic: סך (לפי סכום Q)
+                    - generic: ₪3,380
+                  - generic:
+                    - generic: ממוצע הזמנה
+                    - generic: ₪1,127
+                  - generic:
+                    - generic: ימים מאז הזמנה אחרונה
+                    - generic: "1"
+                  - generic:
+                    - generic: פתוח לתשלום
+                    - generic: ₪2,140
+                - region:
+                  - generic:
+                    - heading [level=2]: 12 חודשים אחרונים
+                    - button: לסיכום החודשי
+                  - group:
+                    - generic [aria-hidden]:
+                      - generic: ₪5,000
+                      - generic: ₪2,500
+                      - generic: ₪0
+                    - generic:
+                      - button:
+                        - generic: "12.2025"
+                      - button
+                      - button:
+                        - generic: "02.2026"
+                      - button
+                      - button:
+                        - generic: "04.2026"
+                      - button
+                      - button:
+                        - generic: "06.2026"
+                      - button
+                      - button:
+                        - generic: "08.2026"
+                      - button
+                      - button:
+                        - generic: "10.2026"
+                      - button
+                - generic:
+                  - generic:
+                    - generic: הזמנה אחרונה
+                    - button:
+                      - generic: הזמנה 1001
+                      - generic: 26.11.2026 · 12:30 · תל אביב – אבן גבירול
+                      - generic: ₪1,240
+                  - generic:
+                    - generic: הזמנה הבאה
+                    - button:
+                      - generic: הזמנה 1023
+                      - generic: 27.11.2026 · 05:45 · תל אביב – אבן גבירול
+                      - generic: ₪900
+                  - generic:
+                    - generic: תיעודי טיפול
+                    - generic: אין
+                  - generic:
+                    - generic: פרטים חסרים
+                    - generic: התיק מלא
+    - status
+  - dialog "הזמנה חדשה" [ref=f145e2]:
+    - generic [ref=f145e3]:
+      - heading "הזמנה חדשה" [level=2] [ref=f145e4]
+      - tablist "סוג ההזמנה" [ref=f145e5]:
+        - tab "הזמנה" [active] [selected] [ref=f145e6] [cursor=pointer]
+        - tab "לקוח חדש" [ref=f145e10] [cursor=pointer]
+      - button "סגור" [ref=f145e14] [cursor=pointer]
+    - generic [ref=f145e18]:
+      - group "לקוח" [ref=f145e20]:
+        - generic [ref=f145e22]:
+          - generic [ref=f145e23]: בחר לקוחחובה
+          - button "בחר לקוחחובה" [ref=f145e24] [cursor=pointer]:
+            - generic [ref=f145e25]:
+              - generic [ref=f145e26]: אלפא מערכות בע"מ
+              - generic [ref=f145e27]: קבוע
+      - group "מועד וסניף" [ref=f145e30]:
+        - generic [ref=f145e32]:
+          - generic [ref=f145e33]:
+            - generic [ref=f145e34]: תאריך אספקהחובה
+            - generic [ref=f145e35]:
+              - textbox "תאריך אספקהחובה קיצור תאריך יום שישי" [ref=f145e36]: 2026-11-27
+              - group "קיצור תאריך" [ref=f145e37]:
+                - button "היום" [pressed] [ref=f145e38] [cursor=pointer]
+                - button "מחר" [ref=f145e39] [cursor=pointer]
+            - generic [ref=f145e40]: יום שישי
+          - generic [ref=f145e41]:
+            - generic [ref=f145e42]: שעה
+            - textbox "שעה" [ref=f145e43]
+        - generic [ref=f145e46]:
+          - generic [ref=f145e47]: סניף
+          - button "סניף" [ref=f145e48] [cursor=pointer]:
+            - generic [ref=f145e49]: בחר סניף…
+        - generic [ref=f145e52]:
+          - generic [ref=f145e53]:
+            - generic [ref=f145e54]: ערוץחובה
+            - combobox "ערוץחובה" [ref=f145e55] [cursor=pointer]:
+              - option "בחר ערוץ…" [selected]
+              - option "מכירות"
+              - option "קובץ פעלטון"
+              - option "מייל"
+              - option "יום הולדת"
+              - option "מוקד"
+              - option "well-b"
+          - generic [ref=f145e56]:
+            - generic [ref=f145e57]: מספר קריאה
+            - textbox "מספר קריאה" [ref=f145e58]:
+              - /placeholder: לא חובה
+      - group "אספקה" [ref=f145e59]:
+        - generic [ref=f145e62]:
+          - generic [ref=f145e63]: סוג
+          - radiogroup "משלוח או איסוף" [ref=f145e64]:
+            - radio "משלוח" [checked] [ref=f145e65] [cursor=pointer]
+            - radio "איסוף עצמי" [ref=f145e66] [cursor=pointer]
+        - group "אנשי הקשר השמורים של הלקוח" [ref=f145e67]:
+          - generic [ref=f145e68]: האם זה איש הקשר?
+          - button "מיכל אברהם · 054-6101011 · מנהלת משרד" [ref=f145e69] [cursor=pointer]:
+            - text: מיכל אברהם ·
+            - generic [ref=f145e70]: 054-6101011
+            - generic [ref=f145e71]: · מנהלת משרד
+          - button "אורי טל · 054-6101012 · קבלה" [ref=f145e72] [cursor=pointer]:
+            - text: אורי טל ·
+            - generic [ref=f145e73]: 054-6101012
+            - generic [ref=f145e74]: · קבלה
+        - generic [ref=f145e75]:
+          - generic [ref=f145e76]:
+            - generic [ref=f145e77]: איש קשר לקבלת ההזמנה
+            - textbox "איש קשר לקבלת ההזמנה" [ref=f145e78]:
+              - /placeholder: מי מקבל את ההזמנה
+          - generic [ref=f145e79]:
+            - generic [ref=f145e80]: טלפון
+            - textbox "טלפון" [ref=f145e81]:
+              - /placeholder: 05X-XXXXXXX
+        - generic [ref=f145e83]:
+          - generic [ref=f145e84]: כתובת אספקה
+          - textbox "כתובת אספקה" [ref=f145e85]:
+            - /placeholder: רחוב, מספר, עיר
+            - text: הברזל 30, תל אביב
+      - group "פריטים ומחיר" [ref=f145e86]:
+        - note [ref=f145e88]: "הערת מחיר: מחיר לפי המחיר בממשק WellBe"
+        - generic [ref=f145e89]:
+          - generic [ref=f145e90]:
+            - generic [ref=f145e91]: מחירון
+            - combobox "מחירון" [ref=f145e92]:
+              - option "מחירון עסקי 2026 – של הלקוח" [selected]
+              - option "מחירון עסקים"
+              - option "ללא מחירון"
+          - generic [ref=f145e93]: מחירי משלוח
+        - generic [ref=f145e94]:
+          - tablist "קטגוריה" [ref=f145e95]:
+            - tab "פיצות" [selected] [ref=f145e96] [cursor=pointer]
+            - tab "ליד הפיצה" [ref=f145e97] [cursor=pointer]
+            - tab "כריכים" [ref=f145e98] [cursor=pointer]
+            - tab "קינוחים" [ref=f145e99] [cursor=pointer]
+            - tab "משקאות" [ref=f145e100] [cursor=pointer]
+          - generic [ref=f145e102]:
+            - button "סוג פיצה" [ref=f145e103] [cursor=pointer]
+            - generic [ref=f145e106]:
+              - generic [ref=f145e107]: "או בחירה מהירה:"
+              - button "משפחתיות – רגילה" [ref=f145e108] [cursor=pointer]
+              - button "משפחתיות – עם תוספת" [ref=f145e109] [cursor=pointer]
+              - button "אישיות – רגילה" [ref=f145e110] [cursor=pointer]
+              - button "מגש פסטה" [ref=f145e111] [cursor=pointer]
+              - button "משפחתית" [ref=f145e112] [cursor=pointer]
+          - paragraph [ref=f145e113]
+        - generic [ref=f145e114]:
+          - generic [ref=f145e115]:
+            - text: פריטים
+            - generic [ref=f145e116]: ₪0
+          - generic [ref=f145e117]:
+            - text: דמי משלוח
+            - textbox "דמי משלוח (₪)" [ref=f145e118]:
+              - /placeholder: "0"
+          - generic [ref=f145e119]:
+            - text: סה"כ לחיוב
+            - generic [ref=f145e120]: ₪0
+        - paragraph [ref=f145e121]: המחיר נשמר בתוך ההזמנה. שינוי מחירון בעתיד לא ישנה אותה.
+      - group "תשלום" [ref=f145e122]:
+        - generic [ref=f145e124]:
+          - generic [ref=f145e125]:
+            - generic [ref=f145e126]: אמצעי תשלום
+            - radiogroup "אמצעי תשלום" [ref=f145e127]:
+              - radio "אשראי" [ref=f145e128] [cursor=pointer]
+              - radio "הקפה" [checked] [ref=f145e129] [cursor=pointer]
+              - radio "מזומן" [ref=f145e130] [cursor=pointer]
+              - radio "אחר" [ref=f145e131] [cursor=pointer]
+          - generic [ref=f145e132]:
+            - generic [ref=f145e133]: טלפון הקפה
+            - textbox "טלפון הקפה" [ref=f145e134]:
+              - /placeholder: 05X-XXXXXXX
+              - text: 054-6101010
+      - group "תעודת רכש" [ref=f145e135]:
+        - generic [ref=f145e138]:
+          - generic [ref=f145e139]: מס' תעודת רכש
+          - textbox "מס' תעודת רכש הלקוח בדרך כלל עובד עם תעודת רכש" [ref=f145e140]:
+            - /placeholder: אפשר גם אחר כך
+          - generic [ref=f145e141]: הלקוח בדרך כלל עובד עם תעודת רכש
+        - generic [ref=f145e142]:
+          - generic [ref=f145e145]: גרור לכאן קובץ, או
+          - button "צרף תעודת רכש" [ref=f145e146] [cursor=pointer]
+          - generic [ref=f145e148]: PDF או תמונה, עד 2MB
+      - group "הערות" [ref=f145e149]:
+        - note [ref=f145e151]: "הנחיות קבועות של הלקוח: להגיע לשער האחורי, להתקשר 10 דקות לפני"
+        - generic [ref=f145e152]:
+          - generic [ref=f145e153]: הערות להזמנה
+          - textbox "הערות להזמנה" [ref=f145e154]:
+            - /placeholder: "למשל: להגיע לשער האחורי, להתקשר 10 דקות לפני"
+        - paragraph [ref=f145e155]:
+          - button "+ הערות להנהלת חשבונות" [ref=f145e156] [cursor=pointer]
+          - generic [ref=f145e157]: "· מהלקוח: חשבונית למחלקת כספים"
+    - list "לפני השמירה" [ref=f145e158]:
+      - listitem [ref=f145e159]:
+        - generic [ref=f145e162]:
+          - text: "חובה לפני שמירה:"
+          - button "ערוץ" [ref=f145e163] [cursor=pointer]
+      - listitem [ref=f145e164]:
+        - generic [ref=f145e167]:
+          - text: "חסרים:"
+          - button "טלפון" [ref=f145e169] [cursor=pointer]
+          - generic [ref=f145e170]:
+            - text: ","
+            - button "שעה" [ref=f145e171] [cursor=pointer]
+          - generic [ref=f145e172]:
+            - text: ","
+            - button "סניף" [ref=f145e173] [cursor=pointer]
+          - generic [ref=f145e174]:
+            - text: ","
+            - button "פריטים" [ref=f145e175] [cursor=pointer]
+          - generic [ref=f145e176]:
+            - text: ","
+            - button "תעודת רכש" [ref=f145e177] [cursor=pointer]
+          - text: – אפשר לשמור עכשיו, וההזמנה תסומן כחסרה עד שישלימו.
+    - generic [ref=f145e178]:
+      - button "שמור הזמנה עם 6 פרטים חסרים" [ref=f145e179] [cursor=pointer]
+      - button "ביטול" [ref=f145e181] [cursor=pointer]

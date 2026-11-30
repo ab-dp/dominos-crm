@@ -1,0 +1,114 @@
+- generic [ref=f92e2]:
+  - generic [ref=f92e9]:
+    - link "דלג לתוכן" [ref=f92e10] [cursor=pointer]:
+      - /url: "#main"
+    - banner [ref=f92e11]:
+      - 'button "חיפוש: הזמנה, לקוח, מס'' Q, ח.פ, טלפון (/)" [ref=f92e12]':
+        - generic [ref=f92e16]: "חיפוש: הזמנה, לקוח, מס' Q, ח.פ, טלפון…"
+        - generic [ref=f92e17]: /
+      - generic [ref=f92e18]:
+        - button "הזמנה חדשה" [ref=f92e19] [cursor=pointer]:
+          - generic [aria-hidden] [ref=f92e22]: "N"
+        - generic [ref=f92e23]:
+          - generic [aria-hidden] [ref=f92e24]: א
+          - generic [ref=f92e25]:
+            - generic [ref=f92e26]: אלון ברגר
+            - generic [ref=f92e27]: מנהל מערכת
+          - button "התנתק" [ref=f92e28] [cursor=pointer]
+    - navigation "ניווט ראשי" [ref=f92e33]:
+      - link "Domino's CRM – חזרה למסך היום" [ref=f92e34] [cursor=pointer]:
+        - /url: "#/today"
+      - generic [ref=f92e35]:
+        - generic [ref=f92e36]:
+          - paragraph [ref=f92e37]: עבודה יומית
+          - list [ref=f92e38]:
+            - listitem [ref=f92e39]:
+              - link "היום 10" [ref=f92e40] [cursor=pointer]:
+                - /url: "#/today"
+                - generic [ref=f92e45]: היום
+                - generic [ref=f92e46]: "10"
+            - listitem [ref=f92e47]:
+              - link "הזמנות" [ref=f92e48] [cursor=pointer]:
+                - /url: "#/orders"
+            - listitem [ref=f92e54]:
+              - link "בורד" [ref=f92e55] [cursor=pointer]:
+                - /url: "#/board"
+            - listitem [ref=f92e63]:
+              - link "הצעות מחיר 2" [ref=f92e64] [cursor=pointer]:
+                - /url: "#/quotes"
+                - generic [ref=f92e69]: הצעות מחיר
+                - generic [ref=f92e70]: "2"
+            - listitem [ref=f92e71]:
+              - link "סיכום לתפעול" [ref=f92e72] [cursor=pointer]:
+                - /url: "#/ops"
+            - listitem [ref=f92e80]:
+              - link "חריגים ומשימות 4" [ref=f92e81] [cursor=pointer]:
+                - /url: "#/exceptions"
+                - generic [ref=f92e85]: חריגים ומשימות
+                - generic [ref=f92e86]: "4"
+        - generic [ref=f92e87]:
+          - paragraph [ref=f92e88]: מאגרים
+          - list [ref=f92e89]:
+            - listitem [ref=f92e90]:
+              - link "לקוחות" [ref=f92e91] [cursor=pointer]:
+                - /url: "#/customers"
+            - listitem [ref=f92e99]:
+              - link "לקוחות פוטנציאליים 3" [ref=f92e100] [cursor=pointer]:
+                - /url: "#/leads"
+                - generic [ref=f92e106]: לקוחות פוטנציאליים
+                - generic [ref=f92e107]: "3"
+            - listitem [ref=f92e108]:
+              - link "מחירונים" [ref=f92e109] [cursor=pointer]:
+                - /url: "#/pricelists"
+            - listitem [ref=f92e116]:
+              - link "סניפים ואשכולות" [ref=f92e117] [cursor=pointer]:
+                - /url: "#/branches"
+        - generic [ref=f92e124]:
+          - paragraph [ref=f92e125]: ניהול
+          - list [ref=f92e126]:
+            - listitem [ref=f92e127]:
+              - link "דוחות" [ref=f92e128] [cursor=pointer]:
+                - /url: "#/reports"
+            - listitem [ref=f92e133]:
+              - link "הגדרות 1" [ref=f92e134] [cursor=pointer]:
+                - /url: "#/settings"
+                - generic [ref=f92e139]: הגדרות
+                - generic [ref=f92e140]: "1"
+      - generic [ref=f92e141]:
+        - link "מדריך סגנון" [ref=f92e142] [cursor=pointer]:
+          - /url: "#/styleguide"
+        - button "קפל תפריט" [expanded] [ref=f92e151] [cursor=pointer]
+    - main [ref=f92e157]:
+      - generic [ref=f92e1953]:
+        - button "דוחות" [ref=f92e1954] [cursor=pointer]
+        - generic [ref=f92e1957]:
+          - generic [ref=f92e1958]:
+            - heading "דוח מפורט" [level=1] [ref=f92e1959]
+            - paragraph [ref=f92e1960]: כל ההזמנות בתקופה – שורה לכל הזמנה עם כל הפרטים, ולמעלה כמה סופקו, באיחור, חלקית ובוטלו · 01.11.2026 עד 26.11.2026
+          - generic [ref=f92e1961]:
+            - button "רענן" [disabled] [ref=f92e1962]
+            - button "ייצוא לאקסל" [disabled] [ref=f92e1969]
+        - generic [ref=f92e1974]:
+          - group "טווח" [ref=f92e1975]:
+            - button "השבוע" [ref=f92e1976] [cursor=pointer]
+            - button "החודש" [pressed] [ref=f92e1977] [cursor=pointer]
+            - button "החודש הקודם" [ref=f92e1978] [cursor=pointer]
+            - button "30 ימים" [ref=f92e1979] [cursor=pointer]
+            - button "3 חודשים" [ref=f92e1980] [cursor=pointer]
+            - button "תאריכים" [ref=f92e1981] [cursor=pointer]
+          - generic [ref=f92e1982]:
+            - button "סינון, 2 פעילים" [ref=f92e1983] [cursor=pointer]:
+              - generic [ref=f92e1986]:
+                - text: סינון
+                - generic [ref=f92e1987]: "2"
+            - button "הסר סינון אשכול" [ref=f92e1989] [cursor=pointer]:
+              - generic [ref=f92e1990]: "אשכול:"
+              - text: מרכז
+            - button "הסר סינון סטטוס אספקה" [ref=f92e1994] [cursor=pointer]:
+              - generic [ref=f92e1995]: "סטטוס אספקה:"
+              - text: סופקה באיחור
+            - button "נקה הכל" [ref=f92e1999] [cursor=pointer]
+            - textbox "סינון לפי לקוח" [ref=f92e2000]:
+              - /placeholder: לקוח
+        - generic "טוען דוח" [ref=f92e2001]
+  - status

@@ -1,0 +1,174 @@
+- generic:
+  - generic:
+    - generic [aria-hidden]:
+      - link:
+        - /url: "#main"
+        - text: דלג לתוכן
+      - banner:
+        - button:
+          - generic: "חיפוש: הזמנה, לקוח, מס' Q, ח.פ, טלפון…"
+          - generic: /
+        - generic:
+          - button:
+            - generic: הזמנה חדשה
+            - generic [aria-hidden]: "N"
+          - generic:
+            - generic [aria-hidden]: א
+            - generic:
+              - generic: אלון ברגר
+              - generic: מנהל מערכת
+            - button:
+              - generic: התנתק
+      - navigation:
+        - link:
+          - /url: "#/today"
+        - generic:
+          - generic:
+            - paragraph: עבודה יומית
+            - list:
+              - listitem:
+                - link:
+                  - /url: "#/today"
+                  - generic: היום
+                  - generic: "9"
+              - listitem:
+                - link:
+                  - /url: "#/orders"
+                  - generic: הזמנות
+              - listitem:
+                - link:
+                  - /url: "#/board"
+                  - generic: בורד
+              - listitem:
+                - link:
+                  - /url: "#/quotes"
+                  - generic: הצעות מחיר
+                  - generic: "1"
+              - listitem:
+                - link:
+                  - /url: "#/ops"
+                  - generic: סיכום לתפעול
+              - listitem:
+                - link:
+                  - /url: "#/exceptions"
+                  - generic: חריגים ומשימות
+                  - generic: "2"
+          - generic:
+            - paragraph: מאגרים
+            - list:
+              - listitem:
+                - link:
+                  - /url: "#/customers"
+                  - generic: לקוחות
+              - listitem:
+                - link:
+                  - /url: "#/leads"
+                  - generic: לקוחות פוטנציאליים
+                  - generic: "3"
+              - listitem:
+                - link:
+                  - /url: "#/pricelists"
+                  - generic: מחירונים
+              - listitem:
+                - link:
+                  - /url: "#/branches"
+                  - generic: סניפים ואשכולות
+          - generic:
+            - paragraph: ניהול
+            - list:
+              - listitem:
+                - link:
+                  - /url: "#/reports"
+                  - generic: דוחות
+              - listitem:
+                - link:
+                  - /url: "#/settings"
+                  - generic: הגדרות
+                  - generic: "1"
+        - generic:
+          - link:
+            - /url: "#/styleguide"
+            - generic: מדריך סגנון
+          - button [expanded]:
+            - generic: קפל תפריט
+      - main:
+        - generic:
+          - generic:
+            - button: לקוחות פוטנציאליים
+            - generic:
+              - generic:
+                - generic [aria-hidden]: ל
+                - generic:
+                  - heading [level=1]: ליד סריקה 1
+                  - paragraph:
+                    - generic: חדש
+                    - generic: "מטפל: אלון ברגר"
+                - generic:
+                  - button:
+                    - generic: תיעוד פעילות
+                  - button:
+                    - generic: הפוך ללקוח
+                  - button:
+                    - generic: עריכה
+                  - button
+              - generic:
+                - list:
+                  - listitem: חדש
+                  - listitem: נוצר קשר
+                  - listitem: הוצגה הצעה
+                  - listitem: הזמנת ניסיון
+                - button [expanded]:
+                  - generic: העבר שלב
+              - generic:
+                - generic:
+                  - generic: צעד הבא
+                  - generic:
+                    - generic: להתקשר
+                    - generic: 17.11.2026
+                - button:
+                  - generic: עדכן צעד
+            - generic:
+              - complementary:
+                - generic:
+                  - heading [level=2]: פרטים
+                - generic:
+                  - generic:
+                    - generic:
+                      - term: פוטנציאל
+                      - definition: —
+                    - generic:
+                      - term: עובדים
+                      - definition: —
+                    - generic:
+                      - term: סניף קרוב
+                      - definition: —
+                    - generic:
+                      - term: ח.פ
+                      - definition: —
+                  - heading [level=3]: אנשי קשר
+                  - list:
+                    - listitem:
+                      - generic:
+                        - text: רוני
+                        - generic: מקבל החלטות
+                      - generic:
+                        - link:
+                          - /url: tel:0541112233
+                          - generic: 054-1112233
+              - generic:
+                - tablist:
+                  - tab [selected]:
+                    - text: פעילות
+                    - generic: "0"
+                  - tab: היסטוריה
+                - tabpanel:
+                  - list:
+                    - listitem: עוד אין פעילות. כל שיחה, הודעה או פגישה נרשמת כאן – עם הצעד הבא.
+    - status:
+      - generic [ref=e3847]:
+        - generic [ref=e3851]: הליד "ליד סריקה 1" נוסף · הצעד הבא נכנס למשימות
+        - button "סגור הודעה" [ref=e3852] [cursor=pointer]
+  - menu "העבר שלב" [active] [ref=e3856]:
+    - menuitem "נוצר קשר" [ref=e3857] [cursor=pointer]
+    - menuitem "הוצגה הצעה" [ref=e3858] [cursor=pointer]
+    - menuitem "הזמנת ניסיון" [ref=e3859] [cursor=pointer]

@@ -1,0 +1,251 @@
+- generic [ref=e2]:
+  - generic [ref=e9]:
+    - link "דלג לתוכן" [ref=e10] [cursor=pointer]:
+      - /url: "#main"
+    - banner [ref=e11]:
+      - link "Domino's CRM – חזרה למסך היום" [ref=e1245] [cursor=pointer]:
+        - /url: "#/today"
+      - 'button "חיפוש: הזמנה, לקוח, מס'' Q, ח.פ, טלפון (/)" [ref=e12]':
+        - generic [aria-hidden] [ref=e1246]: חיפוש הזמנה או לקוח
+      - generic [ref=e18]:
+        - button "הזמנה חדשה" [ref=e19] [cursor=pointer]
+        - 'button "התראות: 12 חדשות" [ref=e23] [cursor=pointer]':
+          - generic [ref=e27]: "12"
+        - button "אלון ברגר – תפריט משתמש" [ref=e1247] [cursor=pointer]: א
+    - navigation "ניווט ראשי" [ref=e38]:
+      - generic [ref=e40]:
+        - list [ref=e43]:
+          - listitem [ref=e44]:
+            - link "היום 9" [ref=e45] [cursor=pointer]:
+              - /url: "#/today"
+              - generic [ref=e50]: היום
+              - generic [ref=e51]: "9"
+          - listitem [ref=e52]:
+            - link "הזמנות" [ref=e53] [cursor=pointer]:
+              - /url: "#/orders"
+          - listitem [ref=e59]:
+            - link "בורד" [ref=e60] [cursor=pointer]:
+              - /url: "#/board"
+          - listitem [ref=e85]:
+            - link "חריגים ומשימות 20" [ref=e86] [cursor=pointer]:
+              - /url: "#/exceptions"
+              - generic [ref=e90]:
+                - generic [ref=e1248]: חריגים ומשימות
+                - text: חריגים
+              - generic [ref=e91]: "20"
+        - button "עוד" [ref=e1249] [cursor=pointer]
+    - main [ref=e162]:
+      - generic [ref=e174]:
+        - button "דוחות" [ref=e175] [cursor=pointer]
+        - generic [ref=e178]:
+          - generic [ref=e179]:
+            - heading "סיכום תקופה" [level=1] [ref=e180]
+            - paragraph [ref=e181]: לפי תאריך אספקה וסכום Q · 01.11.2026 עד 07.11.2026
+          - generic [ref=e182]:
+            - button "רענן" [ref=e183] [cursor=pointer]
+            - button "ייצוא לאקסל" [ref=e190] [cursor=pointer]
+        - generic [ref=e195]:
+          - group "תקופה" [ref=e196]:
+            - button "שבוע שעבר" [ref=e197] [cursor=pointer]
+            - button "חודש קודם" [ref=e198] [cursor=pointer]
+            - button "החודש" [ref=e199] [cursor=pointer]
+            - button "תאריכים" [pressed] [ref=e200] [cursor=pointer]
+          - generic [ref=e1257]:
+            - textbox "מתאריך" [ref=e1258]: 2026-11-01
+            - generic [aria-hidden] [ref=e1259]: –
+            - textbox "עד תאריך" [ref=e1260]: 2026-11-07
+        - tablist "סיכום תקופה" [ref=e201]:
+          - tab "הזמנות 11" [selected] [ref=e530] [cursor=pointer]:
+            - text: הזמנות
+            - generic [ref=e884]: "11"
+          - tab "סיכום" [ref=e204] [cursor=pointer]
+        - tabpanel "הזמנות 11" [ref=e1261]:
+          - paragraph [ref=e1262]: הזמנות שבוטלו מופיעות ברשימה ולא נספרות בסה"כ (1) · 3 הזמנות בלי סכום Q – בסה"כ נלקח במקומן הסכום לחיוב
+          - table [ref=e1264]:
+            - caption [ref=e1265]: הזמנות
+            - rowgroup [ref=e1266]:
+              - row [ref=e1267]:
+                - columnheader "תאריך" [ref=e1268]
+                - columnheader "שעה" [ref=e1269]
+                - columnheader "מס' הזמנה" [ref=e1270]
+                - columnheader "לקוח" [ref=e1271]
+                - columnheader "סניף" [ref=e1272]
+                - columnheader "אשכול" [ref=e1273]
+                - columnheader "ערוץ" [ref=e1274]
+                - columnheader "פריטים" [ref=e1275]
+                - columnheader "מס' Q" [ref=e1276]
+                - columnheader "סכום Q" [ref=e1277]
+                - columnheader "אמצעי תשלום" [ref=e1278]
+                - columnheader "סטטוס" [ref=e1279]
+                - columnheader "דקות איחור" [ref=e1280]
+            - rowgroup [ref=e1281]:
+              - row "הזמנה 1021 – פתח את תיק ההזמנה" [ref=e1282] [cursor=pointer]:
+                - cell "01.11.2026" [ref=e1283]
+                - cell "12:00" [ref=e1284]
+                - cell "1021" [ref=e1285]
+                - cell "בית ספר נווה עוז" [ref=e1286]
+                - cell "פתח תקווה – סגולה" [ref=e1287]
+                - cell "מרכז" [ref=e1288]
+                - cell "וואטסאפ" [ref=e1289]
+                - cell "28" [ref=e1290]
+                - cell [ref=e1291]
+                - cell [ref=e1292]
+                - cell "הקפה" [ref=e1293]
+                - cell "בוטלה" [ref=e1294]
+                - cell [ref=e1295]
+              - row "הזמנה 1020 – פתח את תיק ההזמנה" [ref=e1296] [cursor=pointer]:
+                - cell "04.11.2026" [ref=e1297]
+                - cell "13:00" [ref=e1298]
+                - cell "1020" [ref=e1299]
+                - cell "אלפא מערכות בע\"מ" [ref=e1300]
+                - cell "תל אביב – אבן גבירול" [ref=e1301]
+                - cell "מרכז" [ref=e1302]
+                - cell "וואטסאפ" [ref=e1303]
+                - cell "18" [ref=e1304]
+                - cell "cs288" [ref=e1305]
+                - cell "₪1,240" [ref=e1306]
+                - cell "הקפה" [ref=e1307]
+                - cell "סופקה" [ref=e1308]
+                - cell [ref=e1309]
+              - row "הזמנה 1019 – פתח את תיק ההזמנה" [ref=e1310] [cursor=pointer]:
+                - cell "06.11.2026" [ref=e1311]
+                - cell "12:00" [ref=e1312]
+                - cell "1019" [ref=e1313]
+                - cell "קבוצת רימון הייטק" [ref=e1314]
+                - cell "רמת גן – ביאליק" [ref=e1315]
+                - cell "מרכז" [ref=e1316]
+                - cell "וואטסאפ" [ref=e1317]
+                - cell "28" [ref=e1318]
+                - cell "cs301" [ref=e1319]
+                - cell "₪1,240" [ref=e1320]
+                - cell "הקפה" [ref=e1321]
+                - cell "סופקה באיחור" [ref=e1322]
+                - cell "20" [ref=e1323]
+              - row "הזמנה 1022 – פתח את תיק ההזמנה" [ref=e1324] [cursor=pointer]:
+                - cell "07.11.2026" [ref=e1325]
+                - cell "13:00" [ref=e1326]
+                - cell "1022" [ref=e1327]
+                - cell "מרכז רפואי שקד" [ref=e1328]
+                - cell "ירושלים – תלפיות" [ref=e1329]
+                - cell "ירושלים" [ref=e1330]
+                - cell "וואטסאפ" [ref=e1331]
+                - cell "18" [ref=e1332]
+                - cell "cs321" [ref=e1333]
+                - cell "₪1,116" [ref=e1334]
+                - cell "הקפה" [ref=e1335]
+                - cell "סופקה חלקית" [ref=e1336]
+                - cell [ref=e1337]
+              - row "הזמנה 1001 – פתח את תיק ההזמנה" [ref=e1338] [cursor=pointer]:
+                - cell "08.11.2026" [ref=e1339]
+                - cell "12:30" [ref=e1340]
+                - cell "1001" [ref=e1341]
+                - cell "אלפא מערכות בע\"מ" [ref=e1342]
+                - cell "תל אביב – אבן גבירול" [ref=e1343]
+                - cell "מרכז" [ref=e1344]
+                - cell "וואטסאפ" [ref=e1345]
+                - cell "28" [ref=e1346]
+                - cell "cs412" [ref=e1347]
+                - cell "₪1,240" [ref=e1348]
+                - cell "הקפה" [ref=e1349]
+                - cell "הוקלד ל-Q" [ref=e1350]
+                - cell [ref=e1351]
+              - row "הזמנה 1006 – פתח את תיק ההזמנה" [ref=e1352] [cursor=pointer]:
+                - cell "09.11.2026" [ref=e1353]
+                - cell "14:00" [ref=e1354]
+                - cell "1006" [ref=e1355]
+                - cell "קבוצת רימון הייטק" [ref=e1356]
+                - cell "רמת גן – ביאליק" [ref=e1357]
+                - cell "מרכז" [ref=e1358]
+                - cell "וואטסאפ" [ref=e1359]
+                - cell "18" [ref=e1360]
+                - cell "cs455" [ref=e1361]
+                - cell "₪1,240" [ref=e1362]
+                - cell "הקפה" [ref=e1363]
+                - cell "הוקלד ל-Q" [ref=e1364]
+                - cell [ref=e1365]
+              - row "הזמנה 1002 – פתח את תיק ההזמנה" [ref=e1366] [cursor=pointer]:
+                - cell "09.11.2026" [ref=e1367]
+                - cell "16:45" [ref=e1368]
+                - cell "1002" [ref=e1369]
+                - cell "קבוצת רימון הייטק" [ref=e1370]
+                - cell "רמת גן – ביאליק" [ref=e1371]
+                - cell "מרכז" [ref=e1372]
+                - cell "וואטסאפ" [ref=e1373]
+                - cell "18" [ref=e1374]
+                - cell [ref=e1375]
+                - cell [ref=e1376]
+                - cell "הקפה" [ref=e1377]
+                - cell "מאושר" [ref=e1378]
+                - cell [ref=e1379]
+              - row "הזמנה 1003 – פתח את תיק ההזמנה" [ref=e1380] [cursor=pointer]:
+                - cell "09.11.2026" [ref=e1381]
+                - cell "18:30" [ref=e1382]
+                - cell "1003" [ref=e1383]
+                - cell "בית ספר נווה עוז" [ref=e1384]
+                - cell "פתח תקווה – סגולה" [ref=e1385]
+                - cell "מרכז" [ref=e1386]
+                - cell "וואטסאפ" [ref=e1387]
+                - cell "28" [ref=e1388]
+                - cell "cs669" [ref=e1389]
+                - cell "₪1,180" [ref=e1390]
+                - cell "הקפה" [ref=e1391]
+                - cell "הוקלד ל-Q" [ref=e1392]
+                - cell [ref=e1393]
+              - row "הזמנה 1004 – פתח את תיק ההזמנה" [ref=e1394] [cursor=pointer]:
+                - cell "09.11.2026" [ref=e1395]
+                - cell "19:30" [ref=e1396]
+                - cell "1004" [ref=e1397]
+                - cell "סטודיו קו ישר" [ref=e1398]
+                - cell "תל אביב – אבן גבירול" [ref=e1399]
+                - cell "מרכז" [ref=e1400]
+                - cell "וואטסאפ" [ref=e1401]
+                - cell "8" [ref=e1402]
+                - cell [ref=e1403]
+                - cell [ref=e1404]
+                - cell "אשראי" [ref=e1405]
+                - cell "ממתין לעדכון בתפעול" [ref=e1406]
+                - cell [ref=e1407]
+              - row "הזמנה 1005 – פתח את תיק ההזמנה" [ref=e1408] [cursor=pointer]:
+                - cell "09.11.2026" [ref=e1409]
+                - cell "20:30" [ref=e1410]
+                - cell "1005" [ref=e1411]
+                - cell "מרכז רפואי שקד" [ref=e1412]
+                - cell "ירושלים – תלפיות" [ref=e1413]
+                - cell "ירושלים" [ref=e1414]
+                - cell "וואטסאפ" [ref=e1415]
+                - cell "28" [ref=e1416]
+                - cell "cs701" [ref=e1417]
+                - cell "₪1,240" [ref=e1418]
+                - cell "הקפה" [ref=e1419]
+                - cell "הוקלד ל-Q" [ref=e1420]
+                - cell [ref=e1421]
+              - row "הזמנה 1007 – פתח את תיק ההזמנה" [ref=e1422] [cursor=pointer]:
+                - cell "09.11.2026" [ref=e1423]
+                - cell "21:30" [ref=e1424]
+                - cell "1007" [ref=e1425]
+                - cell "בית ספר נווה עוז" [ref=e1426]
+                - cell "פתח תקווה – סגולה" [ref=e1427]
+                - cell "מרכז" [ref=e1428]
+                - cell "מוקד" [ref=e1429]
+                - cell "28" [ref=e1430]
+                - cell [ref=e1431]
+                - cell [ref=e1432]
+                - cell "הקפה" [ref=e1433]
+                - cell "ממתין לאישור לקוח" [ref=e1434]
+                - cell [ref=e1435]
+            - rowgroup [ref=e1436]:
+              - row [ref=e1437]:
+                - cell "סה\"כ" [ref=e1438]
+                - cell [ref=e1439]
+                - cell [ref=e1440]
+                - cell "10 הזמנות" [ref=e1441]
+                - cell [ref=e1442]
+                - cell [ref=e1443]
+                - cell [ref=e1444]
+                - cell [ref=e1445]
+                - cell [ref=e1446]
+                - cell "₪11,348" [ref=e1447]
+                - cell [ref=e1448]
+                - cell [ref=e1449]
+                - cell [ref=e1450]
+  - status

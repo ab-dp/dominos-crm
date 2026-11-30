@@ -1,0 +1,277 @@
+- generic [ref=f176e2]:
+  - generic [ref=f176e3]:
+    - heading "טיפוגרפיה, פריסה ופרטים" [level=1] [ref=f176e4]
+    - paragraph [ref=f176e5]: אותם צבעים בשני הצדדים. משתנים רק גודל, משקל, מרווח, פינה, צל והיררכיית כפתורים.
+  - generic [ref=f176e6]:
+    - generic [ref=f176e7]:
+      - paragraph [ref=f176e8]:
+        - text: לפני
+        - generic [ref=f176e9]: · הערכים מהקוד היום
+      - generic [ref=f176e10]:
+        - generic [ref=f176e11]:
+          - generic [ref=f176e12]:
+            - heading "הזמנות" [level=2] [ref=f176e13]
+            - paragraph [ref=f176e14]: יום שישי · 27.11.2026
+          - button "+ הזמנה חדשה" [ref=f176e16] [cursor=pointer]
+          - generic [ref=f176e17]:
+            - generic [ref=f176e18]:
+              - term [ref=f176e19]: הזמנות בתצוגה
+              - definition [ref=f176e20]: "7"
+            - generic [ref=f176e21]:
+              - term [ref=f176e22]: סך הכל
+              - definition [ref=f176e23]: ₪—
+            - generic [ref=f176e24]:
+              - term [ref=f176e25]: דורשות טיפול
+              - definition [ref=f176e26]: "6"
+        - generic [ref=f176e27]:
+          - generic [ref=f176e28]:
+            - text: היום
+            - generic [ref=f176e29]: "7"
+          - generic [ref=f176e30]:
+            - text: מחר
+            - generic [ref=f176e31]: "5"
+          - generic [ref=f176e32]:
+            - text: עתידיות
+            - generic [ref=f176e33]: "23"
+          - generic [ref=f176e34]:
+            - text: פתוחות שעבר מועדן
+            - generic [ref=f176e35]: "1"
+        - generic [ref=f176e36]:
+          - generic [ref=f176e37]: סינון
+          - generic [ref=f176e38]: לא הועברו ל-Q
+          - generic [ref=f176e39]: אשראי לחייב
+          - generic [ref=f176e40]: "סינון בטבלה: לקוח, מס' הזמנה…"
+        - table [ref=f176e42]:
+          - rowgroup [ref=f176e43]:
+            - row [ref=f176e44]:
+              - columnheader "תקינות" [ref=f176e45]
+              - columnheader "שעה" [ref=f176e46]
+              - columnheader "לקוח" [ref=f176e47]
+              - columnheader "סניף" [ref=f176e48]
+              - columnheader "סכום" [ref=f176e49]
+              - columnheader "שלב" [ref=f176e50]
+              - columnheader [ref=f176e51]
+          - rowgroup [ref=f176e52]:
+            - row [ref=f176e53]:
+              - cell "חריגה" [ref=f176e54]
+              - cell "19:15" [ref=f176e56]
+              - cell "קבוצת רימון הייטק לא הועברה ל-Q" [ref=f176e57]:
+                - generic [ref=f176e58]: קבוצת רימון הייטק
+                - text: לא הועברה ל-Q
+              - cell "רמת גן – ביאליק" [ref=f176e59]
+              - cell "₪—" [ref=f176e60]
+              - cell "פתוחה" [ref=f176e61]
+              - cell [ref=f176e62]:
+                - button "הקלד ל-Q" [ref=f176e63] [cursor=pointer]
+                - text: ···
+            - row [ref=f176e64]:
+              - cell "חריגה" [ref=f176e65]
+              - cell "19:30" [ref=f176e67]
+              - cell "סטודיו קו ישר אשראי לא חויב" [ref=f176e68]:
+                - generic [ref=f176e69]: סטודיו קו ישר
+                - text: אשראי לא חויב
+              - cell "תל אביב – אבן גבירול" [ref=f176e70]
+              - cell "₪—" [ref=f176e71]
+              - cell "פתוחה" [ref=f176e72]
+              - cell [ref=f176e73]:
+                - button "הקלד ל-Q" [ref=f176e74] [cursor=pointer]
+                - text: ···
+            - row [ref=f176e75]:
+              - cell "דחוף" [ref=f176e76]
+              - cell "20:30" [ref=f176e78]
+              - cell "אלפא מערכות בע\"מ פער מול Q" [ref=f176e79]:
+                - generic [ref=f176e80]: אלפא מערכות בע"מ
+                - text: פער מול Q
+              - cell "תל אביב – אבן גבירול" [ref=f176e81]
+              - cell "₪—" [ref=f176e82]
+              - cell "הוקלד ל-Q" [ref=f176e83]
+              - cell [ref=f176e84]:
+                - button "בדוק פער" [ref=f176e85] [cursor=pointer]
+                - text: ···
+        - generic [ref=f176e86]:
+          - generic [ref=f176e87]:
+            - generic [ref=f176e88]: "1"
+            - heading "לקוח ואספקה" [level=3] [ref=f176e89]
+          - generic [ref=f176e90]:
+            - generic [ref=f176e91]:
+              - generic [ref=f176e92]: שם הלקוח
+              - textbox [ref=f176e93]: קבוצת רימון הייטק
+            - generic [ref=f176e94]:
+              - generic [ref=f176e95]: איש קשר
+              - textbox [ref=f176e96]: יואב שגיא
+            - generic [ref=f176e97]:
+              - generic [ref=f176e98]: טלפון
+              - textbox [ref=f176e99]: 054-0000000
+            - generic [ref=f176e100]:
+              - generic [ref=f176e101]: סוג
+              - generic [ref=f176e102]:
+                - generic [ref=f176e103]: משלוח
+                - generic [ref=f176e104]: איסוף עצמי
+        - generic [ref=f176e105]:
+          - button "שמירה" [ref=f176e106] [cursor=pointer]
+          - button "ביטול" [ref=f176e107] [cursor=pointer]
+          - button "היסטוריה" [ref=f176e108] [cursor=pointer]
+          - button "מחק מחירון" [ref=f176e109] [cursor=pointer]
+          - button "סמן סופקה" [ref=f176e110] [cursor=pointer]
+          - button "מחק" [ref=f176e111] [cursor=pointer]
+        - generic [ref=f176e112]:
+          - generic [ref=f176e113]: הקפה
+          - generic [ref=f176e114]: אין מענה
+          - generic [ref=f176e115]: בהמתנה
+          - generic [ref=f176e116]: לא הועברה ל-Q
+          - generic [ref=f176e117]: לעדכן בתפעול
+          - generic [ref=f176e118]: הגיע הזמן לחזור
+    - generic [ref=f176e119]:
+      - paragraph [ref=f176e120]:
+        - text: אחרי
+        - generic [ref=f176e121]: · ההצעה
+      - generic [ref=f176e122]:
+        - generic [ref=f176e123]:
+          - heading "הזמנות" [level=2] [ref=f176e124]
+          - button "הזמנה חדשה" [ref=f176e126] [cursor=pointer]
+          - paragraph [ref=f176e129]: יום שישי · 27.11.2026
+          - generic [ref=f176e130]:
+            - generic [ref=f176e131]:
+              - term [ref=f176e132]: הזמנות בתצוגה
+              - definition [ref=f176e133]: "7"
+            - generic [ref=f176e134]:
+              - term [ref=f176e135]: סך הכל
+              - definition [ref=f176e136]: ₪—
+            - generic [ref=f176e137]:
+              - term [ref=f176e138]: דורשות טיפול
+              - definition [ref=f176e139]: "6"
+        - generic [ref=f176e140]:
+          - generic [ref=f176e141]:
+            - generic [ref=f176e142]:
+              - text: היום
+              - generic [ref=f176e143]: "7"
+            - generic [ref=f176e144]:
+              - text: מחר
+              - generic [ref=f176e145]: "5"
+            - generic [ref=f176e146]:
+              - text: עתידיות
+              - generic [ref=f176e147]: "23"
+            - generic [ref=f176e148]:
+              - text: פתוחות שעבר מועדן
+              - generic [ref=f176e149]: "1"
+          - generic [ref=f176e150]:
+            - generic [ref=f176e151]: סינון
+            - generic [ref=f176e154]: לא הועברו ל-Q
+            - generic [ref=f176e157]: אשראי לחייב
+            - generic [ref=f176e158]: "סינון בטבלה: לקוח, מס' הזמנה…"
+          - table [ref=f176e161]:
+            - rowgroup [ref=f176e162]:
+              - row [ref=f176e163]:
+                - columnheader "תקינות" [ref=f176e164]
+                - columnheader "שעה" [ref=f176e165]
+                - columnheader "לקוח" [ref=f176e166]
+                - columnheader "סניף" [ref=f176e167]
+                - columnheader "סכום" [ref=f176e168]
+                - columnheader "שלב" [ref=f176e169]
+                - columnheader [ref=f176e170]
+            - rowgroup [ref=f176e171]:
+              - row [ref=f176e172]:
+                - cell "חריגה" [ref=f176e173]
+                - cell "19:15" [ref=f176e175]
+                - cell "קבוצת רימון הייטק לא הועברה ל-Q" [ref=f176e176]:
+                  - generic [ref=f176e177]: קבוצת רימון הייטק
+                  - generic [ref=f176e178]: לא הועברה ל-Q
+                - cell "רמת גן – ביאליק" [ref=f176e179]
+                - cell "₪—" [ref=f176e180]
+                - cell "פתוחה" [ref=f176e181]
+                - cell [ref=f176e182]:
+                  - generic [ref=f176e183]:
+                    - button "הקלד ל-Q" [ref=f176e184] [cursor=pointer]
+                    - button "עוד" [ref=f176e185] [cursor=pointer]
+              - row [ref=f176e188]:
+                - cell "חריגה" [ref=f176e189]
+                - cell "19:30" [ref=f176e191]
+                - cell "סטודיו קו ישר אשראי לא חויב" [ref=f176e192]:
+                  - generic [ref=f176e193]: סטודיו קו ישר
+                  - generic [ref=f176e194]: אשראי לא חויב
+                - cell "תל אביב – אבן גבירול" [ref=f176e195]
+                - cell "₪—" [ref=f176e196]
+                - cell "פתוחה" [ref=f176e197]
+                - cell [ref=f176e198]:
+                  - generic [ref=f176e199]:
+                    - button "הקלד ל-Q" [ref=f176e200] [cursor=pointer]
+                    - button "עוד" [ref=f176e201] [cursor=pointer]
+              - row [ref=f176e204]:
+                - cell "דחוף" [ref=f176e205]
+                - cell "20:30" [ref=f176e207]
+                - cell "אלפא מערכות בע\"מ פער מול Q" [ref=f176e208]:
+                  - generic [ref=f176e209]: אלפא מערכות בע"מ
+                  - generic [ref=f176e210]: פער מול Q
+                - cell "תל אביב – אבן גבירול" [ref=f176e211]
+                - cell "₪—" [ref=f176e212]
+                - cell "הוקלד ל-Q" [ref=f176e213]
+                - cell [ref=f176e214]:
+                  - generic [ref=f176e215]:
+                    - button "בדוק פער" [ref=f176e216] [cursor=pointer]
+                    - button "עוד" [ref=f176e217] [cursor=pointer]
+        - generic [ref=f176e220]:
+          - generic [ref=f176e221]:
+            - heading "לקוח ואספקה" [level=3] [ref=f176e222]
+            - button "עריכה" [ref=f176e223] [cursor=pointer]
+          - generic [ref=f176e226]:
+            - generic [ref=f176e227]:
+              - generic [ref=f176e228]: שם הלקוח *
+              - textbox [ref=f176e229]: קבוצת רימון הייטק
+            - generic [ref=f176e230]:
+              - generic [ref=f176e231]: איש קשר
+              - textbox [ref=f176e232]: יואב שגיא
+            - generic [ref=f176e233]:
+              - generic [ref=f176e234]: טלפון
+              - textbox [ref=f176e235]: 054-0000000
+            - generic [ref=f176e236]:
+              - generic [ref=f176e237]: סוג
+              - generic [ref=f176e238]:
+                - generic [ref=f176e239]: משלוח
+                - generic [ref=f176e240]: איסוף עצמי
+          - generic [ref=f176e241]:
+            - button "שמירה" [ref=f176e242] [cursor=pointer]
+            - button "ביטול" [ref=f176e243] [cursor=pointer]
+        - generic [ref=f176e244]:
+          - generic [ref=f176e245]:
+            - generic [ref=f176e246]: פעולה
+            - button "שמירה" [ref=f176e247] [cursor=pointer]
+            - button "אשר והפוך להזמנה" [ref=f176e248] [cursor=pointer]
+            - button "הצעת מחיר" [ref=f176e249] [cursor=pointer]
+            - button "היסטוריה" [ref=f176e250] [cursor=pointer]
+            - button "סמן סופקה" [ref=f176e251] [cursor=pointer]
+          - generic [ref=f176e252]:
+            - generic [ref=f176e253]: מסוכן
+            - button "ביטול הזמנה" [ref=f176e254] [cursor=pointer]
+            - button "מחק מחירון" [ref=f176e255] [cursor=pointer]
+            - button "מחק" [ref=f176e256] [cursor=pointer]
+        - generic [ref=f176e259]:
+          - generic [ref=f176e260]: הקפה
+          - generic [ref=f176e261]: אין מענה
+          - generic [ref=f176e262]: בהמתנה
+          - generic [ref=f176e263]: לא הועברה ל-Q
+          - generic [ref=f176e264]: לעדכן בתפעול
+          - generic [ref=f176e265]: הגיע הזמן לחזור
+          - generic [ref=f176e266]: בראש רשומה · 24
+    - paragraph [ref=f176e267]: 390 – הזמנה ברשימה בטלפון
+    - generic [ref=f176e270]:
+      - generic [ref=f176e271]:
+        - generic [ref=f176e272]: 19:15
+        - generic [ref=f176e273]: קבוצת רימון הייטק
+        - generic [ref=f176e274]: חריגה
+      - generic [ref=f176e275]: לא הועברה ל-Q
+      - generic [ref=f176e276]:
+        - generic [ref=f176e277]: רמת גן – ביאליק
+        - generic [ref=f176e278]: ₪—
+      - generic [ref=f176e279]: פתוחה
+      - generic [ref=f176e280]:
+        - generic [ref=f176e281]: ···
+        - button "הקלד ל-Q" [ref=f176e282] [cursor=pointer]
+    - generic [ref=f176e285]:
+      - generic [ref=f176e286]: 19:15
+      - generic [ref=f176e287]: קבוצת רימון הייטק
+      - generic [ref=f176e288]: ₪—
+      - generic [ref=f176e289]: רמת גן – ביאליק · פתוחה · לא הועברה ל-Q
+      - generic [ref=f176e290]:
+        - generic [ref=f176e291]: חריגה
+        - button "הקלד ל-Q" [ref=f176e292] [cursor=pointer]
+        - button "עוד" [ref=f176e293] [cursor=pointer]

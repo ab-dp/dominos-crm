@@ -1,0 +1,336 @@
+- generic:
+  - generic:
+    - generic:
+      - link [aria-hidden]:
+        - /url: "#main"
+        - text: דלג לתוכן
+      - banner [aria-hidden]:
+        - button:
+          - generic: "חיפוש: הזמנה, לקוח, מס' Q, ח.פ, טלפון…"
+          - generic: /
+        - generic:
+          - button:
+            - generic: הזמנה חדשה
+            - generic [aria-hidden]: "N"
+          - generic:
+            - generic [aria-hidden]: א
+            - generic:
+              - generic: אלון ברגר
+              - generic: מנהל מערכת
+            - button:
+              - generic: התנתק
+      - navigation [aria-hidden]:
+        - link:
+          - /url: "#/today"
+        - generic:
+          - generic:
+            - paragraph: עבודה יומית
+            - list:
+              - listitem:
+                - link:
+                  - /url: "#/today"
+                  - generic: היום
+                  - generic: "9"
+              - listitem:
+                - link:
+                  - /url: "#/orders"
+                  - generic: הזמנות
+              - listitem:
+                - link:
+                  - /url: "#/board"
+                  - generic: בורד
+              - listitem:
+                - link:
+                  - /url: "#/quotes"
+                  - generic: הצעות מחיר
+                  - generic: "1"
+              - listitem:
+                - link:
+                  - /url: "#/ops"
+                  - generic: סיכום לתפעול
+              - listitem:
+                - link:
+                  - /url: "#/exceptions"
+                  - generic: חריגים ומשימות
+                  - generic: "2"
+          - generic:
+            - paragraph: מאגרים
+            - list:
+              - listitem:
+                - link:
+                  - /url: "#/customers"
+                  - generic: לקוחות
+              - listitem:
+                - link:
+                  - /url: "#/leads"
+                  - generic: לקוחות פוטנציאליים
+                  - generic: "3"
+              - listitem:
+                - link:
+                  - /url: "#/pricelists"
+                  - generic: מחירונים
+              - listitem:
+                - link:
+                  - /url: "#/branches"
+                  - generic: סניפים ואשכולות
+          - generic:
+            - paragraph: ניהול
+            - list:
+              - listitem:
+                - link:
+                  - /url: "#/reports"
+                  - generic: דוחות
+              - listitem:
+                - link:
+                  - /url: "#/settings"
+                  - generic: הגדרות
+                  - generic: "1"
+        - generic:
+          - link:
+            - /url: "#/styleguide"
+            - generic: מדריך סגנון
+          - button [expanded]:
+            - generic: קפל תפריט
+      - main:
+        - generic:
+          - generic:
+            - button [aria-hidden]: הצעות מחיר
+            - generic [aria-hidden]:
+              - generic:
+                - heading [level=1]: הצעה 1004 · אלפא מערכות בע"מ
+                - paragraph:
+                  - generic: טיוטה
+                  - text: · נוצרה ב-16.11.2026 ע"י אלון ברגר
+              - generic:
+                - button:
+                  - generic: שכפל
+            - generic:
+              - generic:
+                - region [aria-hidden]:
+                  - generic:
+                    - heading [level=2]: מעקב
+                    - generic: טיוטה
+                    - generic:
+                      - generic:
+                        - button:
+                          - generic: סמן שנשלחה
+                  - generic:
+                    - textbox:
+                      - /placeholder: "הערת מעקב: למשל \"דיברתי עם מיכל, תחזור מחר עם תשובה\""
+                    - button:
+                      - generic: הוסף הערה
+                - group [aria-hidden]:
+                  - region:
+                    - heading [level=2]:
+                      - generic: "1"
+                      - text: מחירים לפי
+                    - generic:
+                      - radiogroup:
+                        - radio: מחירים ידניים
+                        - radio [checked]: מחירון
+                      - combobox
+                      - radiogroup:
+                        - radio [checked]: משלוח
+                        - radio: איסוף עצמי
+                  - region:
+                    - heading [level=2]:
+                      - generic: "2"
+                      - text: פריטים
+                    - tablist:
+                      - tab [selected]:
+                        - text: פיצות
+                        - generic: "3"
+                      - tab: ליד הפיצה
+                      - tab: כריכים
+                      - tab: קינוחים
+                      - tab: משקאות
+                    - group:
+                      - generic: "מהמחירון:"
+                      - button:
+                        - text: משפחתיות – רגילה ·
+                        - generic: ₪58
+                      - button:
+                        - text: משפחתיות – עם תוספת ·
+                        - generic: ₪70
+                      - button:
+                        - text: אישיות – רגילה ·
+                        - generic: ₪32
+                      - button:
+                        - text: מגש פסטה ·
+                        - generic: ₪89
+                    - group:
+                      - generic [aria-hidden]:
+                        - generic: מוצר כמו שיופיע בהצעה
+                        - generic: מחיר ליחידה
+                        - generic: כמות
+                        - generic: סה"כ
+                      - generic:
+                        - generic:
+                          - combobox: משפחתיות – רגילה
+                          - generic:
+                            - textbox:
+                              - /placeholder: ₪
+                              - text: "54.9"
+                            - button
+                          - textbox: "3"
+                          - generic: ₪164.70
+                          - button
+                        - paragraph: שונה מהמחירון (₪58) – להצעה הזו בלבד
+                      - generic:
+                        - generic:
+                          - combobox
+                          - generic:
+                            - textbox:
+                              - /placeholder: ₪
+                          - textbox
+                          - generic: —
+                    - paragraph:
+                      - generic: "סה״כ פיצות: 3"
+                  - region:
+                    - heading [level=2]:
+                      - generic: "3"
+                      - text: דמי משלוח
+                    - generic:
+                      - generic:
+                        - generic: שם בשורת המשלוח
+                        - textbox:
+                          - /placeholder: משלוח
+                          - text: משלוח
+                      - generic:
+                        - generic: דמי משלוח (₪)
+                        - textbox:
+                          - /placeholder: "0"
+                    - paragraph: מקלידים סכום. מדרגות משלוח קבועות מגדירים במחירון, בלשונית "משלוח".
+                  - region:
+                    - heading [level=2]:
+                      - generic: "4"
+                      - text: לקוח ואספקה
+                      - generic: הכל לא חובה – מה שתמלאו יופיע בהצעה
+                    - paragraph:
+                      - text: מקושר ללקוח
+                      - link:
+                        - /url: "#/customers/c1"
+                        - text: אלפא מערכות בע"מ
+                      - text: "· מחירון: מחירון עסקי 2026"
+                      - button: נתק
+                    - generic:
+                      - generic:
+                        - generic: שם הלקוח / החברה
+                        - textbox:
+                          - /placeholder: הקלידו – לקוח קיים יוצע לבד
+                          - text: אלפא מערכות בע"מ
+                      - generic:
+                        - generic: איש קשר
+                        - textbox: מיכל אברהם
+                      - generic:
+                        - generic: טלפון
+                        - textbox:
+                          - /placeholder: 05X-XXXXXXX
+                          - text: "0546101011"
+                      - generic:
+                        - generic: אימייל
+                        - textbox: michal@alpha.co.il
+                      - generic:
+                        - generic: ח.פ / ע.מ
+                        - textbox: "514000001"
+                      - generic:
+                        - generic: תאריך אספקה
+                        - textbox
+                      - generic:
+                        - generic: שעה
+                        - textbox
+                      - generic:
+                        - generic: כתובת לאספקה
+                        - textbox:
+                          - /placeholder: רחוב, מספר, עיר
+                          - text: הברזל 30, תל אביב
+                  - region:
+                    - heading [level=2]:
+                      - generic: "5"
+                      - text: תוקף והערות
+                    - generic:
+                      - generic: תוקף ההצעה
+                      - radiogroup:
+                        - radio: 7 ימים
+                        - radio [checked]: 14 ימים
+                        - radio: 30 ימים
+                      - generic: עד 30.11.2026
+                    - generic:
+                      - generic: הערות בהצעה (יופיעו בדף)
+                      - textbox:
+                        - /placeholder: "למשל: כולל כלים חד-פעמיים ומפיות"
+                - generic:
+                  - generic [aria-hidden]:
+                    - text: סה"כ לתשלום
+                    - generic: ₪164.70
+                    - text: כולל מע"מ
+                  - button [aria-hidden]:
+                    - generic: נשמר
+                  - button [aria-hidden]:
+                    - generic: הורדת PDF
+              - generic [aria-hidden]:
+                - generic:
+                  - generic:
+                    - article:
+                      - generic:
+                        - generic:
+                          - heading [level=1]: הצעת מחיר 1004
+                          - generic:
+                            - generic: תאריך
+                            - generic: 16.11.2026
+                            - generic: בתוקף עד
+                            - generic: 30.11.2026
+                      - generic:
+                        - generic:
+                          - paragraph: לכבוד
+                          - paragraph:
+                            - generic: אלפא מערכות בע"מ
+                            - generic: מיכל אברהם · 054-6101011
+                            - generic: michal@alpha.co.il
+                            - generic: ח.פ / ע.מ 514000001
+                        - generic:
+                          - paragraph: פרטי האספקה
+                          - paragraph:
+                            - text: משלוח
+                            - generic: הברזל 30, תל אביב
+                      - table:
+                        - rowgroup:
+                          - row:
+                            - columnheader: "#"
+                            - columnheader: פריט
+                            - columnheader: כמות
+                            - columnheader: מחיר ליחידה
+                            - columnheader: סה"כ
+                        - rowgroup:
+                          - row:
+                            - cell: "1"
+                            - cell: משפחתיות – רגילה
+                            - cell: "3"
+                            - cell: ₪54.90
+                            - cell: ₪164.70
+                      - generic:
+                        - generic:
+                          - generic: סה"כ מוצרים
+                          - generic: ₪164.70
+                        - generic:
+                          - generic: סה"כ לתשלום
+                          - generic: ₪164.70
+                        - paragraph: המחירים כוללים מע"מ
+                      - generic:
+                        - paragraph: תנאים
+                        - list:
+                          - listitem: הצעה זו בתוקף עד 30.11.2026.
+                          - listitem: כל המחירים בהצעה כוללים מע"מ.
+                          - listitem: ההזמנה תבוצע לאחר אישור ההצעה ותיאום מועד האספקה.
+                          - listitem: שינוי בכמויות או בהרכב המוצרים עשוי לשנות את המחיר.
+                      - generic:
+                        - paragraph: תודה שבחרתם ב-Domino's Pizza · נשמח לעמוד לשירותכם
+    - status
+  - dialog "ההצעה ירדה ✓" [ref=e1293]:
+    - generic [ref=e1294]:
+      - heading "ההצעה ירדה ✓" [level=2] [ref=e1295]
+      - button "סגור" [ref=e1296] [cursor=pointer]
+    - paragraph [ref=e1300]: הקובץ "הצעת מחיר 1004 - אלפא מערכות בעמ.pdf" נשמר בהורדות. כשההצעה נשלחת ללקוח – מסמנים "נשלחה", ומאותו רגע נספר הזמן עד תזכורת המעקב.
+    - generic [ref=e1301]:
+      - button "כן, סמן שנשלחה" [active] [ref=e1302] [cursor=pointer]
+      - button "עוד לא נשלחה" [ref=e1306] [cursor=pointer]

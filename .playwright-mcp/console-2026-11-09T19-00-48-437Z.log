@@ -1,0 +1,3 @@
+[    5322ms] [LOG] %cundersized-ui-text%c 10px functional text "12" (below 11px floor) color: oklch(84% 0.19 80.46); font-weight: bold color: inherit JSHandle@node @ http://localhost:8400/detect.js?r=1794250853121:4222
+[    5322ms] [LOG] %cundersized-ui-text%c 10px functional text "סופ"ש" (below 11px floor) color: oklch(84% 0.19 80.46); font-weight: bold color: inherit JSHandle@node @ http://localhost:8400/detect.js?r=1794250853121:4222
+[    5322ms] [LOG] %cundersized-ui-text%c 10px functional text "סופ"ש" (below 11px floor) color: oklch(84% 0.19 80.46); font-weight: bold color: inherit JSHandle@node @ http://localhost:8400/detect.js?r=1794250853121:4222

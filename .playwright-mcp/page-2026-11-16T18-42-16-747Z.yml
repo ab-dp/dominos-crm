@@ -1,0 +1,158 @@
+- generic [ref=e2]:
+  - generic [ref=e9]:
+    - link "דלג לתוכן" [ref=e10] [cursor=pointer]:
+      - /url: "#main"
+    - banner [ref=e11]:
+      - 'button "חיפוש: הזמנה, לקוח, מס'' Q, ח.פ, טלפון (/)" [ref=e12]':
+        - generic [ref=e16]: "חיפוש: הזמנה, לקוח, מס' Q, ח.פ, טלפון…"
+        - generic [ref=e17]: /
+      - generic [ref=e18]:
+        - button "הזמנה חדשה" [ref=e19] [cursor=pointer]:
+          - generic [aria-hidden] [ref=e22]: "N"
+        - generic [ref=e23]:
+          - generic [aria-hidden] [ref=e24]: א
+          - generic [ref=e25]:
+            - generic [ref=e26]: אלון ברגר
+            - generic [ref=e27]: מנהל מערכת
+          - button "התנתק" [ref=e28] [cursor=pointer]
+    - navigation "ניווט ראשי" [ref=e33]:
+      - link "Domino's CRM – חזרה למסך היום" [ref=e34] [cursor=pointer]:
+        - /url: "#/today"
+      - generic [ref=e35]:
+        - generic [ref=e36]:
+          - paragraph [ref=e37]: עבודה יומית
+          - list [ref=e38]:
+            - listitem [ref=e39]:
+              - link "היום 9" [ref=e40] [cursor=pointer]:
+                - /url: "#/today"
+                - generic [ref=e45]: היום
+                - generic [ref=e46]: "9"
+            - listitem [ref=e47]:
+              - link "הזמנות" [ref=e48] [cursor=pointer]:
+                - /url: "#/orders"
+            - listitem [ref=e54]:
+              - link "בורד" [ref=e55] [cursor=pointer]:
+                - /url: "#/board"
+            - listitem [ref=e63]:
+              - link "הצעות מחיר 1" [ref=e64] [cursor=pointer]:
+                - /url: "#/quotes"
+                - generic [ref=e69]: הצעות מחיר
+                - generic [ref=e70]: "1"
+            - listitem [ref=e71]:
+              - link "סיכום לתפעול" [ref=e72] [cursor=pointer]:
+                - /url: "#/ops"
+            - listitem [ref=e80]:
+              - link "חריגים ומשימות 2" [ref=e2953] [cursor=pointer]:
+                - /url: "#/exceptions"
+                - generic [ref=e85]: חריגים ומשימות
+                - generic [ref=e86]: "2"
+        - generic [ref=e87]:
+          - paragraph [ref=e88]: מאגרים
+          - list [ref=e89]:
+            - listitem [ref=e90]:
+              - link "לקוחות" [ref=e91] [cursor=pointer]:
+                - /url: "#/customers"
+            - listitem [ref=e99]:
+              - link "לקוחות פוטנציאליים 3" [ref=e100] [cursor=pointer]:
+                - /url: "#/leads"
+                - generic [ref=e106]: לקוחות פוטנציאליים
+                - generic [ref=e107]: "3"
+            - listitem [ref=e108]:
+              - link "מחירונים" [ref=e109] [cursor=pointer]:
+                - /url: "#/pricelists"
+            - listitem [ref=e116]:
+              - link "סניפים ואשכולות" [ref=e117] [cursor=pointer]:
+                - /url: "#/branches"
+        - generic [ref=e124]:
+          - paragraph [ref=e125]: ניהול
+          - list [ref=e126]:
+            - listitem [ref=e127]:
+              - link "דוחות" [ref=e128] [cursor=pointer]:
+                - /url: "#/reports"
+            - listitem [ref=e133]:
+              - link "הגדרות 1" [ref=e134] [cursor=pointer]:
+                - /url: "#/settings"
+                - generic [ref=e139]: הגדרות
+                - generic [ref=e140]: "1"
+      - generic [ref=e141]:
+        - link "מדריך סגנון" [ref=e142] [cursor=pointer]:
+          - /url: "#/styleguide"
+        - button "קפל תפריט" [expanded] [ref=e151] [cursor=pointer]
+    - main [ref=e157]:
+      - generic [ref=e3200]:
+        - button "לקוחות" [ref=e3201] [cursor=pointer]
+        - generic [ref=e3204]:
+          - generic [ref=e3205]:
+            - generic [aria-hidden] [ref=e3206]: ט
+            - generic [ref=e3207]:
+              - heading "טסט סריקה בע\"מ" [level=1] [ref=e3208]
+              - paragraph [ref=e3209]:
+                - generic [ref=e3210]: קבוע
+            - generic [ref=e3211]:
+              - button "הזמנה" [ref=e3212] [cursor=pointer]
+              - button "הערה" [ref=e3215] [cursor=pointer]
+              - button "עריכה" [ref=e3219] [cursor=pointer]
+              - button "פעולות נוספות" [ref=e3224] [cursor=pointer]
+          - generic [ref=e3229]:
+            - generic [ref=e3230]:
+              - text: דנה לוי
+              - link "052-1234567" [ref=e3234] [cursor=pointer]:
+                - /url: tel:0521234567
+              - link "dana@test.co.il" [ref=e3238] [cursor=pointer]:
+                - /url: mailto:dana@test.co.il
+            - generic [ref=e3243]: הקפה
+        - tablist "תיק לקוח" [ref=e3247]:
+          - tab "סקירה" [selected] [ref=e3248] [cursor=pointer]
+          - tab "הזמנות והצעות" [ref=e3249] [cursor=pointer]
+          - tab "פרטים ומחירון" [ref=e3250] [cursor=pointer]
+          - tab "פעילות" [ref=e3251] [cursor=pointer]
+        - tabpanel "סקירה" [ref=e3252]:
+          - generic [ref=e3253]:
+            - group "תקופה" [ref=e3254]:
+              - button "החודש" [pressed] [ref=e3255] [cursor=pointer]
+              - button "3 חודשים" [ref=e3256] [cursor=pointer]
+              - button "12 חודשים" [ref=e3257] [cursor=pointer]
+            - generic [ref=e3258]:
+              - generic [ref=e3259]:
+                - generic [ref=e3260]: הזמנות בתקופה
+                - generic [ref=e3261]: "0"
+              - generic [ref=e3262]:
+                - generic [ref=e3263]: סך (לפי סכום Q)
+                - generic [ref=e3264]: ₪0
+              - generic [ref=e3265]:
+                - generic [ref=e3266]: ממוצע הזמנה
+                - generic [ref=e3267]: —
+              - generic [ref=e3268]:
+                - generic [ref=e3269]: ימים מאז הזמנה אחרונה
+                - generic [ref=e3270]: —
+              - generic [ref=e3271]:
+                - generic [ref=e3272]: פתוח לתשלום
+                - generic [ref=e3273]: ₪0
+            - paragraph [ref=e3274]: לפי תאריך אספקה וסכום Q, עד היום, בלי הזמנות שבוטלו. "פתוח לתשלום" – מכל החודשים.
+            - generic [ref=e3275]:
+              - generic [ref=e3276]:
+                - generic [ref=e3277]: הזמנה אחרונה
+                - generic [ref=e3278]: אין עדיין הזמנות
+              - generic [ref=e3279]:
+                - generic [ref=e3280]: הזמנה הבאה
+                - generic [ref=e3281]: אין הזמנה פתוחה
+              - generic [ref=e3282]:
+                - generic [ref=e3283]: תיעודי טיפול
+                - generic [ref=e3284]: אין
+              - generic [ref=e3285]:
+                - generic [ref=e3286]: פרטים חסרים
+                - list [ref=e3287]:
+                  - listitem [ref=e3288]:
+                    - button "כתובת אספקה" [ref=e3289] [cursor=pointer]
+                  - listitem [ref=e3290]:
+                    - button "ח.פ" [ref=e3291] [cursor=pointer]
+                  - listitem [ref=e3292]:
+                    - button "מחירון" [ref=e3293] [cursor=pointer]
+                  - listitem [ref=e3294]:
+                    - button "טלפון הקפה" [ref=e3295] [cursor=pointer]
+                  - listitem [ref=e3296]:
+                    - button "הנחיות חיוב" [ref=e3297] [cursor=pointer]
+  - status:
+    - generic [ref=e3298]:
+      - generic [ref=e3302]: הלקוח "טסט סריקה בע"מ" נוסף
+      - button "סגור הודעה" [ref=e3303] [cursor=pointer]

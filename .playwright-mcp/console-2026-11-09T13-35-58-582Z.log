@@ -1,0 +1,2 @@
+[   28940ms] [ERROR] Failed to load resource: the server responded with a status of 500 (Internal Server Error) @ http://localhost:5174/dominos-crm/src/features/reports/periodData.ts?t=1794231387472:0
+[   28941ms] [ERROR] [hmr] Failed to reload /src/features/reports/PeriodReport.tsx. This could be due to syntax errors or importing non-existent modules. (see errors above) @ http://localhost:5174/dominos-crm/@vite/client:175

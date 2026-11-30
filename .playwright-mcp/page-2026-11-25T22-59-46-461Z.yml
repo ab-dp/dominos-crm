@@ -1,0 +1,83 @@
+- generic [ref=f92e2]:
+  - generic [ref=f92e2007]:
+    - link "דלג לתוכן" [ref=f92e2008] [cursor=pointer]:
+      - /url: "#main"
+    - banner [ref=f92e2009]:
+      - 'button "חיפוש: הזמנה, לקוח, מס'' Q, ח.פ, טלפון (/)" [ref=f92e2010]':
+        - generic [ref=f92e2014]: "חיפוש: הזמנה, לקוח, מס' Q, ח.פ, טלפון…"
+        - generic [ref=f92e2015]: /
+      - generic [ref=f92e2016]:
+        - button "הזמנה חדשה" [ref=f92e2017] [cursor=pointer]:
+          - generic [aria-hidden] [ref=f92e2020]: "N"
+        - generic [ref=f92e2021]:
+          - generic [aria-hidden] [ref=f92e2022]: א
+          - generic [ref=f92e2023]:
+            - generic [ref=f92e2024]: אלון ברגר
+            - generic [ref=f92e2025]: מנהל מערכת
+          - button "התנתק" [ref=f92e2026] [cursor=pointer]
+    - navigation "ניווט ראשי" [ref=f92e2031]:
+      - link "Domino's CRM – חזרה למסך היום" [ref=f92e2032] [cursor=pointer]:
+        - /url: "#/today"
+      - generic [ref=f92e2033]:
+        - generic [ref=f92e2034]:
+          - paragraph [ref=f92e2035]: עבודה יומית
+          - list [ref=f92e2036]:
+            - listitem [ref=f92e2037]:
+              - link "היום 10" [ref=f92e2038] [cursor=pointer]:
+                - /url: "#/today"
+                - generic [ref=f92e2043]: היום
+                - generic [ref=f92e2044]: "10"
+            - listitem [ref=f92e2045]:
+              - link "הזמנות" [ref=f92e2046] [cursor=pointer]:
+                - /url: "#/orders"
+            - listitem [ref=f92e2052]:
+              - link "בורד" [ref=f92e2053] [cursor=pointer]:
+                - /url: "#/board"
+            - listitem [ref=f92e2061]:
+              - link "הצעות מחיר 2" [ref=f92e2062] [cursor=pointer]:
+                - /url: "#/quotes"
+                - generic [ref=f92e2067]: הצעות מחיר
+                - generic [ref=f92e2068]: "2"
+            - listitem [ref=f92e2069]:
+              - link "סיכום לתפעול" [ref=f92e2070] [cursor=pointer]:
+                - /url: "#/ops"
+            - listitem [ref=f92e2078]:
+              - link "חריגים ומשימות 4" [ref=f92e2079] [cursor=pointer]:
+                - /url: "#/exceptions"
+                - generic [ref=f92e2083]: חריגים ומשימות
+                - generic [ref=f92e2084]: "4"
+        - generic [ref=f92e2085]:
+          - paragraph [ref=f92e2086]: מאגרים
+          - list [ref=f92e2087]:
+            - listitem [ref=f92e2088]:
+              - link "לקוחות" [ref=f92e2089] [cursor=pointer]:
+                - /url: "#/customers"
+            - listitem [ref=f92e2097]:
+              - link "לקוחות פוטנציאליים 3" [ref=f92e2098] [cursor=pointer]:
+                - /url: "#/leads"
+                - generic [ref=f92e2104]: לקוחות פוטנציאליים
+                - generic [ref=f92e2105]: "3"
+            - listitem [ref=f92e2106]:
+              - link "מחירונים" [ref=f92e2107] [cursor=pointer]:
+                - /url: "#/pricelists"
+            - listitem [ref=f92e2114]:
+              - link "סניפים ואשכולות" [ref=f92e2115] [cursor=pointer]:
+                - /url: "#/branches"
+        - generic [ref=f92e2122]:
+          - paragraph [ref=f92e2123]: ניהול
+          - list [ref=f92e2124]:
+            - listitem [ref=f92e2125]:
+              - link "דוחות" [ref=f92e2126] [cursor=pointer]:
+                - /url: "#/reports"
+            - listitem [ref=f92e2131]:
+              - link "הגדרות 1" [ref=f92e2132] [cursor=pointer]:
+                - /url: "#/settings"
+                - generic [ref=f92e2137]: הגדרות
+                - generic [ref=f92e2138]: "1"
+      - generic [ref=f92e2139]:
+        - link "מדריך סגנון" [ref=f92e2140] [cursor=pointer]:
+          - /url: "#/styleguide"
+        - button "קפל תפריט" [expanded] [ref=f92e2149] [cursor=pointer]
+    - main [ref=f92e2155]:
+      - generic "טוען מסך" [ref=f92e2209]
+  - status

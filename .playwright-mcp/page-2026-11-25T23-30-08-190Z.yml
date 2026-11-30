@@ -1,0 +1,553 @@
+- generic [ref=f94e2]:
+  - generic [ref=f94e240]:
+    - link "דלג לתוכן" [ref=f94e633] [cursor=pointer]:
+      - /url: "#main"
+    - banner [ref=f94e242]:
+      - 'button "חיפוש: הזמנה, לקוח, מס'' Q, ח.פ, טלפון (/)" [ref=f94e634]':
+        - generic [ref=f94e247]: "חיפוש: הזמנה, לקוח, מס' Q, ח.פ, טלפון…"
+        - generic [ref=f94e248]: /
+      - generic [ref=f94e249]:
+        - button "הזמנה חדשה" [ref=f94e635] [cursor=pointer]:
+          - generic [aria-hidden] [ref=f94e253]: "N"
+        - generic [ref=f94e254]:
+          - generic [aria-hidden] [ref=f94e255]: א
+          - generic [ref=f94e256]:
+            - generic [ref=f94e257]: אלון ברגר
+            - generic [ref=f94e258]: מנהל מערכת
+          - button "התנתק" [ref=f94e636] [cursor=pointer]
+    - navigation "ניווט ראשי" [ref=f94e637]:
+      - link "Domino's CRM – חזרה למסך היום" [ref=f94e638] [cursor=pointer]:
+        - /url: "#/today"
+      - generic [ref=f94e266]:
+        - generic [ref=f94e267]:
+          - paragraph [ref=f94e268]: עבודה יומית
+          - list [ref=f94e269]:
+            - listitem [ref=f94e270]:
+              - link "היום 7" [ref=f94e639] [cursor=pointer]:
+                - /url: "#/today"
+                - generic [ref=f94e276]: היום
+                - generic [ref=f94e277]: "7"
+            - listitem [ref=f94e278]:
+              - link "הזמנות" [ref=f94e640] [cursor=pointer]:
+                - /url: "#/orders"
+            - listitem [ref=f94e285]:
+              - link "בורד" [ref=f94e641] [cursor=pointer]:
+                - /url: "#/board"
+            - listitem [ref=f94e294]:
+              - link "הצעות מחיר 2" [ref=f94e642] [cursor=pointer]:
+                - /url: "#/quotes"
+                - generic [ref=f94e300]: הצעות מחיר
+                - generic [ref=f94e301]: "2"
+            - listitem [ref=f94e302]:
+              - link "סיכום לתפעול" [ref=f94e643] [cursor=pointer]:
+                - /url: "#/ops"
+            - listitem [ref=f94e311]:
+              - link "חריגים ומשימות 2" [ref=f94e644] [cursor=pointer]:
+                - /url: "#/exceptions"
+                - generic [ref=f94e316]: חריגים ומשימות
+                - generic [ref=f94e317]: "2"
+        - generic [ref=f94e318]:
+          - paragraph [ref=f94e319]: מאגרים
+          - list [ref=f94e320]:
+            - listitem [ref=f94e321]:
+              - link "לקוחות" [ref=f94e645] [cursor=pointer]:
+                - /url: "#/customers"
+            - listitem [ref=f94e330]:
+              - link "לקוחות פוטנציאליים 3" [ref=f94e646] [cursor=pointer]:
+                - /url: "#/leads"
+                - generic [ref=f94e337]: לקוחות פוטנציאליים
+                - generic [ref=f94e338]: "3"
+            - listitem [ref=f94e339]:
+              - link "מחירונים" [ref=f94e647] [cursor=pointer]:
+                - /url: "#/pricelists"
+            - listitem [ref=f94e347]:
+              - link "סניפים ואשכולות" [ref=f94e648] [cursor=pointer]:
+                - /url: "#/branches"
+        - generic [ref=f94e355]:
+          - paragraph [ref=f94e356]: ניהול
+          - list [ref=f94e357]:
+            - listitem [ref=f94e358]:
+              - link "דוחות" [ref=f94e649] [cursor=pointer]:
+                - /url: "#/reports"
+            - listitem [ref=f94e364]:
+              - link "הגדרות 1" [ref=f94e650] [cursor=pointer]:
+                - /url: "#/settings"
+                - generic [ref=f94e370]: הגדרות
+                - generic [ref=f94e371]: "1"
+      - generic [ref=f94e372]:
+        - link "מדריך סגנון" [ref=f94e651] [cursor=pointer]:
+          - /url: "#/styleguide"
+        - button "קפל תפריט" [expanded] [ref=f94e652] [cursor=pointer]
+    - main [ref=f94e388]:
+      - generic [ref=f94e1373]:
+        - generic [ref=f94e1374]:
+          - generic [ref=f94e1375]:
+            - heading "סיכום לתפעול" [level=1] [ref=f94e1376]
+            - paragraph [ref=f94e1377]: דף לכל אשכול – לצילום מסך או PDF.
+          - button "PDF לכל האשכולות" [ref=f94e1379] [cursor=pointer]
+        - generic [ref=f94e1384]:
+          - group "תאריכים" [ref=f94e1385]:
+            - button "מחר" [active] [pressed] [ref=f94e1386] [cursor=pointer]
+            - button "סופ\"ש · שישי ושבת" [ref=f94e1387] [cursor=pointer]
+            - button "טווח תאריכים" [ref=f94e1388] [cursor=pointer]
+          - generic [ref=f94e1389]: יום שישי 27.11.2026
+          - generic [ref=f94e1390]:
+            - button "סינון" [ref=f94e1391] [cursor=pointer]
+            - textbox "סינון לפי לקוח" [ref=f94e1395]:
+              - /placeholder: לקוח
+        - region "אשכול ירושלים" [ref=f94e1396]:
+          - generic [ref=f94e1397]:
+            - heading "ירושלים" [level=2] [ref=f94e1398]
+            - button "PDF" [ref=f94e1400] [cursor=pointer]
+          - article [ref=f94e1407]:
+            - generic [ref=f94e1408]:
+              - generic [ref=f94e1409]:
+                - generic [ref=f94e1410]: קבוצת תפעול
+                - heading "ירושלים" [level=1] [ref=f94e1411]
+              - generic [ref=f94e1412]:
+                - paragraph [ref=f94e1413]: סיכום הזמנות לתפעול
+                - paragraph [ref=f94e1414]: יום שישי 27.11.2026
+              - generic [ref=f94e1415]:
+                - generic [ref=f94e1416]:
+                  - generic [ref=f94e1417]: "1"
+                  - generic [ref=f94e1418]: סניף
+                - generic [ref=f94e1419]:
+                  - generic [ref=f94e1420]: "2"
+                  - generic [ref=f94e1421]: הזמנות
+                - generic [ref=f94e1422]:
+                  - generic [ref=f94e1423]: "30"
+                  - generic [ref=f94e1424]: פיצות
+                - generic [ref=f94e1425]:
+                  - generic [ref=f94e1426]: ₪2,560
+                  - generic [ref=f94e1427]: סה"כ
+              - img "Domino's Pizza" [ref=f94e1428]
+            - table [ref=f94e1429]:
+              - rowgroup [ref=f94e1437]:
+                - row [ref=f94e1438]:
+                  - columnheader "שעה" [ref=f94e1439]
+                  - columnheader "פיצות" [ref=f94e1440]
+                  - columnheader "לקוח ואיש קשר" [ref=f94e1441]
+                  - columnheader "פירוט ההזמנה" [ref=f94e1442]
+                  - columnheader "אספקה" [ref=f94e1443]
+                  - columnheader "סכום" [ref=f94e1444]
+              - rowgroup [ref=f94e1445]:
+                - row [ref=f94e1451]:
+                  - cell "ירושלים – תלפיות 2 הזמנות · 30 פיצות · ₪2,560" [ref=f94e1452]:
+                    - paragraph [ref=f94e1454]:
+                      - generic [ref=f94e1455]: ירושלים – תלפיות
+                      - generic [ref=f94e1456]: 2 הזמנות · 30 פיצות · ₪2,560
+                - row [ref=f94e1457]:
+                  - cell "13:00" [ref=f94e1458]
+                  - cell "18" [ref=f94e1460]
+                  - cell "מרכז רפואי שקד ד\"ר נועם פרץ · 054-6505051" [ref=f94e1462]:
+                    - text: מרכז רפואי שקד
+                    - generic [ref=f94e1463]: ד"ר נועם פרץ · 054-6505051
+                  - cell "18× פיצה משפחתית" [ref=f94e1464]
+                  - cell "משלוח" [ref=f94e1465]
+                  - cell "₪1,240" [ref=f94e1466]
+                - row [ref=f94e1467]:
+                  - cell "13:30" [ref=f94e1468]
+                  - cell "12" [ref=f94e1470]
+                  - cell "מרכז רפואי שקד ד\"ר נועם פרץ · 054-6505051" [ref=f94e1472]:
+                    - text: מרכז רפואי שקד
+                    - generic [ref=f94e1473]: ד"ר נועם פרץ · 054-6505051
+                  - 'cell "12 משפחתית — 8 ללא תוספת · 4 רבעים: פטריות | רגילה | זיתים | תירס ליד הפיצה: 3 כנפיים" [ref=f94e1474]':
+                    - generic [ref=f94e1475]:
+                      - generic [ref=f94e1476]: 12 משפחתית
+                      - text: —
+                      - generic [ref=f94e1477]: 8 ללא תוספת
+                      - generic [ref=f94e1478]: "· 4 רבעים: פטריות | רגילה | זיתים | תירס"
+                    - generic [ref=f94e1480]:
+                      - generic [ref=f94e1481]: "ליד הפיצה:"
+                      - text: 3 כנפיים
+                  - cell "דרך חברון 101, ירושלים" [ref=f94e1482]
+                  - cell "₪1,320" [ref=f94e1483]
+            - paragraph [ref=f94e1484]:
+              - text: הופק
+              - generic [ref=f94e1485]: 26.11.2026 01:29
+              - text: · כל ההזמנות הפתוחות · הסכומים כוללים מע"מ ומשלוח
+        - region "אשכול מרכז" [ref=f94e1486]:
+          - generic [ref=f94e1487]:
+            - heading "מרכז" [level=2] [ref=f94e1488]
+            - button "PDF" [ref=f94e1490] [cursor=pointer]
+          - article [ref=f94e1497]:
+            - generic [ref=f94e1498]:
+              - generic [ref=f94e1499]:
+                - generic [ref=f94e1500]: קבוצת תפעול
+                - heading "מרכז" [level=1] [ref=f94e1501]
+              - generic [ref=f94e1502]:
+                - paragraph [ref=f94e1503]: סיכום הזמנות לתפעול
+                - paragraph [ref=f94e1504]: יום שישי 27.11.2026
+              - generic [ref=f94e1505]:
+                - generic [ref=f94e1506]:
+                  - generic [ref=f94e1507]: "3"
+                  - generic [ref=f94e1508]: סניפים
+                - generic [ref=f94e1509]:
+                  - generic [ref=f94e1510]: "18"
+                  - generic [ref=f94e1511]: הזמנות
+                - generic [ref=f94e1512]:
+                  - generic [ref=f94e1513]: "372"
+                  - generic [ref=f94e1514]: פיצות
+                - generic [ref=f94e1515]:
+                  - generic [ref=f94e1516]: ₪27,780
+                  - generic [ref=f94e1517]: סה"כ
+              - img "Domino's Pizza" [ref=f94e1518]
+            - table [ref=f94e1519]:
+              - rowgroup [ref=f94e1527]:
+                - row [ref=f94e1528]:
+                  - columnheader "שעה" [ref=f94e1529]
+                  - columnheader "פיצות" [ref=f94e1530]
+                  - columnheader "לקוח ואיש קשר" [ref=f94e1531]
+                  - columnheader "פירוט ההזמנה" [ref=f94e1532]
+                  - columnheader "אספקה" [ref=f94e1533]
+                  - columnheader "סכום" [ref=f94e1534]
+              - rowgroup [ref=f94e1535]:
+                - row [ref=f94e1541]:
+                  - cell "פתח תקווה – סגולה 4 הזמנות · 87 פיצות · ₪6,180" [ref=f94e1542]:
+                    - paragraph [ref=f94e1544]:
+                      - generic [ref=f94e1545]: פתח תקווה – סגולה
+                      - generic [ref=f94e1546]: 4 הזמנות · 87 פיצות · ₪6,180
+                - row [ref=f94e1547]:
+                  - cell "12:00" [ref=f94e1548]
+                  - cell "18" [ref=f94e1550]
+                  - cell "בית ספר נווה עוז רונית דהן · 054-6303031" [ref=f94e1552]:
+                    - text: בית ספר נווה עוז
+                    - generic [ref=f94e1553]: רונית דהן · 054-6303031
+                  - 'cell "12 משפחתית — 8 ללא תוספת · 4 רבעים: פטריות | רגילה | זיתים | תירס 6 אישית — זיתים ליד הפיצה: 3 כנפיים קינוחים: 6 סופלה" [ref=f94e1554]':
+                    - generic [ref=f94e1555]:
+                      - generic [ref=f94e1556]: 12 משפחתית
+                      - text: —
+                      - generic [ref=f94e1557]: 8 ללא תוספת
+                      - generic [ref=f94e1558]: "· 4 רבעים: פטריות | רגילה | זיתים | תירס"
+                    - generic [ref=f94e1559]:
+                      - generic [ref=f94e1560]: 6 אישית
+                      - text: — זיתים
+                    - generic [ref=f94e1561]:
+                      - generic [ref=f94e1562]:
+                        - generic [ref=f94e1563]: "ליד הפיצה:"
+                        - text: 3 כנפיים
+                      - generic [ref=f94e1564]:
+                        - generic [ref=f94e1565]: "קינוחים:"
+                        - text: 6 סופלה
+                  - cell "הרצל 112, פתח תקווה" [ref=f94e1566]
+                  - cell "₪960" [ref=f94e1567]
+                - row [ref=f94e1568]:
+                  - cell "12:30" [ref=f94e1569]
+                  - cell "31" [ref=f94e1571]
+                  - cell "סטודיו קו ישר עדי ברק · 054-6404041" [ref=f94e1573]:
+                    - text: סטודיו קו ישר
+                    - generic [ref=f94e1574]: עדי ברק · 054-6404041
+                  - cell "31 משפחתית — ללא תוספת" [ref=f94e1575]:
+                    - generic [ref=f94e1576]:
+                      - generic [ref=f94e1577]: 31 משפחתית
+                      - text: — ללא תוספת
+                  - cell "איסוף עצמי" [ref=f94e1578]
+                  - cell "₪2,130" [ref=f94e1579]
+                - row [ref=f94e1580]:
+                  - cell "15:30" [ref=f94e1581]
+                  - cell "20" [ref=f94e1583]
+                  - cell "קבוצת רימון הייטק יואב שגיא · 054-6202021" [ref=f94e1585]:
+                    - text: קבוצת רימון הייטק
+                    - generic [ref=f94e1586]: יואב שגיא · 054-6202021
+                  - 'cell "20 משפחתית — 15 פטריות, בצל · 5 ללא תוספת משקאות: 4 קולה 1.5 ליטר" [ref=f94e1587]':
+                    - generic [ref=f94e1588]:
+                      - generic [ref=f94e1589]: 20 משפחתית
+                      - text: —
+                      - generic [ref=f94e1590]: 15 פטריות, בצל
+                      - generic [ref=f94e1591]: · 5 ללא תוספת
+                    - generic [ref=f94e1593]:
+                      - generic [ref=f94e1594]: "משקאות:"
+                      - text: 4 קולה 1.5 ליטר
+                  - cell "איסוף עצמי" [ref=f94e1595]
+                  - cell "₪1,350" [ref=f94e1596]
+                - row [ref=f94e1597]:
+                  - cell "18:00" [ref=f94e1598]
+                  - cell "18" [ref=f94e1600]
+                  - cell "אלפא מערכות בע\"מ מיכל אברהם · 054-6101011" [ref=f94e1602]:
+                    - text: אלפא מערכות בע"מ
+                    - generic [ref=f94e1603]: מיכל אברהם · 054-6101011
+                  - 'cell "12 משפחתית — 4 פטריות · 3 זיתים, בצל · 2 חצי-חצי: פטריות | זיתים · 3 ללא תוספת 6 אישית — תירס ליד הפיצה: 4 לחם שום · 2 סל תוספות — בלי רוטב קינוחים: 6 סופלה משקאות: 6 קולה 1.5 ליטר · 12 מים 0.5" [ref=f94e1604]':
+                    - generic [ref=f94e1605]:
+                      - generic [ref=f94e1606]: 12 משפחתית
+                      - text: —
+                      - generic [ref=f94e1607]: 4 פטריות
+                      - generic [ref=f94e1608]: · 3 זיתים, בצל
+                      - generic [ref=f94e1609]: "· 2 חצי-חצי: פטריות | זיתים"
+                      - generic [ref=f94e1610]: · 3 ללא תוספת
+                    - generic [ref=f94e1611]:
+                      - generic [ref=f94e1612]: 6 אישית
+                      - text: — תירס
+                    - generic [ref=f94e1613]:
+                      - generic [ref=f94e1614]:
+                        - generic [ref=f94e1615]: "ליד הפיצה:"
+                        - text: 4 לחם שום · 2 סל תוספות — בלי רוטב
+                      - generic [ref=f94e1616]:
+                        - generic [ref=f94e1617]: "קינוחים:"
+                        - text: 6 סופלה
+                      - generic [ref=f94e1618]:
+                        - generic [ref=f94e1619]: "משקאות:"
+                        - text: 6 קולה 1.5 ליטר · 12 מים 0.5
+                  - cell "הברזל 30, תל אביב" [ref=f94e1620]
+                  - cell "₪1,740" [ref=f94e1621]
+                - row [ref=f94e1622]:
+                  - cell "רמת גן – ביאליק 8 הזמנות · 160 פיצות · ₪11,050" [ref=f94e1623]:
+                    - paragraph [ref=f94e1625]:
+                      - generic [ref=f94e1626]: רמת גן – ביאליק
+                      - generic [ref=f94e1627]: 8 הזמנות · 160 פיצות · ₪11,050
+                - row [ref=f94e1628]:
+                  - cell "10:00" [ref=f94e1629]
+                  - cell "18" [ref=f94e1631]
+                  - cell "אלפא מערכות בע\"מ מיכל אברהם · 054-6101011" [ref=f94e1633]:
+                    - text: אלפא מערכות בע"מ
+                    - generic [ref=f94e1634]: מיכל אברהם · 054-6101011
+                  - 'cell "12 משפחתית — 4 פטריות · 3 זיתים, בצל · 2 חצי-חצי: פטריות | זיתים · 3 ללא תוספת 6 אישית — תירס ליד הפיצה: 4 לחם שום · 2 סל תוספות — בלי רוטב קינוחים: 6 סופלה משקאות: 6 קולה 1.5 ליטר · 12 מים 0.5" [ref=f94e1635]':
+                    - generic [ref=f94e1636]:
+                      - generic [ref=f94e1637]: 12 משפחתית
+                      - text: —
+                      - generic [ref=f94e1638]: 4 פטריות
+                      - generic [ref=f94e1639]: · 3 זיתים, בצל
+                      - generic [ref=f94e1640]: "· 2 חצי-חצי: פטריות | זיתים"
+                      - generic [ref=f94e1641]: · 3 ללא תוספת
+                    - generic [ref=f94e1642]:
+                      - generic [ref=f94e1643]: 6 אישית
+                      - text: — תירס
+                    - generic [ref=f94e1644]:
+                      - generic [ref=f94e1645]:
+                        - generic [ref=f94e1646]: "ליד הפיצה:"
+                        - text: 4 לחם שום · 2 סל תוספות — בלי רוטב
+                      - generic [ref=f94e1647]:
+                        - generic [ref=f94e1648]: "קינוחים:"
+                        - text: 6 סופלה
+                      - generic [ref=f94e1649]:
+                        - generic [ref=f94e1650]: "משקאות:"
+                        - text: 6 קולה 1.5 ליטר · 12 מים 0.5
+                  - cell "הברזל 30, תל אביב" [ref=f94e1651]
+                  - cell "₪700" [ref=f94e1652]
+                - row [ref=f94e1653]:
+                  - cell "10:30" [ref=f94e1654]
+                  - cell "18" [ref=f94e1656]
+                  - cell "קבוצת רימון הייטק יואב שגיא · 054-6202021" [ref=f94e1658]:
+                    - text: קבוצת רימון הייטק
+                    - generic [ref=f94e1659]: יואב שגיא · 054-6202021
+                  - cell "18× פיצה משפחתית, 10× שתייה 1.5 ל׳" [ref=f94e1660]
+                  - cell "ז׳בוטינסקי 7, רמת גן" [ref=f94e1661]
+                  - cell "₪1,240" [ref=f94e1662]
+                - row [ref=f94e1663]:
+                  - cell "11:00" [ref=f94e1664]
+                  - cell "12" [ref=f94e1666]
+                  - cell "קבוצת רימון הייטק יואב שגיא · 054-6202021" [ref=f94e1668]:
+                    - text: קבוצת רימון הייטק
+                    - generic [ref=f94e1669]: יואב שגיא · 054-6202021
+                  - 'cell "12 אישית — זיתים משקאות: 12 פחית קולה" [ref=f94e1670]':
+                    - generic [ref=f94e1671]:
+                      - generic [ref=f94e1672]: 12 אישית
+                      - text: — זיתים
+                    - generic [ref=f94e1674]:
+                      - generic [ref=f94e1675]: "משקאות:"
+                      - text: 12 פחית קולה
+                  - cell "ז׳בוטינסקי 7, רמת גן" [ref=f94e1676]
+                  - cell "₪980" [ref=f94e1677]
+                - row [ref=f94e1678]:
+                  - cell "12:00" [ref=f94e1679]
+                  - cell "18" [ref=f94e1681]
+                  - cell "קבוצת רימון הייטק יואב שגיא · 054-6202021" [ref=f94e1683]:
+                    - text: קבוצת רימון הייטק
+                    - generic [ref=f94e1684]: יואב שגיא · 054-6202021
+                  - cell "18× פיצה משפחתית" [ref=f94e1685]
+                  - cell "ז׳בוטינסקי 7, רמת גן" [ref=f94e1686]
+                  - cell "₪650" [ref=f94e1687]
+                - row [ref=f94e1688]:
+                  - cell "13:00" [ref=f94e1689]
+                  - cell "18" [ref=f94e1691]
+                  - cell "אלפא מערכות בע\"מ מיכל אברהם · 054-6101011" [ref=f94e1693]:
+                    - text: אלפא מערכות בע"מ
+                    - generic [ref=f94e1694]: מיכל אברהם · 054-6101011
+                  - 'cell "12 משפחתית — 4 פטריות · 3 זיתים, בצל · 2 חצי-חצי: פטריות | זיתים · 3 ללא תוספת 6 אישית — תירס ליד הפיצה: 4 לחם שום · 2 סל תוספות — בלי רוטב קינוחים: 6 סופלה משקאות: 6 קולה 1.5 ליטר · 12 מים 0.5" [ref=f94e1695]':
+                    - generic [ref=f94e1696]:
+                      - generic [ref=f94e1697]: 12 משפחתית
+                      - text: —
+                      - generic [ref=f94e1698]: 4 פטריות
+                      - generic [ref=f94e1699]: · 3 זיתים, בצל
+                      - generic [ref=f94e1700]: "· 2 חצי-חצי: פטריות | זיתים"
+                      - generic [ref=f94e1701]: · 3 ללא תוספת
+                    - generic [ref=f94e1702]:
+                      - generic [ref=f94e1703]: 6 אישית
+                      - text: — תירס
+                    - generic [ref=f94e1704]:
+                      - generic [ref=f94e1705]:
+                        - generic [ref=f94e1706]: "ליד הפיצה:"
+                        - text: 4 לחם שום · 2 סל תוספות — בלי רוטב
+                      - generic [ref=f94e1707]:
+                        - generic [ref=f94e1708]: "קינוחים:"
+                        - text: 6 סופלה
+                      - generic [ref=f94e1709]:
+                        - generic [ref=f94e1710]: "משקאות:"
+                        - text: 6 קולה 1.5 ליטר · 12 מים 0.5
+                  - cell "הברזל 30, תל אביב" [ref=f94e1711]
+                  - cell "₪2,260" [ref=f94e1712]
+                - row [ref=f94e1713]:
+                  - cell "13:30" [ref=f94e1714]
+                  - cell "23" [ref=f94e1716]
+                  - cell "סטודיו קו ישר עדי ברק · 054-6404041" [ref=f94e1718]:
+                    - text: סטודיו קו ישר
+                    - generic [ref=f94e1719]: עדי ברק · 054-6404041
+                  - cell "23 משפחתית — ללא תוספת" [ref=f94e1720]:
+                    - generic [ref=f94e1721]:
+                      - generic [ref=f94e1722]: 23 משפחתית
+                      - text: — ללא תוספת
+                  - cell "החשמונאים 90, תל אביב" [ref=f94e1723]
+                  - cell "₪1,090" [ref=f94e1724]
+                - row [ref=f94e1725]:
+                  - cell "16:00" [ref=f94e1726]
+                  - cell "18" [ref=f94e1728]
+                  - cell "בית ספר נווה עוז רונית דהן · 054-6303031" [ref=f94e1730]:
+                    - text: בית ספר נווה עוז
+                    - generic [ref=f94e1731]: רונית דהן · 054-6303031
+                  - 'cell "12 משפחתית — 8 ללא תוספת · 4 רבעים: פטריות | רגילה | זיתים | תירס 6 אישית — זיתים ליד הפיצה: 3 כנפיים קינוחים: 6 סופלה" [ref=f94e1732]':
+                    - generic [ref=f94e1733]:
+                      - generic [ref=f94e1734]: 12 משפחתית
+                      - text: —
+                      - generic [ref=f94e1735]: 8 ללא תוספת
+                      - generic [ref=f94e1736]: "· 4 רבעים: פטריות | רגילה | זיתים | תירס"
+                    - generic [ref=f94e1737]:
+                      - generic [ref=f94e1738]: 6 אישית
+                      - text: — זיתים
+                    - generic [ref=f94e1739]:
+                      - generic [ref=f94e1740]:
+                        - generic [ref=f94e1741]: "ליד הפיצה:"
+                        - text: 3 כנפיים
+                      - generic [ref=f94e1742]:
+                        - generic [ref=f94e1743]: "קינוחים:"
+                        - text: 6 סופלה
+                  - cell "הרצל 112, פתח תקווה" [ref=f94e1744]
+                  - cell "₪1,480" [ref=f94e1745]
+                - row [ref=f94e1746]:
+                  - cell "16:30" [ref=f94e1747]
+                  - cell "35" [ref=f94e1749]
+                  - cell "סטודיו קו ישר עדי ברק · 054-6404041" [ref=f94e1751]:
+                    - text: סטודיו קו ישר
+                    - generic [ref=f94e1752]: עדי ברק · 054-6404041
+                  - cell "35 משפחתית — ללא תוספת" [ref=f94e1753]:
+                    - generic [ref=f94e1754]:
+                      - generic [ref=f94e1755]: 35 משפחתית
+                      - text: — ללא תוספת
+                  - cell "החשמונאים 90, תל אביב" [ref=f94e1756]
+                  - cell "₪2,650" [ref=f94e1757]
+                - row [ref=f94e1758]:
+                  - cell "תל אביב – אבן גבירול 6 הזמנות · 125 פיצות · ₪10,550" [ref=f94e1759]:
+                    - paragraph [ref=f94e1761]:
+                      - generic [ref=f94e1762]: תל אביב – אבן גבירול
+                      - generic [ref=f94e1763]: 6 הזמנות · 125 פיצות · ₪10,550
+                - row [ref=f94e1764]:
+                  - cell "11:00" [ref=f94e1765]
+                  - cell "18" [ref=f94e1767]
+                  - cell "בית ספר נווה עוז רונית דהן · 054-6303031" [ref=f94e1769]:
+                    - text: בית ספר נווה עוז
+                    - generic [ref=f94e1770]: רונית דהן · 054-6303031
+                  - 'cell "12 משפחתית — 8 ללא תוספת · 4 רבעים: פטריות | רגילה | זיתים | תירס 6 אישית — זיתים ליד הפיצה: 3 כנפיים קינוחים: 6 סופלה" [ref=f94e1771]':
+                    - generic [ref=f94e1772]:
+                      - generic [ref=f94e1773]: 12 משפחתית
+                      - text: —
+                      - generic [ref=f94e1774]: 8 ללא תוספת
+                      - generic [ref=f94e1775]: "· 4 רבעים: פטריות | רגילה | זיתים | תירס"
+                    - generic [ref=f94e1776]:
+                      - generic [ref=f94e1777]: 6 אישית
+                      - text: — זיתים
+                    - generic [ref=f94e1778]:
+                      - generic [ref=f94e1779]:
+                        - generic [ref=f94e1780]: "ליד הפיצה:"
+                        - text: 3 כנפיים
+                      - generic [ref=f94e1781]:
+                        - generic [ref=f94e1782]: "קינוחים:"
+                        - text: 6 סופלה
+                  - cell "הרצל 112, פתח תקווה" [ref=f94e1783]
+                  - cell "₪2,000" [ref=f94e1784]
+                - row [ref=f94e1785]:
+                  - cell "11:30" [ref=f94e1786]
+                  - cell "16" [ref=f94e1788]
+                  - cell "קבוצת רימון הייטק יואב שגיא · 054-6202021" [ref=f94e1790]:
+                    - text: קבוצת רימון הייטק
+                    - generic [ref=f94e1791]: יואב שגיא · 054-6202021
+                  - 'cell "16 משפחתית — 11 פטריות, בצל · 5 ללא תוספת משקאות: 4 קולה 1.5 ליטר" [ref=f94e1792]':
+                    - generic [ref=f94e1793]:
+                      - generic [ref=f94e1794]: 16 משפחתית
+                      - text: —
+                      - generic [ref=f94e1795]: 11 פטריות, בצל
+                      - generic [ref=f94e1796]: · 5 ללא תוספת
+                    - generic [ref=f94e1798]:
+                      - generic [ref=f94e1799]: "משקאות:"
+                      - text: 4 קולה 1.5 ליטר
+                  - cell "ז׳בוטינסקי 7, רמת גן" [ref=f94e1800]
+                  - cell "₪830" [ref=f94e1801]
+                - row [ref=f94e1802]:
+                  - cell "12:00" [ref=f94e1803]
+                  - cell "18" [ref=f94e1805]
+                  - cell "אלפא מערכות בע\"מ מיכל אברהם · 054-6101011" [ref=f94e1807]:
+                    - text: אלפא מערכות בע"מ
+                    - generic [ref=f94e1808]: מיכל אברהם · 054-6101011
+                  - cell "18× פיצה משפחתית" [ref=f94e1809]
+                  - cell "הברזל 30, תל אביב" [ref=f94e1810]
+                  - cell "₪1,240" [ref=f94e1811]
+                - row [ref=f94e1812]:
+                  - cell "12:30" [ref=f94e1813]
+                  - cell "18" [ref=f94e1815]
+                  - cell "אלפא מערכות בע\"מ מיכל אברהם · 054-6101011" [ref=f94e1817]:
+                    - text: אלפא מערכות בע"מ
+                    - generic [ref=f94e1818]: מיכל אברהם · 054-6101011
+                  - 'cell "12 משפחתית — 4 פטריות · 3 זיתים, בצל · 2 חצי-חצי: פטריות | זיתים · 3 ללא תוספת 6 אישית — תירס ליד הפיצה: 4 לחם שום · 2 סל תוספות — בלי רוטב קינוחים: 6 סופלה משקאות: 6 קולה 1.5 ליטר · 12 מים 0.5" [ref=f94e1819]':
+                    - generic [ref=f94e1820]:
+                      - generic [ref=f94e1821]: 12 משפחתית
+                      - text: —
+                      - generic [ref=f94e1822]: 4 פטריות
+                      - generic [ref=f94e1823]: · 3 זיתים, בצל
+                      - generic [ref=f94e1824]: "· 2 חצי-חצי: פטריות | זיתים"
+                      - generic [ref=f94e1825]: · 3 ללא תוספת
+                    - generic [ref=f94e1826]:
+                      - generic [ref=f94e1827]: 6 אישית
+                      - text: — תירס
+                    - generic [ref=f94e1828]:
+                      - generic [ref=f94e1829]:
+                        - generic [ref=f94e1830]: "ליד הפיצה:"
+                        - text: 4 לחם שום · 2 סל תוספות — בלי רוטב
+                      - generic [ref=f94e1831]:
+                        - generic [ref=f94e1832]: "קינוחים:"
+                        - text: 6 סופלה
+                      - generic [ref=f94e1833]:
+                        - generic [ref=f94e1834]: "משקאות:"
+                        - text: 6 קולה 1.5 ליטר · 12 מים 0.5
+                  - cell "הברזל 30, תל אביב" [ref=f94e1835]
+                  - cell "₪2,480" [ref=f94e1836]
+                - row [ref=f94e1837]:
+                  - cell "14:30" [ref=f94e1838]
+                  - cell "28" [ref=f94e1840]
+                  - cell "קבוצת רימון הייטק יואב שגיא · 054-6202021" [ref=f94e1842]:
+                    - text: קבוצת רימון הייטק
+                    - generic [ref=f94e1843]: יואב שגיא · 054-6202021
+                  - 'cell "28 משפחתית — 23 פטריות, בצל · 5 ללא תוספת משקאות: 4 קולה 1.5 ליטר" [ref=f94e1844]':
+                    - generic [ref=f94e1845]:
+                      - generic [ref=f94e1846]: 28 משפחתית
+                      - text: —
+                      - generic [ref=f94e1847]: 23 פטריות, בצל
+                      - generic [ref=f94e1848]: · 5 ללא תוספת
+                    - generic [ref=f94e1850]:
+                      - generic [ref=f94e1851]: "משקאות:"
+                      - text: 4 קולה 1.5 ליטר
+                  - cell "ז׳בוטינסקי 7, רמת גן" [ref=f94e1852]
+                  - cell "₪2,390" [ref=f94e1853]
+                - row [ref=f94e1854]:
+                  - cell "17:30" [ref=f94e1855]
+                  - cell "27" [ref=f94e1857]
+                  - cell "סטודיו קו ישר עדי ברק · 054-6404041" [ref=f94e1859]:
+                    - text: סטודיו קו ישר
+                    - generic [ref=f94e1860]: עדי ברק · 054-6404041
+                  - cell "27 משפחתית — ללא תוספת" [ref=f94e1861]:
+                    - generic [ref=f94e1862]:
+                      - generic [ref=f94e1863]: 27 משפחתית
+                      - text: — ללא תוספת
+                  - cell "החשמונאים 90, תל אביב" [ref=f94e1864]
+                  - cell "₪1,610" [ref=f94e1865]
+            - paragraph [ref=f94e1980]:
+              - text: הופק
+              - generic [ref=f94e1981]: 26.11.2026 01:29
+              - text: · כל ההזמנות הפתוחות · הסכומים כוללים מע"מ ומשלוח
+  - status

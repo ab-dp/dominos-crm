@@ -1,0 +1,457 @@
+- generic:
+  - generic:
+    - generic:
+      - link [aria-hidden]:
+        - /url: "#main"
+        - text: דלג לתוכן
+      - banner [aria-hidden]:
+        - button:
+          - generic: "חיפוש: הזמנה, לקוח, מס' Q, ח.פ, טלפון…"
+          - generic: /
+        - generic:
+          - button:
+            - generic: הזמנה חדשה
+            - generic [aria-hidden]: "N"
+          - button:
+            - generic: "12"
+          - generic:
+            - generic [aria-hidden]: א
+            - generic:
+              - generic: אלון ברגר
+              - generic: מנהל מערכת
+            - button:
+              - generic: התנתק
+      - navigation [aria-hidden]:
+        - link:
+          - /url: "#/today"
+        - generic:
+          - generic:
+            - paragraph: עבודה יומית
+            - list:
+              - listitem:
+                - link:
+                  - /url: "#/today"
+                  - generic: היום
+                  - generic: "9"
+              - listitem:
+                - link:
+                  - /url: "#/orders"
+                  - generic: הזמנות
+              - listitem:
+                - link:
+                  - /url: "#/board"
+                  - generic: בורד
+              - listitem:
+                - link:
+                  - /url: "#/quotes"
+                  - generic: הצעות מחיר
+                  - generic: "1"
+              - listitem:
+                - link:
+                  - /url: "#/ops"
+                  - generic: סיכום לתפעול
+              - listitem:
+                - link:
+                  - /url: "#/exceptions"
+                  - generic: חריגים ומשימות
+                  - generic: "17"
+          - generic:
+            - paragraph: מאגרים
+            - list:
+              - listitem:
+                - link:
+                  - /url: "#/customers"
+                  - generic: לקוחות
+              - listitem:
+                - link:
+                  - /url: "#/leads"
+                  - generic: לקוחות פוטנציאליים
+                  - generic: "3"
+              - listitem:
+                - link:
+                  - /url: "#/pricelists"
+                  - generic: מחירונים
+              - listitem:
+                - link:
+                  - /url: "#/branches"
+                  - generic: סניפים ואשכולות
+          - generic:
+            - paragraph: ניהול
+            - list:
+              - listitem:
+                - link:
+                  - /url: "#/reports"
+                  - generic: דוחות
+              - listitem:
+                - link:
+                  - /url: "#/settings"
+                  - generic: הגדרות
+                  - generic: "1"
+        - generic:
+          - link:
+            - /url: "#/styleguide"
+            - generic: מדריך סגנון
+          - button [expanded]:
+            - generic: קפל תפריט
+      - main:
+        - generic:
+          - generic:
+            - generic:
+              - generic [aria-hidden]:
+                - heading [level=1]: הזמנות
+                - paragraph: יום שני · 09.11.2026
+              - generic:
+                - generic:
+                  - term: הזמנות בתצוגה
+                  - definition: "7"
+                - generic:
+                  - term: סך הכל
+                  - definition: ₪7,752
+                - generic:
+                  - term: דורשות טיפול
+                  - definition: "5"
+            - tablist [aria-hidden]:
+              - tab:
+                - text: היום
+                - generic: "2"
+              - tab [selected]:
+                - text: מחר
+                - generic: "7"
+              - tab:
+                - text: עתידיות
+                - generic: "7"
+              - tab:
+                - text: פתוחות שעבר מועדן
+                - generic: "1"
+              - tab:
+                - text: ארכיון
+                - generic: "5"
+            - generic [aria-hidden]:
+              - group:
+                - button: לא עודכן בתפעול
+                - button: לא הועברו ל-Q
+                - button: אשראי לחייב
+                - button: עם חריג
+              - generic:
+                - textbox:
+                  - /placeholder: "סינון בטבלה: לקוח, מס' הזמנה, Q, סניף"
+              - group:
+                - button [pressed]:
+                  - generic: צפוף
+                - button:
+                  - generic: מרווח
+            - generic [aria-hidden]:
+              - table:
+                - caption: הזמנות – מחר
+                - rowgroup:
+                  - row:
+                    - columnheader:
+                      - checkbox
+                    - columnheader: תקינות
+                    - columnheader: שעה
+                    - columnheader: לקוח
+                    - columnheader: סניף
+                    - columnheader: סכום
+                    - columnheader: שלב
+                    - columnheader: אמצעי
+                    - columnheader: מטפל
+                    - columnheader:
+                      - generic: פעולה
+                - rowgroup:
+                  - row:
+                    - cell:
+                      - checkbox
+                    - cell:
+                      - img:
+                        - generic: חריגה
+                    - cell: 00:30
+                    - cell:
+                      - generic: בית ספר נווה עוז
+                      - generic: פער מול Q
+                    - cell:
+                      - generic: פתח תקווה – סגולה
+                    - cell: ₪1,240
+                    - cell:
+                      - generic: הוקלד ל-Q
+                    - cell: הקפה
+                    - cell: אלון ברגר
+                    - cell:
+                      - generic:
+                        - button:
+                          - generic: בדוק פער
+                        - button:
+                          - generic: סמן סופקה
+                        - button: ביטול
+                  - row:
+                    - cell:
+                      - checkbox
+                    - cell:
+                      - img:
+                        - generic: חריגה
+                    - cell: 01:30
+                    - cell:
+                      - generic: סטודיו קו ישר
+                      - generic: לא עודכן בתפעול
+                    - cell:
+                      - generic: תל אביב – אבן גבירול
+                    - cell: ₪372
+                    - cell:
+                      - generic: ממתין לעדכון בתפעול
+                    - cell: אשראי
+                    - cell: אלון ברגר
+                    - cell:
+                      - generic:
+                        - button:
+                          - generic: סמן עודכן בתפעול
+                        - button: ביטול
+                  - row:
+                    - cell:
+                      - checkbox
+                    - cell:
+                      - img:
+                        - generic: חריגה
+                    - cell: 03:30
+                    - cell:
+                      - generic: בית ספר נווה עוז
+                      - generic: לא עודכן בתפעול
+                    - cell:
+                      - generic: פתח תקווה – סגולה
+                    - cell: ₪1,240
+                    - cell:
+                      - generic: ממתין לאישור לקוח
+                    - cell: הקפה
+                    - cell: אלון ברגר
+                    - cell:
+                      - generic:
+                        - button:
+                          - generic: הלקוח אישר
+                        - button: ביטול
+                  - row:
+                    - cell:
+                      - checkbox
+                    - cell:
+                      - img:
+                        - generic: חריגה
+                    - cell: 12:00
+                    - cell:
+                      - generic: אלפא מערכות בע"מ
+                      - generic: לא עודכן בתפעול
+                    - cell:
+                      - generic: תל אביב – אבן גבירול
+                    - cell: ₪1,240
+                    - cell:
+                      - generic: ממתין לעדכון בתפעול
+                    - cell: הקפה
+                    - cell: אלון ברגר
+                    - cell:
+                      - generic:
+                        - button:
+                          - generic: סמן עודכן בתפעול
+                        - button: ביטול
+                  - row:
+                    - cell:
+                      - checkbox
+                    - cell:
+                      - img:
+                        - generic: חריגה
+                    - cell: 13:00
+                    - cell:
+                      - generic: מרכז רפואי שקד
+                      - generic: לא עודכן בתפעול
+                    - cell:
+                      - generic: ירושלים – תלפיות
+                    - cell: ₪1,240
+                    - cell:
+                      - generic: ממתין לאישור לקוח
+                    - cell: הקפה
+                    - cell: אלון ברגר
+                    - cell:
+                      - generic:
+                        - button:
+                          - generic: הלקוח אישר
+                        - button: ביטול
+                  - row:
+                    - cell:
+                      - checkbox
+                    - cell:
+                      - generic: תקינה
+                    - cell: 02:30
+                    - cell:
+                      - generic: מרכז רפואי שקד
+                    - cell:
+                      - generic: ירושלים – תלפיות
+                    - cell: ₪1,240
+                    - cell:
+                      - generic: הוקלד ל-Q
+                    - cell: הקפה
+                    - cell: אלון ברגר
+                    - cell:
+                      - generic:
+                        - button:
+                          - generic: סמן סופקה
+                        - button: ביטול
+                  - row:
+                    - cell:
+                      - checkbox
+                    - cell:
+                      - generic: תקינה
+                    - cell: 10:30
+                    - cell:
+                      - generic: קבוצת רימון הייטק
+                    - cell:
+                      - generic: רמת גן – ביאליק
+                    - cell: ₪1,240
+                    - cell:
+                      - generic: מאושר
+                    - cell: הקפה
+                    - cell: אלון ברגר
+                    - cell:
+                      - generic:
+                        - button:
+                          - generic: הקלד ל-Q
+                        - button: ביטול
+    - status
+  - generic [aria-hidden]:
+    - generic: undersized functional text
+  - dialog "הזמנה 1003 · בית ספר נווה עוז" [ref=e423]:
+    - generic [ref=e425]:
+      - heading "הזמנה 1003 · בית ספר נווה עוז" [active] [level=2] [ref=e426]
+      - 'img "חריגה: פער מול Q, חסר: תעודת רכש" [ref=e427]':
+        - generic [ref=e428]: חריגה
+      - button "מסך מלא" [ref=e429] [cursor=pointer]
+      - button "סגור תיק הזמנה (Esc)" [ref=e435] [cursor=pointer]
+    - region "תוכן תיק ההזמנה" [ref=e439]:
+      - region "להעברה לקופה" [ref=e440]:
+        - generic [ref=e441]:
+          - heading "להעברה לקופה" [level=3] [ref=e442]
+          - button "העתק הכל" [ref=e443] [cursor=pointer]
+        - generic [ref=e447]:
+          - generic [ref=e448]:
+            - generic [ref=e449]: תאריך
+            - 'button "תאריך: 2026-11-10. לחץ לעריכה" [ref=e450]':
+              - generic [ref=e451]: שלישי 10.11.2026
+          - generic [ref=e455]:
+            - generic [ref=e456]: שעה
+            - 'button "שעה: 00:30. לחץ לעריכה" [ref=e457]':
+              - generic [ref=e458]: 00:30
+          - generic [ref=e462]:
+            - generic [ref=e463]: סניף
+            - 'button "סניף: פתח תקווה – סגולה. לחץ לשינוי" [ref=e464]':
+              - generic [ref=e465]:
+                - text: פתח תקווה – סגולה
+                - generic [ref=e466]: · אשכול מרכז
+          - generic [ref=e470]:
+            - generic [ref=e471]: לקוח
+            - generic [ref=e472]: בית ספר נווה עוז
+          - generic [ref=e473]:
+            - generic [ref=e474]: אמצעי תשלום
+            - radiogroup "אמצעי תשלום" [ref=e476]:
+              - radio "אשראי" [ref=e477] [cursor=pointer]
+              - radio "הקפה" [checked] [ref=e478] [cursor=pointer]
+              - radio "מזומן" [ref=e479] [cursor=pointer]
+          - generic [ref=e480]:
+            - generic [ref=e481]: טלפון הקפה
+            - 'button "טלפון הקפה: 054-6303030. לחץ לעריכה" [ref=e482]':
+              - generic [ref=e483]: 054-6303030
+          - generic [ref=e487]:
+            - generic [ref=e488]: איש קשר לקבלה
+            - 'button "איש קשר לקבלה: רונית דהן. לחץ לעריכה" [ref=e489]':
+              - generic [ref=e490]: רונית דהן
+          - generic [ref=e494]:
+            - generic [ref=e495]: טלפון איש הקשר
+            - 'button "טלפון איש הקשר: 054-6303031. לחץ לעריכה" [ref=e496]':
+              - generic [ref=e497]: 054-6303031
+          - generic [ref=e501]:
+            - generic [ref=e502]: סוג
+            - radiogroup "משלוח או איסוף" [ref=e504]:
+              - radio "משלוח" [checked] [ref=e505] [cursor=pointer]
+              - radio "איסוף עצמי" [ref=e506] [cursor=pointer]
+          - generic [ref=e508]:
+            - generic [ref=e509]: כתובת
+            - 'button "כתובת: הרצל 112, פתח תקווה. לחץ לעריכה" [ref=e510]':
+              - generic [ref=e511]: הרצל 112, פתח תקווה
+        - generic [ref=e515]:
+          - generic [ref=e516]:
+            - generic [ref=e517]: תכולת ההזמנה
+            - button "עריכה" [ref=e518] [cursor=pointer]
+          - paragraph [ref=e519]: 18× פיצה משפחתית, 10× שתייה 1.5 ל׳
+          - group [ref=e520]:
+            - generic "מחירים לפי שורה" [ref=e521] [cursor=pointer]
+        - generic [ref=e523]:
+          - generic [ref=e524]: הערות לסניף
+          - 'button "הערות לסניף: ריק. לחץ לעריכה" [ref=e525]':
+            - generic [ref=e526]: אין
+        - generic [ref=e530]:
+          - generic [ref=e531]: סכום לחיוב
+          - generic [ref=e532]: ₪1,240
+        - generic [ref=e533]:
+          - generic [ref=e534]:
+            - text: הוקלד ל-Q ·
+            - generic [ref=e537]: cs669
+            - text: ·
+            - generic [ref=e538]: ₪1,180
+          - generic [ref=e539]: פער ₪60
+          - generic [ref=e540] [cursor=pointer]:
+            - checkbox "נשלח בקבוצת תפעול" [checked] [ref=e541]
+            - text: נשלח בקבוצת תפעול
+          - button "תיקון" [ref=e542] [cursor=pointer]
+      - generic [ref=e543]:
+        - generic [ref=e544]:
+          - list "ציר ההזמנה" [ref=e545]:
+            - listitem [ref=e546]:
+              - button "לקוח אישר – לחץ לתיקון" [ref=e551] [cursor=pointer]: לקוח אישר
+            - listitem [ref=e552]:
+              - generic [ref=e556]:
+                - button "עודכן בתפעול – לחץ לתיקון" [ref=e557] [cursor=pointer]: עודכן בתפעול
+                - generic [ref=e558]: עומר
+            - listitem [ref=e559]:
+              - generic [ref=e563]:
+                - button "הוקלד ל-Q – לחץ לתיקון" [ref=e564] [cursor=pointer]: הוקלד ל-Q
+                - generic [ref=e565]: cs669 · ₪1,180
+            - listitem [ref=e566]:
+              - generic [aria-hidden] [ref=e567]: "4"
+              - generic [ref=e568]: סופקה
+          - generic [ref=e570]:
+            - generic [ref=e571]: "הצעד הבא:"
+            - button "סמן סופקה" [ref=e572] [cursor=pointer]
+            - button "ביטול הזמנה" [ref=e574] [cursor=pointer]
+        - generic "מה חסר" [ref=e576]:
+          - generic [ref=e577]:
+            - generic [ref=e578]: פער מול Q
+            - button "בדוק פער" [ref=e579] [cursor=pointer]
+          - generic [ref=e581]:
+            - generic [ref=e582]: "חסר: תעודת רכש"
+            - button "השלם פרטים" [ref=e583] [cursor=pointer]
+      - tablist "עוד בתיק ההזמנה" [ref=e585]:
+        - tab "פרטים נוספים" [selected] [ref=e586] [cursor=pointer]
+        - tab "תשלום ומסמכים" [ref=e587] [cursor=pointer]
+        - tab "הערות" [ref=e588] [cursor=pointer]
+        - tab "היסטוריה" [ref=e589] [cursor=pointer]
+      - tabpanel "פרטים נוספים" [ref=e590]:
+        - region "פרטים נוספים" [ref=e591]:
+          - heading "פרטים נוספים" [level=3] [ref=e593]
+          - generic [ref=e594]:
+            - generic [ref=e595]:
+              - generic [ref=e596]: לקוח
+              - button "בית ספר נווה עוז · לתיק הלקוח" [ref=e598] [cursor=pointer]
+            - generic [ref=e599]:
+              - generic [ref=e600]: ערוץ / מספר פניה
+              - 'button "ערוץ / מספר פניה: וואטסאפ. לחץ לעריכה" [ref=e601]':
+                - generic [ref=e602]: וואטסאפ
+            - generic [ref=e606]:
+              - generic [ref=e607]: מטפל
+              - generic [ref=e609]:
+                - text: אלון ברגר
+                - button "שנה מטפל" [ref=e610] [cursor=pointer]
+            - generic [ref=e611]:
+              - generic [ref=e612]: נוצר ע״י
+              - generic [ref=e613]: מאיה כהן · 09.11.2026
+            - generic [ref=e614]:
+              - generic [ref=e615]: טלפון הסניף
+              - generic [ref=e616]: 053-5001103
+            - generic [ref=e617]:
+              - generic [ref=e618]: אשכול
+              - generic [ref=e619]: מרכז
+    - generic [ref=e620]:
+      - button "מחק הזמנה" [ref=e621] [cursor=pointer]
+      - button "חזרה לרשימה" [ref=e625] [cursor=pointer]

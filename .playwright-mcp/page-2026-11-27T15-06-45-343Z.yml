@@ -1,0 +1,192 @@
+- generic [ref=f157e2]:
+  - generic [ref=f157e3]:
+    - link "דלג לתוכן" [ref=f157e4] [cursor=pointer]:
+      - /url: "#main"
+    - banner [ref=f157e5]:
+      - 'button "חיפוש: הזמנה, לקוח, מס'' Q, מס'' קריאה, ח.פ, טלפון" [ref=f157e6]':
+        - generic [ref=f157e10]: "חיפוש: הזמנה, לקוח, מס' Q, מס' קריאה, ח.פ, טלפון…"
+      - generic [ref=f157e11]:
+        - button "הזמנה חדשה" [ref=f157e12] [cursor=pointer]
+        - generic [ref=f157e15]:
+          - generic [aria-hidden] [ref=f157e16]: א
+          - generic [ref=f157e17]:
+            - generic [ref=f157e18]: אלון ברגר
+            - generic [ref=f157e19]: מנהל מערכת
+          - button "התנתק" [ref=f157e20] [cursor=pointer]
+    - navigation "ניווט ראשי" [ref=f157e25]:
+      - link "Domino's CRM – חזרה למסך היום" [ref=f157e26] [cursor=pointer]:
+        - /url: "#/today"
+      - generic [ref=f157e27]:
+        - generic [ref=f157e28]:
+          - paragraph [ref=f157e29]: עבודה יומית
+          - list [ref=f157e30]:
+            - listitem [ref=f157e31]:
+              - link "היום 6" [ref=f157e32] [cursor=pointer]:
+                - /url: "#/today"
+                - generic [ref=f157e37]: היום
+                - generic [ref=f157e38]: "6"
+            - listitem [ref=f157e39]:
+              - link "הזמנות" [ref=f157e40] [cursor=pointer]:
+                - /url: "#/orders"
+            - listitem [ref=f157e46]:
+              - link "סיכום לתפעול" [ref=f157e47] [cursor=pointer]:
+                - /url: "#/ops"
+            - listitem [ref=f157e55]:
+              - link "משימות וחריגים 5" [ref=f157e56] [cursor=pointer]:
+                - /url: "#/exceptions"
+                - generic [ref=f157e60]: משימות וחריגים
+                - generic [ref=f157e61]: "5"
+        - generic [ref=f157e62]:
+          - paragraph [ref=f157e63]: לקוחות ומכירות
+          - list [ref=f157e64]:
+            - listitem [ref=f157e65]:
+              - link "לקוחות" [ref=f157e66] [cursor=pointer]:
+                - /url: "#/customers"
+            - listitem [ref=f157e74]:
+              - link "הצעות מחיר 2" [ref=f157e75] [cursor=pointer]:
+                - /url: "#/quotes"
+                - generic [ref=f157e80]: הצעות מחיר
+                - generic [ref=f157e81]: "2"
+            - listitem [ref=f157e82]:
+              - link "לקוחות פוטנציאליים 3" [ref=f157e83] [cursor=pointer]:
+                - /url: "#/leads"
+                - generic [ref=f157e89]: לקוחות פוטנציאליים
+                - generic [ref=f157e90]: "3"
+        - generic [ref=f157e91]:
+          - paragraph [ref=f157e92]: קטלוג
+          - list [ref=f157e93]:
+            - listitem [ref=f157e94]:
+              - link "תפריט ומחירונים" [ref=f157e95] [cursor=pointer]:
+                - /url: "#/pricelists"
+            - listitem [ref=f157e102]:
+              - link "סניפים ואשכולות" [ref=f157e103] [cursor=pointer]:
+                - /url: "#/branches"
+        - generic [ref=f157e110]:
+          - paragraph [ref=f157e111]: ניהול
+          - list [ref=f157e112]:
+            - listitem [ref=f157e113]:
+              - link "בורד" [ref=f157e114] [cursor=pointer]:
+                - /url: "#/board"
+            - listitem [ref=f157e122]:
+              - link "דוחות" [ref=f157e123] [cursor=pointer]:
+                - /url: "#/reports"
+            - listitem [ref=f157e128]:
+              - link "הגדרות 1" [ref=f157e129] [cursor=pointer]:
+                - /url: "#/settings"
+                - generic [ref=f157e134]: הגדרות
+                - generic [ref=f157e135]: "1"
+      - generic [ref=f157e136]:
+        - link "מדריך סגנון" [ref=f157e137] [cursor=pointer]:
+          - /url: "#/styleguide"
+        - button "קפל תפריט" [expanded] [ref=f157e146] [cursor=pointer]
+    - main [ref=f157e152]:
+      - generic [ref=f157e154]:
+        - generic [ref=f157e155]:
+          - generic [ref=f157e156]:
+            - heading "לקוחות" [level=1] [ref=f157e157]
+            - paragraph [ref=f157e158]: 6 פעילים · 4 בהקפה
+          - generic [ref=f157e159]:
+            - button "ייצוא לאקסל" [ref=f157e160] [cursor=pointer]
+            - button "לקוח חדש" [ref=f157e165] [cursor=pointer]
+        - tablist "סוג לקוח" [ref=f157e168]:
+          - tab "קבועים 5" [selected] [ref=f157e169] [cursor=pointer]:
+            - text: קבועים
+            - generic [ref=f157e170]: "5"
+          - tab "מזדמנים 1" [ref=f157e171] [cursor=pointer]:
+            - text: מזדמנים
+            - generic [ref=f157e172]: "1"
+          - tab "הכל 6" [ref=f157e173] [cursor=pointer]:
+            - text: הכל
+            - generic [ref=f157e174]: "6"
+        - generic [ref=f157e175]:
+          - button "סינון" [ref=f157e177] [cursor=pointer]
+          - button "פרטים חסרים 4" [ref=f157e181] [cursor=pointer]:
+            - text: פרטים חסרים
+            - generic [ref=f157e182]: "4"
+          - textbox "חיפוש לקוח" [ref=f157e187]:
+            - /placeholder: שם, ח.פ, טלפון, טלפון הקפה או איש קשר
+        - table "לקוחות" [ref=f157e189]:
+          - caption [ref=f157e190]: לקוחות
+          - rowgroup [ref=f157e191]:
+            - row [ref=f157e192]:
+              - columnheader "שם" [ref=f157e193]
+              - columnheader "סוג" [ref=f157e194]
+              - columnheader "ח.פ" [ref=f157e195]
+              - columnheader "איש קשר" [ref=f157e196]
+              - columnheader "טלפון" [ref=f157e197]
+              - columnheader "אמצעי תשלום" [ref=f157e198]
+              - columnheader "טלפון הקפה" [ref=f157e199]
+              - columnheader "מחירון" [ref=f157e200]
+              - columnheader "ת. רכש" [ref=f157e201]
+              - columnheader "פרטים חסרים" [ref=f157e202]
+          - rowgroup [ref=f157e203]:
+            - row "אלפא מערכות בע\"מ, נדרשת תעודת רכש. Enter לפתיחת התיק" [ref=f157e204] [cursor=pointer]:
+              - cell "אלפא מערכות בע\"מ" [ref=f157e205]
+              - cell "קבוע" [ref=f157e206]
+              - cell "514000001" [ref=f157e208]
+              - cell "מיכל אברהם" [ref=f157e209]
+              - cell "054-6101011" [ref=f157e210]
+              - cell "הקפה" [ref=f157e211]
+              - cell "054-6101010" [ref=f157e212]
+              - cell "מחירון עסקי 2026" [ref=f157e213]
+              - cell [ref=f157e214]:
+                - generic "נדרשת תעודת רכש" [ref=f157e215]
+              - cell [ref=f157e220]
+            - 'row "בית ספר נווה עוז, נדרשת תעודת רכש. חסר: ח.פ, הנחיות חיוב. Enter לפתיחת התיק" [ref=f157e221] [cursor=pointer]':
+              - cell "בית ספר נווה עוז" [ref=f157e222]
+              - cell "קבוע" [ref=f157e223]
+              - cell "—" [ref=f157e225]
+              - cell "רונית דהן" [ref=f157e226]
+              - cell "054-6303031" [ref=f157e227]
+              - cell "הקפה" [ref=f157e228]
+              - cell "054-6303030" [ref=f157e229]
+              - cell "מחירון עסקי 2026" [ref=f157e230]
+              - cell [ref=f157e231]:
+                - generic "נדרשת תעודת רכש" [ref=f157e232]
+              - cell [ref=f157e237]:
+                - generic [aria-hidden] [ref=f157e238]:
+                  - generic [ref=f157e239]: ח.פ
+                  - generic [ref=f157e240]: "+1"
+            - 'row "לוי-כהן משרד עורכי דין. חסר: איש קשר, כתובת אספקה, ח.פ, מחירון. Enter לפתיחת התיק" [ref=f157e242] [cursor=pointer]':
+              - cell "לוי-כהן משרד עורכי דין" [ref=f157e243]
+              - cell "קבוע" [ref=f157e244]
+              - cell "—" [ref=f157e246]
+              - cell "—" [ref=f157e247]
+              - cell "—" [ref=f157e248]
+              - cell "אשראי" [ref=f157e249]
+              - cell "—" [ref=f157e250]
+              - cell "—" [ref=f157e251]
+              - cell [ref=f157e252]
+              - cell [ref=f157e253]:
+                - generic [aria-hidden] [ref=f157e254]:
+                  - generic [ref=f157e255]: איש קשר
+                  - generic [ref=f157e256]: "+3"
+            - 'row "מרכז רפואי שקד. חסר: ח.פ, הנחיות חיוב. Enter לפתיחת התיק" [ref=f157e258] [cursor=pointer]':
+              - cell "מרכז רפואי שקד" [ref=f157e259]
+              - cell "קבוע" [ref=f157e260]
+              - cell "—" [ref=f157e262]
+              - cell "ד\"ר נועם פרץ" [ref=f157e263]
+              - cell "054-6505051" [ref=f157e264]
+              - cell "הקפה" [ref=f157e265]
+              - cell "054-6505050" [ref=f157e266]
+              - cell "מחירון עסקי 2026" [ref=f157e267]
+              - cell [ref=f157e268]
+              - cell [ref=f157e269]:
+                - generic [aria-hidden] [ref=f157e270]:
+                  - generic [ref=f157e271]: ח.פ
+                  - generic [ref=f157e272]: "+1"
+            - 'row "קבוצת רימון הייטק. חסר: ח.פ, הנחיות חיוב. Enter לפתיחת התיק" [ref=f157e274] [cursor=pointer]':
+              - cell "קבוצת רימון הייטק" [ref=f157e275]
+              - cell "קבוע" [ref=f157e276]
+              - cell "—" [ref=f157e278]
+              - cell "יואב שגיא" [ref=f157e279]
+              - cell "054-6202021" [ref=f157e280]
+              - cell "הקפה" [ref=f157e281]
+              - cell "054-6202020" [ref=f157e282]
+              - cell "מחירון עסקי 2026" [ref=f157e283]
+              - cell [ref=f157e284]
+              - cell [ref=f157e285]:
+                - generic [aria-hidden] [ref=f157e286]:
+                  - generic [ref=f157e287]: ח.פ
+                  - generic [ref=f157e288]: "+1"
+  - status

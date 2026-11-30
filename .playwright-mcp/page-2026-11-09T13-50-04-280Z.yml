@@ -1,0 +1,647 @@
+- generic [ref=f8e2]:
+  - generic [ref=f8e3]:
+    - link "דלג לתוכן" [ref=f8e4] [cursor=pointer]:
+      - /url: "#main"
+    - banner [ref=f8e5]:
+      - 'button "חיפוש: הזמנה, לקוח, מס'' Q, ח.פ, טלפון (/)" [ref=f8e6]':
+        - generic [ref=f8e10]: "חיפוש: הזמנה, לקוח, מס' Q, ח.פ, טלפון…"
+        - generic [ref=f8e11]: /
+      - generic [ref=f8e12]:
+        - button "הזמנה חדשה" [ref=f8e13] [cursor=pointer]:
+          - generic [aria-hidden] [ref=f8e16]: "N"
+        - 'button "התראות: 12 חדשות" [ref=f8e17] [cursor=pointer]':
+          - generic [ref=f8e21]: "12"
+        - generic [ref=f8e22]:
+          - generic [aria-hidden] [ref=f8e23]: א
+          - generic [ref=f8e24]:
+            - generic [ref=f8e25]: אלון ברגר
+            - generic [ref=f8e26]: מנהל מערכת
+          - button "התנתק" [ref=f8e27] [cursor=pointer]
+    - navigation "ניווט ראשי" [ref=f8e32]:
+      - link "Domino's CRM – חזרה למסך היום" [ref=f8e33] [cursor=pointer]:
+        - /url: "#/today"
+      - generic [ref=f8e34]:
+        - generic [ref=f8e35]:
+          - paragraph [ref=f8e36]: עבודה יומית
+          - list [ref=f8e37]:
+            - listitem [ref=f8e38]:
+              - link "היום 9" [ref=f8e39] [cursor=pointer]:
+                - /url: "#/today"
+                - generic [ref=f8e44]: היום
+                - generic [ref=f8e45]: "9"
+            - listitem [ref=f8e46]:
+              - link "הזמנות" [ref=f8e47] [cursor=pointer]:
+                - /url: "#/orders"
+            - listitem [ref=f8e53]:
+              - link "בורד" [ref=f8e54] [cursor=pointer]:
+                - /url: "#/board"
+            - listitem [ref=f8e62]:
+              - link "הצעות מחיר 1" [ref=f8e63] [cursor=pointer]:
+                - /url: "#/quotes"
+                - generic [ref=f8e68]: הצעות מחיר
+                - generic [ref=f8e69]: "1"
+            - listitem [ref=f8e70]:
+              - link "סיכום לתפעול" [ref=f8e71] [cursor=pointer]:
+                - /url: "#/ops"
+            - listitem [ref=f8e79]:
+              - link "חריגים ומשימות 20" [ref=f8e80] [cursor=pointer]:
+                - /url: "#/exceptions"
+                - generic [ref=f8e84]: חריגים ומשימות
+                - generic [ref=f8e85]: "20"
+        - generic [ref=f8e86]:
+          - paragraph [ref=f8e87]: מאגרים
+          - list [ref=f8e88]:
+            - listitem [ref=f8e89]:
+              - link "לקוחות" [ref=f8e90] [cursor=pointer]:
+                - /url: "#/customers"
+            - listitem [ref=f8e98]:
+              - link "לקוחות פוטנציאליים 3" [ref=f8e99] [cursor=pointer]:
+                - /url: "#/leads"
+                - generic [ref=f8e105]: לקוחות פוטנציאליים
+                - generic [ref=f8e106]: "3"
+            - listitem [ref=f8e107]:
+              - link "מחירונים" [ref=f8e108] [cursor=pointer]:
+                - /url: "#/pricelists"
+            - listitem [ref=f8e115]:
+              - link "סניפים ואשכולות" [ref=f8e116] [cursor=pointer]:
+                - /url: "#/branches"
+        - generic [ref=f8e123]:
+          - paragraph [ref=f8e124]: ניהול
+          - list [ref=f8e125]:
+            - listitem [ref=f8e126]:
+              - link "דוחות" [ref=f8e127] [cursor=pointer]:
+                - /url: "#/reports"
+            - listitem [ref=f8e132]:
+              - link "הגדרות 1" [ref=f8e133] [cursor=pointer]:
+                - /url: "#/settings"
+                - generic [ref=f8e138]: הגדרות
+                - generic [ref=f8e139]: "1"
+      - generic [ref=f8e140]:
+        - link "מדריך סגנון" [ref=f8e141] [cursor=pointer]:
+          - /url: "#/styleguide"
+        - button "קפל תפריט" [expanded] [ref=f8e150] [cursor=pointer]
+    - main [ref=f8e156]:
+      - generic [ref=f8e301]:
+        - button "דוחות" [ref=f8e302] [cursor=pointer]
+        - generic [ref=f8e305]:
+          - generic [ref=f8e306]:
+            - heading "דוח מפורט" [level=1] [ref=f8e307]
+            - paragraph [ref=f8e308]: כל ההזמנות בתקופה – שורה לכל הזמנה עם כל הפרטים, ולמעלה כמה סופקו, באיחור, חלקית ובוטלו · 01.11.2026 עד 30.11.2026
+          - generic [ref=f8e309]:
+            - button "רענן" [ref=f8e310] [cursor=pointer]
+            - button "ייצוא לאקסל" [ref=f8e317] [cursor=pointer]
+        - generic [ref=f8e322]:
+          - group "טווח" [ref=f8e323]:
+            - button "השבוע" [ref=f8e324] [cursor=pointer]
+            - button "החודש" [pressed] [ref=f8e325] [cursor=pointer]
+            - button "החודש הקודם" [ref=f8e326] [cursor=pointer]
+            - button "30 ימים" [ref=f8e327] [cursor=pointer]
+            - button "3 חודשים" [ref=f8e328] [cursor=pointer]
+            - button "מותאם" [ref=f8e329] [cursor=pointer]
+          - combobox "אשכול" [ref=f8e330]:
+            - option "כל האשכולות" [selected]
+            - option "ירושלים"
+            - option "מרכז"
+          - combobox "סניף" [ref=f8e331]:
+            - option "כל הסניפים" [selected]
+            - option "ירושלים – תלפיות"
+            - option "פתח תקווה – סגולה"
+            - option "רמת גן – ביאליק"
+            - option "תל אביב – אבן גבירול"
+          - combobox "אמצעי תשלום" [ref=f8e332]:
+            - option "כל אמצעי התשלום" [selected]
+            - option "הקפה"
+            - option "אשראי"
+          - combobox "סטטוס אספקה" [ref=f8e333]:
+            - option "כל הסטטוסים" [selected]
+            - option "סופקה"
+            - option "סופקה באיחור"
+            - option "סופקה חלקית"
+            - option "בוטלה"
+            - option "פתוחה"
+          - combobox "מטפל" [ref=f8e334]:
+            - option "כל המטפלים" [selected]
+            - option "אלון ברגר"
+          - textbox "סינון לפי לקוח" [ref=f8e335]:
+            - /placeholder: לקוח
+        - generic [ref=f8e342]:
+          - generic [ref=f8e343]:
+            - term [ref=f8e344]: הזמנות
+            - definition [ref=f8e345]:
+              - text: "20"
+              - generic [ref=f8e346]: + 2 בוטלו
+          - generic [ref=f8e347]:
+            - term [ref=f8e348]: סך (לפי Q)
+            - definition [ref=f8e349]: ₪24,328
+          - generic [ref=f8e350]:
+            - term [ref=f8e351]: סופקו בזמן
+            - definition [ref=f8e352]:
+              - text: "1"
+              - generic [ref=f8e353]: 33.3%
+          - generic [ref=f8e354]:
+            - term [ref=f8e355]: סופקו באיחור
+            - definition [ref=f8e356]:
+              - text: "1"
+              - generic [ref=f8e357]: ממוצע 20 דק'
+          - generic [ref=f8e358]:
+            - term [ref=f8e359]: סופקו חלקית
+            - definition [ref=f8e360]: "1"
+          - generic [ref=f8e361]:
+            - term [ref=f8e362]: בוטלו
+            - definition [ref=f8e363]: "2"
+          - generic [ref=f8e364]:
+            - term [ref=f8e365]: עדיין פתוחות
+            - definition [ref=f8e366]: "17"
+        - region [ref=f8e367]:
+          - generic [ref=f8e368]:
+            - heading "הזמנות" [level=2] [ref=f8e369]
+            - generic [ref=f8e370]: 22 הזמנות
+          - table [ref=f8e372]:
+            - caption [ref=f8e373]: דוח מפורט
+            - rowgroup [ref=f8e374]:
+              - row [ref=f8e375]:
+                - columnheader "תאריך" [ref=f8e376]
+                - columnheader "שעה" [ref=f8e377]
+                - columnheader "מס' הזמנה" [ref=f8e378]
+                - columnheader "לקוח" [ref=f8e379]
+                - columnheader "סניף" [ref=f8e380]
+                - columnheader "אשכול" [ref=f8e381]
+                - columnheader "ערוץ" [ref=f8e382]
+                - columnheader "מטפל" [ref=f8e383]
+                - columnheader "פריטים" [ref=f8e384]
+                - columnheader "לחיוב" [ref=f8e385]
+                - columnheader "מס' Q" [ref=f8e386]
+                - columnheader "סכום Q" [ref=f8e387]
+                - columnheader "אמצעי תשלום" [ref=f8e388]
+                - columnheader "תשלום" [ref=f8e389]
+                - columnheader "סטטוס אספקה" [ref=f8e390]
+                - columnheader "דקות איחור" [ref=f8e391]
+                - columnheader "סיבה / מה סופק" [ref=f8e392]
+                - columnheader "תעודת רכש" [ref=f8e393]
+                - columnheader "הערות" [ref=f8e394]
+            - rowgroup [ref=f8e395]:
+              - row "הזמנה 1021 – פתח את תיק ההזמנה" [ref=f8e396] [cursor=pointer]:
+                - cell "01.11.2026" [ref=f8e397]
+                - cell "12:00" [ref=f8e398]
+                - cell "1021" [ref=f8e399]
+                - cell "בית ספר נווה עוז" [ref=f8e400]
+                - cell "פתח תקווה – סגולה" [ref=f8e401]
+                - cell "מרכז" [ref=f8e402]
+                - cell "וואטסאפ" [ref=f8e403]
+                - cell "אלון ברגר" [ref=f8e404]
+                - cell "18× פיצה משפחתית, 10× שתייה 1.5 ל׳" [ref=f8e405]
+                - cell "₪1,240" [ref=f8e406]
+                - cell [ref=f8e407]
+                - cell [ref=f8e408]
+                - cell "הקפה" [ref=f8e409]
+                - cell "בוטל" [ref=f8e410]
+                - cell "בוטלה" [ref=f8e411]
+                - cell [ref=f8e412]
+                - cell [ref=f8e413]
+                - cell [ref=f8e414]
+                - cell [ref=f8e415]
+              - row "הזמנה 1020 – פתח את תיק ההזמנה" [ref=f8e416] [cursor=pointer]:
+                - cell "04.11.2026" [ref=f8e417]
+                - cell "13:00" [ref=f8e418]
+                - cell "1020" [ref=f8e419]
+                - cell "אלפא מערכות בע\"מ" [ref=f8e420]
+                - cell "תל אביב – אבן גבירול" [ref=f8e421]
+                - cell "מרכז" [ref=f8e422]
+                - cell "וואטסאפ" [ref=f8e423]
+                - cell "אלון ברגר" [ref=f8e424]
+                - cell "18× פיצה משפחתית" [ref=f8e425]
+                - cell "₪1,240" [ref=f8e426]
+                - cell "cs288" [ref=f8e427]
+                - cell "₪1,240" [ref=f8e428]
+                - cell "הקפה" [ref=f8e429]
+                - cell "שולם" [ref=f8e430]
+                - cell "סופקה" [ref=f8e431]
+                - cell [ref=f8e432]
+                - cell [ref=f8e433]
+                - cell "4500100" [ref=f8e434]
+                - cell [ref=f8e435]
+              - row "הזמנה 1019 – פתח את תיק ההזמנה" [ref=f8e436] [cursor=pointer]:
+                - cell "06.11.2026" [ref=f8e437]
+                - cell "12:00" [ref=f8e438]
+                - cell "1019" [ref=f8e439]
+                - cell "קבוצת רימון הייטק" [ref=f8e440]
+                - cell "רמת גן – ביאליק" [ref=f8e441]
+                - cell "מרכז" [ref=f8e442]
+                - cell "וואטסאפ" [ref=f8e443]
+                - cell "אלון ברגר" [ref=f8e444]
+                - cell "18× פיצה משפחתית, 10× שתייה 1.5 ל׳" [ref=f8e445]
+                - cell "₪1,240" [ref=f8e446]
+                - cell "cs301" [ref=f8e447]
+                - cell "₪1,240" [ref=f8e448]
+                - cell "הקפה" [ref=f8e449]
+                - cell "ממתין לתשלום" [ref=f8e450]
+                - cell "סופקה באיחור" [ref=f8e451]
+                - cell "20" [ref=f8e452]
+                - cell [ref=f8e453]
+                - cell [ref=f8e454]
+                - cell [ref=f8e455]
+              - row "הזמנה 1022 – פתח את תיק ההזמנה" [ref=f8e456] [cursor=pointer]:
+                - cell "07.11.2026" [ref=f8e457]
+                - cell "13:00" [ref=f8e458]
+                - cell "1022" [ref=f8e459]
+                - cell "מרכז רפואי שקד" [ref=f8e460]
+                - cell "ירושלים – תלפיות" [ref=f8e461]
+                - cell "ירושלים" [ref=f8e462]
+                - cell "וואטסאפ" [ref=f8e463]
+                - cell "אלון ברגר" [ref=f8e464]
+                - cell "18× פיצה משפחתית" [ref=f8e465]
+                - cell "₪1,116" [ref=f8e466]
+                - cell "cs321" [ref=f8e467]
+                - cell "₪1,116" [ref=f8e468]
+                - cell "הקפה" [ref=f8e469]
+                - cell "שולם" [ref=f8e470]
+                - cell "סופקה חלקית" [ref=f8e471]
+                - cell [ref=f8e472]
+                - cell "חסרו 2 פיצות" [ref=f8e473]
+                - cell [ref=f8e474]
+                - cell [ref=f8e475]
+              - row "הזמנה 1001 – פתח את תיק ההזמנה" [ref=f8e476] [cursor=pointer]:
+                - cell "08.11.2026" [ref=f8e477]
+                - cell "12:30" [ref=f8e478]
+                - cell "1001" [ref=f8e479]
+                - cell "אלפא מערכות בע\"מ" [ref=f8e480]
+                - cell "תל אביב – אבן גבירול" [ref=f8e481]
+                - cell "מרכז" [ref=f8e482]
+                - cell "וואטסאפ" [ref=f8e483]
+                - cell "אלון ברגר" [ref=f8e484]
+                - cell "18× פיצה משפחתית, 10× שתייה 1.5 ל׳" [ref=f8e485]
+                - cell "₪1,240" [ref=f8e486]
+                - cell "cs412" [ref=f8e487]
+                - cell "₪1,240" [ref=f8e488]
+                - cell "הקפה" [ref=f8e489]
+                - cell "ממתין לתשלום" [ref=f8e490]
+                - cell "פתוחה" [ref=f8e491]
+                - cell [ref=f8e492]
+                - cell [ref=f8e493]
+                - cell [ref=f8e494]
+                - cell [ref=f8e495]
+              - row "הזמנה 1006 – פתח את תיק ההזמנה" [ref=f8e496] [cursor=pointer]:
+                - cell "09.11.2026" [ref=f8e497]
+                - cell "14:15" [ref=f8e498]
+                - cell "1006" [ref=f8e499]
+                - cell "קבוצת רימון הייטק" [ref=f8e500]
+                - cell "רמת גן – ביאליק" [ref=f8e501]
+                - cell "מרכז" [ref=f8e502]
+                - cell "וואטסאפ" [ref=f8e503]
+                - cell "אלון ברגר" [ref=f8e504]
+                - cell "18× פיצה משפחתית" [ref=f8e505]
+                - cell "₪1,240" [ref=f8e506]
+                - cell "cs455" [ref=f8e507]
+                - cell "₪1,240" [ref=f8e508]
+                - cell "הקפה" [ref=f8e509]
+                - cell "שולם" [ref=f8e510]
+                - cell "פתוחה" [ref=f8e511]
+                - cell [ref=f8e512]
+                - cell [ref=f8e513]
+                - cell [ref=f8e514]
+                - cell [ref=f8e515]
+              - row "הזמנה 1002 – פתח את תיק ההזמנה" [ref=f8e516] [cursor=pointer]:
+                - cell "09.11.2026" [ref=f8e517]
+                - cell "17:00" [ref=f8e518]
+                - cell "1002" [ref=f8e519]
+                - cell "קבוצת רימון הייטק" [ref=f8e520]
+                - cell "רמת גן – ביאליק" [ref=f8e521]
+                - cell "מרכז" [ref=f8e522]
+                - cell "וואטסאפ" [ref=f8e523]
+                - cell "אלון ברגר" [ref=f8e524]
+                - cell "18× פיצה משפחתית" [ref=f8e525]
+                - cell "₪1,240" [ref=f8e526]
+                - cell [ref=f8e527]
+                - cell [ref=f8e528]
+                - cell "הקפה" [ref=f8e529]
+                - cell "ממתין לתשלום" [ref=f8e530]
+                - cell "פתוחה" [ref=f8e531]
+                - cell [ref=f8e532]
+                - cell [ref=f8e533]
+                - cell [ref=f8e534]
+                - cell [ref=f8e535]
+              - row "הזמנה 1003 – פתח את תיק ההזמנה" [ref=f8e536] [cursor=pointer]:
+                - cell "09.11.2026" [ref=f8e537]
+                - cell "18:45" [ref=f8e538]
+                - cell "1003" [ref=f8e539]
+                - cell "בית ספר נווה עוז" [ref=f8e540]
+                - cell "פתח תקווה – סגולה" [ref=f8e541]
+                - cell "מרכז" [ref=f8e542]
+                - cell "וואטסאפ" [ref=f8e543]
+                - cell "אלון ברגר" [ref=f8e544]
+                - cell "18× פיצה משפחתית, 10× שתייה 1.5 ל׳" [ref=f8e545]
+                - cell "₪1,240" [ref=f8e546]
+                - cell "cs669" [ref=f8e547]
+                - cell "₪1,180" [ref=f8e548]
+                - cell "הקפה" [ref=f8e549]
+                - cell "ממתין לתשלום" [ref=f8e550]
+                - cell "פתוחה" [ref=f8e551]
+                - cell [ref=f8e552]
+                - cell [ref=f8e553]
+                - cell [ref=f8e554]
+                - cell [ref=f8e555]
+              - row "הזמנה 1004 – פתח את תיק ההזמנה" [ref=f8e556] [cursor=pointer]:
+                - cell "09.11.2026" [ref=f8e557]
+                - cell "19:45" [ref=f8e558]
+                - cell "1004" [ref=f8e559]
+                - cell "סטודיו קו ישר" [ref=f8e560]
+                - cell "תל אביב – אבן גבירול" [ref=f8e561]
+                - cell "מרכז" [ref=f8e562]
+                - cell "וואטסאפ" [ref=f8e563]
+                - cell "אלון ברגר" [ref=f8e564]
+                - cell "6 משפחתיות, 2 לחם שום" [ref=f8e565]
+                - cell "₪372" [ref=f8e566]
+                - cell [ref=f8e567]
+                - cell [ref=f8e568]
+                - cell "אשראי" [ref=f8e569]
+                - cell "ממתין לתשלום" [ref=f8e570]
+                - cell "פתוחה" [ref=f8e571]
+                - cell [ref=f8e572]
+                - cell [ref=f8e573]
+                - cell [ref=f8e574]
+                - cell [ref=f8e575]
+              - row "הזמנה 1005 – פתח את תיק ההזמנה" [ref=f8e576] [cursor=pointer]:
+                - cell "09.11.2026" [ref=f8e577]
+                - cell "20:45" [ref=f8e578]
+                - cell "1005" [ref=f8e579]
+                - cell "מרכז רפואי שקד" [ref=f8e580]
+                - cell "ירושלים – תלפיות" [ref=f8e581]
+                - cell "ירושלים" [ref=f8e582]
+                - cell "וואטסאפ" [ref=f8e583]
+                - cell "אלון ברגר" [ref=f8e584]
+                - cell "18× פיצה משפחתית, 10× שתייה 1.5 ל׳" [ref=f8e585]
+                - cell "₪1,240" [ref=f8e586]
+                - cell "cs701" [ref=f8e587]
+                - cell "₪1,240" [ref=f8e588]
+                - cell "הקפה" [ref=f8e589]
+                - cell "ממתין לתשלום" [ref=f8e590]
+                - cell "פתוחה" [ref=f8e591]
+                - cell [ref=f8e592]
+                - cell [ref=f8e593]
+                - cell [ref=f8e594]
+                - cell [ref=f8e595]
+              - row "הזמנה 1007 – פתח את תיק ההזמנה" [ref=f8e596] [cursor=pointer]:
+                - cell "09.11.2026" [ref=f8e597]
+                - cell "21:45" [ref=f8e598]
+                - cell "1007" [ref=f8e599]
+                - cell "בית ספר נווה עוז" [ref=f8e600]
+                - cell "פתח תקווה – סגולה" [ref=f8e601]
+                - cell "מרכז" [ref=f8e602]
+                - cell "מוקד" [ref=f8e603]
+                - cell "אלון ברגר" [ref=f8e604]
+                - cell "18× פיצה משפחתית, 10× שתייה 1.5 ל׳" [ref=f8e605]
+                - cell "₪1,240" [ref=f8e606]
+                - cell [ref=f8e607]
+                - cell [ref=f8e608]
+                - cell "הקפה" [ref=f8e609]
+                - cell "ממתין לתשלום" [ref=f8e610]
+                - cell "פתוחה" [ref=f8e611]
+                - cell [ref=f8e612]
+                - cell [ref=f8e613]
+                - cell [ref=f8e614]
+                - cell [ref=f8e615]
+              - row "הזמנה 1009 – פתח את תיק ההזמנה" [ref=f8e616] [cursor=pointer]:
+                - cell "10.11.2026" [ref=f8e617]
+                - cell "10:30" [ref=f8e618]
+                - cell "1009" [ref=f8e619]
+                - cell "קבוצת רימון הייטק" [ref=f8e620]
+                - cell "רמת גן – ביאליק" [ref=f8e621]
+                - cell "מרכז" [ref=f8e622]
+                - cell "WellBe" [ref=f8e623]
+                - cell "אלון ברגר" [ref=f8e624]
+                - cell "18× פיצה משפחתית, 10× שתייה 1.5 ל׳" [ref=f8e625]
+                - cell "₪1,240" [ref=f8e626]
+                - cell [ref=f8e627]
+                - cell [ref=f8e628]
+                - cell "הקפה" [ref=f8e629]
+                - cell "ממתין לתשלום" [ref=f8e630]
+                - cell "פתוחה" [ref=f8e631]
+                - cell [ref=f8e632]
+                - cell [ref=f8e633]
+                - cell [ref=f8e634]
+                - cell [ref=f8e635]
+              - row "הזמנה 1008 – פתח את תיק ההזמנה" [ref=f8e636] [cursor=pointer]:
+                - cell "10.11.2026" [ref=f8e637]
+                - cell "12:00" [ref=f8e638]
+                - cell "1008" [ref=f8e639]
+                - cell "אלפא מערכות בע\"מ" [ref=f8e640]
+                - cell "תל אביב – אבן גבירול" [ref=f8e641]
+                - cell "מרכז" [ref=f8e642]
+                - cell "מכירות" [ref=f8e643]
+                - cell "אלון ברגר" [ref=f8e644]
+                - cell "18× פיצה משפחתית" [ref=f8e645]
+                - cell "₪1,240" [ref=f8e646]
+                - cell [ref=f8e647]
+                - cell [ref=f8e648]
+                - cell "הקפה" [ref=f8e649]
+                - cell "ממתין לתשלום" [ref=f8e650]
+                - cell "פתוחה" [ref=f8e651]
+                - cell [ref=f8e652]
+                - cell [ref=f8e653]
+                - cell [ref=f8e654]
+                - cell [ref=f8e655]
+              - row "הזמנה 1010 – פתח את תיק ההזמנה" [ref=f8e656] [cursor=pointer]:
+                - cell "10.11.2026" [ref=f8e657]
+                - cell "13:00" [ref=f8e658]
+                - cell "1010" [ref=f8e659]
+                - cell "מרכז רפואי שקד" [ref=f8e660]
+                - cell "ירושלים – תלפיות" [ref=f8e661]
+                - cell "ירושלים" [ref=f8e662]
+                - cell "וואטסאפ" [ref=f8e663]
+                - cell "אלון ברגר" [ref=f8e664]
+                - cell "18× פיצה משפחתית" [ref=f8e665]
+                - cell "₪1,240" [ref=f8e666]
+                - cell [ref=f8e667]
+                - cell [ref=f8e668]
+                - cell "הקפה" [ref=f8e669]
+                - cell "ממתין לתשלום" [ref=f8e670]
+                - cell "פתוחה" [ref=f8e671]
+                - cell [ref=f8e672]
+                - cell [ref=f8e673]
+                - cell [ref=f8e674]
+                - cell [ref=f8e675]
+              - row "הזמנה 1011 – פתח את תיק ההזמנה" [ref=f8e676] [cursor=pointer]:
+                - cell "12.11.2026" [ref=f8e677]
+                - cell "12:00" [ref=f8e678]
+                - cell "1011" [ref=f8e679]
+                - cell "אלפא מערכות בע\"מ" [ref=f8e680]
+                - cell "תל אביב – אבן גבירול" [ref=f8e681]
+                - cell "מרכז" [ref=f8e682]
+                - cell "וואטסאפ" [ref=f8e683]
+                - cell "אלון ברגר" [ref=f8e684]
+                - cell "18× פיצה משפחתית, 10× שתייה 1.5 ל׳" [ref=f8e685]
+                - cell "₪1,240" [ref=f8e686]
+                - cell [ref=f8e687]
+                - cell [ref=f8e688]
+                - cell "הקפה" [ref=f8e689]
+                - cell "ממתין לתשלום" [ref=f8e690]
+                - cell "פתוחה" [ref=f8e691]
+                - cell [ref=f8e692]
+                - cell [ref=f8e693]
+                - cell [ref=f8e694]
+                - cell [ref=f8e695]
+              - row "הזמנה 1018 – פתח את תיק ההזמנה" [ref=f8e696] [cursor=pointer]:
+                - cell "13.11.2026" [ref=f8e697]
+                - cell "10:00" [ref=f8e698]
+                - cell "1018" [ref=f8e699]
+                - cell "בית ספר נווה עוז" [ref=f8e700]
+                - cell "פתח תקווה – סגולה" [ref=f8e701]
+                - cell "מרכז" [ref=f8e702]
+                - cell "וואטסאפ" [ref=f8e703]
+                - cell "אלון ברגר" [ref=f8e704]
+                - 'cell "פיצות (6): 6 משפחתית — ללא תוספת" [ref=f8e705]'
+                - cell "₪1,240" [ref=f8e706]
+                - cell [ref=f8e707]
+                - cell [ref=f8e708]
+                - cell "הקפה" [ref=f8e709]
+                - cell "ממתין לתשלום" [ref=f8e710]
+                - cell "בוטלה" [ref=f8e711]
+                - cell [ref=f8e712]
+                - cell [ref=f8e713]
+                - cell [ref=f8e714]
+                - cell [ref=f8e715]
+              - row "הזמנה 1015 – פתח את תיק ההזמנה" [ref=f8e716] [cursor=pointer]:
+                - cell "13.11.2026" [ref=f8e717]
+                - cell "11:00" [ref=f8e718]
+                - cell "1015" [ref=f8e719]
+                - cell "קבוצת רימון הייטק" [ref=f8e720]
+                - cell "רמת גן – ביאליק" [ref=f8e721]
+                - cell "מרכז" [ref=f8e722]
+                - cell "וואטסאפ" [ref=f8e723]
+                - cell "אלון ברגר" [ref=f8e724]
+                - 'cell "פיצות (12): 12 אישית — זיתים | משקאות (12): 12 פחית קולה" [ref=f8e725]'
+                - cell "₪980" [ref=f8e726]
+                - cell [ref=f8e727]
+                - cell [ref=f8e728]
+                - cell "הקפה" [ref=f8e729]
+                - cell "ממתין לתשלום" [ref=f8e730]
+                - cell "פתוחה" [ref=f8e731]
+                - cell [ref=f8e732]
+                - cell [ref=f8e733]
+                - cell [ref=f8e734]
+                - cell [ref=f8e735]
+              - row "הזמנה 1013 – פתח את תיק ההזמנה" [ref=f8e736] [cursor=pointer]:
+                - cell "13.11.2026" [ref=f8e737]
+                - cell "12:30" [ref=f8e738]
+                - cell "1013" [ref=f8e739]
+                - cell "אלפא מערכות בע\"מ" [ref=f8e740]
+                - cell "תל אביב – אבן גבירול" [ref=f8e741]
+                - cell "מרכז" [ref=f8e742]
+                - cell "וואטסאפ" [ref=f8e743]
+                - cell "אלון ברגר" [ref=f8e744]
+                - 'cell "פיצות (18): 12 משפחתית — 4 פטריות · 3 זיתים, בצל · 2 חצי-חצי: פטריות | זיתים · 3 ללא תוספת ; 6 אישית — תירס | ליד הפיצה (6): 4 לחם שום ; 2 סל תוספות — בלי רוטב | קינוחים (6): 6 סופלה | משקאות (18): 6 קולה 1.5 ליטר ; 12 מים 0.5" [ref=f8e745]'
+                - cell "₪2,480" [ref=f8e746]
+                - cell [ref=f8e747]
+                - cell [ref=f8e748]
+                - cell "הקפה" [ref=f8e749]
+                - cell "ממתין לתשלום" [ref=f8e750]
+                - cell "פתוחה" [ref=f8e751]
+                - cell [ref=f8e752]
+                - cell [ref=f8e753]
+                - cell [ref=f8e754]
+                - cell "להגיע לשער האחורי, להתקשר 10 דקות לפני" [ref=f8e755]
+              - row "הזמנה 1016 – פתח את תיק ההזמנה" [ref=f8e756] [cursor=pointer]:
+                - cell "13.11.2026" [ref=f8e757]
+                - cell "13:30" [ref=f8e758]
+                - cell "1016" [ref=f8e759]
+                - cell "מרכז רפואי שקד" [ref=f8e760]
+                - cell "ירושלים – תלפיות" [ref=f8e761]
+                - cell "ירושלים" [ref=f8e762]
+                - cell "וואטסאפ" [ref=f8e763]
+                - cell "אלון ברגר" [ref=f8e764]
+                - 'cell "פיצות (12): 12 משפחתית — 8 ללא תוספת · 4 רבעים: פטריות | רגילה | זיתים | תירס | ליד הפיצה (3): 3 כנפיים" [ref=f8e765]'
+                - cell "₪1,320" [ref=f8e766]
+                - cell [ref=f8e767]
+                - cell [ref=f8e768]
+                - cell "הקפה" [ref=f8e769]
+                - cell "ממתין לתשלום" [ref=f8e770]
+                - cell "פתוחה" [ref=f8e771]
+                - cell [ref=f8e772]
+                - cell [ref=f8e773]
+                - cell [ref=f8e774]
+                - cell [ref=f8e775]
+              - row "הזמנה 1014 – פתח את תיק ההזמנה" [ref=f8e776] [cursor=pointer]:
+                - cell "14.11.2026" [ref=f8e777]
+                - cell "19:00" [ref=f8e778]
+                - cell "1014" [ref=f8e779]
+                - cell "סטודיו קו ישר" [ref=f8e780]
+                - cell "תל אביב – אבן גבירול" [ref=f8e781]
+                - cell "מרכז" [ref=f8e782]
+                - cell "וואטסאפ" [ref=f8e783]
+                - cell "אלון ברגר" [ref=f8e784]
+                - 'cell "פיצות (10): 10 משפחתית — פטריות, בצל | קינוחים (2): 2 סופלה" [ref=f8e785]'
+                - cell "₪760" [ref=f8e786]
+                - cell [ref=f8e787]
+                - cell [ref=f8e788]
+                - cell "אשראי" [ref=f8e789]
+                - cell "ממתין לתשלום" [ref=f8e790]
+                - cell "פתוחה" [ref=f8e791]
+                - cell [ref=f8e792]
+                - cell [ref=f8e793]
+                - cell [ref=f8e794]
+                - cell [ref=f8e795]
+              - row "הזמנה 1017 – פתח את תיק ההזמנה" [ref=f8e796] [cursor=pointer]:
+                - cell "14.11.2026" [ref=f8e797]
+                - cell "20:00" [ref=f8e798]
+                - cell "1017" [ref=f8e799]
+                - cell "בית ספר נווה עוז" [ref=f8e800]
+                - cell "פתח תקווה – סגולה" [ref=f8e801]
+                - cell "מרכז" [ref=f8e802]
+                - cell "וואטסאפ" [ref=f8e803]
+                - cell "אלון ברגר" [ref=f8e804]
+                - 'cell "פיצות (6): 6 משפחתית — ללא תוספת" [ref=f8e805]'
+                - cell "₪1,240" [ref=f8e806]
+                - cell [ref=f8e807]
+                - cell [ref=f8e808]
+                - cell "הקפה" [ref=f8e809]
+                - cell "ממתין לתשלום" [ref=f8e810]
+                - cell "פתוחה" [ref=f8e811]
+                - cell [ref=f8e812]
+                - cell [ref=f8e813]
+                - cell [ref=f8e814]
+                - cell [ref=f8e815]
+              - row "הזמנה 1012 – פתח את תיק ההזמנה" [ref=f8e816] [cursor=pointer]:
+                - cell "15.11.2026" [ref=f8e817]
+                - cell "18:30" [ref=f8e818]
+                - cell "1012" [ref=f8e819]
+                - cell "סטודיו קו ישר" [ref=f8e820]
+                - cell "תל אביב – אבן גבירול" [ref=f8e821]
+                - cell "מרכז" [ref=f8e822]
+                - cell "וואטסאפ" [ref=f8e823]
+                - cell "אלון ברגר" [ref=f8e824]
+                - cell "18× פיצה משפחתית" [ref=f8e825]
+                - cell "₪1,240" [ref=f8e826]
+                - cell [ref=f8e827]
+                - cell [ref=f8e828]
+                - cell "אשראי" [ref=f8e829]
+                - cell "ממתין לתשלום" [ref=f8e830]
+                - cell "פתוחה" [ref=f8e831]
+                - cell [ref=f8e832]
+                - cell [ref=f8e833]
+                - cell [ref=f8e834]
+                - cell [ref=f8e835]
+            - rowgroup [ref=f8e836]:
+              - row [ref=f8e837]:
+                - cell "סה\"כ" [ref=f8e838]
+                - cell [ref=f8e839]
+                - cell [ref=f8e840]
+                - cell "20 הזמנות · 2 בוטלו" [ref=f8e841]
+                - cell [ref=f8e842]
+                - cell [ref=f8e843]
+                - cell [ref=f8e844]
+                - cell [ref=f8e845]
+                - cell [ref=f8e846]
+                - cell "₪24,388" [ref=f8e847]
+                - cell [ref=f8e848]
+                - cell "₪8,496" [ref=f8e849]
+                - cell [ref=f8e850]
+                - cell [ref=f8e851]
+                - cell "1 בזמן · 1 באיחור · 1 חלקית" [ref=f8e852]
+                - cell [ref=f8e853]
+                - cell [ref=f8e854]
+                - cell [ref=f8e855]
+                - cell [ref=f8e856]
+  - status:
+    - generic [ref=f8e292]:
+      - generic [ref=f8e296]: הדוח יוצא לאקסל · 5 שורות
+      - button "סגור הודעה" [ref=f8e297] [cursor=pointer]

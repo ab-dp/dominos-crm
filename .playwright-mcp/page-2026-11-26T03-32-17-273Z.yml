@@ -1,0 +1,151 @@
+- generic [ref=f100e2]:
+  - generic [ref=f100e214]:
+    - link "דלג לתוכן" [ref=f100e215] [cursor=pointer]:
+      - /url: "#main"
+    - banner [ref=f100e216]:
+      - 'button "חיפוש: הזמנה, לקוח, מס'' Q, ח.פ, טלפון (/)" [ref=f100e217]':
+        - generic [ref=f100e221]: "חיפוש: הזמנה, לקוח, מס' Q, ח.פ, טלפון…"
+        - generic [ref=f100e222]: /
+      - generic [ref=f100e223]:
+        - button "הזמנה חדשה" [ref=f100e224] [cursor=pointer]:
+          - generic [aria-hidden] [ref=f100e227]: "N"
+        - generic [ref=f100e228]:
+          - generic [aria-hidden] [ref=f100e229]: א
+          - generic [ref=f100e230]:
+            - generic [ref=f100e231]: אלון ברגר
+            - generic [ref=f100e232]: מנהל מערכת
+          - button "התנתק" [ref=f100e233] [cursor=pointer]
+    - navigation "ניווט ראשי" [ref=f100e238]:
+      - link "Domino's CRM – חזרה למסך היום" [ref=f100e239] [cursor=pointer]:
+        - /url: "#/today"
+      - generic [ref=f100e240]:
+        - generic [ref=f100e241]:
+          - paragraph [ref=f100e242]: עבודה יומית
+          - list [ref=f100e243]:
+            - listitem [ref=f100e244]:
+              - link "היום 7" [ref=f100e245] [cursor=pointer]:
+                - /url: "#/today"
+                - generic [ref=f100e250]: היום
+                - generic [ref=f100e251]: "7"
+            - listitem [ref=f100e252]:
+              - link "הזמנות" [ref=f100e253] [cursor=pointer]:
+                - /url: "#/orders"
+            - listitem [ref=f100e259]:
+              - link "בורד" [ref=f100e260] [cursor=pointer]:
+                - /url: "#/board"
+            - listitem [ref=f100e268]:
+              - link "הצעות מחיר 2" [ref=f100e269] [cursor=pointer]:
+                - /url: "#/quotes"
+                - generic [ref=f100e274]: הצעות מחיר
+                - generic [ref=f100e275]: "2"
+            - listitem [ref=f100e276]:
+              - link "סיכום לתפעול" [ref=f100e277] [cursor=pointer]:
+                - /url: "#/ops"
+            - listitem [ref=f100e285]:
+              - link "חריגים ומשימות 4" [ref=f100e1184] [cursor=pointer]:
+                - /url: "#/exceptions"
+                - generic [ref=f100e290]: חריגים ומשימות
+                - generic [ref=f100e291]: "4"
+        - generic [ref=f100e292]:
+          - paragraph [ref=f100e293]: מאגרים
+          - list [ref=f100e294]:
+            - listitem [ref=f100e295]:
+              - link "לקוחות" [ref=f100e296] [cursor=pointer]:
+                - /url: "#/customers"
+            - listitem [ref=f100e304]:
+              - link "לקוחות פוטנציאליים 3" [ref=f100e305] [cursor=pointer]:
+                - /url: "#/leads"
+                - generic [ref=f100e311]: לקוחות פוטנציאליים
+                - generic [ref=f100e312]: "3"
+            - listitem [ref=f100e313]:
+              - link "מחירונים" [ref=f100e314] [cursor=pointer]:
+                - /url: "#/pricelists"
+            - listitem [ref=f100e321]:
+              - link "סניפים ואשכולות" [ref=f100e322] [cursor=pointer]:
+                - /url: "#/branches"
+        - generic [ref=f100e329]:
+          - paragraph [ref=f100e330]: ניהול
+          - list [ref=f100e331]:
+            - listitem [ref=f100e332]:
+              - link "דוחות" [ref=f100e333] [cursor=pointer]:
+                - /url: "#/reports"
+            - listitem [ref=f100e338]:
+              - link "הגדרות 1" [ref=f100e339] [cursor=pointer]:
+                - /url: "#/settings"
+                - generic [ref=f100e344]: הגדרות
+                - generic [ref=f100e345]: "1"
+      - generic [ref=f100e346]:
+        - link "מדריך סגנון" [ref=f100e347] [cursor=pointer]:
+          - /url: "#/styleguide"
+        - button "קפל תפריט" [expanded] [ref=f100e356] [cursor=pointer]
+    - main [ref=f100e362]:
+      - generic [ref=f100e1186]:
+        - button "דוחות" [ref=f100e1187] [cursor=pointer]
+        - generic [ref=f100e1190]:
+          - generic [ref=f100e1191]:
+            - heading "לפי ערוץ" [level=1] [ref=f100e1192]
+            - paragraph [ref=f100e1193]: מאיפה מגיעות ההזמנות – הזמנות, פיצות, סך, חלק מהסך, ממוצע ועמידה בזמנים לכל ערוץ · 01.11.2026 עד 26.11.2026
+          - generic [ref=f100e1194]:
+            - button "רענן" [ref=f100e1195] [cursor=pointer]
+            - button "ייצוא לאקסל" [ref=f100e1202] [cursor=pointer]
+        - generic [ref=f100e1207]:
+          - group "טווח" [ref=f100e1208]:
+            - button "השבוע" [ref=f100e1209] [cursor=pointer]
+            - button "החודש" [pressed] [ref=f100e1210] [cursor=pointer]
+            - button "החודש הקודם" [ref=f100e1211] [cursor=pointer]
+            - button "30 ימים" [ref=f100e1212] [cursor=pointer]
+            - button "3 חודשים" [ref=f100e1213] [cursor=pointer]
+            - button "תאריכים" [ref=f100e1214] [cursor=pointer]
+          - generic [ref=f100e1215]:
+            - button "סינון" [ref=f100e1216] [cursor=pointer]
+            - textbox "סינון לפי לקוח" [ref=f100e1220]:
+              - /placeholder: לקוח
+        - region "סך לפי ערוץ" [ref=f100e1221]:
+          - generic [ref=f100e1222]:
+            - heading "סך לפי ערוץ" [level=2] [ref=f100e1223]
+            - group "תצוגה" [ref=f100e1224]:
+              - button "גרף" [pressed] [ref=f100e1225] [cursor=pointer]
+              - button "הצג כטבלה" [ref=f100e1226] [cursor=pointer]
+          - list "גרף פסים" [ref=f100e1227]:
+            - listitem [ref=f100e1228]:
+              - 'button "לא מסווג: ₪13,908" [ref=f100e1229] [cursor=pointer]':
+                - generic [ref=f100e1230]: לא מסווג
+                - generic [ref=f100e1233]: ₪13,908
+        - region "פירוט" [ref=f100e1234]:
+          - generic [ref=f100e1235]:
+            - heading "פירוט" [level=2] [ref=f100e1236]
+            - generic [ref=f100e1237]: 1 שורות
+          - paragraph [ref=f100e1238]: "\"לא מסווג\" – הזמנות ישנות עם טקסט ערוץ חופשי, מלפני הרשימה הסגורה. \"סופקו בזמן\" – הזמנות שסופקו (מלא או חלקי) בלי איחור, מתוך כל ההזמנות שסופקו. כל איחור נספר כאיחור; הפיצול – עד 15 דקות / מעל 15 דקות (לפי מה שנרשם בסגירה)"
+          - table "לפי ערוץ" [ref=f100e1240]:
+            - caption [ref=f100e1241]: לפי ערוץ
+            - rowgroup [ref=f100e1242]:
+              - row [ref=f100e1243]:
+                - columnheader "ערוץ" [ref=f100e1244]
+                - columnheader "הזמנות" [ref=f100e1245]
+                - columnheader "פיצות" [ref=f100e1246]
+                - columnheader "סך" [ref=f100e1247]
+                - columnheader "חלק מהסך" [ref=f100e1248]
+                - columnheader "ממוצע להזמנה" [ref=f100e1249]
+                - columnheader "סופקו בזמן" [ref=f100e1250]
+                - columnheader "בוטלו" [ref=f100e1251]
+            - rowgroup [ref=f100e1252]:
+              - row "לא מסווג – הצג את ההזמנות" [ref=f100e1253] [cursor=pointer]:
+                - cell "לא מסווג" [ref=f100e1254]
+                - cell "13" [ref=f100e1255]
+                - cell "0" [ref=f100e1256]
+                - cell "₪13,908" [ref=f100e1257]
+                - cell "100%" [ref=f100e1258]
+                - cell "₪1,070" [ref=f100e1259]
+                - cell "75%" [ref=f100e1260]
+                - cell "1" [ref=f100e1261]
+            - rowgroup [ref=f100e1262]:
+              - row [ref=f100e1263]:
+                - cell "סה\"כ" [ref=f100e1264]
+                - cell "13" [ref=f100e1265]
+                - cell "0" [ref=f100e1266]
+                - cell "₪13,908" [ref=f100e1267]
+                - cell "100%" [ref=f100e1268]
+                - cell "₪1,070" [ref=f100e1269]
+                - cell "75%" [ref=f100e1270]
+                - cell "1" [ref=f100e1271]
+  - status

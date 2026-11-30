@@ -1,0 +1,831 @@
+- generic:
+  - generic:
+    - generic [aria-hidden]:
+      - link:
+        - /url: "#main"
+        - text: דלג לתוכן
+      - banner:
+        - button:
+          - generic: "חיפוש: הזמנה, לקוח, מס' Q, ח.פ, טלפון…"
+          - generic: /
+        - generic:
+          - button:
+            - generic: הזמנה חדשה
+            - generic [aria-hidden]: "N"
+          - generic:
+            - generic [aria-hidden]: א
+            - generic:
+              - generic: אלון ברגר
+              - generic: מנהל מערכת
+            - button:
+              - generic: התנתק
+      - navigation:
+        - link:
+          - /url: "#/today"
+        - generic:
+          - generic:
+            - paragraph: עבודה יומית
+            - list:
+              - listitem:
+                - link:
+                  - /url: "#/today"
+                  - generic: היום
+                  - generic: "7"
+              - listitem:
+                - link:
+                  - /url: "#/orders"
+                  - generic: הזמנות
+              - listitem:
+                - link:
+                  - /url: "#/board"
+                  - generic: בורד
+              - listitem:
+                - link:
+                  - /url: "#/quotes"
+                  - generic: הצעות מחיר
+                  - generic: "2"
+              - listitem:
+                - link:
+                  - /url: "#/ops"
+                  - generic: סיכום לתפעול
+              - listitem:
+                - link:
+                  - /url: "#/exceptions"
+                  - generic: חריגים ומשימות
+                  - generic: "2"
+          - generic:
+            - paragraph: מאגרים
+            - list:
+              - listitem:
+                - link:
+                  - /url: "#/customers"
+                  - generic: לקוחות
+              - listitem:
+                - link:
+                  - /url: "#/leads"
+                  - generic: לקוחות פוטנציאליים
+                  - generic: "3"
+              - listitem:
+                - link:
+                  - /url: "#/pricelists"
+                  - generic: מחירונים
+              - listitem:
+                - link:
+                  - /url: "#/branches"
+                  - generic: סניפים ואשכולות
+          - generic:
+            - paragraph: ניהול
+            - list:
+              - listitem:
+                - link:
+                  - /url: "#/reports"
+                  - generic: דוחות
+              - listitem:
+                - link:
+                  - /url: "#/settings"
+                  - generic: הגדרות
+                  - generic: "1"
+        - generic:
+          - link:
+            - /url: "#/styleguide"
+            - generic: מדריך סגנון
+          - button [expanded]:
+            - generic: קפל תפריט
+      - main:
+        - generic:
+          - generic:
+            - generic:
+              - generic:
+                - heading [level=1]: סיכום לתפעול
+                - paragraph: דף לכל אשכול – לצילום מסך או PDF.
+            - generic:
+              - group:
+                - button: מחר
+                - button [pressed]: סופ"ש · שישי ושבת
+                - button: טווח תאריכים
+              - generic: שישי 27.11 – שבת 28.11.2026
+              - generic:
+                - button:
+                  - generic:
+                    - text: סינון
+                    - generic: "1"
+                - button:
+                  - generic: "אשכול:"
+                  - text: מרכז
+                - textbox:
+                  - /placeholder: לקוח
+            - status:
+              - paragraph: "סיכום חלקי – מסונן לפי: מרכז. הזמנות אחרות בתאריכים האלה לא מופיעות בדף וב-PDF."
+              - button:
+                - generic: הצג הכל
+            - region:
+              - generic:
+                - heading [level=2]: מרכז
+                - generic:
+                  - button:
+                    - generic: PDF
+              - generic:
+                - generic:
+                  - article:
+                    - generic:
+                      - generic:
+                        - generic: קבוצת תפעול
+                        - heading [level=1]: מרכז
+                      - generic:
+                        - paragraph: סיכום הזמנות לתפעול
+                        - paragraph: שישי 27.11 – שבת 28.11.2026
+                      - generic:
+                        - generic:
+                          - generic: "3"
+                          - generic: סניפים
+                        - generic:
+                          - generic: "23"
+                          - generic: הזמנות
+                        - generic:
+                          - generic: "448"
+                          - generic: פיצות
+                        - generic:
+                          - generic: ₪35,390
+                          - generic: סה"כ
+                    - paragraph: "סיכום חלקי – מסונן לפי: מרכז. לא כל ההזמנות בתאריכים האלה מופיעות כאן."
+                    - table:
+                      - rowgroup:
+                        - row:
+                          - columnheader: שעה
+                          - columnheader: פיצות
+                          - columnheader: לקוח ואיש קשר
+                          - columnheader: פירוט ההזמנה
+                          - columnheader: אספקה
+                          - columnheader: סכום
+                      - rowgroup:
+                        - row:
+                          - cell:
+                            - generic:
+                              - generic: יום שישי · 27.11
+                              - generic: 18 הזמנות · 372 פיצות · ₪27,780
+                        - row:
+                          - cell:
+                            - generic:
+                              - paragraph:
+                                - generic: פתח תקווה – סגולה
+                                - generic: 4 הזמנות · 87 פיצות · ₪6,180
+                        - row:
+                          - cell:
+                            - generic: 12:00
+                          - cell:
+                            - generic: "18"
+                          - cell:
+                            - text: בית ספר נווה עוז
+                            - generic: רונית דהן · 054-6303031
+                          - cell:
+                            - generic:
+                              - generic: 12 משפחתית
+                              - text: —
+                              - generic: 8 ללא תוספת
+                              - generic: "· 4 רבעים: פטריות | רגילה | זיתים | תירס"
+                            - generic:
+                              - generic: 6 אישית
+                              - text: — זיתים
+                            - generic:
+                              - generic:
+                                - generic: "ליד הפיצה:"
+                                - text: 3 כנפיים
+                              - generic:
+                                - generic: "קינוחים:"
+                                - text: 6 סופלה
+                          - cell: הרצל 112, פתח תקווה
+                          - cell: ₪960
+                        - row:
+                          - cell:
+                            - generic: 12:30
+                          - cell:
+                            - generic: "31"
+                          - cell:
+                            - text: סטודיו קו ישר
+                            - generic: עדי ברק · 054-6404041
+                          - cell:
+                            - generic:
+                              - generic: 31 משפחתית
+                              - text: — ללא תוספת
+                          - cell: איסוף עצמי
+                          - cell: ₪2,130
+                        - row:
+                          - cell:
+                            - generic: 15:30
+                          - cell:
+                            - generic: "20"
+                          - cell:
+                            - text: קבוצת רימון הייטק
+                            - generic: יואב שגיא · 054-6202021
+                          - cell:
+                            - generic:
+                              - generic: 20 משפחתית
+                              - text: —
+                              - generic: 15 פטריות, בצל
+                              - generic: · 5 ללא תוספת
+                            - generic:
+                              - generic:
+                                - generic: "משקאות:"
+                                - text: 4 קולה 1.5 ליטר
+                          - cell: איסוף עצמי
+                          - cell: ₪1,350
+                        - row:
+                          - cell:
+                            - generic: 18:00
+                          - cell:
+                            - generic: "18"
+                          - cell:
+                            - text: אלפא מערכות בע"מ
+                            - generic: מיכל אברהם · 054-6101011
+                          - cell:
+                            - generic:
+                              - generic: 12 משפחתית
+                              - text: —
+                              - generic: 4 פטריות
+                              - generic: · 3 זיתים, בצל
+                              - generic: "· 2 חצי-חצי: פטריות | זיתים"
+                              - generic: · 3 ללא תוספת
+                            - generic:
+                              - generic: 6 אישית
+                              - text: — תירס
+                            - generic:
+                              - generic:
+                                - generic: "ליד הפיצה:"
+                                - text: 4 לחם שום · 2 סל תוספות — בלי רוטב
+                              - generic:
+                                - generic: "קינוחים:"
+                                - text: 6 סופלה
+                              - generic:
+                                - generic: "משקאות:"
+                                - text: 6 קולה 1.5 ליטר · 12 מים 0.5
+                          - cell: הברזל 30, תל אביב
+                          - cell: ₪1,740
+                        - row:
+                          - cell:
+                            - generic:
+                              - paragraph:
+                                - generic: רמת גן – ביאליק
+                                - generic: 8 הזמנות · 160 פיצות · ₪11,050
+                        - row:
+                          - cell:
+                            - generic: 10:00
+                          - cell:
+                            - generic: "18"
+                          - cell:
+                            - text: אלפא מערכות בע"מ
+                            - generic: מיכל אברהם · 054-6101011
+                          - cell:
+                            - generic:
+                              - generic: 12 משפחתית
+                              - text: —
+                              - generic: 4 פטריות
+                              - generic: · 3 זיתים, בצל
+                              - generic: "· 2 חצי-חצי: פטריות | זיתים"
+                              - generic: · 3 ללא תוספת
+                            - generic:
+                              - generic: 6 אישית
+                              - text: — תירס
+                            - generic:
+                              - generic:
+                                - generic: "ליד הפיצה:"
+                                - text: 4 לחם שום · 2 סל תוספות — בלי רוטב
+                              - generic:
+                                - generic: "קינוחים:"
+                                - text: 6 סופלה
+                              - generic:
+                                - generic: "משקאות:"
+                                - text: 6 קולה 1.5 ליטר · 12 מים 0.5
+                          - cell: הברזל 30, תל אביב
+                          - cell: ₪700
+                        - row:
+                          - cell:
+                            - generic: 10:30
+                          - cell:
+                            - generic: "18"
+                          - cell:
+                            - text: קבוצת רימון הייטק
+                            - generic: יואב שגיא · 054-6202021
+                          - cell: 18× פיצה משפחתית, 10× שתייה 1.5 ל׳
+                          - cell: ז׳בוטינסקי 7, רמת גן
+                          - cell: ₪1,240
+                        - row:
+                          - cell:
+                            - generic: 11:00
+                          - cell:
+                            - generic: "12"
+                          - cell:
+                            - text: קבוצת רימון הייטק
+                            - generic: יואב שגיא · 054-6202021
+                          - cell:
+                            - generic:
+                              - generic: 12 אישית
+                              - text: — זיתים
+                            - generic:
+                              - generic:
+                                - generic: "משקאות:"
+                                - text: 12 פחית קולה
+                          - cell: ז׳בוטינסקי 7, רמת גן
+                          - cell: ₪980
+                        - row:
+                          - cell:
+                            - generic: 12:00
+                          - cell:
+                            - generic: "18"
+                          - cell:
+                            - text: קבוצת רימון הייטק
+                            - generic: יואב שגיא · 054-6202021
+                          - cell: 18× פיצה משפחתית
+                          - cell: ז׳בוטינסקי 7, רמת גן
+                          - cell: ₪650
+                        - row:
+                          - cell:
+                            - generic: 13:00
+                          - cell:
+                            - generic: "18"
+                          - cell:
+                            - text: אלפא מערכות בע"מ
+                            - generic: מיכל אברהם · 054-6101011
+                          - cell:
+                            - generic:
+                              - generic: 12 משפחתית
+                              - text: —
+                              - generic: 4 פטריות
+                              - generic: · 3 זיתים, בצל
+                              - generic: "· 2 חצי-חצי: פטריות | זיתים"
+                              - generic: · 3 ללא תוספת
+                            - generic:
+                              - generic: 6 אישית
+                              - text: — תירס
+                            - generic:
+                              - generic:
+                                - generic: "ליד הפיצה:"
+                                - text: 4 לחם שום · 2 סל תוספות — בלי רוטב
+                              - generic:
+                                - generic: "קינוחים:"
+                                - text: 6 סופלה
+                              - generic:
+                                - generic: "משקאות:"
+                                - text: 6 קולה 1.5 ליטר · 12 מים 0.5
+                          - cell: הברזל 30, תל אביב
+                          - cell: ₪2,260
+                        - row:
+                          - cell:
+                            - generic: 13:30
+                          - cell:
+                            - generic: "23"
+                          - cell:
+                            - text: סטודיו קו ישר
+                            - generic: עדי ברק · 054-6404041
+                          - cell:
+                            - generic:
+                              - generic: 23 משפחתית
+                              - text: — ללא תוספת
+                          - cell: החשמונאים 90, תל אביב
+                          - cell: ₪1,090
+                        - row:
+                          - cell:
+                            - generic: 16:00
+                          - cell:
+                            - generic: "18"
+                          - cell:
+                            - text: בית ספר נווה עוז
+                            - generic: רונית דהן · 054-6303031
+                          - cell:
+                            - generic:
+                              - generic: 12 משפחתית
+                              - text: —
+                              - generic: 8 ללא תוספת
+                              - generic: "· 4 רבעים: פטריות | רגילה | זיתים | תירס"
+                            - generic:
+                              - generic: 6 אישית
+                              - text: — זיתים
+                            - generic:
+                              - generic:
+                                - generic: "ליד הפיצה:"
+                                - text: 3 כנפיים
+                              - generic:
+                                - generic: "קינוחים:"
+                                - text: 6 סופלה
+                          - cell: הרצל 112, פתח תקווה
+                          - cell: ₪1,480
+                        - row:
+                          - cell:
+                            - generic: 16:30
+                          - cell:
+                            - generic: "35"
+                          - cell:
+                            - text: סטודיו קו ישר
+                            - generic: עדי ברק · 054-6404041
+                          - cell:
+                            - generic:
+                              - generic: 35 משפחתית
+                              - text: — ללא תוספת
+                          - cell: החשמונאים 90, תל אביב
+                          - cell: ₪2,650
+                        - row:
+                          - cell:
+                            - generic:
+                              - paragraph:
+                                - generic: תל אביב – אבן גבירול
+                                - generic: 6 הזמנות · 125 פיצות · ₪10,550
+                        - row:
+                          - cell:
+                            - generic: 11:00
+                          - cell:
+                            - generic: "18"
+                          - cell:
+                            - text: בית ספר נווה עוז
+                            - generic: רונית דהן · 054-6303031
+                          - cell:
+                            - generic:
+                              - generic: 12 משפחתית
+                              - text: —
+                              - generic: 8 ללא תוספת
+                              - generic: "· 4 רבעים: פטריות | רגילה | זיתים | תירס"
+                            - generic:
+                              - generic: 6 אישית
+                              - text: — זיתים
+                            - generic:
+                              - generic:
+                                - generic: "ליד הפיצה:"
+                                - text: 3 כנפיים
+                              - generic:
+                                - generic: "קינוחים:"
+                                - text: 6 סופלה
+                          - cell: הרצל 112, פתח תקווה
+                          - cell: ₪2,000
+                        - row:
+                          - cell:
+                            - generic: 11:30
+                          - cell:
+                            - generic: "16"
+                          - cell:
+                            - text: קבוצת רימון הייטק
+                            - generic: יואב שגיא · 054-6202021
+                          - cell:
+                            - generic:
+                              - generic: 16 משפחתית
+                              - text: —
+                              - generic: 11 פטריות, בצל
+                              - generic: · 5 ללא תוספת
+                            - generic:
+                              - generic:
+                                - generic: "משקאות:"
+                                - text: 4 קולה 1.5 ליטר
+                          - cell: ז׳בוטינסקי 7, רמת גן
+                          - cell: ₪830
+                        - row:
+                          - cell:
+                            - generic: 12:00
+                          - cell:
+                            - generic: "18"
+                          - cell:
+                            - text: אלפא מערכות בע"מ
+                            - generic: מיכל אברהם · 054-6101011
+                          - cell: 18× פיצה משפחתית
+                          - cell: הברזל 30, תל אביב
+                          - cell: ₪1,240
+                        - row:
+                          - cell:
+                            - generic: 12:30
+                          - cell:
+                            - generic: "18"
+                          - cell:
+                            - text: אלפא מערכות בע"מ
+                            - generic: מיכל אברהם · 054-6101011
+                          - cell:
+                            - generic:
+                              - generic: 12 משפחתית
+                              - text: —
+                              - generic: 4 פטריות
+                              - generic: · 3 זיתים, בצל
+                              - generic: "· 2 חצי-חצי: פטריות | זיתים"
+                              - generic: · 3 ללא תוספת
+                            - generic:
+                              - generic: 6 אישית
+                              - text: — תירס
+                            - generic:
+                              - generic:
+                                - generic: "ליד הפיצה:"
+                                - text: 4 לחם שום · 2 סל תוספות — בלי רוטב
+                              - generic:
+                                - generic: "קינוחים:"
+                                - text: 6 סופלה
+                              - generic:
+                                - generic: "משקאות:"
+                                - text: 6 קולה 1.5 ליטר · 12 מים 0.5
+                          - cell: הברזל 30, תל אביב
+                          - cell: ₪2,480
+                        - row:
+                          - cell:
+                            - generic: 14:30
+                          - cell:
+                            - generic: "28"
+                          - cell:
+                            - text: קבוצת רימון הייטק
+                            - generic: יואב שגיא · 054-6202021
+                          - cell:
+                            - generic:
+                              - generic: 28 משפחתית
+                              - text: —
+                              - generic: 23 פטריות, בצל
+                              - generic: · 5 ללא תוספת
+                            - generic:
+                              - generic:
+                                - generic: "משקאות:"
+                                - text: 4 קולה 1.5 ליטר
+                          - cell: ז׳בוטינסקי 7, רמת גן
+                          - cell: ₪2,390
+                        - row:
+                          - cell:
+                            - generic: 17:30
+                          - cell:
+                            - generic: "27"
+                          - cell:
+                            - text: סטודיו קו ישר
+                            - generic: עדי ברק · 054-6404041
+                          - cell:
+                            - generic:
+                              - generic: 27 משפחתית
+                              - text: — ללא תוספת
+                          - cell: החשמונאים 90, תל אביב
+                          - cell: ₪1,610
+                      - rowgroup:
+                        - row:
+                          - cell:
+                            - generic:
+                              - generic: יום שבת · 28.11
+                              - generic: 5 הזמנות · 76 פיצות · ₪7,610
+                        - row:
+                          - cell:
+                            - generic:
+                              - paragraph:
+                                - generic: פתח תקווה – סגולה
+                                - generic: 2 הזמנות · 24 פיצות · ₪3,760
+                        - row:
+                          - cell:
+                            - generic: 15:00
+                          - cell:
+                            - generic: "18"
+                          - cell:
+                            - text: בית ספר נווה עוז
+                            - generic: רונית דהן · 054-6303031
+                          - cell:
+                            - generic:
+                              - generic: 12 משפחתית
+                              - text: —
+                              - generic: 8 ללא תוספת
+                              - generic: "· 4 רבעים: פטריות | רגילה | זיתים | תירס"
+                            - generic:
+                              - generic: 6 אישית
+                              - text: — זיתים
+                            - generic:
+                              - generic:
+                                - generic: "ליד הפיצה:"
+                                - text: 3 כנפיים
+                              - generic:
+                                - generic: "קינוחים:"
+                                - text: 6 סופלה
+                          - cell: הרצל 112, פתח תקווה
+                          - cell: ₪2,520
+                        - row:
+                          - cell:
+                            - generic: 20:00
+                          - cell:
+                            - generic: "6"
+                          - cell:
+                            - text: בית ספר נווה עוז
+                            - generic: רונית דהן · 054-6303031
+                          - cell:
+                            - generic:
+                              - generic: 6 משפחתית
+                              - text: — ללא תוספת
+                          - cell: הרצל 112, פתח תקווה
+                          - cell: ₪1,240
+                        - row:
+                          - cell:
+                            - generic:
+                              - paragraph:
+                                - generic: רמת גן – ביאליק
+                                - generic: הזמנה אחת · 24 פיצות · ₪1,870
+                        - row:
+                          - cell:
+                            - generic: 10:30
+                          - cell:
+                            - generic: "24"
+                          - cell:
+                            - text: קבוצת רימון הייטק
+                            - generic: יואב שגיא · 054-6202021
+                          - cell:
+                            - generic:
+                              - generic: 24 משפחתית
+                              - text: —
+                              - generic: 19 פטריות, בצל
+                              - generic: · 5 ללא תוספת
+                            - generic:
+                              - generic:
+                                - generic: "משקאות:"
+                                - text: 4 קולה 1.5 ליטר
+                          - cell: ז׳בוטינסקי 7, רמת גן
+                          - cell: ₪1,870
+                        - row:
+                          - cell:
+                            - generic:
+                              - paragraph:
+                                - generic: תל אביב – אבן גבירול
+                                - generic: 2 הזמנות · 28 פיצות · ₪1,980
+                        - row:
+                          - cell:
+                            - generic: 14:00
+                          - cell:
+                            - generic: "18"
+                          - cell:
+                            - text: אלפא מערכות בע"מ
+                            - generic: מיכל אברהם · 054-6101011
+                          - cell:
+                            - generic:
+                              - generic: 12 משפחתית
+                              - text: —
+                              - generic: 4 פטריות
+                              - generic: · 3 זיתים, בצל
+                              - generic: "· 2 חצי-חצי: פטריות | זיתים"
+                              - generic: · 3 ללא תוספת
+                            - generic:
+                              - generic: 6 אישית
+                              - text: — תירס
+                            - generic:
+                              - generic:
+                                - generic: "ליד הפיצה:"
+                                - text: 4 לחם שום · 2 סל תוספות — בלי רוטב
+                              - generic:
+                                - generic: "קינוחים:"
+                                - text: 6 סופלה
+                              - generic:
+                                - generic: "משקאות:"
+                                - text: 6 קולה 1.5 ליטר · 12 מים 0.5
+                          - cell: הברזל 30, תל אביב
+                          - cell: ₪1,220
+                        - row:
+                          - cell:
+                            - generic: 19:00
+                          - cell:
+                            - generic: "10"
+                          - cell:
+                            - text: סטודיו קו ישר
+                            - generic: עדי ברק · 054-6404041
+                          - cell:
+                            - generic:
+                              - generic: 10 משפחתית
+                              - text: — פטריות, בצל
+                            - generic:
+                              - generic:
+                                - generic: "קינוחים:"
+                                - text: 2 סופלה
+                          - cell: איסוף עצמי
+                          - cell: ₪760
+                    - paragraph:
+                      - text: הופק
+                      - generic: 26.11.2026 01:26
+                      - text: · סיכום חלקי (מסונן) · הסכומים כוללים מע"מ ומשלוח
+    - status
+  - dialog "הזמנה חדשה" [ref=f94e680]:
+    - generic [ref=f94e681]:
+      - heading "הזמנה חדשה" [level=2] [ref=f94e682]
+      - tablist "סוג ההזמנה" [ref=f94e683]:
+        - tab "הזמנה" [selected] [ref=f94e684] [cursor=pointer]
+        - tab "לקוח חדש" [ref=f94e688] [cursor=pointer]
+      - button "סגור" [ref=f94e692] [cursor=pointer]
+    - generic [ref=f94e696]:
+      - group "לקוח" [ref=f94e698]:
+        - generic [ref=f94e700]:
+          - generic [ref=f94e701]: בחר לקוחחובה
+          - button "בחר לקוחחובה" [expanded] [ref=f94e702] [cursor=pointer]:
+            - generic [ref=f94e703]: חפש לקוח לפי שם, ח.פ או טלפון…
+      - group "מועד וסניף" [ref=f94e706]:
+        - generic [ref=f94e708]:
+          - generic [ref=f94e709]:
+            - generic [ref=f94e710]: תאריך אספקהחובה
+            - generic [ref=f94e711]:
+              - textbox "תאריך אספקהחובה קיצור תאריך יום חמישי" [ref=f94e712]: 2026-11-26
+              - group "קיצור תאריך" [ref=f94e713]:
+                - button "היום" [pressed] [ref=f94e714] [cursor=pointer]
+                - button "מחר" [ref=f94e715] [cursor=pointer]
+            - generic [ref=f94e716]: יום חמישי
+          - generic [ref=f94e717]:
+            - generic [ref=f94e718]: שעה
+            - textbox "שעה" [ref=f94e719]
+        - generic [ref=f94e722]:
+          - generic [ref=f94e723]: סניף
+          - button "סניף" [ref=f94e724] [cursor=pointer]:
+            - generic [ref=f94e725]: בחר סניף…
+        - generic [ref=f94e729]:
+          - generic [ref=f94e730]: ערוץ / מספר פניה
+          - textbox "ערוץ / מספר פניה ערוצים מההגדרות" [ref=f94e731]:
+            - /placeholder: בחרו למטה או הקלידו, למשל מספר פניה
+          - group "ערוצים מההגדרות" [ref=f94e732]:
+            - button "טלפון" [ref=f94e733] [cursor=pointer]
+            - button "WhatsApp" [ref=f94e734] [cursor=pointer]
+            - button "מייל" [ref=f94e735] [cursor=pointer]
+      - group "אספקה" [ref=f94e736]:
+        - generic [ref=f94e739]:
+          - generic [ref=f94e740]: סוג
+          - radiogroup "משלוח או איסוף" [ref=f94e741]:
+            - radio "משלוח" [checked] [ref=f94e742] [cursor=pointer]
+            - radio "איסוף עצמי" [ref=f94e743] [cursor=pointer]
+        - generic [ref=f94e744]:
+          - generic [ref=f94e745]:
+            - generic [ref=f94e746]: איש קשר לקבלת ההזמנה
+            - textbox "איש קשר לקבלת ההזמנה" [ref=f94e747]:
+              - /placeholder: מי מקבל את ההזמנה
+          - generic [ref=f94e748]:
+            - generic [ref=f94e749]: טלפון
+            - textbox "טלפון" [ref=f94e750]:
+              - /placeholder: 05X-XXXXXXX
+        - generic [ref=f94e752]:
+          - generic [ref=f94e753]: כתובת אספקה
+          - textbox "כתובת אספקה" [ref=f94e754]:
+            - /placeholder: רחוב, מספר, עיר
+      - group "פריטים ומחיר" [ref=f94e755]:
+        - generic [ref=f94e758]:
+          - generic [ref=f94e759]: מחירון
+          - combobox "מחירון" [ref=f94e760]:
+            - option "מחירון עסקי 2026"
+            - option "מחירון עסקים"
+            - option "ללא מחירון" [selected]
+        - generic [ref=f94e761]:
+          - tablist "קטגוריה" [ref=f94e762]:
+            - tab "פיצות" [selected] [ref=f94e763] [cursor=pointer]
+            - tab "ליד הפיצה" [ref=f94e764] [cursor=pointer]
+            - tab "כריכים" [ref=f94e765] [cursor=pointer]
+            - tab "קינוחים" [ref=f94e766] [cursor=pointer]
+            - tab "משקאות" [ref=f94e767] [cursor=pointer]
+          - generic [ref=f94e769]:
+            - button "סוג פיצה" [ref=f94e770] [cursor=pointer]
+            - generic [ref=f94e773]:
+              - generic [ref=f94e774]: "או בחירה מהירה:"
+              - button "משפחתית" [ref=f94e775] [cursor=pointer]
+              - button "אישית" [ref=f94e776] [cursor=pointer]
+          - paragraph [ref=f94e777]
+        - paragraph [ref=f94e778]: "בחרו קטגוריה ומלאו שורה: כמות, סוג או מוצר ותוספות. מחיר לשורה – רשות; אפשר לכתוב רק סכום כולל להזמנה."
+        - generic [ref=f94e779]:
+          - generic [ref=f94e780]:
+            - text: פריטים
+            - generic [ref=f94e781]: ₪0
+          - generic [ref=f94e782]:
+            - text: דמי משלוח
+            - textbox "דמי משלוח (₪)" [ref=f94e783]:
+              - /placeholder: "0"
+          - generic [ref=f94e784]:
+            - text: סה"כ לחיוב
+            - generic [ref=f94e785]: ₪0
+        - paragraph [ref=f94e786]: המחיר נשמר בתוך ההזמנה. שינוי מחירון בעתיד לא ישנה אותה.
+      - group "תשלום" [ref=f94e787]:
+        - generic [ref=f94e790]:
+          - generic [ref=f94e791]: אמצעי תשלום
+          - radiogroup "אמצעי תשלום" [ref=f94e792]:
+            - radio "אשראי" [ref=f94e793] [cursor=pointer]
+            - radio "הקפה" [ref=f94e794] [cursor=pointer]
+            - radio "מזומן" [ref=f94e795] [cursor=pointer]
+            - radio "אחר" [ref=f94e796] [cursor=pointer]
+      - group "תעודת רכש" [ref=f94e797]:
+        - generic [ref=f94e800]:
+          - generic [ref=f94e801]: מס' תעודת רכש
+          - textbox "מס' תעודת רכש" [ref=f94e802]:
+            - /placeholder: אפשר גם אחר כך
+        - generic [ref=f94e803]:
+          - generic [ref=f94e806]: גרור לכאן קובץ, או
+          - button "צרף תעודת רכש" [ref=f94e807] [cursor=pointer]
+          - generic [ref=f94e809]: PDF או תמונה, עד 2MB
+      - group "הערות" [ref=f94e810]:
+        - generic [ref=f94e812]:
+          - generic [ref=f94e813]: הערות להזמנה
+          - textbox "הערות להזמנה" [ref=f94e814]:
+            - /placeholder: "למשל: להגיע לשער האחורי, להתקשר 10 דקות לפני"
+        - paragraph [ref=f94e815]:
+          - button "+ הערות להנהלת חשבונות" [ref=f94e816] [cursor=pointer]
+    - generic [ref=f94e817]:
+      - button "שמור הזמנה" [ref=f94e818] [cursor=pointer]:
+        - generic [aria-hidden] [ref=f94e820]: Ctrl+Enter
+      - button "ביטול" [ref=f94e821] [cursor=pointer]
+  - dialog "בחר לקוחחובה" [ref=f94e823]:
+    - combobox "חיפוש לקוח" [expanded] [active] [ref=f94e824]
+    - listbox "לקוחות" [ref=f94e825]:
+      - option "אלפא מערכות בע\"מ 054-6101011" [ref=f94e826] [cursor=pointer]:
+        - generic [ref=f94e827]: אלפא מערכות בע"מ
+        - generic [ref=f94e828]: 054-6101011
+      - option "בית ספר נווה עוז 054-6303031" [ref=f94e829] [cursor=pointer]:
+        - generic [ref=f94e830]: בית ספר נווה עוז
+        - generic [ref=f94e831]: 054-6303031
+      - option "לוי-כהן משרד עורכי דין אשראי" [ref=f94e832] [cursor=pointer]:
+        - generic [ref=f94e833]: לוי-כהן משרד עורכי דין
+        - generic [ref=f94e834]: אשראי
+      - option "מרכז רפואי שקד 054-6505051" [ref=f94e835] [cursor=pointer]:
+        - generic [ref=f94e836]: מרכז רפואי שקד
+        - generic [ref=f94e837]: 054-6505051
+      - option "סטודיו קו ישר 054-6404041" [ref=f94e838] [cursor=pointer]:
+        - generic [ref=f94e839]: סטודיו קו ישר
+        - generic [ref=f94e840]: 054-6404041
+      - option "קבוצת רימון הייטק 054-6202021" [ref=f94e841] [cursor=pointer]:
+        - generic [ref=f94e842]: קבוצת רימון הייטק
+        - generic [ref=f94e843]: 054-6202021
+      - option "הזמנה ללקוח חדש" [ref=f94e844] [cursor=pointer]

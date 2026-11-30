@@ -1,0 +1,204 @@
+- generic [ref=e2]:
+  - generic [ref=e9]:
+    - link "דלג לתוכן" [ref=e10] [cursor=pointer]:
+      - /url: "#main"
+    - banner [ref=e11]:
+      - 'button "חיפוש: הזמנה, לקוח, מס'' Q, ח.פ, טלפון (/)" [ref=e12]':
+        - generic [ref=e16]: "חיפוש: הזמנה, לקוח, מס' Q, ח.פ, טלפון…"
+        - generic [ref=e17]: /
+      - generic [ref=e18]:
+        - button "הזמנה חדשה" [ref=e19] [cursor=pointer]:
+          - generic [aria-hidden] [ref=e22]: "N"
+        - generic [ref=e23]:
+          - generic [aria-hidden] [ref=e24]: א
+          - generic [ref=e25]:
+            - generic [ref=e26]: אלון ברגר
+            - generic [ref=e27]: מנהל מערכת
+          - button "התנתק" [ref=e28] [cursor=pointer]
+    - navigation "ניווט ראשי" [ref=e33]:
+      - link "Domino's CRM – חזרה למסך היום" [ref=e34] [cursor=pointer]:
+        - /url: "#/today"
+      - generic [ref=e35]:
+        - generic [ref=e36]:
+          - paragraph [ref=e37]: עבודה יומית
+          - list [ref=e38]:
+            - listitem [ref=e39]:
+              - link "היום 9" [ref=e40] [cursor=pointer]:
+                - /url: "#/today"
+                - generic [ref=e45]: היום
+                - generic [ref=e46]: "9"
+            - listitem [ref=e47]:
+              - link "הזמנות" [ref=e48] [cursor=pointer]:
+                - /url: "#/orders"
+            - listitem [ref=e54]:
+              - link "בורד" [ref=e55] [cursor=pointer]:
+                - /url: "#/board"
+            - listitem [ref=e63]:
+              - link "הצעות מחיר 1" [ref=e64] [cursor=pointer]:
+                - /url: "#/quotes"
+                - generic [ref=e69]: הצעות מחיר
+                - generic [ref=e70]: "1"
+            - listitem [ref=e71]:
+              - link "סיכום לתפעול" [ref=e72] [cursor=pointer]:
+                - /url: "#/ops"
+            - listitem [ref=e80]:
+              - link "חריגים ומשימות 2" [ref=e81] [cursor=pointer]:
+                - /url: "#/exceptions"
+                - generic [ref=e85]: חריגים ומשימות
+                - generic [ref=e86]: "2"
+        - generic [ref=e87]:
+          - paragraph [ref=e88]: מאגרים
+          - list [ref=e89]:
+            - listitem [ref=e90]:
+              - link "לקוחות" [ref=e91] [cursor=pointer]:
+                - /url: "#/customers"
+            - listitem [ref=e99]:
+              - link "לקוחות פוטנציאליים 3" [ref=e100] [cursor=pointer]:
+                - /url: "#/leads"
+                - generic [ref=e106]: לקוחות פוטנציאליים
+                - generic [ref=e107]: "3"
+            - listitem [ref=e108]:
+              - link "מחירונים" [ref=e109] [cursor=pointer]:
+                - /url: "#/pricelists"
+            - listitem [ref=e116]:
+              - link "סניפים ואשכולות" [ref=e117] [cursor=pointer]:
+                - /url: "#/branches"
+        - generic [ref=e124]:
+          - paragraph [ref=e125]: ניהול
+          - list [ref=e126]:
+            - listitem [ref=e127]:
+              - link "דוחות" [ref=e128] [cursor=pointer]:
+                - /url: "#/reports"
+            - listitem [ref=e133]:
+              - link "הגדרות 1" [ref=e134] [cursor=pointer]:
+                - /url: "#/settings"
+                - generic [ref=e139]: הגדרות
+                - generic [ref=e140]: "1"
+      - generic [ref=e141]:
+        - link "מדריך סגנון" [ref=e142] [cursor=pointer]:
+          - /url: "#/styleguide"
+        - button "קפל תפריט" [expanded] [ref=e151] [cursor=pointer]
+    - main [ref=e157]:
+      - generic [ref=e981]:
+        - generic [ref=e982]:
+          - generic [ref=e983]:
+            - heading "היום" [level=1] [ref=e984]
+            - paragraph [ref=e985]: יום שני 16.11.2026 · 8 משימות פתוחות · 2 הזמנות היום
+          - generic [ref=e986]:
+            - group "הזמנות של" [ref=e987]:
+              - button "כולם" [pressed] [ref=e988] [cursor=pointer]
+              - button "שלי" [ref=e989] [cursor=pointer]
+            - button "הורד היום ומחר" [ref=e990] [cursor=pointer]
+        - generic [ref=e995]:
+          - region "הזמנות היום" [ref=e996]:
+            - generic [ref=e997]:
+              - heading "הזמנות היום" [level=2] [ref=e998]
+              - generic [ref=e999]:
+                - text: ירדו ל-Q
+                - generic [ref=e1000]: "1"
+                - text: מתוך 2
+            - generic [ref=e1001]:
+              - progressbar "הזמנות היום שירדו ל-Q" [ref=e1002]
+              - generic [ref=e1004]:
+                - text: נשארו
+                - generic [ref=e1005]: "1"
+                - text: · חריגה מ-
+                - generic [ref=e1006]: 12:00
+            - group "להקליד ל-Q 1" [ref=e1007]:
+              - heading "להקליד ל-Q 1" [level=3] [ref=e1008]:
+                - generic [ref=e1009]:
+                  - text: להקליד ל-Q
+                  - generic [ref=e1010]: "1"
+              - list [ref=e1011]:
+                - listitem [ref=e1012]:
+                  - generic [ref=e1013]: 22:45
+                  - button "22:45 קבוצת רימון הייטק, לא הועברה ל-Q" [ref=e1015] [cursor=pointer]:
+                    - generic [ref=e1016]:
+                      - text: קבוצת רימון הייטק
+                      - generic [ref=e1017]:
+                        - text: הבאה בתור · בעוד שעה ו־
+                        - generic [ref=e1018]: "5"
+                        - text: דק'
+                    - generic [ref=e1019]: רמת גן – ביאליק · ₪1,240
+                  - generic [ref=e1020]: לא הועברה ל-Q
+                  - button "הקלד ל-Q" [ref=e1023] [cursor=pointer]
+            - group "ירדו ל-Q 1" [ref=e1025]:
+              - heading [level=3] [ref=e1026]:
+                - button "ירדו ל-Q 1" [expanded] [ref=e1027] [cursor=pointer]:
+                  - text: ירדו ל-Q
+                  - generic [ref=e1030]: "1"
+              - list [ref=e1031]:
+                - listitem [ref=e1032]:
+                  - generic [ref=e1033]: 20:00
+                  - button "20:00 קבוצת רימון הייטק, Q cs455, שעת האספקה עברה" [ref=e1037] [cursor=pointer]:
+                    - generic [ref=e1038]: קבוצת רימון הייטק
+                    - generic [ref=e1039]: רמת גן – ביאליק · ₪1,240 · Q cs455
+                  - 'img "דחוף: שעת האספקה עברה" [ref=e1041]'
+                  - button "סמן סופקה" [ref=e1043] [cursor=pointer]
+          - region "משימות פתוחות" [ref=e1045]:
+            - generic [ref=e1046]:
+              - heading "משימות פתוחות" [level=2] [ref=e1047]
+              - generic [ref=e1048]: "8"
+            - group "עכשיו 3" [ref=e1049]:
+              - paragraph [ref=e1050]:
+                - text: עכשיו
+                - generic [ref=e1051]: "3"
+              - list [ref=e1052]:
+                - listitem [ref=e1053]:
+                  - 'link "לסגור הזמנות שמועדן עבר: 2 הזמנות. סופקה / חלקית / באיחור" [ref=e1054] [cursor=pointer]':
+                    - /url: "#/orders?tab=overdue"
+                    - generic [aria-hidden] [ref=e1061]:
+                      - generic [ref=e1062]: לסגור הזמנות שמועדן עבר
+                      - generic [ref=e1063]: סופקה / חלקית / באיחור
+                    - generic [aria-hidden] [ref=e1064]: "2"
+                - listitem [ref=e1067]:
+                  - 'link "להקליד ל-Q: הזמנה אחת. הזמנות של היום" [ref=e1068] [cursor=pointer]':
+                    - /url: "#/orders?tab=today&filter=q"
+                    - generic [aria-hidden] [ref=e1073]:
+                      - generic [ref=e1074]: להקליד ל-Q
+                      - generic [ref=e1075]: הזמנות של היום
+                    - generic [aria-hidden] [ref=e1076]: "1"
+                - listitem [ref=e1079]:
+                  - 'link "לחזור על הצעות מחיר: הצעה אחת. אין עדכון מהלקוח" [ref=e1080] [cursor=pointer]':
+                    - /url: "#/quotes?tab=waiting"
+                    - generic [aria-hidden] [ref=e1085]:
+                      - generic [ref=e1086]: לחזור על הצעות מחיר
+                      - generic [ref=e1087]: אין עדכון מהלקוח
+                    - generic [aria-hidden] [ref=e1088]: "1"
+            - group "בהמשך היום 5" [ref=e1091]:
+              - paragraph [ref=e1092]:
+                - text: בהמשך היום
+                - generic [ref=e1093]: "5"
+              - list [ref=e1094]:
+                - listitem [ref=e1095]:
+                  - 'link "לאשר מול הלקוח: 2 הזמנות. הזמנות של היום ומחר" [ref=e1096] [cursor=pointer]':
+                    - /url: "#/exceptions?rule=6"
+                    - generic [aria-hidden] [ref=e1102]:
+                      - generic [ref=e1103]: לאשר מול הלקוח
+                      - generic [ref=e1104]: הזמנות של היום ומחר
+                    - generic [aria-hidden] [ref=e1105]: "2"
+                - listitem [ref=e1108]:
+                  - 'link "לעדכן בתפעול: 4 הזמנות. הזמנות של היום ומחר" [ref=e1109] [cursor=pointer]':
+                    - /url: "#/orders?tab=today&filter=branch"
+                    - generic [aria-hidden] [ref=e1115]:
+                      - generic [ref=e1116]: לעדכן בתפעול
+                      - generic [ref=e1117]: הזמנות של היום ומחר
+                    - generic [aria-hidden] [ref=e1118]: "4"
+                - listitem [ref=e1121]:
+                  - 'link "לבדוק מול הקופה: הזמנה אחת. פער מול Q, אשראי שלא חויב, שינוי שלא עודכן" [ref=e1122] [cursor=pointer]':
+                    - /url: "#/exceptions"
+                    - generic [aria-hidden] [ref=e1128]:
+                      - generic [ref=e1129]: לבדוק מול הקופה
+                      - generic [ref=e1130]: פער מול Q, אשראי שלא חויב, שינוי שלא עודכן
+                    - generic [aria-hidden] [ref=e1131]: "1"
+                - listitem [ref=e1134]:
+                  - 'link "להשלים פרטים חסרים: 16 הזמנות" [ref=e1135] [cursor=pointer]':
+                    - /url: "#/exceptions?rule=8"
+                    - generic [ref=e1143]: להשלים פרטים חסרים
+                    - generic [aria-hidden] [ref=e1144]: "16"
+                - listitem [ref=e1147]:
+                  - 'link "משימות מעקב להיום: 3 משימות" [ref=e1148] [cursor=pointer]':
+                    - /url: "#/exceptions"
+                    - generic [ref=e1154]: משימות מעקב להיום
+                    - generic [aria-hidden] [ref=e1155]: "3"
+  - status

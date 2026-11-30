@@ -1,0 +1,225 @@
+- generic:
+  - generic:
+    - generic [aria-hidden]:
+      - link:
+        - /url: "#main"
+        - text: דלג לתוכן
+      - banner:
+        - button:
+          - generic: "חיפוש: הזמנה, לקוח, מס' Q, ח.פ, טלפון…"
+          - generic: /
+        - generic:
+          - button:
+            - generic: הזמנה חדשה
+            - generic [aria-hidden]: "N"
+          - generic:
+            - generic [aria-hidden]: א
+            - generic:
+              - generic: אלון ברגר
+              - generic: מנהל מערכת
+            - button:
+              - generic: התנתק
+      - navigation:
+        - link:
+          - /url: "#/today"
+        - generic:
+          - generic:
+            - paragraph: עבודה יומית
+            - list:
+              - listitem:
+                - link:
+                  - /url: "#/today"
+                  - generic: היום
+                  - generic: "9"
+              - listitem:
+                - link:
+                  - /url: "#/orders"
+                  - generic: הזמנות
+              - listitem:
+                - link:
+                  - /url: "#/board"
+                  - generic: בורד
+              - listitem:
+                - link:
+                  - /url: "#/quotes"
+                  - generic: הצעות מחיר
+                  - generic: "1"
+              - listitem:
+                - link:
+                  - /url: "#/ops"
+                  - generic: סיכום לתפעול
+              - listitem:
+                - link:
+                  - /url: "#/exceptions"
+                  - generic: חריגים ומשימות
+                  - generic: "2"
+          - generic:
+            - paragraph: מאגרים
+            - list:
+              - listitem:
+                - link:
+                  - /url: "#/customers"
+                  - generic: לקוחות
+              - listitem:
+                - link:
+                  - /url: "#/leads"
+                  - generic: לקוחות פוטנציאליים
+                  - generic: "3"
+              - listitem:
+                - link:
+                  - /url: "#/pricelists"
+                  - generic: מחירונים
+              - listitem:
+                - link:
+                  - /url: "#/branches"
+                  - generic: סניפים ואשכולות
+          - generic:
+            - paragraph: ניהול
+            - list:
+              - listitem:
+                - link:
+                  - /url: "#/reports"
+                  - generic: דוחות
+              - listitem:
+                - link:
+                  - /url: "#/settings"
+                  - generic: הגדרות
+                  - generic: "1"
+        - generic:
+          - link:
+            - /url: "#/styleguide"
+            - generic: מדריך סגנון
+          - button [expanded]:
+            - generic: קפל תפריט
+      - main:
+        - generic:
+          - generic:
+            - generic:
+              - generic:
+                - heading [level=1]: לקוחות פוטנציאליים
+                - paragraph: לכל ליד פתוח – צעד הבא עם תאריך.
+              - generic:
+                - generic:
+                  - term: לידים פתוחים
+                  - definition: "5"
+                - generic:
+                  - term: צעדים להיום
+                  - definition: "3"
+                - generic:
+                  - term: פוטנציאל בחודש
+                  - definition: ₪34,500
+                - generic:
+                  - term: הפכו ללקוח החודש
+                  - definition: "0"
+            - generic:
+              - group:
+                - button [pressed]: לוח
+                - button: טבלה
+                - button: המשימות שלי היום
+              - generic:
+                - button:
+                  - generic: ליד חדש
+            - generic:
+              - region:
+                - generic:
+                  - heading [level=2]: חדש
+                  - generic: "1"
+                  - generic: ₪6,000
+                - list:
+                  - listitem:
+                    - article:
+                      - button:
+                        - generic: סייברטק פתרונות
+                        - generic:
+                          - generic: הייטק
+                          - generic: ·שירן גולן
+                          - generic: ·₪6,000 בחודש
+                        - generic:
+                          - generic: שיחת היכרות עם מנהלת המשרד
+                          - generic: היום
+                      - button
+              - region:
+                - generic:
+                  - heading [level=2]: נוצר קשר
+                  - generic: "2"
+                  - generic: ₪12,000
+                - list:
+                  - listitem:
+                    - article:
+                      - button:
+                        - generic: עיריית גבעתיים – מחלקת חינוך
+                        - generic:
+                          - generic: רשות מקומית
+                          - generic: ·אבי מזרחי
+                          - generic: ·₪9,000 בחודש
+                        - generic:
+                          - generic: לשלוח הצעת מחיר לאירוע סוף שנה
+                          - generic: באיחור · 10.11.2026
+                      - button
+                  - listitem:
+                    - article:
+                      - button:
+                        - generic: גלובל לוגיסטיקה
+                        - generic:
+                          - generic: תעשייה
+                          - generic: ·מור אלון
+                          - generic: ·₪3,000 בחודש
+                        - generic:
+                          - generic: לקבוע פגישה
+                          - generic: 16.11.2026
+                      - button
+              - region:
+                - generic:
+                  - heading [level=2]: הוצגה הצעה
+                  - generic: "1"
+                  - generic: ₪12,000
+                - list:
+                  - listitem:
+                    - article:
+                      - button:
+                        - generic: מכללת אופק
+                        - generic:
+                          - generic: חינוך
+                          - generic: ·יעל שמש
+                          - generic: ·₪12,000 בחודש
+                        - generic:
+                          - generic: לבדוק אם אישרו את ההצעה
+                          - generic: 13.11.2026
+                      - button
+              - region:
+                - generic:
+                  - heading [level=2]: הזמנת ניסיון
+                  - generic: "1"
+                  - generic: ₪4,500
+                - list:
+                  - listitem:
+                    - article:
+                      - button:
+                        - generic: בית חולים הדסה – מחלקה פנימית
+                        - generic:
+                          - generic: בריאות
+                          - generic: ·ד"ר רון כץ
+                          - generic: ·₪4,500 בחודש
+                        - generic:
+                          - generic: להתקשר אחרי הזמנת הניסיון
+                          - generic: היום
+                      - button
+    - status
+  - dialog "העברה ל\"הוצגה הצעה\"" [ref=f12e10]:
+    - generic [ref=f12e11]:
+      - heading "העברה ל\"הוצגה הצעה\"" [level=2] [ref=f12e12]
+      - button "סגור" [ref=f12e13] [cursor=pointer]
+    - paragraph [ref=f12e17]: סייברטק פתרונות · חדש ← הוצגה הצעה. מה הצעד הבא?
+    - generic [ref=f12e18]:
+      - group "צעד הבא חובה" [ref=f12e19]:
+        - textbox "מה הצעד הבא" [active] [ref=f12e21]:
+          - /placeholder: "למשל: לשלוח הצעת מחיר, להתקשר לסגור טעימה"
+          - text: שיחת היכרות עם מנהלת המשרד
+        - generic [ref=f12e22]:
+          - textbox "תאריך הצעד הבא" [ref=f12e23]: 2026-11-12
+          - button "מחר" [ref=f12e24] [cursor=pointer]
+          - button "בעוד 3 ימים" [ref=f12e25] [cursor=pointer]
+          - button "בעוד שבוע" [ref=f12e26] [cursor=pointer]
+      - generic [ref=f12e27]:
+        - button "העבר" [ref=f12e28] [cursor=pointer]
+        - button "ביטול" [ref=f12e30] [cursor=pointer]

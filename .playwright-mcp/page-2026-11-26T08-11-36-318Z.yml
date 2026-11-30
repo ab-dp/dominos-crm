@@ -1,0 +1,80 @@
+- generic [ref=f107e2]:
+  - generic [ref=f107e237]:
+    - link "דלג לתוכן" [ref=f107e238] [cursor=pointer]:
+      - /url: "#main"
+    - banner [ref=f107e239]:
+      - 'button "חיפוש: הזמנה, לקוח, מס'' Q, מס'' קריאה, ח.פ, טלפון (/)" [ref=f107e240]':
+        - generic [ref=f107e244]: "חיפוש: הזמנה, לקוח, מס' Q, מס' קריאה, ח.פ, טלפון…"
+        - generic [ref=f107e245]: /
+      - generic [ref=f107e246]:
+        - button "הזמנה חדשה" [ref=f107e247] [cursor=pointer]:
+          - generic [aria-hidden] [ref=f107e250]: "N"
+        - generic [ref=f107e251]:
+          - generic [aria-hidden] [ref=f107e252]: א
+          - generic [ref=f107e253]:
+            - generic [ref=f107e254]: אלון ברגר
+            - generic [ref=f107e255]: מנהל מערכת
+          - button "התנתק" [ref=f107e256] [cursor=pointer]
+    - navigation "ניווט ראשי" [ref=f107e261]:
+      - link "Domino's CRM – חזרה למסך היום" [ref=f107e262] [cursor=pointer]:
+        - /url: "#/today"
+      - generic [ref=f107e263]:
+        - generic [ref=f107e264]:
+          - paragraph [ref=f107e265]: עבודה יומית
+          - list [ref=f107e266]:
+            - listitem [ref=f107e267]:
+              - link "היום 6" [ref=f107e675] [cursor=pointer]:
+                - /url: "#/today"
+                - generic [ref=f107e273]: היום
+                - generic [ref=f107e274]: "6"
+            - listitem [ref=f107e275]:
+              - link "הזמנות" [ref=f107e276] [cursor=pointer]:
+                - /url: "#/orders"
+            - listitem [ref=f107e282]:
+              - link "בורד" [ref=f107e283] [cursor=pointer]:
+                - /url: "#/board"
+            - listitem [ref=f107e291]:
+              - link "הצעות מחיר" [ref=f107e676] [cursor=pointer]:
+                - /url: "#/quotes"
+            - listitem [ref=f107e299]:
+              - link "סיכום לתפעול" [ref=f107e300] [cursor=pointer]:
+                - /url: "#/ops"
+            - listitem [ref=f107e308]:
+              - link "חריגים ומשימות 3" [ref=f107e309] [cursor=pointer]:
+                - /url: "#/exceptions"
+                - generic [ref=f107e313]: חריגים ומשימות
+                - generic [ref=f107e314]: "3"
+        - generic [ref=f107e315]:
+          - paragraph [ref=f107e316]: מאגרים
+          - list [ref=f107e317]:
+            - listitem [ref=f107e318]:
+              - link "לקוחות" [ref=f107e319] [cursor=pointer]:
+                - /url: "#/customers"
+            - listitem [ref=f107e327]:
+              - link "לקוחות פוטנציאליים 3" [ref=f107e328] [cursor=pointer]:
+                - /url: "#/leads"
+                - generic [ref=f107e334]: לקוחות פוטנציאליים
+                - generic [ref=f107e335]: "3"
+            - listitem [ref=f107e336]:
+              - link "מחירונים" [ref=f107e337] [cursor=pointer]:
+                - /url: "#/pricelists"
+            - listitem [ref=f107e344]:
+              - link "סניפים ואשכולות" [ref=f107e345] [cursor=pointer]:
+                - /url: "#/branches"
+        - generic [ref=f107e352]:
+          - paragraph [ref=f107e353]: ניהול
+          - list [ref=f107e354]:
+            - listitem [ref=f107e355]:
+              - link "דוחות" [ref=f107e356] [cursor=pointer]:
+                - /url: "#/reports"
+            - listitem [ref=f107e361]:
+              - link "הגדרות 1" [ref=f107e362] [cursor=pointer]:
+                - /url: "#/settings"
+                - generic [ref=f107e367]: הגדרות
+                - generic [ref=f107e368]: "1"
+      - generic [ref=f107e369]:
+        - link "מדריך סגנון" [ref=f107e370] [cursor=pointer]:
+          - /url: "#/styleguide"
+        - button "קפל תפריט" [expanded] [ref=f107e379] [cursor=pointer]
+    - main [ref=f107e385]
+  - status

@@ -1,0 +1,442 @@
+- generic [active]:
+  - iframe [aria-hidden] [ref=f65e1]:
+    - generic [ref=f66e1]:
+      - generic [ref=f66e2]:
+        - complementary [ref=f66e3]:
+          - generic [ref=f66e4]:
+            - generic [ref=f66e5]: Domino's CRM
+            - navigation "ראשי" [ref=f66e14]:
+              - generic [ref=f66e15]: עבודה יומית
+              - link "היום 9" [ref=f66e16] [cursor=pointer]:
+                - /url: "#"
+                - text: היום
+                - generic [ref=f66e20]: "9"
+              - link "הזמנות" [ref=f66e21] [cursor=pointer]:
+                - /url: "#"
+              - link "סיכום לתפעול" [ref=f66e25] [cursor=pointer]:
+                - /url: "#"
+              - link "משימות וחריגים 4" [ref=f66e31] [cursor=pointer]:
+                - /url: "#"
+                - text: משימות וחריגים
+                - generic [ref=f66e35]: "4"
+              - generic [ref=f66e36]: לקוחות ומכירות
+              - link "לקוחות" [ref=f66e37] [cursor=pointer]:
+                - /url: "#"
+              - link "הצעות מחיר 2" [ref=f66e42] [cursor=pointer]:
+                - /url: "#"
+                - text: הצעות מחיר
+                - generic [ref=f66e46]: "2"
+              - link "לקוחות פוטנציאליים 3" [ref=f66e47] [cursor=pointer]:
+                - /url: "#"
+                - text: לקוחות פוטנציאליים
+                - generic [ref=f66e52]: "3"
+              - generic [ref=f66e53]: קטלוג
+              - link "תפריט ומחירונים" [ref=f66e54] [cursor=pointer]:
+                - /url: "#"
+              - link "סניפים ואשכולות" [ref=f66e57] [cursor=pointer]:
+                - /url: "#"
+              - generic [ref=f66e63]: ניהול
+              - link "בורד" [ref=f66e64] [cursor=pointer]:
+                - /url: "#"
+              - link "דוחות" [ref=f66e70] [cursor=pointer]:
+                - /url: "#"
+              - link "הגדרות" [ref=f66e73] [cursor=pointer]:
+                - /url: "#"
+            - generic [ref=f66e77]:
+              - generic [ref=f66e78]: ד
+              - generic [ref=f66e79]:
+                - generic [ref=f66e80]: דנה לוי
+                - text: מנהלת מערכת
+              - button "יציאה" [ref=f66e81] [cursor=pointer]
+        - main [ref=f66e85]:
+          - generic [ref=f66e86]:
+            - generic [ref=f66e87]:
+              - generic [ref=f66e91]: "חיפוש: הזמנה, לקוח, מס׳ קריאה, Q, טלפון"
+              - generic [ref=f66e92]: /
+            - button "הזמנה חדשה" [ref=f66e93] [cursor=pointer]
+          - generic [ref=f66e96]:
+            - generic [ref=f66e97]:
+              - generic [ref=f66e98]:
+                - heading "הזמנות" [level=1] [ref=f66e99]
+                - paragraph [ref=f66e100]: כל ההזמנות לפי מועד אספקה.
+              - button "ייצוא לאקסל" [ref=f66e102] [cursor=pointer]
+            - generic [ref=f66e107]:
+              - generic [ref=f66e108]:
+                - text: להקליד ל-Q
+                - generic [ref=f66e109]: "4"
+              - generic [ref=f66e110]:
+                - text: אחרי השעה
+                - generic [ref=f66e111]: "1"
+              - generic [ref=f66e112]:
+                - text: בהמתנה
+                - generic [ref=f66e113]: "1"
+            - generic [ref=f66e114]:
+              - navigation "תצוגה" [ref=f66e115]:
+                - button "היום 12" [ref=f66e116] [cursor=pointer]:
+                  - text: היום
+                  - generic [ref=f66e117]: "12"
+                - button "מחר 9" [ref=f66e118] [cursor=pointer]:
+                  - text: מחר
+                  - generic [ref=f66e119]: "9"
+                - button "עתידיות 31" [ref=f66e120] [cursor=pointer]:
+                  - text: עתידיות
+                  - generic [ref=f66e121]: "31"
+                - button "פתוחות שעבר מועדן 2" [ref=f66e122] [cursor=pointer]:
+                  - text: פתוחות שעבר מועדן
+                  - generic [ref=f66e123]: "2"
+                - button "לפי תאריכים" [ref=f66e124] [cursor=pointer]
+                - button "ארכיון" [ref=f66e125] [cursor=pointer]
+              - generic [ref=f66e126]:
+                - button "סינון 2" [ref=f66e127] [cursor=pointer]:
+                  - text: סינון
+                  - generic [ref=f66e129]: "2"
+                - generic [ref=f66e130]:
+                  - text: "אשכול:"
+                  - generic [ref=f66e131]: מרכז
+                  - button "הסרת סינון אשכול" [ref=f66e132] [cursor=pointer]
+                - generic [ref=f66e136]:
+                  - text: "ערוץ:"
+                  - generic [ref=f66e137]: וואטסאפ, טלפון
+                  - button "הסרת סינון ערוץ" [ref=f66e138] [cursor=pointer]
+                - button "נקה הכל" [ref=f66e142] [cursor=pointer]
+                - textbox [ref=f66e147]:
+                  - /placeholder: חיפוש בתוצאות
+              - table [ref=f66e148]:
+                - rowgroup [ref=f66e149]:
+                  - row [ref=f66e150]:
+                    - columnheader "שעה" [ref=f66e151]
+                    - columnheader "לקוח" [ref=f66e152]
+                    - columnheader "סניף" [ref=f66e153]
+                    - columnheader "ערוץ" [ref=f66e154]
+                    - columnheader "פריטים" [ref=f66e155]
+                    - columnheader "סכום" [ref=f66e156]
+                    - columnheader "שלב" [ref=f66e157]
+                    - columnheader "תקינות" [ref=f66e158]
+                    - columnheader "פעולה" [ref=f66e159]
+                - rowgroup [ref=f66e161]:
+                  - row [ref=f66e162]:
+                    - cell "בוקרעד 12:00" [ref=f66e163]:
+                      - text: בוקר
+                      - generic [ref=f66e164]: עד 12:00
+                  - row [ref=f66e165] [cursor=pointer]:
+                    - cell "09:00" [ref=f66e166]
+                    - cell "מכללת הנגב ארוחת בוקר לסגל" [ref=f66e167]:
+                      - generic [ref=f66e168]: מכללת הנגב
+                      - generic [ref=f66e169]: ארוחת בוקר לסגל
+                    - cell "באר שבע – רגר" [ref=f66e170]
+                    - cell "מייל" [ref=f66e171]
+                    - cell "10 פיצות" [ref=f66e172]
+                    - cell "₪—" [ref=f66e173]
+                    - cell "סופקה" [ref=f66e174]
+                    - cell [ref=f66e176]
+                    - cell [ref=f66e177]:
+                      - button "עוד פעולות" [ref=f66e179]
+                  - row [ref=f66e184] [cursor=pointer]:
+                    - cell "10:30" [ref=f66e185]
+                    - cell "משרד עורכי דין לוינסון עבר מועד ההקלדה ל-Q" [ref=f66e186]:
+                      - generic [ref=f66e187]: משרד עורכי דין לוינסון
+                      - generic [ref=f66e188]: עבר מועד ההקלדה ל-Q
+                    - cell "תל אביב – אבן גבירול" [ref=f66e189]
+                    - cell "טלפון" [ref=f66e190]
+                    - cell "12 פיצות" [ref=f66e191]
+                    - cell "₪—" [ref=f66e192]
+                    - cell "פתוחה" [ref=f66e193]
+                    - cell "חריגה" [ref=f66e195]
+                    - cell [ref=f66e197]:
+                      - generic [ref=f66e198]:
+                        - button "רישום Q" [ref=f66e199]
+                        - button "עוד פעולות" [ref=f66e202]
+                  - row [ref=f66e207] [cursor=pointer]:
+                    - cell "11:00" [ref=f66e208]
+                    - cell "בית ספר אורנים 40 תלמידים, כניסה משער צפוני" [ref=f66e209]:
+                      - generic [ref=f66e210]: בית ספר אורנים
+                      - generic [ref=f66e211]: 40 תלמידים, כניסה משער צפוני
+                    - cell [ref=f66e212]:
+                      - text: הרצליה – סוקולוב
+                      - generic [ref=f66e213]: לעדכן בתפעול
+                    - cell "וואטסאפ" [ref=f66e217]
+                    - cell "20 פיצות, 4 נוספים" [ref=f66e218]
+                    - cell "₪—" [ref=f66e219]
+                    - cell "פתוחה" [ref=f66e220]
+                    - cell "דחוף" [ref=f66e222]
+                    - cell [ref=f66e224]:
+                      - generic [ref=f66e225]:
+                        - button "רישום Q" [ref=f66e226]
+                        - button "עוד פעולות" [ref=f66e229]
+                  - row [ref=f66e234] [cursor=pointer]:
+                    - cell "11:45" [ref=f66e235]
+                    - cell "סטודיו גלבוע לקוח לא עונה, חוזרים ב-10:50" [ref=f66e236]:
+                      - generic [ref=f66e237]: סטודיו גלבוע
+                      - generic [ref=f66e238]: לקוח לא עונה, חוזרים ב-10:50
+                    - cell "רמת גן – ביאליק" [ref=f66e239]
+                    - cell "מייל" [ref=f66e240]
+                    - cell "6 פיצות" [ref=f66e241]
+                    - cell "₪—" [ref=f66e242]
+                    - cell "בהמתנה" [ref=f66e243]
+                    - cell [ref=f66e245]
+                    - cell [ref=f66e246]:
+                      - generic [ref=f66e247]:
+                        - button "ניסיתי שוב" [ref=f66e248]
+                        - button "עוד פעולות" [ref=f66e252]
+                  - row [ref=f66e257]:
+                    - cell "צהריים12:00–16:00" [ref=f66e258]:
+                      - text: צהריים
+                      - generic [ref=f66e259]: 12:00–16:00
+                  - row [ref=f66e260] [cursor=pointer]:
+                    - cell "12:30" [ref=f66e261]
+                    - cell "חברת אלפא טכנולוגיות יואב כהן" [ref=f66e262]:
+                      - generic [ref=f66e263]: חברת אלפא טכנולוגיות
+                      - generic [ref=f66e264]: יואב כהן
+                    - cell [ref=f66e265]:
+                      - text: רמת גן – ביאליק
+                      - generic [ref=f66e266]: לעדכן בתפעול
+                    - cell "טלפון" [ref=f66e270]
+                    - cell "18 פיצות, 10 משקאות" [ref=f66e271]
+                    - cell "₪—" [ref=f66e272]
+                    - cell "פתוחה" [ref=f66e273]
+                    - cell "חסר" [ref=f66e275]
+                    - cell [ref=f66e277]:
+                      - generic [ref=f66e278]:
+                        - button "רישום Q" [ref=f66e279]
+                        - button "עוד פעולות" [ref=f66e282]
+                  - row [ref=f66e287] [cursor=pointer]:
+                    - cell "13:00" [ref=f66e288]
+                    - cell "מרכז רפואי השרון מחלקת משאבי אנוש" [ref=f66e289]:
+                      - generic [ref=f66e290]: מרכז רפואי השרון
+                      - generic [ref=f66e291]: מחלקת משאבי אנוש
+                    - cell "כפר סבא – ויצמן" [ref=f66e292]
+                    - cell "מכירות" [ref=f66e293]
+                    - cell "30 פיצות" [ref=f66e294]
+                    - cell "₪—" [ref=f66e295]
+                    - cell "הוקלד ל-Q Q 48213" [ref=f66e296]:
+                      - generic [ref=f66e297]:
+                        - text: הוקלד ל-Q
+                        - generic [ref=f66e300]: Q 48213
+                    - cell [ref=f66e301]
+                    - cell [ref=f66e302]:
+                      - generic [ref=f66e303]:
+                        - button "סגירה" [ref=f66e304]
+                        - button "עוד פעולות" [ref=f66e310]
+                  - row [ref=f66e315] [cursor=pointer]:
+                    - cell "14:15" [ref=f66e316]
+                    - cell "עמותת צעד קדימה איסוף עצמי" [ref=f66e317]:
+                      - generic [ref=f66e318]: עמותת צעד קדימה
+                      - generic [ref=f66e319]: איסוף עצמי
+                    - cell "פתח תקווה – העצמאות" [ref=f66e320]
+                    - cell "טלפון" [ref=f66e321]
+                    - cell "8 פיצות" [ref=f66e322]
+                    - cell "₪—" [ref=f66e323]
+                    - cell "הוקלד ל-Q Q 48190" [ref=f66e324]:
+                      - generic [ref=f66e325]:
+                        - text: הוקלד ל-Q
+                        - generic [ref=f66e328]: Q 48190
+                    - cell [ref=f66e329]
+                    - cell [ref=f66e330]:
+                      - generic [ref=f66e331]:
+                        - button "סגירה" [ref=f66e332]
+                        - button "עוד פעולות" [ref=f66e338]
+                  - row [ref=f66e343] [cursor=pointer]:
+                    - cell "15:30" [ref=f66e344]
+                    - cell "קבוצת נדל״ן אופק כנס מנהלים" [ref=f66e345]:
+                      - generic [ref=f66e346]: קבוצת נדל״ן אופק
+                      - generic [ref=f66e347]: כנס מנהלים
+                    - cell "תל אביב – אבן גבירול" [ref=f66e348]
+                    - cell "וואטסאפ" [ref=f66e349]
+                    - cell "25 פיצות, 12 נוספים" [ref=f66e350]
+                    - cell "₪—" [ref=f66e351]
+                    - cell "פתוחה" [ref=f66e352]
+                    - cell [ref=f66e354]
+                    - cell [ref=f66e355]:
+                      - generic [ref=f66e356]:
+                        - button "רישום Q" [ref=f66e357]
+                        - button "עוד פעולות" [ref=f66e360]
+              - generic [ref=f66e365]:
+                - generic [ref=f66e366]: מוצגות 7 מתוך 12 (מסונן)
+                - generic [ref=f66e367]: מסודר לפי שעה
+      - generic [ref=f66e368]: הדמיה v3
+  - dialog "חברת אלפא טכנולוגיות#1024" [ref=f65e3]:
+    - banner [ref=f65e4]:
+      - generic [ref=f65e5]:
+        - heading "חברת אלפא טכנולוגיות#1024" [level=1] [ref=f65e6]:
+          - text: חברת אלפא טכנולוגיות
+          - generic [ref=f65e7]: "#1024"
+        - generic [ref=f65e8]:
+          - button "עריכה" [ref=f65e9] [cursor=pointer]
+          - button "פעולות נוספות" [ref=f65e14] [cursor=pointer]
+          - button "סגירה" [ref=f65e19] [cursor=pointer]
+      - generic [ref=f65e23]:
+        - generic [ref=f65e24]:
+          - generic [ref=f65e25]: מועד
+          - generic [ref=f65e26]: יום ה׳ 27.11, 12:30
+        - generic [ref=f65e27]:
+          - generic [ref=f65e28]: סניף
+          - generic [ref=f65e29]: רמת גן – ביאליק
+        - generic [ref=f65e30]:
+          - generic [ref=f65e31]: אספקה
+          - generic [ref=f65e32]: משלוח
+        - generic [ref=f65e33]:
+          - generic [ref=f65e34]: ערוץ
+          - generic [ref=f65e35]: טלפון
+        - generic [ref=f65e36]:
+          - generic [ref=f65e37]: מטפל
+          - generic [ref=f65e38]: דנה לוי
+      - generic [ref=f65e39]:
+        - 'generic "שלב ההזמנה: פתוחה" [ref=f65e40]':
+          - generic [ref=f65e41]: פתוחה
+          - generic [ref=f65e44]: הוקלד ל-Q
+          - generic [ref=f65e47]: סופקה
+        - generic [ref=f65e49]: לעדכן בתפעול
+        - generic [ref=f65e53]:
+          - generic [ref=f65e54]: סכום לחיוב
+          - generic [ref=f65e55]: ₪—
+    - generic [ref=f65e56]:
+      - generic [ref=f65e57]:
+        - paragraph [ref=f65e58]: הערות להזמנה
+        - paragraph [ref=f65e59]: לחתוך כל פיצה ל-12 משולשים. להתקשר ליואב 10 דקות לפני ההגעה, הכניסה מהחניון בצד המזרחי.
+      - article [ref=f65e60]:
+        - generic [ref=f65e61]:
+          - generic [ref=f65e62]:
+            - heading "להעברה לקופה" [level=2] [ref=f65e63]
+            - button "העתק הכל" [ref=f65e65] [cursor=pointer]
+          - generic [ref=f65e69]:
+            - heading "לקוח ואיש קשר" [level=3] [ref=f65e70]
+            - generic [ref=f65e71]:
+              - generic [ref=f65e72]:
+                - generic [ref=f65e73]: לקוח
+                - generic [ref=f65e74]: חברת אלפא טכנולוגיות
+              - generic [ref=f65e75]:
+                - generic [ref=f65e76]: איש קשר
+                - generic [ref=f65e77]: יואב כהן
+              - generic [ref=f65e78]:
+                - generic [ref=f65e79]: טלפון
+                - generic [ref=f65e80]: 050-0000000
+          - generic [ref=f65e81]:
+            - heading "אספקה וכתובת" [level=3] [ref=f65e82]
+            - generic [ref=f65e83]:
+              - generic [ref=f65e84]:
+                - generic [ref=f65e85]:
+                  - generic [ref=f65e86]: סוג
+                  - generic [ref=f65e87]: משלוח
+                - generic [ref=f65e88]:
+                  - generic [ref=f65e89]: מועד
+                  - generic [ref=f65e90]: 27.11.2026, 12:30
+                - generic [ref=f65e91]:
+                  - generic [ref=f65e92]: סניף
+                  - generic [ref=f65e93]: רמת גן – ביאליק
+              - generic [ref=f65e94]:
+                - generic [ref=f65e98]:
+                  - generic [ref=f65e99]: ז׳בוטינסקי 7, רמת גן
+                  - text: קומה 12, מגדל משרדים. חניה בכניסה המזרחית
+                - button "העתק" [ref=f65e100] [cursor=pointer]
+          - generic [ref=f65e104]:
+            - heading "פריטים" [level=3] [ref=f65e105]
+            - table [ref=f65e106]:
+              - rowgroup [ref=f65e107]:
+                - row [ref=f65e108]:
+                  - cell "פיצות18" [ref=f65e109]:
+                    - text: פיצות
+                    - generic [ref=f65e110]: "18"
+                - row [ref=f65e111]:
+                  - cell "×10" [ref=f65e112]
+                  - cell "משפחתיתעם תוספת זיתים, פטריות" [ref=f65e113]:
+                    - text: משפחתיתעם תוספת
+                    - generic [ref=f65e114]: זיתים, פטריות
+                  - cell "₪—" [ref=f65e115]
+                - row [ref=f65e116]:
+                  - cell "×6" [ref=f65e117]
+                  - cell "משפחתית דקהמיקס חצי פפרוני, חצי ללא" [ref=f65e118]:
+                    - text: משפחתית דקהמיקס
+                    - generic [ref=f65e119]: חצי פפרוני, חצי ללא
+                  - cell "₪—" [ref=f65e120]
+                - row [ref=f65e121]:
+                  - cell "×2" [ref=f65e122]
+                  - cell "צ׳יזי קראסט קלאסיללא תוספת" [ref=f65e123]
+                  - cell "₪—" [ref=f65e124]
+                - row [ref=f65e125]:
+                  - cell "ליד הפיצה4" [ref=f65e126]:
+                    - text: ליד הפיצה
+                    - generic [ref=f65e127]: "4"
+                - row [ref=f65e128]:
+                  - cell "×4" [ref=f65e129]
+                  - cell "לחם שום" [ref=f65e130]
+                  - cell "₪—" [ref=f65e131]
+                - row [ref=f65e132]:
+                  - cell "משקאות10" [ref=f65e133]:
+                    - text: משקאות
+                    - generic [ref=f65e134]: "10"
+                - row [ref=f65e135]:
+                  - cell "×10" [ref=f65e136]
+                  - cell "שתייה קלה1.5 ליטר" [ref=f65e137]:
+                    - text: שתייה קלה
+                    - generic [ref=f65e138]: 1.5 ליטר
+                  - cell "₪—" [ref=f65e139]
+                - row [ref=f65e140]:
+                  - cell "משלוח" [ref=f65e141]
+                - row [ref=f65e142]:
+                  - cell [ref=f65e143]
+                  - cell "דמי משלוח" [ref=f65e144]
+                  - cell "₪—" [ref=f65e145]
+          - generic [ref=f65e146]:
+            - generic [ref=f65e147]:
+              - generic [ref=f65e148]:
+                - generic [ref=f65e149]: סכום לחיוב, כולל משלוח
+                - generic [ref=f65e150]: ₪—
+              - generic [ref=f65e151]:
+                - generic [ref=f65e152]:
+                  - generic [ref=f65e153]: אמצעי תשלום
+                  - generic [ref=f65e154]: הקפה
+                - generic [ref=f65e155]:
+                  - generic [ref=f65e156]: טלפון להקפה
+                  - generic [ref=f65e157]: 050-0000000
+                - generic [ref=f65e158]:
+                  - generic [ref=f65e159]: ח.פ
+                  - generic [ref=f65e160]: "510000000"
+            - generic [ref=f65e161]:
+              - generic [ref=f65e162]: מס׳ Q
+              - textbox "מס׳ Q" [ref=f65e163]:
+                - /placeholder: עוד לא הוקלד
+              - generic [ref=f65e164]:
+                - button "רישום Q" [ref=f65e165] [cursor=pointer]
+                - button "השהה" [ref=f65e168] [cursor=pointer]
+            - paragraph [ref=f65e172]:
+              - text: "אחרי רישום Q:"
+              - generic [ref=f65e173]: "N"
+              - text: מעבר להזמנה הבאה להקלדה
+        - generic [ref=f65e174]:
+          - generic [ref=f65e175]:
+            - heading "תשלום ומסמכים" [level=2] [ref=f65e176]
+            - generic [ref=f65e177]: חסרה תעודת רכש
+            - button "צירוף מסמך" [ref=f65e179] [cursor=pointer]
+          - generic [ref=f65e182]:
+            - generic [ref=f65e183]:
+              - generic [ref=f65e184]: מצב תשלום
+              - generic [ref=f65e185]: ממתין לחיוב
+            - generic [ref=f65e186]:
+              - generic [ref=f65e187]: תעודת רכש
+              - generic [ref=f65e188]: חסרה
+            - generic [ref=f65e189]:
+              - generic [ref=f65e190]: מסמכים
+              - generic [ref=f65e191]: אין
+        - generic [ref=f65e192]:
+          - heading "פרטים נוספים" [level=2] [ref=f65e194]
+          - generic [ref=f65e195]:
+            - generic [ref=f65e196]:
+              - generic [ref=f65e197]: ערוץ
+              - generic [ref=f65e198]: טלפון
+            - generic [ref=f65e199]:
+              - generic [ref=f65e200]: מספר קריאה
+              - generic [ref=f65e201]: CR-20931
+            - generic [ref=f65e202]:
+              - generic [ref=f65e203]: מטפל
+              - generic [ref=f65e204]: דנה לוי
+          - generic [ref=f65e205]:
+            - generic [ref=f65e206]: הערות להנהלת חשבונות
+            - generic [ref=f65e207]: לציין בחשבונית את מספר ההזמנה הפנימי של הלקוח.
+        - group [ref=f65e208]:
+          - generic "היסטוריה 6 שינויים, האחרון היום ב-09:12" [ref=f65e209] [cursor=pointer]:
+            - heading "היסטוריה" [level=2] [ref=f65e210]
+            - generic [ref=f65e211]: 6 שינויים, האחרון היום ב-09:12
+        - generic [ref=f65e214]:
+          - heading "תיעוד טיפול" [level=2] [ref=f65e216]
+          - paragraph [ref=f65e217]: תיעוד שיחה נפתח אחרי סימון סופקה.
+  - generic [ref=f65e218]: הדמיה v3

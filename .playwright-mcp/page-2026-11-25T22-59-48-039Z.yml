@@ -1,0 +1,252 @@
+- generic [ref=f92e2]:
+  - generic [ref=f92e2007]:
+    - link "דלג לתוכן" [ref=f92e2008] [cursor=pointer]:
+      - /url: "#main"
+    - banner [ref=f92e2009]:
+      - 'button "חיפוש: הזמנה, לקוח, מס'' Q, ח.פ, טלפון (/)" [ref=f92e2010]':
+        - generic [ref=f92e2014]: "חיפוש: הזמנה, לקוח, מס' Q, ח.פ, טלפון…"
+        - generic [ref=f92e2015]: /
+      - generic [ref=f92e2016]:
+        - button "הזמנה חדשה" [ref=f92e2017] [cursor=pointer]:
+          - generic [aria-hidden] [ref=f92e2020]: "N"
+        - generic [ref=f92e2021]:
+          - generic [aria-hidden] [ref=f92e2022]: א
+          - generic [ref=f92e2023]:
+            - generic [ref=f92e2024]: אלון ברגר
+            - generic [ref=f92e2025]: מנהל מערכת
+          - button "התנתק" [ref=f92e2026] [cursor=pointer]
+    - navigation "ניווט ראשי" [ref=f92e2031]:
+      - link "Domino's CRM – חזרה למסך היום" [ref=f92e2032] [cursor=pointer]:
+        - /url: "#/today"
+      - generic [ref=f92e2033]:
+        - generic [ref=f92e2034]:
+          - paragraph [ref=f92e2035]: עבודה יומית
+          - list [ref=f92e2036]:
+            - listitem [ref=f92e2037]:
+              - link "היום 10" [ref=f92e2038] [cursor=pointer]:
+                - /url: "#/today"
+                - generic [ref=f92e2043]: היום
+                - generic [ref=f92e2044]: "10"
+            - listitem [ref=f92e2045]:
+              - link "הזמנות" [ref=f92e2046] [cursor=pointer]:
+                - /url: "#/orders"
+            - listitem [ref=f92e2052]:
+              - link "בורד" [ref=f92e2053] [cursor=pointer]:
+                - /url: "#/board"
+            - listitem [ref=f92e2061]:
+              - link "הצעות מחיר 2" [ref=f92e2062] [cursor=pointer]:
+                - /url: "#/quotes"
+                - generic [ref=f92e2067]: הצעות מחיר
+                - generic [ref=f92e2068]: "2"
+            - listitem [ref=f92e2069]:
+              - link "סיכום לתפעול" [ref=f92e2070] [cursor=pointer]:
+                - /url: "#/ops"
+            - listitem [ref=f92e2078]:
+              - link "חריגים ומשימות 4" [ref=f92e2079] [cursor=pointer]:
+                - /url: "#/exceptions"
+                - generic [ref=f92e2083]: חריגים ומשימות
+                - generic [ref=f92e2084]: "4"
+        - generic [ref=f92e2085]:
+          - paragraph [ref=f92e2086]: מאגרים
+          - list [ref=f92e2087]:
+            - listitem [ref=f92e2088]:
+              - link "לקוחות" [ref=f92e2089] [cursor=pointer]:
+                - /url: "#/customers"
+            - listitem [ref=f92e2097]:
+              - link "לקוחות פוטנציאליים 3" [ref=f92e2098] [cursor=pointer]:
+                - /url: "#/leads"
+                - generic [ref=f92e2104]: לקוחות פוטנציאליים
+                - generic [ref=f92e2105]: "3"
+            - listitem [ref=f92e2106]:
+              - link "מחירונים" [ref=f92e2107] [cursor=pointer]:
+                - /url: "#/pricelists"
+            - listitem [ref=f92e2114]:
+              - link "סניפים ואשכולות" [ref=f92e2115] [cursor=pointer]:
+                - /url: "#/branches"
+        - generic [ref=f92e2122]:
+          - paragraph [ref=f92e2123]: ניהול
+          - list [ref=f92e2124]:
+            - listitem [ref=f92e2125]:
+              - link "דוחות" [ref=f92e2126] [cursor=pointer]:
+                - /url: "#/reports"
+            - listitem [ref=f92e2131]:
+              - link "הגדרות 1" [ref=f92e2132] [cursor=pointer]:
+                - /url: "#/settings"
+                - generic [ref=f92e2137]: הגדרות
+                - generic [ref=f92e2138]: "1"
+      - generic [ref=f92e2139]:
+        - link "מדריך סגנון" [ref=f92e2140] [cursor=pointer]:
+          - /url: "#/styleguide"
+        - button "קפל תפריט" [expanded] [ref=f92e2149] [cursor=pointer]
+    - main [ref=f92e2155]:
+      - generic [ref=f92e2235]:
+        - generic [ref=f92e2236]:
+          - generic [ref=f92e2237]:
+            - heading "הזמנות" [level=1] [ref=f92e2238]
+            - paragraph [ref=f92e2239]: יום חמישי · 26.11.2026
+          - generic [ref=f92e2240]:
+            - generic [ref=f92e2241]:
+              - term [ref=f92e2242]: הזמנות בתצוגה
+              - definition [ref=f92e2243]: "7"
+            - generic [ref=f92e2244]:
+              - term [ref=f92e2245]: סך הכל
+              - definition [ref=f92e2246]: ₪4,816
+            - generic [ref=f92e2247]:
+              - term [ref=f92e2248]: דורשות טיפול
+              - definition [ref=f92e2249]: "0"
+        - tablist "תצוגת הזמנות" [ref=f92e2250]:
+          - tab "היום 7" [ref=f92e2251] [cursor=pointer]:
+            - text: היום
+            - generic [ref=f92e2252]: "7"
+          - tab "מחר 20" [ref=f92e2253] [cursor=pointer]:
+            - text: מחר
+            - generic [ref=f92e2254]: "20"
+          - tab "עתידיות 27" [ref=f92e2255] [cursor=pointer]:
+            - text: עתידיות
+            - generic [ref=f92e2256]: "27"
+          - tab "פתוחות שעבר מועדן 2" [ref=f92e2257] [cursor=pointer]:
+            - text: פתוחות שעבר מועדן
+            - generic [ref=f92e2258]: "2"
+          - tab "לפי תאריכים" [ref=f92e2259] [cursor=pointer]
+          - tab "ארכיון 7" [selected] [ref=f92e2260] [cursor=pointer]:
+            - text: ארכיון
+            - generic [ref=f92e2261]: "7"
+        - group "היקף הארכיון" [ref=f92e2262]:
+          - generic [ref=f92e2263]: מציג מ-01.10.2026
+          - button "טען חודש קודם" [ref=f92e2264] [cursor=pointer]
+        - generic [ref=f92e2266]:
+          - button "סינון" [ref=f92e2268] [cursor=pointer]
+          - group "סינון מהיר" [ref=f92e2272]:
+            - button "לא עודכן בתפעול" [ref=f92e2273] [cursor=pointer]
+            - button "לא הועברו ל-Q" [ref=f92e2274] [cursor=pointer]
+            - button "אשראי לחייב" [ref=f92e2275] [cursor=pointer]
+            - button "עם חריג" [ref=f92e2276] [cursor=pointer]
+            - button "איחור / חלקית בלי תיעוד" [ref=f92e2277] [cursor=pointer]
+          - textbox "סינון בטבלה" [ref=f92e2282]:
+            - /placeholder: "סינון בטבלה: לקוח, מס' הזמנה, Q, סניף"
+          - group "צפיפות הטבלה" [ref=f92e2283]:
+            - button "צפוף" [pressed] [ref=f92e2284] [cursor=pointer]
+            - button "מרווח" [ref=f92e2288] [cursor=pointer]
+        - table "הזמנות – ארכיון" [ref=f92e2293]:
+          - caption [ref=f92e2294]: הזמנות – ארכיון
+          - rowgroup [ref=f92e2295]:
+            - row [ref=f92e2296]:
+              - columnheader "בחר הכל" [ref=f92e2297]:
+                - checkbox "בחר הכל" [ref=f92e2298] [cursor=pointer]
+              - columnheader "תקינות" [ref=f92e2299]
+              - columnheader "שעה" [ref=f92e2300]
+              - columnheader "תאריך" [ref=f92e2301]
+              - columnheader "לקוח" [ref=f92e2302]
+              - columnheader "סניף" [ref=f92e2303]
+              - columnheader "סכום" [ref=f92e2304]
+              - columnheader "שלב" [ref=f92e2305]
+              - columnheader "אמצעי" [ref=f92e2306]
+              - columnheader "מטפל" [ref=f92e2307]
+              - columnheader "פעולה" [ref=f92e2308]
+          - rowgroup [ref=f92e2310]:
+            - row "הזמנה 1018, בית ספר נווה עוז, 27.11.2026 10:00" [ref=f92e2311] [cursor=pointer]:
+              - cell [ref=f92e2312]:
+                - checkbox "בחר הזמנה 1018" [ref=f92e2313]
+              - cell "תקינה" [ref=f92e2314]
+              - cell "10:00" [ref=f92e2316]
+              - cell "27.11.2026" [ref=f92e2317]
+              - cell "בית ספר נווה עוז" [ref=f92e2318]
+              - cell "פתח תקווה – סגולה" [ref=f92e2320]
+              - cell "₪1,240" [ref=f92e2322]
+              - cell [ref=f92e2323]:
+                - 'generic "שלב: בוטלה" [ref=f92e2324]': בוטלה
+              - cell "הקפה" [ref=f92e2331]
+              - cell "אלון ברגר" [ref=f92e2332]
+              - cell [ref=f92e2333]:
+                - button "פעולות נוספות – הזמנה 1018" [ref=f92e2335]
+            - row "הזמנה 1022, מרכז רפואי שקד, 24.11.2026 13:00" [ref=f92e2340] [cursor=pointer]:
+              - cell [ref=f92e2341]:
+                - checkbox "בחר הזמנה 1022" [ref=f92e2342]
+              - cell "תקינה" [ref=f92e2343]
+              - cell "13:00" [ref=f92e2345]
+              - cell "24.11.2026" [ref=f92e2346]
+              - cell "מרכז רפואי שקד" [ref=f92e2347]
+              - cell "ירושלים – תלפיות" [ref=f92e2349]
+              - cell "₪1,116" [ref=f92e2351]
+              - cell [ref=f92e2352]:
+                - 'generic "שלב: סופקה חלקית" [ref=f92e2353]': סופקה חלקית
+              - cell "הקפה" [ref=f92e2360]
+              - cell "אלון ברגר" [ref=f92e2361]
+              - cell [ref=f92e2362]:
+                - button "פעולות נוספות – הזמנה 1022" [ref=f92e2364]
+            - row "הזמנה 1019, קבוצת רימון הייטק, 23.11.2026 12:00" [ref=f92e2369] [cursor=pointer]:
+              - cell [ref=f92e2370]:
+                - checkbox "בחר הזמנה 1019" [ref=f92e2371]
+              - cell "תקינה" [ref=f92e2372]
+              - cell "12:00" [ref=f92e2374]
+              - cell "23.11.2026" [ref=f92e2375]
+              - cell "קבוצת רימון הייטק" [ref=f92e2376]
+              - cell "רמת גן – ביאליק" [ref=f92e2378]
+              - cell "₪1,240" [ref=f92e2380]
+              - cell [ref=f92e2381]:
+                - 'generic "שלב: סופקה · באיחור 20 דק''" [ref=f92e2382]': סופקה · באיחור 20 דק'
+              - cell "הקפה" [ref=f92e2389]
+              - cell "אלון ברגר" [ref=f92e2390]
+              - cell [ref=f92e2391]:
+                - button "פעולות נוספות – הזמנה 1019" [ref=f92e2393]
+            - row "הזמנה 1020, אלפא מערכות בע\"מ, 21.11.2026 13:00" [ref=f92e2398] [cursor=pointer]:
+              - cell [ref=f92e2399]:
+                - checkbox "בחר הזמנה 1020" [ref=f92e2400]
+              - cell "תקינה" [ref=f92e2401]
+              - cell "13:00" [ref=f92e2403]
+              - cell "21.11.2026" [ref=f92e2404]
+              - cell "אלפא מערכות בע\"מ" [ref=f92e2405]
+              - cell "תל אביב – אבן גבירול" [ref=f92e2407]
+              - cell "₪1,240" [ref=f92e2409]
+              - cell [ref=f92e2410]:
+                - 'generic "שלב: סופקה" [ref=f92e2411]': סופקה
+              - cell "הקפה" [ref=f92e2418]
+              - cell "אלון ברגר" [ref=f92e2419]
+              - cell [ref=f92e2420]:
+                - button "פעולות נוספות – הזמנה 1020" [ref=f92e2422]
+            - row "הזמנה 1021, בית ספר נווה עוז, 18.11.2026 12:00" [ref=f92e2427] [cursor=pointer]:
+              - cell [ref=f92e2428]:
+                - checkbox "בחר הזמנה 1021" [ref=f92e2429]
+              - cell "תקינה" [ref=f92e2430]
+              - cell "12:00" [ref=f92e2432]
+              - cell "18.11.2026" [ref=f92e2433]
+              - cell "בית ספר נווה עוז" [ref=f92e2434]
+              - cell "פתח תקווה – סגולה" [ref=f92e2436]
+              - cell "₪1,240" [ref=f92e2438]
+              - cell [ref=f92e2439]:
+                - 'generic "שלב: בוטלה" [ref=f92e2440]': בוטלה
+              - cell "הקפה" [ref=f92e2447]
+              - cell "אלון ברגר" [ref=f92e2448]
+              - cell [ref=f92e2449]:
+                - button "פעולות נוספות – הזמנה 1021" [ref=f92e2451]
+            - row "הזמנה 1025, בית ספר נווה עוז, 14.11.2026 13:00" [ref=f92e2456] [cursor=pointer]:
+              - cell [ref=f92e2457]:
+                - checkbox "בחר הזמנה 1025" [ref=f92e2458]
+              - cell "תקינה" [ref=f92e2459]
+              - cell "13:00" [ref=f92e2461]
+              - cell "14.11.2026" [ref=f92e2462]
+              - cell "בית ספר נווה עוז" [ref=f92e2463]
+              - cell "פתח תקווה – סגולה" [ref=f92e2465]
+              - cell "₪420" [ref=f92e2467]
+              - cell [ref=f92e2468]:
+                - 'generic "שלב: סופקה" [ref=f92e2469]': סופקה
+              - cell "הקפה" [ref=f92e2476]
+              - cell "אלון ברגר" [ref=f92e2477]
+              - cell [ref=f92e2478]:
+                - button "פעולות נוספות – הזמנה 1025" [ref=f92e2480]
+            - row "הזמנה 1027, מרכז רפואי שקד, 17.10.2026 12:00" [ref=f92e2485] [cursor=pointer]:
+              - cell [ref=f92e2486]:
+                - checkbox "בחר הזמנה 1027" [ref=f92e2487]
+              - cell "תקינה" [ref=f92e2488]
+              - cell "12:00" [ref=f92e2490]
+              - cell "17.10.2026" [ref=f92e2491]
+              - cell "מרכז רפואי שקד" [ref=f92e2492]
+              - cell "ירושלים – תלפיות" [ref=f92e2494]
+              - cell "₪800" [ref=f92e2496]
+              - cell [ref=f92e2497]:
+                - 'generic "שלב: סופקה" [ref=f92e2498]': סופקה
+              - cell "הקפה" [ref=f92e2505]
+              - cell "אלון ברגר" [ref=f92e2506]
+              - cell [ref=f92e2507]:
+                - button "פעולות נוספות – הזמנה 1027" [ref=f92e2509]
+  - status

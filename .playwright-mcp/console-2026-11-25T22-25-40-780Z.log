@@ -1,0 +1,3 @@
+[ 1166086ms] [ERROR] Failed to load resource: the server responded with a status of 404 (Not Found) @ http://localhost:4191/v3/v3.css?t=1795646706853:1
+[ 1166330ms] [ERROR] Failed to load resource: the server responded with a status of 404 (Not Found) @ http://localhost:4191/v3/v3.css:1
+[ 1166345ms] [ERROR] Failed to load resource: the server responded with a status of 404 (Not Found) @ http://localhost:4191/v3/shell.js:1

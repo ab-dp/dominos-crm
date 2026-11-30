@@ -1,0 +1,152 @@
+- generic [ref=e2]:
+  - generic [ref=e9]:
+    - link "דלג לתוכן" [ref=e10] [cursor=pointer]:
+      - /url: "#main"
+    - banner [ref=e11]:
+      - 'button "חיפוש: הזמנה, לקוח, מס'' Q, ח.פ, טלפון (/)" [ref=e12]':
+        - generic [ref=e16]: "חיפוש: הזמנה, לקוח, מס' Q, ח.פ, טלפון…"
+        - generic [ref=e17]: /
+      - generic [ref=e18]:
+        - button "הזמנה חדשה" [ref=e19] [cursor=pointer]:
+          - generic [aria-hidden] [ref=e22]: "N"
+        - generic [ref=e23]:
+          - generic [aria-hidden] [ref=e24]: א
+          - generic [ref=e25]:
+            - generic [ref=e26]: אלון ברגר
+            - generic [ref=e27]: מנהל מערכת
+          - button "התנתק" [ref=e28] [cursor=pointer]
+    - navigation "ניווט ראשי" [ref=e33]:
+      - link "Domino's CRM – חזרה למסך היום" [ref=e34] [cursor=pointer]:
+        - /url: "#/today"
+      - generic [ref=e35]:
+        - generic [ref=e36]:
+          - paragraph [ref=e37]: עבודה יומית
+          - list [ref=e38]:
+            - listitem [ref=e39]:
+              - link "היום 9" [ref=e40] [cursor=pointer]:
+                - /url: "#/today"
+                - generic [ref=e45]: היום
+                - generic [ref=e46]: "9"
+            - listitem [ref=e47]:
+              - link "הזמנות" [ref=e48] [cursor=pointer]:
+                - /url: "#/orders"
+            - listitem [ref=e54]:
+              - link "בורד" [ref=e55] [cursor=pointer]:
+                - /url: "#/board"
+            - listitem [ref=e63]:
+              - link "הצעות מחיר 1" [ref=e64] [cursor=pointer]:
+                - /url: "#/quotes"
+                - generic [ref=e69]: הצעות מחיר
+                - generic [ref=e70]: "1"
+            - listitem [ref=e71]:
+              - link "סיכום לתפעול" [ref=e72] [cursor=pointer]:
+                - /url: "#/ops"
+            - listitem [ref=e80]:
+              - link "חריגים ומשימות 2" [ref=e2953] [cursor=pointer]:
+                - /url: "#/exceptions"
+                - generic [ref=e85]: חריגים ומשימות
+                - generic [ref=e86]: "2"
+        - generic [ref=e87]:
+          - paragraph [ref=e88]: מאגרים
+          - list [ref=e89]:
+            - listitem [ref=e90]:
+              - link "לקוחות" [ref=e91] [cursor=pointer]:
+                - /url: "#/customers"
+            - listitem [ref=e99]:
+              - link "לקוחות פוטנציאליים 1" [ref=e4888] [cursor=pointer]:
+                - /url: "#/leads"
+                - generic [ref=e106]: לקוחות פוטנציאליים
+                - generic [ref=e107]: "1"
+            - listitem [ref=e108]:
+              - link "מחירונים" [ref=e109] [cursor=pointer]:
+                - /url: "#/pricelists"
+            - listitem [ref=e116]:
+              - link "סניפים ואשכולות" [ref=e117] [cursor=pointer]:
+                - /url: "#/branches"
+        - generic [ref=e124]:
+          - paragraph [ref=e125]: ניהול
+          - list [ref=e126]:
+            - listitem [ref=e127]:
+              - link "דוחות" [ref=e128] [cursor=pointer]:
+                - /url: "#/reports"
+            - listitem [ref=e133]:
+              - link "הגדרות 1" [ref=e134] [cursor=pointer]:
+                - /url: "#/settings"
+                - generic [ref=e139]: הגדרות
+                - generic [ref=e140]: "1"
+      - generic [ref=e141]:
+        - link "מדריך סגנון" [ref=e142] [cursor=pointer]:
+          - /url: "#/styleguide"
+        - button "קפל תפריט" [expanded] [ref=e151] [cursor=pointer]
+    - main [ref=e157]:
+      - generic [ref=e4903]:
+        - button "לקוחות" [ref=e4904] [cursor=pointer]
+        - generic [ref=e4907]:
+          - generic [ref=e4908]:
+            - generic [aria-hidden] [ref=e4909]: א
+            - generic [ref=e4910]:
+              - heading "אלפא מערכות בע\"מ" [level=1] [ref=e4911]
+              - paragraph [ref=e4912]:
+                - generic [ref=e4913]: קבוע
+                - generic [ref=e4914]:
+                  - text: ח.פ
+                  - generic [ref=e4915]: "514000001"
+            - generic [ref=e4916]:
+              - button "הזמנה" [ref=e4917] [cursor=pointer]
+              - button "הערה" [ref=e4920] [cursor=pointer]
+              - button "עריכה" [ref=e4924] [cursor=pointer]
+              - button "פעולות נוספות" [ref=e4929] [cursor=pointer]
+          - generic [ref=e4934]:
+            - generic [ref=e4935]:
+              - text: מיכל אברהם
+              - generic [ref=e4939]: · מנהלת משרד
+              - link "054-6101011" [ref=e4940] [cursor=pointer]:
+                - /url: tel:0546101011
+              - link "michal@alpha.co.il" [ref=e4944] [cursor=pointer]:
+                - /url: mailto:michal@alpha.co.il
+            - generic [ref=e4949]: account
+            - generic [ref=e4953]:
+              - text: טלפון הקפה
+              - generic [ref=e4954]: 054-6101010
+              - text: · ייעודי
+            - generic [ref=e4955]: "מחירון: מחירון עסקי 2026"
+            - generic [ref=e4956]: תעודת רכש נדרשת
+          - note [ref=e4961]:
+            - generic [ref=e4962]: הנחיות קבועות
+            - generic [ref=e4963]: להגיע לשער האחורי, להתקשר 10 דקות לפני
+        - tablist "תיק לקוח" [ref=e4964]:
+          - tab "סקירה" [selected] [ref=e4965] [cursor=pointer]
+          - tab "הזמנות והצעות" [ref=e4966] [cursor=pointer]
+          - tab "פרטים ומחירון" [ref=e4967] [cursor=pointer]
+          - tab "פעילות" [ref=e4968] [cursor=pointer]
+        - tabpanel "סקירה" [ref=e4969]:
+          - generic [ref=e4970]:
+            - group "תקופה" [ref=e4971]:
+              - button "החודש" [pressed] [ref=e4972] [cursor=pointer]
+              - button "3 חודשים" [ref=e4973] [cursor=pointer]
+              - button "12 חודשים" [ref=e4974] [cursor=pointer]
+            - generic [ref=e4975]:
+              - generic [ref=e4976]: הזמנות בתקופה
+              - generic [ref=e4980]: סך (לפי סכום Q)
+              - generic [ref=e4984]: ממוצע הזמנה
+              - generic [ref=e4988]: ימים מאז הזמנה אחרונה
+              - generic [ref=e4992]: פתוח לתשלום
+            - paragraph [ref=e4996]: לפי תאריך אספקה וסכום Q, עד היום, בלי הזמנות שבוטלו. "פתוח לתשלום" – מכל החודשים.
+            - generic [ref=e4997]:
+              - generic [ref=e4998]:
+                - generic [ref=e4999]: הזמנה אחרונה
+                - generic [ref=e5000]: אין עדיין הזמנות
+              - generic [ref=e5001]:
+                - generic [ref=e5002]: הזמנה הבאה
+                - generic [ref=e5003]: אין הזמנה פתוחה
+              - generic [ref=e5004]:
+                - generic [ref=e5005]: תיעודי טיפול
+                - generic [ref=e5006]: אין
+              - generic [ref=e5007]:
+                - generic [ref=e5008]: פרטים חסרים
+                - generic [ref=e5009]: התיק מלא
+  - status:
+    - generic [ref=e4889]:
+      - generic [ref=e4893]: משימה סומנה כבוצעה · עיריית גבעתיים – מחלקת חינוך
+      - button "בטל" [ref=e4894] [cursor=pointer]
+      - button "סגור הודעה" [ref=e4898] [cursor=pointer]

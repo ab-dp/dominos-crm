@@ -1,0 +1,291 @@
+- generic:
+  - generic:
+    - generic [aria-hidden]:
+      - link:
+        - /url: "#main"
+        - text: דלג לתוכן
+      - banner:
+        - button:
+          - generic: "חיפוש: הזמנה, לקוח, מס' Q, ח.פ, טלפון…"
+          - generic: /
+        - generic:
+          - button:
+            - generic: הזמנה חדשה
+            - generic [aria-hidden]: "N"
+          - generic:
+            - generic [aria-hidden]: א
+            - generic:
+              - generic: אלון ברגר
+              - generic: מנהל מערכת
+            - button:
+              - generic: התנתק
+      - navigation:
+        - link:
+          - /url: "#/today"
+        - generic:
+          - generic:
+            - paragraph: עבודה יומית
+            - list:
+              - listitem:
+                - link:
+                  - /url: "#/today"
+                  - generic: היום
+                  - generic: "9"
+              - listitem:
+                - link:
+                  - /url: "#/orders"
+                  - generic: הזמנות
+              - listitem:
+                - link:
+                  - /url: "#/board"
+                  - generic: בורד
+              - listitem:
+                - link:
+                  - /url: "#/quotes"
+                  - generic: הצעות מחיר
+                  - generic: "1"
+              - listitem:
+                - link:
+                  - /url: "#/ops"
+                  - generic: סיכום לתפעול
+              - listitem:
+                - link:
+                  - /url: "#/exceptions"
+                  - generic: חריגים ומשימות
+                  - generic: "2"
+          - generic:
+            - paragraph: מאגרים
+            - list:
+              - listitem:
+                - link:
+                  - /url: "#/customers"
+                  - generic: לקוחות
+              - listitem:
+                - link:
+                  - /url: "#/leads"
+                  - generic: לקוחות פוטנציאליים
+                  - generic: "3"
+              - listitem:
+                - link:
+                  - /url: "#/pricelists"
+                  - generic: מחירונים
+              - listitem:
+                - link:
+                  - /url: "#/branches"
+                  - generic: סניפים ואשכולות
+          - generic:
+            - paragraph: ניהול
+            - list:
+              - listitem:
+                - link:
+                  - /url: "#/reports"
+                  - generic: דוחות
+              - listitem:
+                - link:
+                  - /url: "#/settings"
+                  - generic: הגדרות
+                  - generic: "1"
+        - generic:
+          - link:
+            - /url: "#/styleguide"
+            - generic: מדריך סגנון
+          - button [expanded]:
+            - generic: קפל תפריט
+      - main:
+        - generic:
+          - generic:
+            - generic:
+              - generic:
+                - heading [level=1]: לקוחות
+                - paragraph: 6 פעילים · 4 בהקפה
+              - generic:
+                - button:
+                  - generic: לקוח חדש
+            - generic:
+              - group:
+                - button [pressed]:
+                  - text: קבועים
+                  - generic: "5"
+                - button:
+                  - text: מזדמנים
+                  - generic: "1"
+                - button: הכל
+              - button:
+                - text: פרטים חסרים
+                - generic: "4"
+              - generic:
+                - checkbox
+                - text: הצג לא פעילים
+              - generic:
+                - textbox:
+                  - /placeholder: שם, ח.פ, טלפון, טלפון הקפה או איש קשר
+            - generic:
+              - table:
+                - caption: לקוחות
+                - rowgroup:
+                  - row:
+                    - columnheader: שם
+                    - columnheader: סוג
+                    - columnheader: ח.פ
+                    - columnheader: איש קשר
+                    - columnheader: טלפון
+                    - columnheader: אמצעי תשלום
+                    - columnheader: טלפון הקפה
+                    - columnheader: מחירון
+                    - columnheader: ת. רכש
+                    - columnheader: פרטים חסרים
+                - rowgroup:
+                  - row:
+                    - cell: אלפא מערכות בע"מ
+                    - cell:
+                      - generic: קבוע
+                    - cell: "514000001"
+                    - cell: מיכל אברהם
+                    - cell: 054-6101011
+                    - cell: הקפה
+                    - cell: 054-6101010
+                    - cell: מחירון עסקי 2026
+                    - cell
+                    - cell
+                  - row:
+                    - cell: בית ספר נווה עוז
+                    - cell:
+                      - generic: קבוע
+                    - cell: —
+                    - cell: רונית דהן
+                    - cell: 054-6303031
+                    - cell: הקפה
+                    - cell: 054-6303030
+                    - cell: מחירון עסקי 2026
+                    - cell
+                    - cell:
+                      - generic [aria-hidden]:
+                        - generic: ח.פ
+                        - generic: "+1"
+                  - row:
+                    - cell: לוי-כהן משרד עורכי דין
+                    - cell:
+                      - generic: קבוע
+                    - cell: —
+                    - cell: —
+                    - cell: —
+                    - cell: אשראי
+                    - cell: —
+                    - cell: —
+                    - cell
+                    - cell:
+                      - generic [aria-hidden]:
+                        - generic: איש קשר
+                        - generic: "+3"
+                  - row:
+                    - cell: מרכז רפואי שקד
+                    - cell:
+                      - generic: קבוע
+                    - cell: —
+                    - cell: ד"ר נועם פרץ
+                    - cell: 054-6505051
+                    - cell: הקפה
+                    - cell: 054-6505050
+                    - cell: מחירון עסקי 2026
+                    - cell
+                    - cell:
+                      - generic [aria-hidden]:
+                        - generic: ח.פ
+                        - generic: "+1"
+                  - row:
+                    - cell: קבוצת רימון הייטק
+                    - cell:
+                      - generic: קבוע
+                    - cell: —
+                    - cell: יואב שגיא
+                    - cell: 054-6202021
+                    - cell: הקפה
+                    - cell: 054-6202020
+                    - cell: מחירון עסקי 2026
+                    - cell
+                    - cell:
+                      - generic [aria-hidden]:
+                        - generic: ח.פ
+                        - generic: "+1"
+    - status
+  - dialog "לקוח חדש" [ref=e3092]:
+    - generic [ref=e3093]:
+      - heading "לקוח חדש" [level=2] [ref=e3094]
+      - button "סגור" [ref=e3095] [cursor=pointer]
+    - generic [ref=e3099]:
+      - group "פרטי הלקוח" [ref=e3100]:
+        - generic [ref=e3102]:
+          - generic [ref=e3103]:
+            - generic [ref=e3104]: שםחובה
+            - textbox "שםחובה" [ref=e3105]: טסט סריקה בע"מ
+          - generic [ref=e3106]:
+            - generic [ref=e3107]: סוג לקוח
+            - radiogroup "סוג לקוח" [ref=e3108]:
+              - radio "סוג לקוח סוג לקוח" [checked] [ref=e3109] [cursor=pointer]: קבוע
+              - radio "מזדמן" [ref=e3110] [cursor=pointer]
+        - generic [ref=e3112]:
+          - generic [ref=e3113]: ח.פ / ע.מ
+          - textbox "ח.פ / ע.מ מספר ח.פ לא תקין – ספרת הביקורת לא מתאימה. בדוק שהוקלדו 9 ספרות נכונות." [active] [invalid] [ref=e3172]: "12345"
+          - alert [ref=e3173]: מספר ח.פ לא תקין – ספרת הביקורת לא מתאימה. בדוק שהוקלדו 9 ספרות נכונות.
+      - group "איש קשר ראשי" [ref=e3115]:
+        - generic [ref=e3117]:
+          - generic [ref=e3118]:
+            - generic [ref=e3119]: שם
+            - textbox "שם" [ref=e3120]: דנה לוי
+          - generic [ref=e3121]:
+            - generic [ref=e3122]: תפקיד
+            - textbox "תפקיד" [ref=e3123]:
+              - /placeholder: מנהלת משרד
+        - generic [ref=e3124]:
+          - generic [ref=e3125]:
+            - generic [ref=e3126]: טלפון
+            - textbox "טלפון מספר טלפון לא תקין – 9 או 10 ספרות שמתחילות ב-0" [invalid] [ref=e3174]:
+              - /placeholder: 05X-XXXXXXX
+              - text: 12ab
+            - alert [ref=e3175]: מספר טלפון לא תקין – 9 או 10 ספרות שמתחילות ב-0
+          - generic [ref=e3128]:
+            - generic [ref=e3129]: מייל
+            - textbox "מייל כתובת מייל לא תקינה" [invalid] [ref=e3176]: dana@
+            - alert [ref=e3177]: כתובת מייל לא תקינה
+        - generic [ref=e3131]:
+          - button "איש קשר נוסף" [ref=e3132] [cursor=pointer]
+          - button "מייל נוסף" [ref=e3134] [cursor=pointer]
+      - group "תשלום ומחירון" [ref=e3136]:
+        - generic [ref=e3138]:
+          - generic [ref=e3139]:
+            - generic [ref=e3140]: אמצעי תשלום ברירת מחדל
+            - radiogroup "אמצעי תשלום" [ref=e3141]:
+              - radio "אמצעי תשלום ברירת מחדל אמצעי תשלום" [ref=e3142] [cursor=pointer]: אשראי
+              - radio "הקפה" [checked] [ref=e3143] [cursor=pointer]
+              - radio "מזומן" [ref=e3144] [cursor=pointer]
+              - radio "אחר" [ref=e3145] [cursor=pointer]
+          - generic [ref=e3146]:
+            - generic [ref=e3147]: טלפון הקפה
+            - textbox "טלפון הקפה" [ref=e3148]:
+              - /placeholder: 05X-XXXXXXX
+        - generic [ref=e3149]:
+          - generic [ref=e3150]:
+            - generic [ref=e3151]: מחירון
+            - combobox "מחירון" [ref=e3152]:
+              - option "ללא מחירון" [selected]
+              - option "מחירון עסקי 2026"
+              - option "מחירון עסקים"
+          - generic [ref=e3154] [cursor=pointer]:
+            - checkbox "נדרשת תעודת רכש לכל הזמנה" [ref=e3155]
+            - text: נדרשת תעודת רכש לכל הזמנה
+        - generic [ref=e3156]:
+          - generic [ref=e3157]: הערת מחיר
+          - textbox "הערת מחיר" [ref=e3158]:
+            - /placeholder: "למשל: מחיר לפי המחיר בממשק WellBe"
+        - generic [ref=e3159]:
+          - generic [ref=e3160]: הנחיות חיוב קבועות
+          - textbox "הנחיות חיוב קבועות" [ref=e3161]:
+            - /placeholder: "למשל: חשבונית למחלקת כספים, לציין מס' תעודת רכש"
+      - group "הנחיות קבועות" [ref=e3162]:
+        - generic [ref=e3164]:
+          - generic [ref=e3165]: מוצגות בראש כל הזמנה של הלקוח
+          - textbox "מוצגות בראש כל הזמנה של הלקוח" [ref=e3166]:
+            - /placeholder: "למשל: להגיע לשער האחורי, להתקשר 10 דקות לפני"
+    - generic [ref=e3167]:
+      - button "הוסף לקוח" [ref=e3168] [cursor=pointer]
+      - button "ביטול" [ref=e3170] [cursor=pointer]

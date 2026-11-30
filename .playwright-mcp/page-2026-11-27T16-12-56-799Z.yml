@@ -1,0 +1,5 @@
+- generic [active] [ref=f165e1]:
+  - text: The server is configured with a public base URL of /dominos-crm/ - did you mean to visit
+  - link "/dominos-crm/.impeccable/phase9/mockup-board.html" [ref=f165e2] [cursor=pointer]:
+    - /url: /dominos-crm/.impeccable/phase9/mockup-board.html
+  - text: instead?

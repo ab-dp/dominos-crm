@@ -1,0 +1,277 @@
+<!doctype html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>שלב 11 – הדמיות דיוק</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Hebrew:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../src/design/tokens.css">
+<style>
+/* הדמיה בלבד – לא קוד ייצור. הערכים המוצעים מוגדרים כאן כ-‎--p-* */
+:root {
+  --p-canvas: #EEF2F6;      /* רקע הדף המוצע: אפור-כחלחל עמוק יותר, הגיליונות הלבנים "יושבים" עליו */
+  --p-mist: #F3F6FA;        /* משטח ערפל – ראש בורד / ראש רשומה בהיר */
+  --p-mist-line: #DCE4EE;
+  --p-ink: #0B2340;         /* navy-900 כצבע דיו לטקסט ולמספרים */
+  --p-r-sheet: 12px; --p-r-ctl: 8px; --p-r-tag: 6px;
+  --p-elev: 0 0 0 1px rgb(15 27 42 / .06), 0 1px 2px rgb(15 27 42 / .04), 0 8px 24px -12px rgb(15 27 42 / .10);
+}
+* { box-sizing: border-box; }
+body { margin: 0; font-family: var(--font); color: var(--gray-900); background: #fff; }
+.shot { width: 1180px; padding: 32px; }
+.cap { display: flex; align-items: baseline; gap: 12px; margin: 0 0 14px; }
+.cap b { font-size: 17px; font-weight: 600; color: var(--p-ink); }
+.cap span { font-size: 13px; color: var(--gray-600); }
+.canvas-now { background: var(--gray-25); padding: 24px; border-radius: 4px; }
+.canvas-new { background: var(--p-canvas); padding: 24px; border-radius: 4px; }
+.row2 { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; }
+.mt { margin-top: 28px; }
+.tagline { font-size: 12px; font-weight: 500; color: var(--gray-600); margin: 0 0 8px; letter-spacing: .02em; }
+
+/* ---------- ראש הבורד: תאים ---------- */
+.pulse { display: grid; grid-template-columns: repeat(4, 1fr); }
+.pcell { padding: 18px 22px 20px; position: relative; }
+.pcell + .pcell::before { content: ""; position: absolute; inset-inline-start: 0; top: 18px; bottom: 18px; width: 1px; }
+.plabel { font-size: 13px; font-weight: 500; }
+.pval { font-size: 36px; font-weight: 600; letter-spacing: -.015em; line-height: 1.15; margin-top: 6px; font-variant-numeric: tabular-nums; }
+.pval small { font-size: 22px; font-weight: 500; margin-inline-start: 2px; }
+.pchg { font-size: 12px; font-weight: 500; margin-top: 4px; }
+.spark { display: block; margin-top: 12px; width: 100%; height: 30px; }
+.pbar { height: 4px; border-radius: 2px; margin-top: 18px; overflow: hidden; }
+.pbar i { display: block; height: 100%; width: 75%; border-radius: 2px; }
+
+/* A – היום */
+.pA { background: var(--navy-900); border-radius: 8px; color: var(--on-dark-1); }
+.pA .pcell + .pcell::before { background: var(--on-dark-line); }
+.pA .plabel { color: var(--on-dark-3); }
+.pA .pchg { color: var(--on-dark-up); }
+.pA .pchg.dn { color: var(--on-dark-down); }
+.pA .spark { stroke: var(--on-dark-3); }
+.pA .pbar { background: rgb(255 255 255 / .12); } .pA .pbar i { background: var(--on-dark-accent); }
+
+/* B – ערפל: משטח כחלחל בהיר, מספרים בדיו כחול-לילה, קו מותג דק למעלה */
+.pB { background: var(--p-mist); border-radius: var(--p-r-sheet); box-shadow: inset 0 0 0 1px var(--p-mist-line); color: var(--p-ink); position: relative; overflow: hidden; }
+.pB::after { content: ""; position: absolute; inset: 0 0 auto 0; height: 3px; background: var(--navy-900); }
+.pB .pcell + .pcell::before { background: var(--p-mist-line); }
+.pB .plabel { color: var(--gray-700); }
+.pB .pchg { color: var(--ok-fg); } .pB .pchg.dn { color: var(--urgent-fg); }
+.pB .spark { stroke: var(--brand-600); }
+.pB .pbar { background: var(--p-mist-line); } .pB .pbar i { background: var(--brand-600); }
+
+/* C – גיליון לבן + תא מוביל כהה: רק ההכנסות בכחול-לילה, השאר על לבן */
+.pC { background: #fff; border-radius: var(--p-r-sheet); box-shadow: var(--p-elev); color: var(--p-ink); overflow: hidden; }
+.pC .pcell + .pcell::before { background: var(--line); }
+.pC .plabel { color: var(--gray-600); }
+.pC .pchg { color: var(--ok-fg); } .pC .pchg.dn { color: var(--urgent-fg); }
+.pC .spark { stroke: var(--brand-600); }
+.pC .pbar { background: var(--gray-100); } .pC .pbar i { background: var(--brand-600); }
+.pC .pcell.lead { background: var(--navy-900); color: var(--on-dark-1); }
+.pC .pcell.lead .plabel { color: var(--on-dark-3); } .pC .pcell.lead .pchg { color: var(--on-dark-up); }
+.pC .pcell.lead .spark { stroke: var(--on-dark-accent); }
+.pC .pcell.lead + .pcell::before { display: none; }
+
+/* כרטיס בורד שמתחת – כדי לראות את האיזון */
+.bcard { background: #fff; padding: 20px 22px; margin-top: 16px; display: grid; grid-template-columns: 1fr 1fr; gap: 28px; }
+.bcard-now { border-radius: 8px; box-shadow: var(--elev-1); }
+.bcard-new { border-radius: var(--p-r-sheet); box-shadow: var(--p-elev); }
+.bcard h3 { margin: 0 0 12px; font-size: 17px; font-weight: 600; color: var(--p-ink); }
+.brow { display: grid; grid-template-columns: 1fr 120px 60px; align-items: center; gap: 12px; height: 40px; border-top: 1px solid var(--line-soft); font-size: 14px; }
+.brow:first-of-type { border-top: 0; }
+.brow .bar { height: 6px; border-radius: 3px; background: var(--brand-600); }
+.brow .n { text-align: end; font-variant-numeric: tabular-nums; color: var(--gray-700); }
+
+/* ---------- ראש רשומה ---------- */
+.rec { padding: 20px 24px; }
+.rec-now { background: var(--navy-900); color: var(--on-dark-1); border-radius: 8px; }
+.rec-new { background: #fff; border-radius: var(--p-r-sheet); box-shadow: var(--p-elev); color: var(--p-ink); position: relative; overflow: hidden; }
+.rec-new::before { content: ""; position: absolute; inset: 0 0 auto 0; height: 3px; background: var(--navy-900); }
+.rec h2 { margin: 0; font-size: 24px; font-weight: 600; letter-spacing: -.015em; display: flex; align-items: baseline; gap: 10px; }
+.rec h2 small { font-size: 15px; font-weight: 500; }
+.rec-now h2 small { color: var(--on-dark-3); } .rec-new h2 small { color: var(--gray-500); }
+.rtop { display: flex; justify-content: space-between; align-items: center; }
+.racts { display: flex; gap: 8px; }
+.rbtn { height: 36px; padding: 0 14px; display: inline-flex; align-items: center; font: 500 14px var(--font); }
+.rec-now .rbtn { border: 1px solid rgb(255 255 255 / .2); background: rgb(255 255 255 / .06); color: var(--on-dark-1); border-radius: 6px; }
+.rec-now .rbtn.pri { background: var(--brand-600); border-color: var(--brand-600); }
+.rec-new .rbtn { border: 1px solid var(--gray-200); background: #fff; color: var(--gray-800); border-radius: var(--p-r-ctl); }
+.rec-new .rbtn.pri { background: var(--navy-900); border-color: var(--navy-900); color: #fff; }
+.facts { display: flex; gap: 0; margin-top: 16px; padding-top: 14px; }
+.rec-now .facts { border-top: 1px solid var(--on-dark-line); }
+.rec-new .facts { border-top: 1px solid var(--line); }
+.fact { padding-inline: 0 24px; margin-inline-end: 24px; }
+.fact + .fact { padding-inline-start: 24px; margin-inline-start: -24px; }
+.rec-now .fact + .fact { border-inline-start: 1px solid var(--on-dark-line); }
+.rec-new .fact + .fact { border-inline-start: 1px solid var(--line); }
+.fact dt { font-size: 12px; font-weight: 500; margin: 0; }
+.rec-now .fact dt { color: var(--on-dark-3); } .rec-new .fact dt { color: var(--gray-600); }
+.fact dd { margin: 4px 0 0; font-size: 15px; font-weight: 600; font-variant-numeric: tabular-nums; }
+.rtag { font-size: 12px; font-weight: 500; padding: 2px 8px; }
+.rec-now .rtag { background: var(--danger-bg); color: var(--danger-fg); border-radius: 4px; }
+.rec-new .rtag { background: var(--danger-bg); color: var(--danger-fg); border-radius: var(--p-r-tag); }
+.sum { font-size: 28px; font-weight: 600; letter-spacing: -.015em; font-variant-numeric: tabular-nums; }
+
+/* ---------- רשימה: לפני / אחרי ---------- */
+.list { background: #fff; overflow: hidden; }
+.list-now { border-radius: 8px; box-shadow: var(--elev-1); }
+.list-new { border-radius: var(--p-r-sheet); box-shadow: var(--p-elev); }
+.tabs { display: flex; gap: 24px; padding: 0 16px; border-bottom: 1px solid var(--line); }
+.tab { height: 44px; display: inline-flex; align-items: center; gap: 6px; font-size: 14px; color: var(--gray-600); }
+.tab.on { color: var(--gray-900); font-weight: 500; box-shadow: inset 0 -2px 0 var(--brand-600); }
+.list-new .tab.on { box-shadow: inset 0 -2px 0 var(--navy-900); }
+.tab i { font-style: normal; font-size: 12px; color: var(--gray-500); }
+.bar2 { display: flex; gap: 8px; padding: 12px 16px; }
+.list-now .bar2 { background: var(--zone); }
+.list-new .bar2 { background: #fff; border-bottom: 1px solid var(--line-soft); }
+.chip { height: 30px; padding: 0 12px; display: inline-flex; align-items: center; font-size: 13px; font-weight: 500; color: var(--gray-700); }
+.list-now .chip { border: 1px solid var(--gray-200); border-radius: 6px; background: #fff; }
+.list-new .chip { border: 0; border-radius: var(--p-r-ctl); background: var(--p-mist); }
+.list-new .chip.on { background: var(--navy-900); color: #fff; }
+.list-now .chip.on { background: var(--brand-50); border-color: var(--brand-600); color: var(--brand-700); }
+.search { flex: 1; height: 30px; display: flex; align-items: center; padding: 0 10px; font-size: 13px; color: var(--gray-500); }
+.list-now .search { border: 1px solid var(--gray-300); border-radius: 6px; background: #fff; }
+.list-new .search { border: 1px solid var(--gray-200); border-radius: var(--p-r-ctl); background: #fff; }
+.lrow { display: grid; grid-template-columns: 64px 1.4fr 1fr 90px 100px 90px; align-items: center; height: 52px; padding: 0 16px; border-top: 1px solid var(--line-soft); font-size: 14px; }
+.lrow .t { font-weight: 600; font-variant-numeric: tabular-nums; }
+.lrow .c { font-weight: 600; } .lrow .c small { display: block; font-weight: 400; font-size: 12px; color: var(--gray-600); }
+.lrow .m { text-align: end; font-variant-numeric: tabular-nums; }
+.lrow .a { color: var(--brand-700); font-weight: 500; font-size: 13px; }
+.st { font-size: 12px; font-weight: 500; padding: 2px 8px; justify-self: start; }
+.list-now .st { border-radius: 4px; } .list-new .st { border-radius: var(--p-r-tag); }
+.st.ok { background: var(--ok-bg); color: var(--ok-fg); } .st.wait { background: var(--gray-100); color: var(--gray-700); } .st.hot { background: var(--urgent-bg); color: var(--urgent-fg); }
+.list-new .lrow:hover { background: var(--gray-25); }
+
+/* ---------- טבלת מפרט ---------- */
+.spec { width: 100%; border-collapse: collapse; font-size: 14px; }
+.spec th { text-align: start; font-size: 12px; font-weight: 500; color: var(--gray-600); padding: 8px 12px; border-bottom: 1px solid var(--line); }
+.spec td { padding: 10px 12px; border-bottom: 1px solid var(--line-soft); vertical-align: top; }
+.spec td:first-child { font-weight: 600; color: var(--p-ink); white-space: nowrap; }
+.spec code { font: 500 13px var(--font); background: var(--p-mist); padding: 1px 6px; border-radius: 4px; }
+.sw { display: inline-block; width: 14px; height: 14px; border-radius: 4px; vertical-align: -2px; margin-inline-end: 6px; box-shadow: inset 0 0 0 1px rgb(0 0 0 / .1); }
+</style>
+</head>
+<body>
+
+<!-- 1. ראש הבורד: שלוש אפשרויות -->
+<section class="shot" id="board">
+  <p class="cap"><b>ראש הבורד – שלוש אפשרויות</b><span>אותם נתונים, אותו מבנה; משתנה רק המשטח</span></p>
+
+  <p class="tagline">A · היום – משטח כחול-לילה מלא</p>
+  <div class="canvas-now">
+    <div class="pulse pA">
+      <div class="pcell"><div class="plabel">הכנסות</div><div class="pval"><small>₪</small>13,908</div><div class="pchg">▲ פי 17.4 · מול ₪800</div><svg class="spark" viewBox="0 0 240 30" fill="none" stroke-width="1.5"><polyline points="0,2 20,14 40,20 60,22 100,24 160,26 240,26"/></svg></div>
+      <div class="pcell"><div class="plabel">הזמנות</div><div class="pval">13</div><div class="pchg">▲ פי 13 · מול 1</div><svg class="spark" viewBox="0 0 240 30" fill="none" stroke-width="1.5"><polyline points="0,4 20,16 40,20 80,23 140,25 240,26"/></svg></div>
+      <div class="pcell"><div class="plabel">סופקו בזמן</div><div class="pval">75%</div><div class="pchg dn">▼ 25 נק' · מול החודש שעבר</div><div class="pbar"><i></i></div></div>
+      <div class="pcell"><div class="plabel">בהקפה לגבייה · עכשיו</div><div class="pval"><small>₪</small>8,280</div><div class="pchg" style="color:var(--on-dark-3)">7 הזמנות · הכל עד 30 יום</div><div class="pbar"><i style="width:100%"></i></div></div>
+    </div>
+    <div class="bcard bcard-now"><div><h3>לקוחות</h3><div class="brow"><span>קבוצת רימון הייטק</span><span class="bar" style="width:100%"></span><span class="n">27%</span></div><div class="brow"><span>אלפא מערכות בע"מ</span><span class="bar" style="width:88%"></span><span class="n">24%</span></div></div><div><h3>עמידה בזמנים</h3><div class="brow"><span>בזמן</span><span></span><span class="n">75%</span></div><div class="brow"><span>איחור מעל 15 דק'</span><span></span><span class="n">25%</span></div></div></div>
+  </div>
+
+  <div class="row2 mt">
+    <div>
+      <p class="tagline">B · ערפל (המלצה) – משטח כחלחל בהיר, מספרים בדיו כחול-לילה, קו כחול-לילה דק למעלה</p>
+      <div class="canvas-new">
+        <div class="pulse pB" style="grid-template-columns:1fr 1fr">
+          <div class="pcell"><div class="plabel">הכנסות</div><div class="pval"><small>₪</small>13,908</div><div class="pchg">▲ פי 17.4 · מול ₪800</div><svg class="spark" viewBox="0 0 240 30" fill="none" stroke-width="1.5"><polyline points="0,2 20,14 40,20 60,22 100,24 160,26 240,26"/></svg></div>
+          <div class="pcell"><div class="plabel">סופקו בזמן</div><div class="pval">75%</div><div class="pchg dn">▼ 25 נק' · מול החודש שעבר</div><div class="pbar"><i></i></div></div>
+        </div>
+        <div class="bcard bcard-new" style="grid-template-columns:1fr"><div><h3>לקוחות</h3><div class="brow"><span>קבוצת רימון הייטק</span><span class="bar" style="width:100%"></span><span class="n">27%</span></div><div class="brow"><span>אלפא מערכות בע"מ</span><span class="bar" style="width:88%"></span><span class="n">24%</span></div></div></div>
+      </div>
+    </div>
+    <div>
+      <p class="tagline">C · גיליון לבן עם תא מוביל – רק ההכנסות בכחול-לילה</p>
+      <div class="canvas-new">
+        <div class="pulse pC" style="grid-template-columns:1fr 1fr">
+          <div class="pcell lead"><div class="plabel">הכנסות</div><div class="pval"><small>₪</small>13,908</div><div class="pchg">▲ פי 17.4 · מול ₪800</div><svg class="spark" viewBox="0 0 240 30" fill="none" stroke-width="1.5"><polyline points="0,2 20,14 40,20 60,22 100,24 160,26 240,26"/></svg></div>
+          <div class="pcell"><div class="plabel">סופקו בזמן</div><div class="pval">75%</div><div class="pchg dn">▼ 25 נק' · מול החודש שעבר</div><div class="pbar"><i></i></div></div>
+        </div>
+        <div class="bcard bcard-new" style="grid-template-columns:1fr"><div><h3>לקוחות</h3><div class="brow"><span>קבוצת רימון הייטק</span><span class="bar" style="width:100%"></span><span class="n">27%</span></div><div class="brow"><span>אלפא מערכות בע"מ</span><span class="bar" style="width:88%"></span><span class="n">24%</span></div></div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 1ב. B בגודל מלא -->
+<section class="shot" id="boardB">
+  <p class="cap"><b>B · ערפל – בגודל מלא</b><span>רקע הדף מעט עמוק יותר, הגיליונות לבנים עם פינות 12 וצל רך</span></p>
+  <div class="canvas-new">
+    <div class="pulse pB">
+      <div class="pcell"><div class="plabel">הכנסות</div><div class="pval"><small>₪</small>13,908</div><div class="pchg">▲ פי 17.4 · מול ₪800</div><svg class="spark" viewBox="0 0 240 30" fill="none" stroke-width="1.5"><polyline points="0,2 20,14 40,20 60,22 100,24 160,26 240,26"/></svg></div>
+      <div class="pcell"><div class="plabel">הזמנות</div><div class="pval">13</div><div class="pchg">▲ פי 13 · מול 1</div><svg class="spark" viewBox="0 0 240 30" fill="none" stroke-width="1.5"><polyline points="0,4 20,16 40,20 80,23 140,25 240,26"/></svg></div>
+      <div class="pcell"><div class="plabel">סופקו בזמן</div><div class="pval">75%</div><div class="pchg dn">▼ 25 נק' · מול החודש שעבר</div><div class="pbar"><i></i></div></div>
+      <div class="pcell"><div class="plabel">בהקפה לגבייה · עכשיו</div><div class="pval"><small>₪</small>8,280</div><div class="pchg" style="color:var(--gray-600)">7 הזמנות · הכל עד 30 יום</div><div class="pbar"><i style="width:100%"></i></div></div>
+    </div>
+    <div class="bcard bcard-new"><div><h3>לקוחות</h3><div class="brow"><span>קבוצת רימון הייטק</span><span class="bar" style="width:100%"></span><span class="n">27%</span></div><div class="brow"><span>אלפא מערכות בע"מ</span><span class="bar" style="width:88%"></span><span class="n">24%</span></div><div class="brow"><span>בית ספר נווה עוז</span><span class="bar" style="width:74%"></span><span class="n">20%</span></div></div><div><h3>עמידה בזמנים</h3><div class="brow"><span>בזמן</span><span></span><span class="n">75%</span></div><div class="brow"><span>איחור עד 15 דק'</span><span></span><span class="n">0%</span></div><div class="brow"><span>איחור מעל 15 דק'</span><span></span><span class="n">25%</span></div></div></div>
+  </div>
+</section>
+
+<!-- 2. ראש רשומה -->
+<section class="shot" id="record">
+  <p class="cap"><b>ראש רשומה (הזמנה · הצעה · תיק לקוח)</b><span>היום: בלוק כחול-לילה בגובה עד 270px. הצעה: גיליון לבן עם קו כחול-לילה דק – הכחול נשאר בתפריט, בקו ובכפתור הראשי</span></p>
+  <p class="tagline">היום</p>
+  <div class="canvas-now">
+    <div class="rec rec-now">
+      <div class="rtop"><h2>קבוצת רימון הייטק <small>#1002</small> <span class="rtag">חריגה</span></h2><div class="racts"><span class="rbtn">ביטול הזמנה</span><span class="rbtn pri">לרישום Q</span></div></div>
+      <dl class="facts"><div class="fact"><dt>מועד</dt><dd>שבת 28.11, 02:00</dd></div><div class="fact"><dt>סניף · אספקה</dt><dd>רמת גן – ביאליק · משלוח</dd></div><div class="fact"><dt>איש קשר</dt><dd>יואב שגיא 054-6202021</dd></div><div class="fact"><dt>תשלום</dt><dd>הקפה</dd></div><div class="fact" style="margin-inline-start:auto"><dt>סכום</dt><dd class="sum">₪1,240</dd></div></dl>
+    </div>
+  </div>
+  <p class="tagline mt">הצעה</p>
+  <div class="canvas-new">
+    <div class="rec rec-new">
+      <div class="rtop"><h2>קבוצת רימון הייטק <small>#1002</small> <span class="rtag">חריגה</span></h2><div class="racts"><span class="rbtn">ביטול הזמנה</span><span class="rbtn pri">לרישום Q</span></div></div>
+      <dl class="facts"><div class="fact"><dt>מועד</dt><dd>שבת 28.11, 02:00</dd></div><div class="fact"><dt>סניף · אספקה</dt><dd>רמת גן – ביאליק · משלוח</dd></div><div class="fact"><dt>איש קשר</dt><dd>יואב שגיא 054-6202021</dd></div><div class="fact"><dt>תשלום</dt><dd>הקפה</dd></div><div class="fact" style="margin-inline-start:auto"><dt>סכום</dt><dd class="sum">₪1,240</dd></div></dl>
+    </div>
+  </div>
+</section>
+
+<!-- 3. רשימה לפני/אחרי -->
+<section class="shot" id="list">
+  <p class="cap"><b>מסך רשימה – פינות, קווים ועומק</b><span>אותו מבנה. משתנים: רקע הדף, פינות 12/8/6, צל רך, צ'יפים בלי מסגרת, הסרגל בלבן</span></p>
+  <div style="display:grid;gap:20px">
+    <div>
+      <p class="tagline">היום</p>
+      <div class="canvas-now">
+        <div class="list list-now">
+          <div class="tabs"><span class="tab on">היום <i>7</i></span><span class="tab">מחר <i>4</i></span><span class="tab">עתידיות <i>27</i></span><span class="tab">לפי תאריכים</span></div>
+          <div class="bar2"><span class="chip">סינון</span><span class="chip on">לא הועברו ל-Q</span><span class="chip">אשראי לחיוב</span><span class="search">סינון בטבלה…</span></div>
+          <div class="lrow"><span class="t">02:00</span><span class="c">קבוצת רימון הייטק<small>רמת גן – ביאליק</small></span><span class="st hot">חריגה</span><span class="m">₪1,240</span><span class="st wait">פתוחה</span><span class="a">הקלד ל-Q</span></div>
+          <div class="lrow"><span class="t">03:15</span><span class="c">אלפא מערכות בע"מ<small>תל אביב – אבן גבירול</small></span><span></span><span class="m">₪1,240</span><span class="st ok">הוקלד ל-Q</span><span class="a">סמן סופקה</span></div>
+          <div class="lrow"><span class="t">04:45</span><span class="c">סטודיו קו ישר<small>תל אביב – אבן גבירול</small></span><span></span><span class="m">₪372</span><span class="st wait">פתוחה</span><span class="a">הקלד ל-Q</span></div>
+        </div>
+      </div>
+    </div>
+    <div>
+      <p class="tagline">הצעה</p>
+      <div class="canvas-new">
+        <div class="list list-new">
+          <div class="tabs"><span class="tab on">היום <i>7</i></span><span class="tab">מחר <i>4</i></span><span class="tab">עתידיות <i>27</i></span><span class="tab">לפי תאריכים</span></div>
+          <div class="bar2"><span class="chip">סינון</span><span class="chip on">לא הועברו ל-Q</span><span class="chip">אשראי לחיוב</span><span class="search">סינון בטבלה…</span></div>
+          <div class="lrow"><span class="t">02:00</span><span class="c">קבוצת רימון הייטק<small>רמת גן – ביאליק</small></span><span class="st hot">חריגה</span><span class="m">₪1,240</span><span class="st wait">פתוחה</span><span class="a">הקלד ל-Q</span></div>
+          <div class="lrow"><span class="t">03:15</span><span class="c">אלפא מערכות בע"מ<small>תל אביב – אבן גבירול</small></span><span></span><span class="m">₪1,240</span><span class="st ok">הוקלד ל-Q</span><span class="a">סמן סופקה</span></div>
+          <div class="lrow"><span class="t">04:45</span><span class="c">סטודיו קו ישר<small>תל אביב – אבן גבירול</small></span><span></span><span class="m">₪372</span><span class="st wait">פתוחה</span><span class="a">הקלד ל-Q</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 4. מפרט השינויים -->
+<section class="shot" id="spec">
+  <p class="cap"><b>מה משתנה – רק ערכים, לא מבנה</b><span>כמעט הכל בטוקנים (tokens.css), ולכן חל על כל המסכים בבת אחת</span></p>
+  <table class="spec">
+    <thead><tr><th>מה</th><th>היום</th><th>מוצע</th><th>למה</th></tr></thead>
+    <tbody>
+      <tr><td>רקע הדף</td><td><span class="sw" style="background:#F7F9FA"></span><code>#F7F9FA</code></td><td><span class="sw" style="background:#EEF2F6"></span><code>#EEF2F6</code></td><td>הגיליונות הלבנים נבדלים מהרקע – עומק בלי צבע. זה מה שמוציא מ"בית חולים"</td></tr>
+      <tr><td>פינות</td><td>תגית 4 · פקד 6 · גיליון 8</td><td>תגית 6 · פקד 8 · גיליון 12</td><td>רך ומוקפד יותר, בלי להיראות כמו אפליקציית צרכנים. עדיין בלי גלולות</td></tr>
+      <tr><td>צל גיליון</td><td>קו 1px + צל 1px</td><td>קו 1px + צל רך רחב ועדין מאוד</td><td>הגיליון "מונח" על הרקע במקום מודבק</td></tr>
+      <tr><td>משטחי כחול-לילה</td><td>תפריט · ראש בורד · ראש הזמנה · ראש הצעה · ראש תיק לקוח · אריח אשכול</td><td>תפריט בלבד. ראשי רשומה – לבן + קו כחול-לילה 3px; ראש הבורד – "ערפל"</td><td>כחול-לילה הופך מבלוק לעוגן. פחות "כבד" בעין, אותה זהות</td></tr>
+      <tr><td>כפתור ראשי</td><td>כחול Domino's מלא</td><td>ללא שינוי בטבלאות ובטפסים; בראש רשומה – כחול-לילה מלא</td><td>על לבן, כפתור כחול-לילה נראה יוקרתי ושקט יותר</td></tr>
+      <tr><td>צ'יפים בסרגל</td><td>מסגרת אפורה</td><td>משטח ערפל בלי מסגרת; פעיל – כחול-לילה מלא</td><td>פחות קווים במסך; המצב הפעיל ברור בלי כחול נוסף</td></tr>
+      <tr><td>סרגל הסינון</td><td>רצועה אפורה (zone)</td><td>לבן עם קו תחתון</td><td>שכבה אחת פחות בתוך הגיליון</td></tr>
+      <tr><td>לשונית פעילה</td><td>קו כחול</td><td>קו כחול-לילה</td><td>הכחול נשמר לפעולה ולקישור</td></tr>
+    </tbody>
+  </table>
+</section>
+
+</body>
+</html>

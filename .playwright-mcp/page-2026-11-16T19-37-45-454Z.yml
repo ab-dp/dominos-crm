@@ -1,0 +1,71 @@
+- generic [ref=e2]:
+  - generic [ref=e9]:
+    - link "דלג לתוכן" [ref=e10] [cursor=pointer]:
+      - /url: "#main"
+    - banner [ref=e11]:
+      - link "Domino's CRM – חזרה למסך היום" [ref=e279] [cursor=pointer]:
+        - /url: "#/today"
+      - 'button "חיפוש: הזמנה, לקוח, מס'' Q, ח.פ, טלפון (/)" [ref=e12]':
+        - generic [aria-hidden] [ref=e280]: חיפוש הזמנה או לקוח
+      - generic [ref=e18]:
+        - button "הזמנה חדשה" [ref=e19] [cursor=pointer]
+        - button "אלון ברגר – תפריט משתמש" [ref=e281] [cursor=pointer]: א
+    - navigation "ניווט ראשי" [ref=e33]:
+      - generic [ref=e35]:
+        - list [ref=e38]:
+          - listitem [ref=e39]:
+            - link "היום 9" [ref=e40] [cursor=pointer]:
+              - /url: "#/today"
+              - generic [ref=e45]: היום
+              - generic [ref=e46]: "9"
+          - listitem [ref=e47]:
+            - link "הזמנות" [ref=e48] [cursor=pointer]:
+              - /url: "#/orders"
+          - listitem [ref=e54]:
+            - link "בורד" [ref=e55] [cursor=pointer]:
+              - /url: "#/board"
+          - listitem [ref=e80]:
+            - link "חריגים ומשימות 2" [ref=e81] [cursor=pointer]:
+              - /url: "#/exceptions"
+              - generic [ref=e85]:
+                - generic [ref=e282]: חריגים ומשימות
+                - text: חריגים
+              - generic [ref=e86]: "2"
+        - button "עוד" [ref=e283] [cursor=pointer]
+    - main [ref=e157]:
+      - generic [ref=e292]:
+        - generic [ref=e293]:
+          - generic [ref=e294]:
+            - heading "הצעות מחיר" [level=1] [ref=e295]
+            - paragraph [ref=e296]: יצירה, שליחה ומעקב – עד הפיכה להזמנה.
+          - generic [ref=e297]:
+            - generic [ref=e298]:
+              - term [ref=e299]: לחזור ללקוח
+              - definition [ref=e300]: "0"
+            - generic [ref=e301]:
+              - term [ref=e302]: ממתינות · סכום
+              - definition [ref=e303]: ₪0
+            - generic [ref=e304]:
+              - term [ref=e305]: אושרו החודש
+              - definition [ref=e306]: "0"
+          - button "הצעה חדשה" [ref=e308] [cursor=pointer]
+        - tablist "הצעות מחיר" [ref=e311]:
+          - tab "ממתינות למענה 0" [ref=e312] [cursor=pointer]:
+            - text: ממתינות למענה
+            - generic [ref=e313]: "0"
+          - tab "טיוטות 0" [ref=e314] [cursor=pointer]:
+            - text: טיוטות
+            - generic [ref=e315]: "0"
+          - tab "אושרו 0" [ref=e316] [cursor=pointer]:
+            - text: אושרו
+            - generic [ref=e317]: "0"
+          - tab "נדחו ופג תוקף 0" [ref=e318] [cursor=pointer]:
+            - text: נדחו ופג תוקף
+            - generic [ref=e319]: "0"
+          - tab "הכל 0" [selected] [ref=e320] [cursor=pointer]:
+            - text: הכל
+            - generic [ref=e321]: "0"
+        - textbox "סינון הצעות" [ref=e327]:
+          - /placeholder: "סינון: לקוח, איש קשר, מס' הצעה"
+        - generic "טוען הצעות" [ref=e328]
+  - status

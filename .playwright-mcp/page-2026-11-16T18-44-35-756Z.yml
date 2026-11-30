@@ -1,0 +1,377 @@
+- generic [ref=e2]:
+  - generic [ref=e9]:
+    - link "דלג לתוכן" [ref=e10] [cursor=pointer]:
+      - /url: "#main"
+    - banner [ref=e11]:
+      - 'button "חיפוש: הזמנה, לקוח, מס'' Q, ח.פ, טלפון (/)" [ref=e12]':
+        - generic [ref=e16]: "חיפוש: הזמנה, לקוח, מס' Q, ח.פ, טלפון…"
+        - generic [ref=e17]: /
+      - generic [ref=e18]:
+        - button "הזמנה חדשה" [ref=e19] [cursor=pointer]:
+          - generic [aria-hidden] [ref=e22]: "N"
+        - generic [ref=e23]:
+          - generic [aria-hidden] [ref=e24]: א
+          - generic [ref=e25]:
+            - generic [ref=e26]: אלון ברגר
+            - generic [ref=e27]: מנהל מערכת
+          - button "התנתק" [ref=e28] [cursor=pointer]
+    - navigation "ניווט ראשי" [ref=e33]:
+      - link "Domino's CRM – חזרה למסך היום" [ref=e34] [cursor=pointer]:
+        - /url: "#/today"
+      - generic [ref=e35]:
+        - generic [ref=e36]:
+          - paragraph [ref=e37]: עבודה יומית
+          - list [ref=e38]:
+            - listitem [ref=e39]:
+              - link "היום 9" [ref=e40] [cursor=pointer]:
+                - /url: "#/today"
+                - generic [ref=e45]: היום
+                - generic [ref=e46]: "9"
+            - listitem [ref=e47]:
+              - link "הזמנות" [ref=e48] [cursor=pointer]:
+                - /url: "#/orders"
+            - listitem [ref=e54]:
+              - link "בורד" [ref=e55] [cursor=pointer]:
+                - /url: "#/board"
+            - listitem [ref=e63]:
+              - link "הצעות מחיר 1" [ref=e64] [cursor=pointer]:
+                - /url: "#/quotes"
+                - generic [ref=e69]: הצעות מחיר
+                - generic [ref=e70]: "1"
+            - listitem [ref=e71]:
+              - link "סיכום לתפעול" [ref=e72] [cursor=pointer]:
+                - /url: "#/ops"
+            - listitem [ref=e80]:
+              - link "חריגים ומשימות 2" [ref=e2953] [cursor=pointer]:
+                - /url: "#/exceptions"
+                - generic [ref=e85]: חריגים ומשימות
+                - generic [ref=e86]: "2"
+        - generic [ref=e87]:
+          - paragraph [ref=e88]: מאגרים
+          - list [ref=e89]:
+            - listitem [ref=e90]:
+              - link "לקוחות" [ref=e91] [cursor=pointer]:
+                - /url: "#/customers"
+            - listitem [ref=e99]:
+              - link "לקוחות פוטנציאליים 1" [ref=e4888] [cursor=pointer]:
+                - /url: "#/leads"
+                - generic [ref=e106]: לקוחות פוטנציאליים
+                - generic [ref=e107]: "1"
+            - listitem [ref=e108]:
+              - link "מחירונים" [ref=e109] [cursor=pointer]:
+                - /url: "#/pricelists"
+            - listitem [ref=e116]:
+              - link "סניפים ואשכולות" [ref=e117] [cursor=pointer]:
+                - /url: "#/branches"
+        - generic [ref=e124]:
+          - paragraph [ref=e125]: ניהול
+          - list [ref=e126]:
+            - listitem [ref=e127]:
+              - link "דוחות" [ref=e128] [cursor=pointer]:
+                - /url: "#/reports"
+            - listitem [ref=e133]:
+              - link "הגדרות 1" [ref=e134] [cursor=pointer]:
+                - /url: "#/settings"
+                - generic [ref=e139]: הגדרות
+                - generic [ref=e140]: "1"
+      - generic [ref=e141]:
+        - link "מדריך סגנון" [ref=e142] [cursor=pointer]:
+          - /url: "#/styleguide"
+        - button "קפל תפריט" [expanded] [ref=e151] [cursor=pointer]
+    - main [ref=e157]:
+      - generic [ref=e4557]:
+        - generic [ref=e4558]:
+          - generic [ref=e4559]:
+            - heading "חריגים ומשימות" [level=1] [ref=e4560]
+            - paragraph [ref=e4561]: שורה לכל הזמנה, לפי חומרה, עם הכפתור שפותר את הבעיה העיקרית
+          - generic [ref=e4562]:
+            - generic [ref=e4563]:
+              - term [ref=e4564]: חריגות
+              - definition [ref=e4565]: "2"
+            - generic [ref=e4566]:
+              - term [ref=e4567]: דחוף
+              - definition [ref=e4568]: "6"
+            - generic [ref=e4569]:
+              - term [ref=e4570]: חסר
+              - definition [ref=e4571]: "11"
+            - generic [ref=e4572]:
+              - term [ref=e4573]: מעקב
+              - definition [ref=e4574]: "11"
+            - generic [ref=e4575]:
+              - term [ref=e4576]: משימות להיום
+              - definition [ref=e4577]: "1"
+        - generic [ref=e4578]:
+          - group "של מי" [ref=e4579]:
+            - button "כולם" [pressed] [ref=e4580] [cursor=pointer]
+            - button "שלי" [ref=e4581] [cursor=pointer]
+          - group "סינון לפי סוג" [ref=e4582]:
+            - button "אין אישור לקוח 2" [ref=e4583] [cursor=pointer]:
+              - text: אין אישור לקוח
+              - generic [ref=e4584]: "2"
+            - button "עדכון בתפעול 26" [ref=e4585] [cursor=pointer]:
+              - text: עדכון בתפעול
+              - generic [ref=e4586]: "26"
+            - button "לא הועברה ל-Q 1" [ref=e4587] [cursor=pointer]:
+              - text: לא הועברה ל-Q
+              - generic [ref=e4588]: "1"
+            - button "פער מול Q 1" [ref=e4589] [cursor=pointer]:
+              - text: פער מול Q
+              - generic [ref=e4590]: "1"
+            - button "מועד עבר 2" [ref=e4591] [cursor=pointer]:
+              - text: מועד עבר
+              - generic [ref=e4592]: "2"
+            - button "פרטים חסרים 16" [ref=e4593] [cursor=pointer]:
+              - text: פרטים חסרים
+              - generic [ref=e4594]: "16"
+        - generic [ref=e4595]:
+          - region "הזמנות שדורשות טיפול" [ref=e4596]:
+            - generic [ref=e4597]:
+              - heading "הזמנות שדורשות טיפול" [level=2] [ref=e4598]
+              - generic [ref=e4599]: 30 הזמנות
+            - group "חריגות 2" [ref=e4600]:
+              - paragraph [ref=e4601]:
+                - text: חריגות
+                - generic [ref=e4602]: "2"
+              - list [ref=e4603]:
+                - listitem [ref=e4604]:
+                  - 'button "מועד עבר, לא נסגרה, חסר: תעודת רכש. אלפא מערכות בע\"מ, הזמנה 1001" [ref=e4605] [cursor=pointer]':
+                    - generic [aria-hidden] [ref=e4606]:
+                      - generic [ref=e4607]: מועד עבר, לא נסגרה
+                      - generic [ref=e4608]: "חסר: תעודת רכש"
+                    - generic [aria-hidden] [ref=e4609]: אלפא מערכות בע"מ · 15.11.2026 12:30 · תל אביב – אבן גבירול · הזמנה 1001
+                  - button "סמן סופקה" [ref=e4610] [cursor=pointer]
+                - listitem [ref=e4612]:
+                  - button "לא הועברה ל-Q. קבוצת רימון הייטק, הזמנה 1002" [ref=e4613] [cursor=pointer]:
+                    - generic [ref=e4615]: לא הועברה ל-Q
+                    - generic [aria-hidden] [ref=e4616]: קבוצת רימון הייטק · היום 21:45 · רמת גן – ביאליק · הזמנה 1002
+                  - button "סמן הועברה ל-Q" [ref=e4617] [cursor=pointer]
+            - group "דחוף 6" [ref=e4619]:
+              - paragraph [ref=e4620]:
+                - text: דחוף
+                - generic [ref=e4621]: "6"
+              - list [ref=e4622]:
+                - listitem [ref=e4623]:
+                  - button "שעת האספקה עברה. קבוצת רימון הייטק, הזמנה 1006" [ref=e4624] [cursor=pointer]:
+                    - generic [ref=e4626]: שעת האספקה עברה
+                    - generic [aria-hidden] [ref=e4627]: קבוצת רימון הייטק · היום 19:00 · רמת גן – ביאליק · הזמנה 1006
+                  - button "סמן סופקה" [ref=e4628] [cursor=pointer]
+                - listitem [ref=e4630]:
+                  - 'button "פער מול Q, חסר: תעודת רכש. בית ספר נווה עוז, הזמנה 1003" [ref=e4631] [cursor=pointer]':
+                    - generic [aria-hidden] [ref=e4632]:
+                      - generic [ref=e4633]: פער מול Q
+                      - generic [ref=e4634]: "חסר: תעודת רכש"
+                    - generic [aria-hidden] [ref=e4635]: בית ספר נווה עוז · היום 23:30 · פתח תקווה – סגולה · הזמנה 1003
+                  - button "בדוק פער" [ref=e4636] [cursor=pointer]
+                - listitem [ref=e4638]:
+                  - button "לא עודכן בתפעול. סטודיו קו ישר, הזמנה 1004" [ref=e4639] [cursor=pointer]:
+                    - generic [ref=e4641]: לא עודכן בתפעול
+                    - generic [aria-hidden] [ref=e4642]: סטודיו קו ישר · מחר 00:30 · תל אביב – אבן גבירול · הזמנה 1004
+                  - button "סמן עודכן" [ref=e4643] [cursor=pointer]
+                - listitem [ref=e4645]:
+                  - 'button "לא עודכן בתפעול, אין אישור לקוח, חסר: תעודת רכש. בית ספר נווה עוז, הזמנה 1007" [ref=e4646] [cursor=pointer]':
+                    - generic [aria-hidden] [ref=e4647]:
+                      - generic [ref=e4648]: לא עודכן בתפעול
+                      - generic [ref=e4649]: אין אישור לקוח
+                      - generic [ref=e4650]: "חסר: תעודת רכש"
+                    - generic [aria-hidden] [ref=e4651]: בית ספר נווה עוז · מחר 02:30 · פתח תקווה – סגולה · הזמנה 1007
+                  - button "סמן עודכן" [ref=e4652] [cursor=pointer]
+                - listitem [ref=e4654]:
+                  - 'button "לא עודכן בתפעול, חסר: תעודת רכש. אלפא מערכות בע\"מ, הזמנה 1008" [ref=e4655] [cursor=pointer]':
+                    - generic [aria-hidden] [ref=e4656]:
+                      - generic [ref=e4657]: לא עודכן בתפעול
+                      - generic [ref=e4658]: "חסר: תעודת רכש"
+                    - generic [aria-hidden] [ref=e4659]: אלפא מערכות בע"מ · מחר 12:00 · תל אביב – אבן גבירול · הזמנה 1008
+                  - button "סמן עודכן" [ref=e4660] [cursor=pointer]
+                - listitem [ref=e4662]:
+                  - 'button "לא עודכן בתפעול, אין אישור לקוח, חסר: כתובת. מרכז רפואי שקד, הזמנה 1010" [ref=e4663] [cursor=pointer]':
+                    - generic [aria-hidden] [ref=e4664]:
+                      - generic [ref=e4665]: לא עודכן בתפעול
+                      - generic [ref=e4666]: אין אישור לקוח
+                      - generic [ref=e4667]: "חסר: כתובת"
+                    - generic [aria-hidden] [ref=e4668]: מרכז רפואי שקד · מחר 13:00 · ירושלים – תלפיות · הזמנה 1010
+                  - button "סמן עודכן" [ref=e4669] [cursor=pointer]
+            - group "חסר 11" [ref=e4671]:
+              - paragraph [ref=e4672]:
+                - text: חסר
+                - generic [ref=e4673]: "11"
+              - list [ref=e4674]:
+                - listitem [ref=e4675]:
+                  - 'button "חסר: תעודת רכש, לעדכן בתפעול. אלפא מערכות בע\"מ, הזמנה 1011" [ref=e4676] [cursor=pointer]':
+                    - generic [aria-hidden] [ref=e4677]:
+                      - generic [ref=e4678]: "חסר: תעודת רכש"
+                      - generic [ref=e4679]: לעדכן בתפעול
+                    - generic [aria-hidden] [ref=e4680]: אלפא מערכות בע"מ · 19.11.2026 12:00 · תל אביב – אבן גבירול · הזמנה 1011
+                  - button "השלם פרטים" [ref=e4681] [cursor=pointer]
+                - listitem [ref=e4683]:
+                  - 'button "חסר: תעודת רכש, לעדכן בתפעול. אלפא מערכות בע\"מ, הזמנה 1023" [ref=e4684] [cursor=pointer]':
+                    - generic [aria-hidden] [ref=e4685]:
+                      - generic [ref=e4686]: "חסר: תעודת רכש"
+                      - generic [ref=e4687]: לעדכן בתפעול
+                    - generic [aria-hidden] [ref=e4688]: אלפא מערכות בע"מ · 20.11.2026 10:00 · רמת גן – ביאליק · הזמנה 1023
+                  - button "השלם פרטים" [ref=e4689] [cursor=pointer]
+                - listitem [ref=e4691]:
+                  - 'button "חסר: תעודת רכש, לעדכן בתפעול. בית ספר נווה עוז, הזמנה 1033" [ref=e4692] [cursor=pointer]':
+                    - generic [aria-hidden] [ref=e4693]:
+                      - generic [ref=e4694]: "חסר: תעודת רכש"
+                      - generic [ref=e4695]: לעדכן בתפעול
+                    - generic [aria-hidden] [ref=e4696]: בית ספר נווה עוז · 20.11.2026 11:00 · תל אביב – אבן גבירול · הזמנה 1033
+                  - button "השלם פרטים" [ref=e4697] [cursor=pointer]
+                - listitem [ref=e4699]:
+                  - 'button "חסר: תעודת רכש, לעדכן בתפעול. בית ספר נווה עוז, הזמנה 1025" [ref=e4700] [cursor=pointer]':
+                    - generic [aria-hidden] [ref=e4701]:
+                      - generic [ref=e4702]: "חסר: תעודת רכש"
+                      - generic [ref=e4703]: לעדכן בתפעול
+                    - generic [aria-hidden] [ref=e4704]: בית ספר נווה עוז · 20.11.2026 12:00 · פתח תקווה – סגולה · הזמנה 1025
+                  - button "השלם פרטים" [ref=e4705] [cursor=pointer]
+                - listitem [ref=e4707]:
+                  - 'button "חסר: תעודת רכש, לעדכן בתפעול. אלפא מערכות בע\"מ, הזמנה 1013" [ref=e4708] [cursor=pointer]':
+                    - generic [aria-hidden] [ref=e4709]:
+                      - generic [ref=e4710]: "חסר: תעודת רכש"
+                      - generic [ref=e4711]: לעדכן בתפעול
+                    - generic [aria-hidden] [ref=e4712]: אלפא מערכות בע"מ · 20.11.2026 12:30 · תל אביב – אבן גבירול · הזמנה 1013
+                  - button "השלם פרטים" [ref=e4713] [cursor=pointer]
+                - listitem [ref=e4715]:
+                  - 'button "חסר: תעודת רכש, לעדכן בתפעול. אלפא מערכות בע\"מ, הזמנה 1035" [ref=e4716] [cursor=pointer]':
+                    - generic [aria-hidden] [ref=e4717]:
+                      - generic [ref=e4718]: "חסר: תעודת רכש"
+                      - generic [ref=e4719]: לעדכן בתפעול
+                    - generic [aria-hidden] [ref=e4720]: אלפא מערכות בע"מ · 20.11.2026 13:00 · רמת גן – ביאליק · הזמנה 1035
+                  - button "השלם פרטים" [ref=e4721] [cursor=pointer]
+                - listitem [ref=e4723]:
+                  - 'button "חסר: תעודת רכש, לעדכן בתפעול. בית ספר נווה עוז, הזמנה 1029" [ref=e4724] [cursor=pointer]':
+                    - generic [aria-hidden] [ref=e4725]:
+                      - generic [ref=e4726]: "חסר: תעודת רכש"
+                      - generic [ref=e4727]: לעדכן בתפעול
+                    - generic [aria-hidden] [ref=e4728]: בית ספר נווה עוז · 20.11.2026 16:00 · רמת גן – ביאליק · הזמנה 1029
+                  - button "השלם פרטים" [ref=e4729] [cursor=pointer]
+                - listitem [ref=e4731]:
+                  - 'button "חסר: תעודת רכש, לעדכן בתפעול. אלפא מערכות בע\"מ, הזמנה 1031" [ref=e4732] [cursor=pointer]':
+                    - generic [aria-hidden] [ref=e4733]:
+                      - generic [ref=e4734]: "חסר: תעודת רכש"
+                      - generic [ref=e4735]: לעדכן בתפעול
+                    - generic [aria-hidden] [ref=e4736]: אלפא מערכות בע"מ · 20.11.2026 18:00 · פתח תקווה – סגולה · הזמנה 1031
+                  - button "השלם פרטים" [ref=e4737] [cursor=pointer]
+                - listitem [ref=e4739]:
+                  - 'button "חסר: תעודת רכש, לעדכן בתפעול. אלפא מערכות בע\"מ, הזמנה 1027" [ref=e4740] [cursor=pointer]':
+                    - generic [aria-hidden] [ref=e4741]:
+                      - generic [ref=e4742]: "חסר: תעודת רכש"
+                      - generic [ref=e4743]: לעדכן בתפעול
+                    - generic [aria-hidden] [ref=e4744]: אלפא מערכות בע"מ · 21.11.2026 14:00 · תל אביב – אבן גבירול · הזמנה 1027
+                  - button "השלם פרטים" [ref=e4745] [cursor=pointer]
+                - listitem [ref=e4747]:
+                  - 'button "חסר: תעודת רכש, לעדכן בתפעול. בית ספר נווה עוז, הזמנה 1037" [ref=e4748] [cursor=pointer]':
+                    - generic [aria-hidden] [ref=e4749]:
+                      - generic [ref=e4750]: "חסר: תעודת רכש"
+                      - generic [ref=e4751]: לעדכן בתפעול
+                    - generic [aria-hidden] [ref=e4752]: בית ספר נווה עוז · 21.11.2026 15:00 · פתח תקווה – סגולה · הזמנה 1037
+                  - button "השלם פרטים" [ref=e4753] [cursor=pointer]
+                - listitem [ref=e4755]:
+                  - 'button "חסר: תעודת רכש, לעדכן בתפעול. בית ספר נווה עוז, הזמנה 1017" [ref=e4756] [cursor=pointer]':
+                    - generic [aria-hidden] [ref=e4757]:
+                      - generic [ref=e4758]: "חסר: תעודת רכש"
+                      - generic [ref=e4759]: לעדכן בתפעול
+                    - generic [aria-hidden] [ref=e4760]: בית ספר נווה עוז · 21.11.2026 20:00 · פתח תקווה – סגולה · הזמנה 1017
+                  - button "השלם פרטים" [ref=e4761] [cursor=pointer]
+            - group "מעקב 11" [ref=e4763]:
+              - paragraph [ref=e4764]:
+                - text: מעקב
+                - generic [ref=e4765]: "11"
+              - list [ref=e4766]:
+                - listitem [ref=e4767]:
+                  - button "לעדכן בתפעול. קבוצת רימון הייטק, הזמנה 1024" [ref=e4768] [cursor=pointer]:
+                    - generic [ref=e4770]: לעדכן בתפעול
+                    - generic [aria-hidden] [ref=e4771]: קבוצת רימון הייטק · 20.11.2026 11:30 · תל אביב – אבן גבירול · הזמנה 1024
+                  - button "סמן עודכן" [ref=e4772] [cursor=pointer]
+                - listitem [ref=e4774]:
+                  - button "לעדכן בתפעול. סטודיו קו ישר, הזמנה 1034" [ref=e4775] [cursor=pointer]:
+                    - generic [ref=e4777]: לעדכן בתפעול
+                    - generic [aria-hidden] [ref=e4778]: סטודיו קו ישר · 20.11.2026 12:30 · פתח תקווה – סגולה · הזמנה 1034
+                  - button "סמן עודכן" [ref=e4779] [cursor=pointer]
+                - listitem [ref=e4781]:
+                  - button "לעדכן בתפעול. מרכז רפואי שקד, הזמנה 1016" [ref=e4782] [cursor=pointer]:
+                    - generic [ref=e4784]: לעדכן בתפעול
+                    - generic [aria-hidden] [ref=e4785]: מרכז רפואי שקד · 20.11.2026 13:30 · ירושלים – תלפיות · הזמנה 1016
+                  - button "סמן עודכן" [ref=e4786] [cursor=pointer]
+                - listitem [ref=e4788]:
+                  - button "לעדכן בתפעול. סטודיו קו ישר, הזמנה 1026" [ref=e4789] [cursor=pointer]:
+                    - generic [ref=e4791]: לעדכן בתפעול
+                    - generic [aria-hidden] [ref=e4792]: סטודיו קו ישר · 20.11.2026 13:30 · רמת גן – ביאליק · הזמנה 1026
+                  - button "סמן עודכן" [ref=e4793] [cursor=pointer]
+                - listitem [ref=e4795]:
+                  - button "לעדכן בתפעול. קבוצת רימון הייטק, הזמנה 1036" [ref=e4796] [cursor=pointer]:
+                    - generic [ref=e4798]: לעדכן בתפעול
+                    - generic [aria-hidden] [ref=e4799]: קבוצת רימון הייטק · 20.11.2026 14:30 · תל אביב – אבן גבירול · הזמנה 1036
+                  - button "סמן עודכן" [ref=e4800] [cursor=pointer]
+                - listitem [ref=e4802]:
+                  - button "לעדכן בתפעול. קבוצת רימון הייטק, הזמנה 1028" [ref=e4803] [cursor=pointer]:
+                    - generic [ref=e4805]: לעדכן בתפעול
+                    - generic [aria-hidden] [ref=e4806]: קבוצת רימון הייטק · 20.11.2026 15:30 · פתח תקווה – סגולה · הזמנה 1028
+                  - button "סמן עודכן" [ref=e4807] [cursor=pointer]
+                - listitem [ref=e4809]:
+                  - button "לעדכן בתפעול. סטודיו קו ישר, הזמנה 1038" [ref=e4810] [cursor=pointer]:
+                    - generic [ref=e4812]: לעדכן בתפעול
+                    - generic [aria-hidden] [ref=e4813]: סטודיו קו ישר · 20.11.2026 16:30 · רמת גן – ביאליק · הזמנה 1038
+                  - button "סמן עודכן" [ref=e4814] [cursor=pointer]
+                - listitem [ref=e4816]:
+                  - button "לעדכן בתפעול. סטודיו קו ישר, הזמנה 1030" [ref=e4817] [cursor=pointer]:
+                    - generic [ref=e4819]: לעדכן בתפעול
+                    - generic [aria-hidden] [ref=e4820]: סטודיו קו ישר · 20.11.2026 17:30 · תל אביב – אבן גבירול · הזמנה 1030
+                  - button "סמן עודכן" [ref=e4821] [cursor=pointer]
+                - listitem [ref=e4823]:
+                  - button "לעדכן בתפעול. קבוצת רימון הייטק, הזמנה 1032" [ref=e4824] [cursor=pointer]:
+                    - generic [ref=e4826]: לעדכן בתפעול
+                    - generic [aria-hidden] [ref=e4827]: קבוצת רימון הייטק · 21.11.2026 10:30 · רמת גן – ביאליק · הזמנה 1032
+                  - button "סמן עודכן" [ref=e4828] [cursor=pointer]
+                - listitem [ref=e4830]:
+                  - button "לעדכן בתפעול. סטודיו קו ישר, הזמנה 1014" [ref=e4831] [cursor=pointer]:
+                    - generic [ref=e4833]: לעדכן בתפעול
+                    - generic [aria-hidden] [ref=e4834]: סטודיו קו ישר · 21.11.2026 19:00 · תל אביב – אבן גבירול · הזמנה 1014
+                  - button "סמן עודכן" [ref=e4835] [cursor=pointer]
+                - listitem [ref=e4837]:
+                  - button "לעדכן בתפעול. סטודיו קו ישר, הזמנה 1012" [ref=e4838] [cursor=pointer]:
+                    - generic [ref=e4840]: לעדכן בתפעול
+                    - generic [aria-hidden] [ref=e4841]: סטודיו קו ישר · 22.11.2026 18:30 · תל אביב – אבן גבירול · הזמנה 1012
+                  - button "סמן עודכן" [ref=e4842] [cursor=pointer]
+          - region "משימות מעקב" [ref=e4844]:
+            - generic [ref=e4845]:
+              - heading "משימות מעקב" [level=2] [ref=e4846]
+              - generic [ref=e4847]: 3 פתוחות
+            - group "היום" [ref=e4859]:
+              - paragraph [ref=e4860]:
+                - text: היום
+                - generic [ref=e4861]: "1"
+              - list [ref=e4862]:
+                - listitem [ref=e4863]:
+                  - 'checkbox "סמן כבוצע: להתקשר אחרי הזמנת הניסיון" [ref=e4865] [cursor=pointer]'
+                  - generic [ref=e4866]:
+                    - generic [ref=e4867]: להתקשר אחרי הזמנת הניסיון
+                    - generic [ref=e4868]:
+                      - link "בית חולים הדסה – מחלקה פנימית" [ref=e4869] [cursor=pointer]:
+                        - /url: "#/leads/l4"
+                      - text: (ליד) · היום · אלון ברגר
+            - group "בהמשך" [ref=e4870]:
+              - paragraph [ref=e4871]:
+                - text: בהמשך
+                - generic [ref=e4872]: "2"
+              - list [ref=e4873]:
+                - listitem [ref=e4874]:
+                  - 'checkbox "סמן כבוצע: לבדוק אם אישרו את ההצעה" [ref=e4876] [cursor=pointer]'
+                  - generic [ref=e4877]:
+                    - generic [ref=e4878]: לבדוק אם אישרו את ההצעה
+                    - generic [ref=e4879]:
+                      - link "מכללת אופק" [ref=e4880] [cursor=pointer]:
+                        - /url: "#/leads/l3"
+                      - text: (ליד) · מחר · אלון ברגר
+                - listitem [ref=e4881]:
+                  - 'checkbox "סמן כבוצע: לקבוע פגישה" [ref=e4883] [cursor=pointer]'
+                  - generic [ref=e4884]:
+                    - generic [ref=e4885]: לקבוע פגישה
+                    - generic [ref=e4886]:
+                      - link "גלובל לוגיסטיקה" [ref=e4887] [cursor=pointer]:
+                        - /url: "#/leads/l5"
+                      - text: (ליד) · 20.11.2026 · אלון ברגר
+  - status:
+    - generic [ref=e4889]:
+      - generic [ref=e4893]: משימה סומנה כבוצעה · עיריית גבעתיים – מחלקת חינוך
+      - button "בטל" [ref=e4894] [cursor=pointer]
+      - button "סגור הודעה" [ref=e4898] [cursor=pointer]

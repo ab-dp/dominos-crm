@@ -1,0 +1,29 @@
+- generic [ref=f98e2]:
+  - generic [ref=f98e9]:
+    - generic [ref=f98e11]:
+      - paragraph [ref=f98e17]: מערכת CRM
+      - paragraph [ref=f98e18]: ניהול לקוחות עסקיים והזמנות
+    - main [ref=f98e19]:
+      - generic [ref=f98e22]:
+        - paragraph [ref=f98e23]: מוקד הזמנות עסקיות
+        - heading "התחברות" [level=1] [ref=f98e24]
+        - paragraph [ref=f98e25]: ברוכים הבאים. הזינו את פרטי החשבון כדי להמשיך.
+        - button "התחברות עם Google" [ref=f98e26] [cursor=pointer]
+        - separator [ref=f98e33]:
+          - generic [ref=f98e34]: או באמצעות כתובת מייל
+        - generic [ref=f98e35]:
+          - generic [ref=f98e36]:
+            - generic [ref=f98e37]: כתובת מייל
+            - textbox "כתובת מייל" [active] [ref=f98e38]
+          - generic [ref=f98e39]:
+            - generic [ref=f98e40]: סיסמה
+            - generic [ref=f98e41]:
+              - textbox "סיסמה הצג סיסמה" [ref=f98e42]
+              - button "הצג סיסמה" [ref=f98e43] [cursor=pointer]
+          - button "התחברות" [ref=f98e47] [cursor=pointer]
+        - paragraph [ref=f98e49]:
+          - text: עדיין אין לכם חשבון?
+          - button "לבקשת גישה" [ref=f98e50] [cursor=pointer]
+        - paragraph [ref=f98e51]: שכחתם את הסיסמה? יש לפנות למנהל המוקד.
+      - paragraph [ref=f98e52]: הגישה מיועדת לצוות המוקד בלבד · כל חשבון מאושר על ידי מנהל המערכת
+  - status

@@ -1,0 +1,122 @@
+- generic [ref=e2]:
+  - generic [ref=e9]:
+    - link "דלג לתוכן" [ref=e10] [cursor=pointer]:
+      - /url: "#main"
+    - banner [ref=e11]:
+      - 'button "חיפוש: הזמנה, לקוח, מס'' Q, ח.פ, טלפון (/)" [ref=e12]':
+        - generic [ref=e16]: "חיפוש: הזמנה, לקוח, מס' Q, ח.פ, טלפון…"
+        - generic [ref=e17]: /
+      - generic [ref=e18]:
+        - button "הזמנה חדשה" [ref=e19] [cursor=pointer]:
+          - generic [aria-hidden] [ref=e22]: "N"
+        - generic [ref=e23]:
+          - generic [aria-hidden] [ref=e24]: א
+          - generic [ref=e25]:
+            - generic [ref=e26]: אלון ברגר
+            - generic [ref=e27]: מנהל מערכת
+          - button "התנתק" [ref=e28] [cursor=pointer]
+    - navigation "ניווט ראשי" [ref=e33]:
+      - link "Domino's CRM – חזרה למסך היום" [ref=e34] [cursor=pointer]:
+        - /url: "#/today"
+      - generic [ref=e35]:
+        - generic [ref=e36]:
+          - paragraph [ref=e37]: עבודה יומית
+          - list [ref=e38]:
+            - listitem [ref=e39]:
+              - link "היום 9" [ref=e40] [cursor=pointer]:
+                - /url: "#/today"
+                - generic [ref=e45]: היום
+                - generic [ref=e46]: "9"
+            - listitem [ref=e47]:
+              - link "הזמנות" [ref=e48] [cursor=pointer]:
+                - /url: "#/orders"
+            - listitem [ref=e54]:
+              - link "בורד" [ref=e55] [cursor=pointer]:
+                - /url: "#/board"
+            - listitem [ref=e63]:
+              - link "הצעות מחיר 1" [ref=e64] [cursor=pointer]:
+                - /url: "#/quotes"
+                - generic [ref=e69]: הצעות מחיר
+                - generic [ref=e70]: "1"
+            - listitem [ref=e71]:
+              - link "סיכום לתפעול" [ref=e72] [cursor=pointer]:
+                - /url: "#/ops"
+            - listitem [ref=e80]:
+              - link "חריגים ומשימות 2" [ref=e2953] [cursor=pointer]:
+                - /url: "#/exceptions"
+                - generic [ref=e85]: חריגים ומשימות
+                - generic [ref=e86]: "2"
+        - generic [ref=e87]:
+          - paragraph [ref=e88]: מאגרים
+          - list [ref=e89]:
+            - listitem [ref=e90]:
+              - link "לקוחות" [ref=e91] [cursor=pointer]:
+                - /url: "#/customers"
+            - listitem [ref=e99]:
+              - link "לקוחות פוטנציאליים 1" [ref=e4888] [cursor=pointer]:
+                - /url: "#/leads"
+                - generic [ref=e106]: לקוחות פוטנציאליים
+                - generic [ref=e107]: "1"
+            - listitem [ref=e108]:
+              - link "מחירונים" [ref=e109] [cursor=pointer]:
+                - /url: "#/pricelists"
+            - listitem [ref=e116]:
+              - link "סניפים ואשכולות" [ref=e117] [cursor=pointer]:
+                - /url: "#/branches"
+        - generic [ref=e124]:
+          - paragraph [ref=e125]: ניהול
+          - list [ref=e126]:
+            - listitem [ref=e127]:
+              - link "דוחות" [ref=e128] [cursor=pointer]:
+                - /url: "#/reports"
+            - listitem [ref=e133]:
+              - link "הגדרות 1" [ref=e134] [cursor=pointer]:
+                - /url: "#/settings"
+                - generic [ref=e139]: הגדרות
+                - generic [ref=e140]: "1"
+      - generic [ref=e141]:
+        - link "מדריך סגנון" [ref=e142] [cursor=pointer]:
+          - /url: "#/styleguide"
+        - button "קפל תפריט" [expanded] [ref=e151] [cursor=pointer]
+    - main [ref=e157]:
+      - generic [ref=e5753]:
+        - generic [ref=e5755]:
+          - heading "דוחות" [level=1] [ref=e5756]
+          - paragraph [ref=e5757]: לפי תאריך אספקה וסכום Q, בלי הזמנות שבוטלו.
+        - link "סגירת חודש השלמת חוסרים · בדיקת הקפות · העברה להנהלת חשבונות · נעילה עם סיכומים קפואים" [ref=e5758] [cursor=pointer]:
+          - /url: "#/reports/close"
+          - generic [ref=e5763]:
+            - generic [ref=e5764]: סגירת חודש
+            - generic [ref=e5765]: השלמת חוסרים · בדיקת הקפות · העברה להנהלת חשבונות · נעילה עם סיכומים קפואים
+        - generic [ref=e5766]:
+          - link "סיכום תקופה כל ההזמנות בתקופה וסיכום לפי יום, עמידה בזמנים, לקוח וסניף – עם ייצוא לאקסל מוכן להנהלה" [ref=e5767] [cursor=pointer]:
+            - /url: "#/reports/period"
+            - generic [ref=e5771]:
+              - generic [ref=e5772]: סיכום תקופה
+              - generic [ref=e5773]: כל ההזמנות בתקופה וסיכום לפי יום, עמידה בזמנים, לקוח וסניף – עם ייצוא לאקסל מוכן להנהלה
+          - link "דוח מפורט כל ההזמנות בתקופה – שורה לכל הזמנה עם כל הפרטים, ולמעלה כמה סופקו, באיחור, חלקית ובוטלו" [ref=e5774] [cursor=pointer]:
+            - /url: "#/reports/summary"
+            - generic [ref=e5778]:
+              - generic [ref=e5779]: דוח מפורט
+              - generic [ref=e5780]: כל ההזמנות בתקופה – שורה לכל הזמנה עם כל הפרטים, ולמעלה כמה סופקו, באיחור, חלקית ובוטלו
+          - link "לפי לקוח מי מזמין הכי הרבה – הזמנות, סך, ממוצע וחלק מהסך" [ref=e5781] [cursor=pointer]:
+            - /url: "#/reports/customers"
+            - generic [ref=e5785]:
+              - generic [ref=e5786]: לפי לקוח
+              - generic [ref=e5787]: מי מזמין הכי הרבה – הזמנות, סך, ממוצע וחלק מהסך
+          - 'link "לפי סניף ואשכול הזמנות וסך לכל סניף, ואיכות האספקה: בזמן, באיחור, חלקית ובוטלו" [ref=e5788] [cursor=pointer]':
+            - /url: "#/reports/branches"
+            - generic [ref=e5792]:
+              - generic [ref=e5793]: לפי סניף ואשכול
+              - generic [ref=e5794]: "הזמנות וסך לכל סניף, ואיכות האספקה: בזמן, באיחור, חלקית ובוטלו"
+          - link "הקפות הקפות לפי לקוח וטלפון הקפה, לבדיקה מול דוח הקופה" [ref=e5795] [cursor=pointer]:
+            - /url: "#/reports/credit"
+            - generic [ref=e5799]:
+              - generic [ref=e5800]: הקפות
+              - generic [ref=e5801]: הקפות לפי לקוח וטלפון הקפה, לבדיקה מול דוח הקופה
+          - link "לפי עובד כמה הזמנות כל עובד טיפל בהן, באיזה סכום, ואיך הן נסגרו" [ref=e5802] [cursor=pointer]:
+            - /url: "#/reports/team"
+            - generic [ref=e5806]:
+              - generic [ref=e5807]: לפי עובד
+              - generic [ref=e5808]: כמה הזמנות כל עובד טיפל בהן, באיזה סכום, ואיך הן נסגרו
+  - status

@@ -1,0 +1,233 @@
+- generic [ref=f4e2]:
+  - generic [ref=f4e1225]:
+    - link "דלג לתוכן" [ref=f4e1226] [cursor=pointer]:
+      - /url: "#main"
+    - banner [ref=f4e1227]:
+      - 'button "חיפוש: הזמנה, לקוח, מס'' Q, מס'' קריאה, ח.פ, טלפון" [ref=f4e1228]':
+        - generic [ref=f4e1232]: "חיפוש: הזמנה, לקוח, מס' Q, מס' קריאה, ח.פ, טלפון…"
+      - generic [ref=f4e1233]:
+        - button "הזמנה חדשה" [ref=f4e1234] [cursor=pointer]
+        - generic [ref=f4e1237]:
+          - generic [aria-hidden] [ref=f4e1238]: א
+          - generic [ref=f4e1239]:
+            - generic [ref=f4e1240]: אלון ברגר
+            - generic [ref=f4e1241]: מנהל מערכת
+          - button "התנתק" [ref=f4e1242] [cursor=pointer]
+    - navigation "ניווט ראשי" [ref=f4e1247]:
+      - link "Domino's CRM – חזרה למסך היום" [ref=f4e1248] [cursor=pointer]:
+        - /url: "#/today"
+      - generic [ref=f4e1249]:
+        - generic [ref=f4e1250]:
+          - paragraph [ref=f4e1251]: עבודה יומית
+          - list [ref=f4e1252]:
+            - listitem [ref=f4e1253]:
+              - link "היום 6" [ref=f4e1254] [cursor=pointer]:
+                - /url: "#/today"
+                - generic [ref=f4e1259]: היום
+                - generic [ref=f4e1260]: "6"
+            - listitem [ref=f4e1261]:
+              - link "הזמנות" [ref=f4e1262] [cursor=pointer]:
+                - /url: "#/orders"
+            - listitem [ref=f4e1268]:
+              - link "סיכום לתפעול" [ref=f4e1269] [cursor=pointer]:
+                - /url: "#/ops"
+            - listitem [ref=f4e1277]:
+              - link "משימות וחריגים 3" [ref=f4e1278] [cursor=pointer]:
+                - /url: "#/exceptions"
+                - generic [ref=f4e1282]: משימות וחריגים
+                - generic [ref=f4e1283]: "3"
+        - generic [ref=f4e1284]:
+          - paragraph [ref=f4e1285]: לקוחות ומכירות
+          - list [ref=f4e1286]:
+            - listitem [ref=f4e1287]:
+              - link "לקוחות" [ref=f4e1288] [cursor=pointer]:
+                - /url: "#/customers"
+            - listitem [ref=f4e1296]:
+              - link "הצעות מחיר 2" [ref=f4e1297] [cursor=pointer]:
+                - /url: "#/quotes"
+                - generic [ref=f4e1302]: הצעות מחיר
+                - generic [ref=f4e1303]: "2"
+            - listitem [ref=f4e1304]:
+              - link "לקוחות פוטנציאליים 3" [ref=f4e1305] [cursor=pointer]:
+                - /url: "#/leads"
+                - generic [ref=f4e1311]: לקוחות פוטנציאליים
+                - generic [ref=f4e1312]: "3"
+        - generic [ref=f4e1313]:
+          - paragraph [ref=f4e1314]: קטלוג
+          - list [ref=f4e1315]:
+            - listitem [ref=f4e1316]:
+              - link "תפריט ומחירונים" [ref=f4e1317] [cursor=pointer]:
+                - /url: "#/pricelists"
+            - listitem [ref=f4e1324]:
+              - link "סניפים ואשכולות" [ref=f4e1325] [cursor=pointer]:
+                - /url: "#/branches"
+        - generic [ref=f4e1332]:
+          - paragraph [ref=f4e1333]: ניהול
+          - list [ref=f4e1334]:
+            - listitem [ref=f4e1335]:
+              - link "בורד" [ref=f4e1336] [cursor=pointer]:
+                - /url: "#/board"
+            - listitem [ref=f4e1344]:
+              - link "דוחות" [ref=f4e1345] [cursor=pointer]:
+                - /url: "#/reports"
+            - listitem [ref=f4e1350]:
+              - link "הגדרות 1" [ref=f4e1351] [cursor=pointer]:
+                - /url: "#/settings"
+                - generic [ref=f4e1356]: הגדרות
+                - generic [ref=f4e1357]: "1"
+      - generic [ref=f4e1358]:
+        - link "מדריך סגנון" [ref=f4e1359] [cursor=pointer]:
+          - /url: "#/styleguide"
+        - button "קפל תפריט" [expanded] [ref=f4e1368] [cursor=pointer]
+    - main [ref=f4e1374]:
+      - generic [ref=f4e1401]:
+        - link "מחירונים" [ref=f4e1402] [cursor=pointer]:
+          - /url: "#/pricelists"
+        - generic [ref=f4e1405]:
+          - generic [ref=f4e1406]:
+            - heading "תפריט" [level=1] [ref=f4e1407]
+            - paragraph [ref=f4e1408]: קטגוריות, סוגים ושלבי בחירה
+          - button "נשמר" [disabled] [ref=f4e1410]
+        - region "בדיקת התפריט · 1" [ref=f4e1416]:
+          - heading "בדיקת התפריט · 1" [level=2] [ref=f4e1418]
+          - list [ref=f4e1422]:
+            - listitem [ref=f4e1423]:
+              - generic [ref=f4e1424]: "כריכים › כריך צמחוני: בשורה ייכתב \"כריך צמחוני כריך פסטו גבינות\""
+              - button "קצר ל\"כריך פסטו גבינות\"" [ref=f4e1425] [cursor=pointer]
+          - paragraph [ref=f4e1426]: התיקונים נכנסים לטיוטה – בודקים בתצוגה החיה ושומרים ב"שמור תפריט"
+        - generic [ref=f4e1427]:
+          - region "עץ התפריט" [ref=f4e1428]:
+            - generic [ref=f4e1429]:
+              - paragraph [ref=f4e1430]: קטגוריות
+              - list [ref=f4e1431]:
+                - listitem [ref=f4e1432]:
+                  - button "פיצות" [ref=f4e1433] [cursor=pointer]
+                  - generic [ref=f4e1434]: 9 סוגים
+                  - generic [ref=f4e1435]:
+                    - 'button "הזז למעלה: פיצות" [disabled] [ref=f4e1436]'
+                    - 'button "הזז למטה: פיצות" [ref=f4e1439] [cursor=pointer]'
+                    - 'button "שנה שם: פיצות" [ref=f4e1442] [cursor=pointer]'
+                    - 'button "השבת: פיצות" [ref=f4e1446] [cursor=pointer]': השבת
+                - listitem [ref=f4e1447]:
+                  - button "ליד הפיצה" [ref=f4e1448] [cursor=pointer]
+                  - generic [ref=f4e1449]: 14 סוגים
+                  - generic [ref=f4e1450]:
+                    - 'button "הזז למעלה: ליד הפיצה" [ref=f4e1451] [cursor=pointer]'
+                    - 'button "הזז למטה: ליד הפיצה" [ref=f4e1454] [cursor=pointer]'
+                    - 'button "שנה שם: ליד הפיצה" [ref=f4e1457] [cursor=pointer]'
+                    - 'button "השבת: ליד הפיצה" [ref=f4e1461] [cursor=pointer]': השבת
+                - listitem [ref=f4e1462]:
+                  - button "כריכים" [ref=f4e1463] [cursor=pointer]
+                  - generic [ref=f4e1464]: 2 סוגים
+                  - generic [ref=f4e1465]:
+                    - 'button "הזז למעלה: כריכים" [ref=f4e1466] [cursor=pointer]'
+                    - 'button "הזז למטה: כריכים" [ref=f4e1469] [cursor=pointer]'
+                    - 'button "שנה שם: כריכים" [ref=f4e1472] [cursor=pointer]'
+                    - 'button "השבת: כריכים" [ref=f4e1476] [cursor=pointer]': השבת
+                - listitem [ref=f4e1477]:
+                  - button "קינוחים" [ref=f4e1478] [cursor=pointer]
+                  - generic [ref=f4e1479]: 8 סוגים
+                  - generic [ref=f4e1480]:
+                    - 'button "הזז למעלה: קינוחים" [ref=f4e1481] [cursor=pointer]'
+                    - 'button "הזז למטה: קינוחים" [ref=f4e1484] [cursor=pointer]'
+                    - 'button "שנה שם: קינוחים" [ref=f4e1487] [cursor=pointer]'
+                    - 'button "השבת: קינוחים" [ref=f4e1491] [cursor=pointer]': השבת
+                - listitem [ref=f4e1492]:
+                  - button "משקאות" [ref=f4e1493] [cursor=pointer]
+                  - generic [ref=f4e1494]: 2 סוגים
+                  - generic [ref=f4e1495]:
+                    - 'button "הזז למעלה: משקאות" [ref=f4e1496] [cursor=pointer]'
+                    - 'button "הזז למטה: משקאות" [ref=f4e1499] [cursor=pointer]'
+                    - 'button "שנה שם: משקאות" [ref=f4e1502] [cursor=pointer]'
+                    - 'button "השבת: משקאות" [ref=f4e1506] [cursor=pointer]': השבת
+                - listitem [ref=f4e1507]:
+                  - button "רטבים ועוד" [ref=f4e1508] [cursor=pointer]
+                  - generic [ref=f4e1509]: 15 סוגים
+                  - generic [ref=f4e1510]:
+                    - 'button "הזז למעלה: רטבים ועוד" [ref=f4e1511] [cursor=pointer]'
+                    - 'button "הזז למטה: רטבים ועוד" [disabled] [ref=f4e1514]'
+                    - 'button "שנה שם: רטבים ועוד" [ref=f4e1517] [cursor=pointer]'
+                    - 'button "השבת: רטבים ועוד" [ref=f4e1521] [cursor=pointer]': השבת
+              - generic [ref=f4e1522]:
+                - textbox "קטגוריה חדשה" [ref=f4e1523]
+                - button "הוסף" [disabled] [ref=f4e1524]
+            - list "קטגוריות מערכת" [ref=f4e1527]:
+              - listitem [ref=f4e1528]: משלוח
+              - listitem [ref=f4e1532]: שונות
+          - region "כריכים" [ref=f4e1849]:
+            - heading "כריכים" [level=2] [ref=f4e1850]
+            - group "שלבי הבחירה" [ref=f4e1538]:
+              - generic [ref=f4e1540] [cursor=pointer]:
+                - checkbox "וריאציה" [checked] [ref=f4e1541]
+                - generic [ref=f4e1542]: וריאציה
+              - generic [ref=f4e1544] [cursor=pointer]:
+                - checkbox "סוג תוספת" [ref=f4e1545]
+                - generic [ref=f4e1546]: סוג תוספת
+              - generic [ref=f4e1548] [cursor=pointer]:
+                - checkbox "טקסט תוספות" [ref=f4e1549]
+                - generic [ref=f4e1550]: טקסט תוספות
+              - generic [ref=f4e1552] [cursor=pointer]:
+                - checkbox "חלוקה" [ref=f4e1553]
+                - generic [ref=f4e1554]: חלוקה
+            - generic [ref=f4e1851]:
+              - paragraph [ref=f4e1852]: סוגים
+              - list [ref=f4e1853]:
+                - listitem [ref=f4e1854]:
+                  - generic [ref=f4e1855]: כריך צמחוני
+                  - generic [ref=f4e1856]: 3 וריאציות
+                  - generic [ref=f4e1857]:
+                    - button "הגדרות – כריך צמחוני" [ref=f4e1858] [cursor=pointer]: הגדרות
+                    - 'button "הזז למעלה: כריך צמחוני" [disabled] [ref=f4e1859]'
+                    - 'button "הזז למטה: כריך צמחוני" [ref=f4e1862] [cursor=pointer]'
+                    - 'button "שנה שם: כריך צמחוני" [ref=f4e1865] [cursor=pointer]'
+                    - 'button "השבת: כריך צמחוני" [ref=f4e1869] [cursor=pointer]': השבת
+                - listitem [ref=f4e1870]:
+                  - generic [ref=f4e1871]: כריך בשרי
+                  - generic [ref=f4e1872]: 6 וריאציות
+                  - generic [ref=f4e1873]:
+                    - button "הגדרות – כריך בשרי" [ref=f4e1874] [cursor=pointer]: הגדרות
+                    - 'button "הזז למעלה: כריך בשרי" [ref=f4e1875] [cursor=pointer]'
+                    - 'button "הזז למטה: כריך בשרי" [disabled] [ref=f4e1878]'
+                    - 'button "שנה שם: כריך בשרי" [ref=f4e1881] [cursor=pointer]'
+                    - 'button "השבת: כריך בשרי" [ref=f4e1885] [cursor=pointer]': השבת
+              - generic [ref=f4e1886]:
+                - textbox "סוג חדש" [ref=f4e1887]
+                - button "הוסף" [disabled] [ref=f4e1888]
+          - complementary "תצוגה חיה של הבוחר" [ref=f4e1812]:
+            - paragraph [ref=f4e1813]: תצוגה חיה
+            - group "בוחר פריטים" [ref=f4e1814]:
+              - generic [ref=f4e1815]:
+                - tablist "קטגוריה" [ref=f4e1816]:
+                  - tab "פיצות" [ref=f4e1817] [cursor=pointer]
+                  - tab "ליד הפיצה" [ref=f4e1818] [cursor=pointer]
+                  - tab "כריכים" [selected] [ref=f4e1819] [cursor=pointer]
+                  - tab "קינוחים" [ref=f4e1820] [cursor=pointer]
+                  - tab "משקאות" [ref=f4e1821] [cursor=pointer]
+                  - tab "רטבים ועוד" [ref=f4e1822] [cursor=pointer]
+                  - tab "אחר" [ref=f4e1823] [cursor=pointer]
+                - combobox "חיפוש מנה בתפריט" [ref=f4e1825]
+              - generic [ref=f4e1826]:
+                - group "סוג" [ref=f4e1827]:
+                  - generic [ref=f4e1829]:
+                    - button "כריך צמחוני" [pressed] [ref=f4e1891] [cursor=pointer]
+                    - button "כריך בשרי" [ref=f4e1892] [cursor=pointer]
+                - group "כמות לכל גרסה" [ref=f4e1893]:
+                  - generic [ref=f4e1896]:
+                    - generic [ref=f4e1897]:
+                      - textbox "כמות – כריך צמחוני כריך פסטו גבינות" [active] [ref=f4e1898]:
+                        - /placeholder: "0"
+                      - generic [ref=f4e1899]: כריך צמחוני כריך פסטו גבינות
+                      - generic [ref=f4e1900]: חסר מחיר
+                    - generic [ref=f4e1901]:
+                      - textbox "כמות – כריך צמחוני כריך סופר ויגן (צמחוני)" [ref=f4e1902]:
+                        - /placeholder: "0"
+                      - generic [ref=f4e1903]: כריך צמחוני כריך סופר ויגן (צמחוני)
+                      - generic [ref=f4e1904]: חסר מחיר
+                    - generic [ref=f4e1905]:
+                      - textbox "כמות – כריך צמחוני כריך יווני חזק" [ref=f4e1906]:
+                        - /placeholder: "0"
+                      - generic [ref=f4e1907]: כריך צמחוני כריך יווני חזק
+                      - generic [ref=f4e1908]: חסר מחיר
+                - button "הוסף" [disabled] [ref=f4e1911]
+              - status [ref=f4e1848]
+  - status

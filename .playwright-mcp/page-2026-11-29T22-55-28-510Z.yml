@@ -1,0 +1,478 @@
+- generic:
+  - generic:
+    - generic:
+      - link [aria-hidden]:
+        - /url: "#main"
+        - text: דלג לתוכן
+      - banner [aria-hidden]:
+        - button:
+          - generic: "חיפוש: הזמנה, לקוח, מס' Q, מס' קריאה, ח.פ, טלפון…"
+        - generic:
+          - button:
+            - generic: הזמנה חדשה
+          - generic:
+            - generic [aria-hidden]: א
+            - generic:
+              - generic: אלון ברגר
+              - generic: מנהל מערכת
+            - button:
+              - generic: התנתק
+      - navigation [aria-hidden]:
+        - link:
+          - /url: "#/today"
+        - generic:
+          - generic:
+            - paragraph: עבודה יומית
+            - list:
+              - listitem:
+                - link:
+                  - /url: "#/today"
+                  - generic: היום
+                  - generic: "6"
+              - listitem:
+                - link:
+                  - /url: "#/orders"
+                  - generic: הזמנות
+              - listitem:
+                - link:
+                  - /url: "#/ops"
+                  - generic: סיכום לתפעול
+              - listitem:
+                - link:
+                  - /url: "#/exceptions"
+                  - generic: משימות וחריגים
+                  - generic: "4"
+          - generic:
+            - paragraph: לקוחות ומכירות
+            - list:
+              - listitem:
+                - link:
+                  - /url: "#/customers"
+                  - generic: לקוחות
+              - listitem:
+                - link:
+                  - /url: "#/quotes"
+                  - generic: הצעות מחיר
+                  - generic: "2"
+              - listitem:
+                - link:
+                  - /url: "#/leads"
+                  - generic: לקוחות פוטנציאליים
+                  - generic: "3"
+          - generic:
+            - paragraph: קטלוג
+            - list:
+              - listitem:
+                - link:
+                  - /url: "#/pricelists"
+                  - generic: תפריט ומחירונים
+              - listitem:
+                - link:
+                  - /url: "#/branches"
+                  - generic: סניפים ואשכולות
+          - generic:
+            - paragraph: ניהול
+            - list:
+              - listitem:
+                - link:
+                  - /url: "#/board"
+                  - generic: בורד
+              - listitem:
+                - link:
+                  - /url: "#/reports"
+                  - generic: דוחות
+              - listitem:
+                - link:
+                  - /url: "#/settings"
+                  - generic: הגדרות
+                  - generic: "1"
+        - generic:
+          - link:
+            - /url: "#/styleguide"
+            - generic: מדריך סגנון
+          - button [expanded]:
+            - generic: קפל תפריט
+      - main:
+        - generic:
+          - generic:
+            - generic:
+              - generic:
+                - heading [level=1] [aria-hidden]: היום
+                - paragraph: יום שני 30.11.2026 · 6 משימות פתוחות · 7 הזמנות היום
+              - generic [aria-hidden]:
+                - group:
+                  - button [pressed]: כולם
+                  - button: שלי
+                - button:
+                  - generic: הורד היום ומחר
+            - generic:
+              - region "הזמנות היום":
+                - generic:
+                  - heading [level=2] [aria-hidden]: הזמנות היום
+                  - generic:
+                    - text: ירדו ל-Q
+                    - generic: "3"
+                    - text: מתוך 7
+                - generic [aria-hidden]:
+                  - progressbar
+                  - generic:
+                    - text: נשארו
+                    - generic: "4"
+                    - text: · חריגה מ-
+                    - generic: 12:00
+                - group [aria-hidden]:
+                  - heading [level=3]:
+                    - generic:
+                      - text: להקליד ל-Q
+                      - generic: "4"
+                  - list:
+                    - listitem:
+                      - generic: 02:30
+                      - button:
+                        - generic:
+                          - text: סטודיו קו ישר
+                          - generic:
+                            - text: הבאה בתור · בעוד שעה ו־
+                            - generic: "35"
+                            - text: דק'
+                        - generic: תל אביב – אבן גבירול · ₪1,240 · לא הועברה ל-Q · אשראי לחיוב
+                      - generic: הגיע הזמן לחזור
+                      - generic:
+                        - generic:
+                          - button:
+                            - generic: ניסיתי שוב
+                          - button:
+                            - generic: שחרר
+                      - generic:
+                        - generic: הלקוח לא עונה · ניסיון 2
+                        - generic: · מאיה כהן לפני 40 דק'
+                    - listitem:
+                      - generic: 02:15
+                      - button:
+                        - generic: קבוצת רימון הייטק
+                        - generic: רמת גן – ביאליק · ₪1,240
+                      - generic: לא הועברה ל-Q
+                      - generic:
+                        - button:
+                          - generic: הקלד ל-Q
+                    - listitem:
+                      - generic: 05:00
+                      - button:
+                        - generic: סטודיו קו ישר
+                        - generic: תל אביב – אבן גבירול · ₪372
+                      - generic: אשראי לחיוב
+                      - generic:
+                        - button:
+                          - generic: הקלד ל-Q
+                    - listitem:
+                      - generic: 07:00
+                      - button:
+                        - generic: בית ספר נווה עוז
+                        - generic: פתח תקווה – סגולה · ₪1,240
+                      - generic:
+                        - button:
+                          - generic: הקלד ל-Q
+                - group [aria-hidden]:
+                  - heading [level=3]:
+                    - button [expanded]:
+                      - text: ירדו ל-Q
+                      - generic: "3"
+                  - list:
+                    - listitem:
+                      - generic: 03:30
+                      - button:
+                        - generic: אלפא מערכות בע"מ
+                        - generic: תל אביב – אבן גבירול · ₪1,240 · Q cs780
+                      - generic:
+                        - button:
+                          - generic: סמן סופקה
+                    - listitem:
+                      - generic: 04:00
+                      - button:
+                        - generic: בית ספר נווה עוז
+                        - generic: פתח תקווה – סגולה · ₪1,240 · Q cs669
+                      - generic:
+                        - button:
+                          - generic: סמן סופקה
+                    - listitem:
+                      - generic: 06:00
+                      - button:
+                        - generic: מרכז רפואי שקד
+                        - generic: ירושלים – תלפיות · ₪1,240 · Q cs701
+                      - generic:
+                        - button:
+                          - generic: סמן סופקה
+              - region [aria-hidden]:
+                - generic:
+                  - heading [level=2]: משימות פתוחות
+                  - generic: "6"
+                - group:
+                  - paragraph:
+                    - text: עכשיו
+                    - generic: "2"
+                  - list:
+                    - listitem:
+                      - link:
+                        - /url: "#/orders?tab=overdue"
+                        - generic [aria-hidden]:
+                          - generic: לסגור הזמנות שמועדן עבר
+                          - generic: סופקה / חלקית / באיחור
+                        - generic [aria-hidden]: "2"
+                    - listitem:
+                      - link:
+                        - /url: "#/orders?tab=today&filter=q"
+                        - generic [aria-hidden]:
+                          - generic: להקליד ל-Q
+                          - generic: הזמנות של היום · מתוכן 1 בהמתנה
+                        - generic [aria-hidden]: "4"
+                - group:
+                  - paragraph:
+                    - text: בהמשך היום
+                    - generic: "4"
+                  - list:
+                    - listitem:
+                      - link:
+                        - /url: "#/exceptions"
+                        - generic [aria-hidden]:
+                          - generic: לבדוק מול הקופה
+                          - generic: פער מול Q, אשראי שלא חויב, שינוי שלא עודכן
+                        - generic [aria-hidden]: "5"
+                    - listitem:
+                      - link:
+                        - /url: "#/exceptions?rule=8"
+                        - generic [aria-hidden]:
+                          - generic: להשלים פרטים חסרים
+                        - generic [aria-hidden]: "17"
+                    - listitem:
+                      - link:
+                        - /url: "#/exceptions"
+                        - generic [aria-hidden]:
+                          - generic: משימות מעקב להיום
+                        - generic [aria-hidden]: "3"
+                    - listitem:
+                      - link:
+                        - /url: "#/settings/users"
+                        - generic [aria-hidden]:
+                          - generic: בקשות הצטרפות לאישור
+                        - generic [aria-hidden]: "1"
+    - status
+  - dialog "הזמנה חדשה" [ref=e10]:
+    - generic [ref=e11]:
+      - heading "הזמנה חדשה" [level=2] [ref=e12]
+      - tablist "סוג ההזמנה" [ref=e13]:
+        - tab "הזמנה" [selected] [ref=e14] [cursor=pointer]
+        - tab "לקוח חדש" [ref=e18] [cursor=pointer]
+      - button "סגור" [ref=e22] [cursor=pointer]
+    - generic [ref=e26]:
+      - group "לקוח" [ref=e28]:
+        - generic [ref=e30]:
+          - generic [ref=e31]: בחר לקוחחובה
+          - button "בחר לקוחחובה" [ref=e32] [cursor=pointer]:
+            - generic [ref=e33]:
+              - generic [ref=e195]: חברת משפחות בדיקה
+              - generic [ref=e196]: קבוע
+      - group "מועד וסניף" [ref=e36]:
+        - generic [ref=e38]:
+          - generic [ref=e39]:
+            - generic [ref=e40]: תאריך אספקהחובה
+            - generic [ref=e41]:
+              - textbox "תאריך אספקהחובה קיצור תאריך יום שני" [ref=e42]: 2026-11-30
+              - group "קיצור תאריך" [ref=e43]:
+                - button "היום" [pressed] [ref=e44] [cursor=pointer]
+                - button "מחר" [ref=e45] [cursor=pointer]
+            - generic [ref=e46]: יום שני
+          - generic [ref=e47]:
+            - generic [ref=e48]: שעה
+            - textbox "שעה" [ref=e49]
+        - generic [ref=e52]:
+          - generic [ref=e53]: סניף
+          - button "סניף" [ref=e54] [cursor=pointer]:
+            - generic [ref=e55]:
+              - generic [ref=e197]: תל אביב – אבן גבירול
+              - generic [ref=e198]: מרכז
+        - generic [ref=e58]:
+          - generic [ref=e59]:
+            - generic [ref=e60]: ערוץחובה
+            - combobox "ערוץחובה" [ref=e61] [cursor=pointer]:
+              - option "בחר ערוץ…" [selected]
+              - option "מכירות"
+              - option "קובץ פעלטון"
+              - option "מייל"
+              - option "יום הולדת"
+              - option "מוקד"
+              - option "well-b"
+          - generic [ref=e62]:
+            - generic [ref=e63]: מספר קריאה
+            - textbox "מספר קריאה" [ref=e64]:
+              - /placeholder: לא חובה
+      - group "אספקה" [ref=e65]:
+        - generic [ref=e68]:
+          - generic [ref=e69]: סוג
+          - radiogroup "משלוח או איסוף" [ref=e70]:
+            - radio "משלוח" [checked] [ref=e71] [cursor=pointer]
+            - radio "איסוף עצמי" [ref=e72] [cursor=pointer]
+        - group "אנשי הקשר השמורים של הלקוח" [ref=e199]:
+          - generic [ref=e200]: האם זה איש הקשר?
+          - button "נועה רז · 054-6505051" [ref=e201] [cursor=pointer]:
+            - text: נועה רז ·
+            - generic [ref=e202]: 054-6505051
+        - generic [ref=e73]:
+          - generic [ref=e74]:
+            - generic [ref=e75]: איש קשר לקבלת ההזמנה
+            - textbox "איש קשר לקבלת ההזמנה" [ref=e76]:
+              - /placeholder: מי מקבל את ההזמנה
+          - generic [ref=e77]:
+            - generic [ref=e78]: טלפון
+            - textbox "טלפון" [ref=e79]:
+              - /placeholder: 05X-XXXXXXX
+        - generic [ref=e81]:
+          - generic [ref=e82]: כתובת אספקה
+          - textbox "כתובת אספקה" [ref=e83]:
+            - /placeholder: רחוב, מספר, עיר
+            - text: הארבעה 21, תל אביב
+      - group "פריטים ומחיר" [ref=e84]:
+        - generic [ref=e86]:
+          - generic [ref=e87]:
+            - generic [ref=e88]: מחירון
+            - combobox "מחירון" [ref=e89]:
+              - option "מחירון עסקי – משפחות – של הלקוח" [selected]
+              - option "מחירון עסקי 2026"
+              - option "מחירון עסקים"
+              - option "ללא מחירון"
+          - generic [ref=e203]: מחירי משלוח
+        - generic [ref=e90]:
+          - group "בוחר פריטים" [ref=e91]:
+            - generic [ref=e92]:
+              - tablist "קטגוריה" [ref=e93]:
+                - tab "פיצות" [selected] [ref=e94] [cursor=pointer]
+                - tab "ליד הפיצה" [ref=e95] [cursor=pointer]
+                - tab "כריכים 10" [ref=e246] [cursor=pointer]:
+                  - text: כריכים
+                  - generic [ref=e247]: "10"
+                - tab "קינוחים" [ref=e97] [cursor=pointer]
+                - tab "משקאות" [ref=e98] [cursor=pointer]
+                - tab "רטבים ועוד" [ref=e99] [cursor=pointer]
+                - tab "אחר" [ref=e100] [cursor=pointer]
+                - tab "משלוח" [ref=e101] [cursor=pointer]
+              - combobox "חיפוש מנה בתפריט" [ref=e103]
+            - generic [ref=e104]:
+              - group "סוג" [ref=e105]:
+                - generic [ref=e107]:
+                  - button "אישית" [ref=e301] [cursor=pointer]
+                  - button "משפחתית" [ref=e302] [cursor=pointer]
+                  - button "משפחתית עבה" [ref=e303] [cursor=pointer]
+                  - button "משפחתית MIX בשרית" [active] [pressed] [ref=e304] [cursor=pointer]
+                  - button "קצ'ו אה פפה" [ref=e305] [cursor=pointer]
+              - group "הרכב" [ref=e335]:
+                - generic [ref=e337]: פפרוני, סלמי, נקניקיות
+              - group "כמות ומחיר" [ref=e306]:
+                - generic [ref=e308]:
+                  - textbox "כמות" [ref=e309]: "1"
+                  - generic [aria-hidden] [ref=e310]: ×
+                  - textbox "מחיר ליחידה" [ref=e311]:
+                    - /placeholder: ₪
+                    - text: "72"
+                  - generic [ref=e323]: מחיר משפחה
+                  - generic [ref=e339]: ₪72
+                  - button "הוסף 1 יחידה" [ref=e312] [cursor=pointer]
+              - paragraph [ref=e334]: "ייכנס: 1 × משפחתית MIX בשרית — פפרוני, סלמי, נקניקיות"
+            - status [ref=e122]: "נוספו 10 כריכים: 6 כריך קרניבור עם מוצרלה, 4 כריך סלופי ג'ו"
+          - region "פריטים בהזמנה" [ref=e123]:
+            - generic [ref=e124]:
+              - heading "פריטים בהזמנה" [level=3] [ref=e125]
+              - generic [ref=e249]: 10 יח׳ · 2 שורות
+            - region "כריכים" [ref=e250]:
+              - paragraph [ref=e251]:
+                - text: כריכים
+                - generic [ref=e252]: · 10
+              - list [ref=e253]:
+                - listitem [ref=e254]:
+                  - generic [ref=e255]:
+                    - generic [ref=e256]: כריך קרניבור עם מוצרלה
+                    - generic [ref=e257]: חריג למנה
+                  - textbox "כמות – כריך קרניבור עם מוצרלה" [ref=e258]: "6"
+                  - generic [aria-hidden] [ref=e259]: ×
+                  - textbox "מחיר ליחידה – כריך קרניבור עם מוצרלה" [ref=e260]:
+                    - /placeholder: —
+                    - text: "34"
+                  - generic [ref=e261]: ₪204
+                  - generic [ref=e262]:
+                    - button "ערוך – כריך קרניבור עם מוצרלה" [ref=e263] [cursor=pointer]
+                    - button "שכפל – כריך קרניבור עם מוצרלה" [ref=e267] [cursor=pointer]
+                    - button "מחק – כריך קרניבור עם מוצרלה" [ref=e271] [cursor=pointer]
+                - listitem [ref=e275]:
+                  - generic [ref=e276]:
+                    - generic [ref=e277]: כריך סלופי ג'ו
+                    - generic [ref=e278]: מחיר משפחה
+                  - textbox "כמות – כריך סלופי ג'ו" [ref=e279]: "4"
+                  - generic [aria-hidden] [ref=e280]: ×
+                  - textbox "מחיר ליחידה – כריך סלופי ג'ו" [ref=e281]:
+                    - /placeholder: —
+                    - text: "30"
+                  - generic [ref=e282]: ₪120
+                  - generic [ref=e283]:
+                    - button "ערוך – כריך סלופי ג'ו" [ref=e284] [cursor=pointer]
+                    - button "שכפל – כריך סלופי ג'ו" [ref=e288] [cursor=pointer]
+                    - button "מחק – כריך סלופי ג'ו" [ref=e292] [cursor=pointer]
+            - generic [ref=e296]:
+              - text: סה״כ פריטים
+              - generic [ref=e297]: ₪324
+        - generic [ref=e128]:
+          - generic [ref=e129]:
+            - text: פריטים
+            - generic [ref=e130]: ₪324
+          - generic [ref=e131]:
+            - text: דמי משלוח
+            - textbox "דמי משלוח (₪)" [ref=e132]:
+              - /placeholder: "0"
+          - generic [ref=e133]:
+            - text: סה"כ לחיוב
+            - generic [ref=e134]: ₪324
+          - button "שנה סכום" [ref=e298] [cursor=pointer]
+      - group "תשלום" [ref=e135]:
+        - generic [ref=e137]:
+          - generic [ref=e138]:
+            - generic [ref=e139]: אמצעי תשלום
+            - radiogroup "אמצעי תשלום" [ref=e140]:
+              - radio "אשראי" [ref=e141] [cursor=pointer]
+              - radio "הקפה" [checked] [ref=e142] [cursor=pointer]
+              - radio "מזומן" [ref=e143] [cursor=pointer]
+              - radio "אחר" [ref=e144] [cursor=pointer]
+          - generic [ref=e204]:
+            - generic [ref=e205]: טלפון הקפה
+            - textbox "טלפון הקפה" [ref=e206]:
+              - /placeholder: 05X-XXXXXXX
+              - text: 054-6505050
+      - group "תעודת רכש" [ref=e145]:
+        - generic [ref=e148]:
+          - generic [ref=e149]: מס' תעודת רכש
+          - textbox "מס' תעודת רכש" [ref=e150]:
+            - /placeholder: אפשר גם אחר כך
+        - generic [ref=e151]:
+          - generic [ref=e154]: גרור לכאן קובץ, או
+          - button "צרף תעודת רכש" [ref=e155] [cursor=pointer]
+          - generic [ref=e157]: PDF או תמונה, עד 2MB
+      - group "הערות" [ref=e158]:
+        - generic [ref=e160]:
+          - generic [ref=e161]: הערות להזמנה
+          - textbox "הערות להזמנה" [ref=e162]:
+            - /placeholder: "למשל: להגיע לשער האחורי, להתקשר 10 דקות לפני"
+        - paragraph [ref=e163]:
+          - button "+ הערות להנהלת חשבונות" [ref=e164] [cursor=pointer]
+    - list "לפני השמירה" [ref=e207]:
+      - listitem [ref=e208]:
+        - generic [ref=e211]:
+          - text: "חובה לפני שמירה:"
+          - button "ערוץ" [ref=e212] [cursor=pointer]
+      - listitem [ref=e213]:
+        - generic [ref=e216]:
+          - text: "חסרים:"
+          - button "טלפון" [ref=e218] [cursor=pointer]
+          - generic [ref=e219]:
+            - text: ","
+            - button "שעה" [ref=e220] [cursor=pointer]
+          - text: – אפשר לשמור עכשיו, וההזמנה תסומן כחסרה עד שישלימו.
+    - generic [ref=e165]:
+      - button "שמור הזמנה עם 3 פרטים חסרים" [ref=e299] [cursor=pointer]
+      - button "ביטול" [ref=e168] [cursor=pointer]
+      - generic [ref=e300]: ₪324 · תל אביב – אבן גבירול

@@ -1,0 +1,571 @@
+- generic [active] [ref=f2e1]:
+  - generic [ref=f2e2]:
+    - generic [ref=f2e170]:
+      - link [aria-hidden] [ref=f2e1641] [cursor=pointer]:
+        - /url: "#main"
+        - text: דלג לתוכן
+      - banner [aria-hidden] [ref=f2e172]:
+        - button [ref=f2e1642]:
+          - generic [ref=f2e177]: "חיפוש: הזמנה, לקוח, מס' Q, מס' קריאה, ח.פ, טלפון…"
+        - generic [ref=f2e178]:
+          - button [ref=f2e1643] [cursor=pointer]:
+            - generic [ref=f2e181]: הזמנה חדשה
+          - generic [ref=f2e182]:
+            - generic [aria-hidden] [ref=f2e183]: א
+            - generic [ref=f2e184]:
+              - generic [ref=f2e185]: אלון ברגר
+              - generic [ref=f2e186]: מנהל מערכת
+            - button [ref=f2e1644] [cursor=pointer]:
+              - generic [ref=f2e191]: התנתק
+      - navigation [aria-hidden] [ref=f2e1645]:
+        - link [ref=f2e1646] [cursor=pointer]:
+          - /url: "#/today"
+        - generic [ref=f2e194]:
+          - generic [ref=f2e195]:
+            - paragraph [ref=f2e196]: עבודה יומית
+            - list [ref=f2e197]:
+              - listitem [ref=f2e198]:
+                - link [ref=f2e1647] [cursor=pointer]:
+                  - /url: "#/today"
+                  - generic [ref=f2e204]: היום
+                  - generic [ref=f2e205]: "6"
+              - listitem [ref=f2e206]:
+                - link [ref=f2e1648] [cursor=pointer]:
+                  - /url: "#/orders"
+                  - generic [ref=f2e212]: הזמנות
+              - listitem [ref=f2e213]:
+                - link [ref=f2e1649] [cursor=pointer]:
+                  - /url: "#/ops"
+                  - generic [ref=f2e221]: סיכום לתפעול
+              - listitem [ref=f2e222]:
+                - link [ref=f2e1650] [cursor=pointer]:
+                  - /url: "#/exceptions"
+                  - generic [ref=f2e227]: משימות וחריגים
+                  - generic [ref=f2e228]: "4"
+          - generic [ref=f2e229]:
+            - paragraph [ref=f2e230]: לקוחות ומכירות
+            - list [ref=f2e231]:
+              - listitem [ref=f2e232]:
+                - link [ref=f2e1651] [cursor=pointer]:
+                  - /url: "#/customers"
+                  - generic [ref=f2e240]: לקוחות
+              - listitem [ref=f2e241]:
+                - link [ref=f2e1652] [cursor=pointer]:
+                  - /url: "#/quotes"
+                  - generic [ref=f2e247]: הצעות מחיר
+                  - generic [ref=f2e248]: "2"
+              - listitem [ref=f2e249]:
+                - link [ref=f2e1653] [cursor=pointer]:
+                  - /url: "#/leads"
+                  - generic [ref=f2e256]: לקוחות פוטנציאליים
+                  - generic [ref=f2e257]: "3"
+          - generic [ref=f2e258]:
+            - paragraph [ref=f2e259]: קטלוג
+            - list [ref=f2e260]:
+              - listitem [ref=f2e261]:
+                - link [ref=f2e1654] [cursor=pointer]:
+                  - /url: "#/pricelists"
+                  - generic [ref=f2e268]: תפריט ומחירונים
+              - listitem [ref=f2e269]:
+                - link [ref=f2e1655] [cursor=pointer]:
+                  - /url: "#/branches"
+                  - generic [ref=f2e276]: סניפים ואשכולות
+          - generic [ref=f2e277]:
+            - paragraph [ref=f2e278]: ניהול
+            - list [ref=f2e279]:
+              - listitem [ref=f2e280]:
+                - link [ref=f2e1656] [cursor=pointer]:
+                  - /url: "#/board"
+                  - generic [ref=f2e288]: בורד
+              - listitem [ref=f2e289]:
+                - link [ref=f2e1657] [cursor=pointer]:
+                  - /url: "#/reports"
+                  - generic [ref=f2e294]: דוחות
+              - listitem [ref=f2e295]:
+                - link [ref=f2e1658] [cursor=pointer]:
+                  - /url: "#/settings"
+                  - generic [ref=f2e301]: הגדרות
+                  - generic [ref=f2e302]: "1"
+        - generic [ref=f2e303]:
+          - link [ref=f2e1659] [cursor=pointer]:
+            - /url: "#/styleguide"
+            - generic [ref=f2e312]: מדריך סגנון
+          - button [expanded] [ref=f2e1660] [cursor=pointer]:
+            - generic [ref=f2e318]: קפל תפריט
+      - main [ref=f2e319]:
+        - generic [ref=f2e1662]:
+          - button "הצעות מחיר" [ref=f2e1663] [cursor=pointer]
+          - generic [ref=f2e1666]:
+            - generic [ref=f2e1667]:
+              - 'heading "אירוע פרטי – משפחת לוי #1003" [level=1] [ref=f2e1668]':
+                - text: אירוע פרטי – משפחת לוי
+                - generic [ref=f2e1669]: "#1003"
+              - generic [ref=f2e1671]: אושרה
+              - generic [ref=f2e1672]:
+                - button "שכפל" [ref=f2e1673] [cursor=pointer]
+                - button "הפוך להזמנה" [ref=f2e1678] [cursor=pointer]
+            - generic [ref=f2e1683]:
+              - generic [ref=f2e1684]:
+                - generic [ref=f2e1685]:
+                  - term [ref=f2e1686]: נוצרה
+                  - definition [ref=f2e1687]: 27.11.2026
+                - generic [ref=f2e1688]:
+                  - term [ref=f2e1689]: בתוקף עד
+                  - definition [ref=f2e1690]: 11.12.2026
+                - generic [ref=f2e1691]:
+                  - term [ref=f2e1692]: מטפל
+                  - definition [ref=f2e1693]: אלון ברגר
+              - generic [ref=f2e1694]:
+                - generic [ref=f2e1695]: סה"כ להצעה
+                - generic [ref=f2e1696]: ₪849
+          - generic [ref=f2e1697]:
+            - generic [ref=f2e1698]:
+              - region "מעקב" [ref=f2e1699]:
+                - heading "מעקב" [level=2] [ref=f2e1701]
+                - generic [ref=f2e1702]:
+                  - generic [ref=f2e1703]: "מטפל: אלון ברגר"
+                  - button "העבר לטיפול…" [ref=f2e1704] [cursor=pointer]
+                - group "פעולות טיפול" [ref=f2e1711]:
+                  - button "בטל אישור" [ref=f2e1712] [cursor=pointer]
+                - generic [ref=f2e1717]:
+                  - textbox "הערת מעקב" [ref=f2e1718]
+                  - button "הוסף הערה" [ref=f2e1719] [cursor=pointer]
+              - note [ref=f2e1723]: ההצעה אושרה ולכן לא נערכת. לשינוי – שכפלו להצעה חדשה.
+              - group [ref=f2e1726]:
+                - region "1 מחירים לפי" [ref=f2e1727]:
+                  - heading "1 מחירים לפי" [level=2] [ref=f2e1728]:
+                    - generic [ref=f2e1729]: "1"
+                    - text: מחירים לפי
+                  - generic [ref=f2e1730]:
+                    - radiogroup "מקור המחירים" [ref=f2e1731]:
+                      - radio "מחירים ידניים" [disabled] [ref=f2e1732] [cursor=pointer]
+                      - radio "מחירון" [checked] [disabled] [ref=f2e1733] [cursor=pointer]
+                    - combobox "בחירת מחירון" [disabled] [ref=f2e1734]:
+                      - option "מחירון עסקי – משפחות" [disabled]
+                      - option "מחירון עסקי 2026" [disabled]
+                      - option "מחירון עסקים" [disabled] [selected]
+                    - radiogroup "משלוח או איסוף" [ref=f2e1735]:
+                      - radio "משלוח" [checked] [disabled] [ref=f2e1736] [cursor=pointer]
+                      - radio "איסוף עצמי" [disabled] [ref=f2e1737] [cursor=pointer]
+                  - paragraph [ref=f2e1738]: "תנאי המחירון: המחירים תקפים מ-10 פיצות משפחתיות ומעלה"
+                - region "2 פריטים" [ref=f2e1741]:
+                  - heading "2 פריטים" [level=2] [ref=f2e1742]:
+                    - generic [ref=f2e1743]: "2"
+                    - text: פריטים
+                  - group "בוחר פריטים" [ref=f2e1744]:
+                    - generic [ref=f2e1745]:
+                      - tablist "קטגוריה" [ref=f2e1746]:
+                        - tab "פיצות 12" [disabled] [selected] [ref=f2e1747] [cursor=pointer]:
+                          - text: פיצות
+                          - generic [ref=f2e1748]: "12"
+                        - tab "ליד הפיצה" [disabled] [ref=f2e1750] [cursor=pointer]
+                        - tab "כריכים" [disabled] [ref=f2e1751] [cursor=pointer]
+                        - tab "קינוחים" [disabled] [ref=f2e1752] [cursor=pointer]
+                        - tab "משקאות 6" [disabled] [ref=f2e1753] [cursor=pointer]:
+                          - text: משקאות
+                          - generic [ref=f2e1754]: "6"
+                        - tab "אחר" [disabled] [ref=f2e1756] [cursor=pointer]
+                        - tab "משלוח ₪45" [disabled] [ref=f2e1757] [cursor=pointer]:
+                          - text: משלוח
+                          - generic [ref=f2e1758]: ₪45
+                      - combobox "חיפוש מנה בתפריט" [disabled] [ref=f2e1761]
+                    - generic [ref=f2e1762]:
+                      - group "סוג" [ref=f2e1763]:
+                        - generic [ref=f2e1765]:
+                          - button "אישית" [disabled] [ref=f2e1766] [cursor=pointer]
+                          - button "משפחתית" [disabled] [ref=f2e1767] [cursor=pointer]
+                          - button "משפחתית עבה" [disabled] [ref=f2e1768] [cursor=pointer]
+                          - button "משפחתית דקה" [disabled] [ref=f2e1769] [cursor=pointer]
+                          - button "וולקנו" [disabled] [ref=f2e1770] [cursor=pointer]
+                          - button "אקסטרה" [disabled] [ref=f2e1771] [cursor=pointer]
+                          - button "צ'יזי קראסט" [disabled] [ref=f2e1772] [cursor=pointer]
+                      - group "כמות ומחיר" [ref=f2e1773]:
+                        - generic [ref=f2e1775]:
+                          - textbox "כמות" [disabled] [ref=f2e1776]: "1"
+                          - generic [aria-hidden] [ref=f2e1777]: ×
+                          - textbox "מחיר ליחידה" [disabled] [ref=f2e1778]:
+                            - /placeholder: ₪
+                          - button "הוסף 1 יחידה" [disabled] [ref=f2e1779]
+                    - status [ref=f2e1782]
+                  - region "פריטים בהצעה" [ref=f2e1783]:
+                    - generic [ref=f2e1784]:
+                      - heading "פריטים בהצעה" [level=3] [ref=f2e1785]
+                      - generic [ref=f2e1786]: 18 יח׳ · 2 שורות
+                    - region "פיצות" [ref=f2e1787]:
+                      - paragraph [ref=f2e1788]:
+                        - text: פיצות
+                        - generic [ref=f2e1789]: · 12
+                      - list [ref=f2e1790]:
+                        - listitem [ref=f2e1791]:
+                          - generic [ref=f2e1792]:
+                            - generic [ref=f2e1793]: פיצה משפחתית עם תוספת
+                            - generic [ref=f2e1794]: מחירון
+                          - textbox "כמות – פיצה משפחתית עם תוספת" [disabled] [ref=f2e1795]: "12"
+                          - generic [aria-hidden] [ref=f2e1796]: ×
+                          - textbox "מחיר ליחידה – פיצה משפחתית עם תוספת" [disabled] [ref=f2e1797]:
+                            - /placeholder: —
+                            - text: "60"
+                          - generic [ref=f2e1798]: ₪720
+                          - generic [ref=f2e1799]:
+                            - button "ערוך – פיצה משפחתית עם תוספת" [disabled] [ref=f2e1800] [cursor=pointer]
+                            - button "שכפל – פיצה משפחתית עם תוספת" [disabled] [ref=f2e1804] [cursor=pointer]
+                            - button "מחק – פיצה משפחתית עם תוספת" [disabled] [ref=f2e1808] [cursor=pointer]
+                    - region "משקאות" [ref=f2e1812]:
+                      - paragraph [ref=f2e1813]:
+                        - text: משקאות
+                        - generic [ref=f2e1814]: · 6
+                      - list [ref=f2e1815]:
+                        - listitem [ref=f2e1816]:
+                          - generic [ref=f2e1817]:
+                            - generic [ref=f2e1818]: שתייה גדולה
+                            - generic [ref=f2e1819]: מחירון
+                          - textbox "כמות – שתייה גדולה" [disabled] [ref=f2e1820]: "6"
+                          - generic [aria-hidden] [ref=f2e1821]: ×
+                          - textbox "מחיר ליחידה – שתייה גדולה" [disabled] [ref=f2e1822]:
+                            - /placeholder: —
+                            - text: "14"
+                          - generic [ref=f2e1823]: ₪84
+                          - generic [ref=f2e1824]:
+                            - button "ערוך – שתייה גדולה" [disabled] [ref=f2e1825] [cursor=pointer]
+                            - button "שכפל – שתייה גדולה" [disabled] [ref=f2e1829] [cursor=pointer]
+                            - button "מחק – שתייה גדולה" [disabled] [ref=f2e1833] [cursor=pointer]
+                    - generic [ref=f2e1838]:
+                      - text: סה״כ פריטים
+                      - generic [ref=f2e1839]: ₪804
+                - region "3 דמי משלוח" [ref=f2e1840]:
+                  - heading "3 דמי משלוח" [level=2] [ref=f2e1841]:
+                    - generic [ref=f2e1842]: "3"
+                    - text: דמי משלוח
+                  - radiogroup "מדרגת משלוח מהמחירון" [ref=f2e1843]:
+                    - radio "משלוח עד 8 פריטים · ₪20" [disabled] [ref=f2e1844] [cursor=pointer]:
+                      - text: משלוח עד 8 פריטים ·
+                      - generic [ref=f2e1845]: ₪20
+                    - radio "משלוח עד 24 פריטים · ₪45 מוצע" [checked] [disabled] [ref=f2e1846] [cursor=pointer]:
+                      - text: משלוח עד 24 פריטים ·
+                      - generic [ref=f2e1847]: ₪45
+                      - generic [ref=f2e1848]: מוצע
+                    - radio "משלוח רכב · ₪150" [disabled] [ref=f2e1849] [cursor=pointer]:
+                      - text: משלוח רכב ·
+                      - generic [ref=f2e1850]: ₪150
+                    - radio "בלי דמי משלוח" [disabled] [ref=f2e1851] [cursor=pointer]
+                  - generic [ref=f2e1852]:
+                    - generic [ref=f2e1853]:
+                      - generic [ref=f2e1854]: שם בשורת המשלוח
+                      - textbox "שם בשורת המשלוח" [disabled] [ref=f2e1855]:
+                        - /placeholder: משלוח
+                        - text: משלוח עד 24 פריטים
+                    - generic [ref=f2e1856]:
+                      - generic [ref=f2e1857]: דמי משלוח (₪)
+                      - textbox "דמי משלוח (₪)" [disabled] [ref=f2e1858]:
+                        - /placeholder: "0"
+                        - text: "45"
+                  - paragraph [ref=f2e1859]: בוחרים מדרגה מהמחירון או מקלידים סכום.
+                - region "4 לקוח ואספקה הכל לא חובה – מה שתמלאו יופיע בהצעה" [ref=f2e1860]:
+                  - heading "4 לקוח ואספקה הכל לא חובה – מה שתמלאו יופיע בהצעה" [level=2] [ref=f2e1861]:
+                    - generic [ref=f2e1862]: "4"
+                    - text: לקוח ואספקה
+                    - generic [ref=f2e1863]: הכל לא חובה – מה שתמלאו יופיע בהצעה
+                  - generic [ref=f2e1864]:
+                    - generic [ref=f2e1865]:
+                      - generic [ref=f2e1866]: שם הלקוח / החברה
+                      - textbox "שם הלקוח / החברה" [disabled] [ref=f2e1867]:
+                        - /placeholder: הקלידו – לקוח קיים יוצע לבד
+                        - text: אירוע פרטי – משפחת לוי
+                    - generic [ref=f2e1868]:
+                      - generic [ref=f2e1869]: איש קשר
+                      - textbox "איש קשר" [disabled] [ref=f2e1870]: רותי
+                    - generic [ref=f2e1871]:
+                      - generic [ref=f2e1872]: טלפון
+                      - textbox "טלפון" [disabled] [ref=f2e1873]:
+                        - /placeholder: 05X-XXXXXXX
+                        - text: "0521112233"
+                    - generic [ref=f2e1874]:
+                      - generic [ref=f2e1875]: אימייל
+                      - textbox "אימייל" [disabled] [ref=f2e1876]
+                    - generic [ref=f2e1877]:
+                      - generic [ref=f2e1878]: ח.פ / ע.מ
+                      - textbox "ח.פ / ע.מ" [disabled] [ref=f2e1879]
+                    - generic [ref=f2e1880]:
+                      - generic [ref=f2e1881]: תאריך אספקה
+                      - textbox "תאריך אספקה" [disabled] [ref=f2e1882]: 2026-12-04
+                    - generic [ref=f2e1883]:
+                      - generic [ref=f2e1884]: שעה
+                      - textbox "שעה" [disabled] [ref=f2e1885]: 19:00
+                    - generic [ref=f2e1886]:
+                      - generic [ref=f2e1887]: כתובת לאספקה
+                      - textbox "כתובת לאספקה" [disabled] [ref=f2e1888]:
+                        - /placeholder: רחוב, מספר, עיר
+                        - text: הנרקיסים 4, רמת גן
+                - region "5 תוקף והערות" [ref=f2e1889]:
+                  - heading "5 תוקף והערות" [level=2] [ref=f2e1890]:
+                    - generic [ref=f2e1891]: "5"
+                    - text: תוקף והערות
+                  - generic [ref=f2e1892]:
+                    - generic [ref=f2e1893]: תוקף ההצעה
+                    - radiogroup "תוקף ההצעה" [ref=f2e1894]:
+                      - radio "7 ימים" [disabled] [ref=f2e1895] [cursor=pointer]
+                      - radio "14 ימים" [checked] [disabled] [ref=f2e1896] [cursor=pointer]
+                      - radio "30 ימים" [disabled] [ref=f2e1897] [cursor=pointer]
+                    - generic [ref=f2e1898]: עד 11.12.2026
+                  - generic [ref=f2e1899]:
+                    - generic [ref=f2e1900]: הערות בהצעה (יופיעו בדף)
+                    - textbox "הערות בהצעה (יופיעו בדף)" [disabled] [ref=f2e1901]:
+                      - /placeholder: "למשל: כולל כלים חד-פעמיים ומפיות"
+              - generic [ref=f2e1902]:
+                - generic [ref=f2e1903]:
+                  - text: סה"כ לתשלום
+                  - generic [ref=f2e1904]: ₪849
+                  - text: כולל מע"מ
+                - button "הורדת PDF" [ref=f2e1905] [cursor=pointer]
+            - generic "תצוגה מקדימה של ההצעה" [ref=f2e1910]:
+              - article "דף הצעת המחיר" [ref=f2e1913]:
+                - generic [ref=f2e1914]:
+                  - img "Domino's Pizza" [ref=f2e1915]
+                  - generic [ref=f2e1916]:
+                    - heading "הצעת מחיר 1003" [level=1] [ref=f2e1917]
+                    - generic [ref=f2e1918]:
+                      - generic [ref=f2e1919]: תאריך
+                      - generic [ref=f2e1920]: 27.11.2026
+                      - generic [ref=f2e1921]: בתוקף עד
+                      - generic [ref=f2e1922]: 11.12.2026
+                - generic [ref=f2e1923]:
+                  - generic [ref=f2e1924]:
+                    - paragraph [ref=f2e1925]: לכבוד
+                    - paragraph [ref=f2e1926]:
+                      - generic [ref=f2e1927]: אירוע פרטי – משפחת לוי
+                      - generic [ref=f2e1928]: רותי · 052-1112233
+                  - generic [ref=f2e1929]:
+                    - paragraph [ref=f2e1930]: פרטי האספקה
+                    - paragraph [ref=f2e1931]:
+                      - generic [ref=f2e1932]:
+                        - text: "מועד:"
+                        - generic [ref=f2e1933]: 04.12.2026 (יום שישי) · 19:00
+                      - generic [ref=f2e1934]: משלוח
+                      - generic [ref=f2e1935]: הנרקיסים 4, רמת גן
+                - table [ref=f2e1936]:
+                  - rowgroup [ref=f2e1937]:
+                    - row [ref=f2e1938]:
+                      - columnheader "#" [ref=f2e1939]
+                      - columnheader "פריט" [ref=f2e1940]
+                      - columnheader "כמות" [ref=f2e1941]
+                      - columnheader "מחיר ליחידה" [ref=f2e1942]
+                      - columnheader "סה\"כ" [ref=f2e1943]
+                  - rowgroup [ref=f2e1944]:
+                    - row [ref=f2e1945]:
+                      - cell "1" [ref=f2e1946]
+                      - cell "פיצה משפחתית עם תוספת" [ref=f2e1947]
+                      - cell "12" [ref=f2e1948]
+                      - cell "₪60" [ref=f2e1949]
+                      - cell "₪720" [ref=f2e1950]
+                    - row [ref=f2e1951]:
+                      - cell "2" [ref=f2e1952]
+                      - cell "שתייה גדולה" [ref=f2e1953]
+                      - cell "6" [ref=f2e1954]
+                      - cell "₪14" [ref=f2e1955]
+                      - cell "₪84" [ref=f2e1956]
+                - generic [ref=f2e1957]:
+                  - generic [ref=f2e1958]:
+                    - generic [ref=f2e1959]: סה"כ מוצרים
+                    - generic [ref=f2e1960]: ₪804
+                  - generic [ref=f2e1961]:
+                    - generic [ref=f2e1962]: משלוח עד 24 פריטים
+                    - generic [ref=f2e1963]: ₪45
+                  - generic [ref=f2e1964]:
+                    - generic [ref=f2e1965]: סה"כ לתשלום
+                    - generic [ref=f2e1966]: ₪849
+                  - paragraph [ref=f2e1967]: המחירים כוללים מע"מ
+                - generic [ref=f2e1968]:
+                  - paragraph [ref=f2e1969]: תנאים
+                  - list [ref=f2e1970]:
+                    - listitem [ref=f2e1971]: הצעה זו בתוקף עד 11.12.2026.
+                    - listitem [ref=f2e1972]: כל המחירים בהצעה כוללים מע"מ.
+                    - listitem [ref=f2e1973]: ההזמנה תבוצע לאחר אישור ההצעה ותיאום מועד האספקה.
+                    - listitem [ref=f2e1974]: שינוי בכמויות או בהרכב המוצרים עשוי לשנות את המחיר.
+                - paragraph [ref=f2e1976]: תודה שבחרתם ב-Domino's Pizza · נשמח לעמוד לשירותכם
+    - status:
+      - generic [ref=f2e1404]:
+        - generic [ref=f2e1408]: לא שונה דבר · הזמנה 1002
+        - button "סגור הודעה" [ref=f2e1409] [cursor=pointer]
+  - 'dialog "קבוצת רימון הייטק #1002" [ref=f2e1413]':
+    - generic [ref=f2e1415]:
+      - generic [ref=f2e1416]:
+        - 'heading "קבוצת רימון הייטק #1002" [level=2] [ref=f2e1417]':
+          - generic [ref=f2e1418]: קבוצת רימון הייטק
+          - generic [ref=f2e1419]: "#1002"
+        - 'img "חריגה: לא הועברה ל-Q" [ref=f2e1421]':
+          - generic [ref=f2e1422]: חריגה
+        - generic [ref=f2e1423]:
+          - button "עריכה" [ref=f2e1424] [cursor=pointer]
+          - button "ביטול הזמנה" [ref=f2e1429] [cursor=pointer]
+          - button "עוד פעולות להזמנה" [ref=f2e1434] [cursor=pointer]
+        - button "מסך מלא" [ref=f2e1440] [cursor=pointer]
+        - button "סגור תיק הזמנה" [ref=f2e1446] [cursor=pointer]
+      - generic [ref=f2e1450]:
+        - generic [ref=f2e1451]:
+          - term [ref=f2e1452]: מועד
+          - definition [ref=f2e1453]:
+            - text: שני
+            - generic [ref=f2e1454]: "30.11"
+            - text: ","
+            - generic [ref=f2e1455]: 02:15
+        - generic [ref=f2e1456]:
+          - term [ref=f2e1457]: סניף · אספקה
+          - definition [ref=f2e1458]:
+            - generic "רמת גן – ביאליק" [ref=f2e1459]
+            - text: · משלוח
+        - generic [ref=f2e1460]:
+          - term [ref=f2e1461]: איש קשר
+          - definition [ref=f2e1462]:
+            - generic "יואב שגיא" [ref=f2e1463]
+            - link "054-6202021" [ref=f2e1464] [cursor=pointer]:
+              - /url: tel:0546202021
+        - generic [ref=f2e1465]:
+          - term [ref=f2e1466]: תשלום
+          - definition [ref=f2e1467]:
+            - text: הקפה ·
+            - generic [ref=f2e1468]: 054-6202020
+      - generic [ref=f2e1469]:
+        - list "ציר ההזמנה" [ref=f2e1471]:
+          - listitem [ref=f2e1472]:
+            - generic [ref=f2e1475]:
+              - text: פתוחה
+              - generic [ref=f2e1476]: – הושלם
+          - listitem [ref=f2e1478]:
+            - generic [aria-hidden] [ref=f2e1479]: "2"
+            - generic [ref=f2e1481]:
+              - text: הוקלד ל-Q
+              - generic [ref=f2e1482]: – שלב נוכחי
+          - listitem [ref=f2e1484]:
+            - generic [aria-hidden] [ref=f2e1485]: "3"
+            - generic [ref=f2e1486]: סופקה
+        - button "לרישום Q" [ref=f2e1489] [cursor=pointer]
+        - generic [ref=f2e1491]:
+          - generic [ref=f2e1492]: סכום לחיוב
+          - generic [ref=f2e1493]: ₪1,240
+    - region "תוכן תיק ההזמנה" [ref=f2e1494]:
+      - generic [ref=f2e1495]:
+        - region "להעברה לקופה" [ref=f2e1496]:
+          - generic [ref=f2e1497]:
+            - heading "להעברה לקופה" [level=3] [ref=f2e1498]
+            - generic [ref=f2e1499]:
+              - button "השהה" [ref=f2e1500] [cursor=pointer]
+              - button "העתק הכל" [ref=f2e1504] [cursor=pointer]
+          - generic [ref=f2e1509]:
+            - generic [ref=f2e1510]:
+              - generic [ref=f2e1511]: תאריך
+              - generic [ref=f2e1512]: שני 30.11.2026
+            - generic [ref=f2e1513]:
+              - generic [ref=f2e1514]: שעה
+              - generic [ref=f2e1515]: 02:15
+            - generic [ref=f2e1516]:
+              - generic [ref=f2e1517]: סניף
+              - generic [ref=f2e1518]:
+                - text: רמת גן – ביאליק
+                - generic [ref=f2e1519]: · אשכול מרכז
+            - generic [ref=f2e1520]:
+              - generic [ref=f2e1521]: לקוח
+              - generic [ref=f2e1522]: קבוצת רימון הייטק
+            - generic [ref=f2e1523]:
+              - generic [ref=f2e1524]: אמצעי תשלום
+              - generic [ref=f2e1525]: הקפה
+            - generic [ref=f2e1526]:
+              - generic [ref=f2e1527]: טלפון הקפה
+              - generic [ref=f2e1528]: 054-6202020
+            - generic [ref=f2e1529]:
+              - generic [ref=f2e1530]: איש קשר לקבלה
+              - generic [ref=f2e1531]: יואב שגיא
+            - generic [ref=f2e1532]:
+              - generic [ref=f2e1533]: טלפון איש הקשר
+              - generic [ref=f2e1534]: 054-6202021
+            - generic [ref=f2e1535]:
+              - generic [ref=f2e1536]: סוג
+              - generic [ref=f2e1537]: משלוח
+            - generic [ref=f2e1539]:
+              - generic [ref=f2e1540]: כתובת
+              - generic [ref=f2e1541]: ז׳בוטינסקי 7, רמת גן
+          - generic [ref=f2e1542]:
+            - generic [ref=f2e1543]: תכולת ההזמנה
+            - paragraph [ref=f2e1545]: 18× פיצה משפחתית
+            - group [ref=f2e1546]:
+              - generic "מחירים לפי שורה" [ref=f2e1547] [cursor=pointer]
+          - generic [ref=f2e1549]:
+            - generic [ref=f2e1550]: הערות להזמנה
+            - generic [ref=f2e1551]: —
+          - generic [ref=f2e1552]:
+            - generic [ref=f2e1553]: סכום לחיוב
+            - generic [ref=f2e1554]: ₪1,240
+          - form "העברה ל-Q" [ref=f2e1555]:
+            - generic [ref=f2e1556]:
+              - generic [ref=f2e1557]: מס' הזמנה ב-Q
+              - textbox "מס' הזמנה ב-Q" [ref=f2e1558]
+            - generic [ref=f2e1559]:
+              - generic [ref=f2e1560]: הסכום שירד ב-Q (₪)
+              - textbox "הסכום שירד ב-Q (₪)" [ref=f2e1561]
+            - button "הועבר ל-Q" [ref=f2e1563] [cursor=pointer]
+        - region "תשלום ומסמכים" [ref=f2e1566]:
+          - heading "תשלום ומסמכים" [level=3] [ref=f2e1568]
+          - generic [ref=f2e1569]:
+            - generic [ref=f2e1570]:
+              - generic [ref=f2e1571]: מצב תשלום
+              - generic [ref=f2e1572]: ממתין לתשלום
+            - generic [ref=f2e1573]:
+              - generic [ref=f2e1574]: תעודת רכש
+              - generic [ref=f2e1576]:
+                - generic [ref=f2e1577]: לא נרשם
+                - button "הוסף" [ref=f2e1578] [cursor=pointer]
+            - generic [ref=f2e1579]:
+              - generic [ref=f2e1580]:
+                - generic [ref=f2e1581]: סכום לחיוב
+                - generic [ref=f2e1582]: ₪1,240
+              - generic [ref=f2e1583]:
+                - generic [ref=f2e1584]: סכום Q
+                - generic [ref=f2e1585]: —
+            - generic [ref=f2e1586]:
+              - generic [ref=f2e1587]: מסמכים
+              - generic [ref=f2e1589]:
+                - generic [ref=f2e1590]:
+                  - generic [ref=f2e1591]: סוג מסמך
+                  - combobox "סוג מסמך" [ref=f2e1592]:
+                    - option "תעודת רכש" [selected]
+                    - option "הצעת מחיר"
+                    - option "חשבונית"
+                    - option "הסכם / טופס הקפה"
+                    - option "אחר"
+                - generic [ref=f2e1593]:
+                  - generic [ref=f2e1596]: גרור לכאן קובץ, או
+                  - button "צרף תעודת רכש" [ref=f2e1597] [cursor=pointer]
+                  - generic [ref=f2e1599]: PDF או תמונה, עד 2MB
+        - region "פרטים נוספים" [ref=f2e1600]:
+          - heading "פרטים נוספים" [level=3] [ref=f2e1602]
+          - generic [ref=f2e1603]:
+            - generic [ref=f2e1604]:
+              - generic [ref=f2e1605]: לקוח
+              - button "קבוצת רימון הייטק · לתיק הלקוח" [ref=f2e1607] [cursor=pointer]
+            - generic [ref=f2e1608]:
+              - generic [ref=f2e1609]: ערוץ
+              - generic [ref=f2e1610]:
+                - text: לא מסווג
+                - generic [ref=f2e1611]: "היה: וואטסאפ"
+            - generic [ref=f2e1612]:
+              - generic [ref=f2e1613]: מספר קריאה
+              - generic [ref=f2e1614]: —
+            - generic [ref=f2e1615]:
+              - generic [ref=f2e1616]: מטפל
+              - generic [ref=f2e1618]:
+                - text: אלון ברגר
+                - button "שנה מטפל" [ref=f2e1619] [cursor=pointer]
+            - generic [ref=f2e1620]:
+              - generic [ref=f2e1621]: נוצר ע״י
+              - generic [ref=f2e1622]: מאיה כהן · 30.11.2026
+            - generic [ref=f2e1623]:
+              - generic [ref=f2e1624]: טלפון הסניף
+              - generic [ref=f2e1625]: 053-5001101
+            - generic [ref=f2e1626]:
+              - generic [ref=f2e1627]: אשכול
+              - generic [ref=f2e1628]: מרכז
+            - generic [ref=f2e1629]:
+              - generic [ref=f2e1630]: הערות להנהלת חשבונות
+              - 'button "הערות להנהלת חשבונות: ריק. לחץ לעריכה" [ref=f2e1631]':
+                - generic [ref=f2e1632]: אין
+        - group [ref=f2e1636]:
+          - heading "היסטוריה" [level=3] [ref=f2e1638] [cursor=pointer]

@@ -1,0 +1,48 @@
+[     645ms] [INFO] %cDownload the React DevTools for a better development experience: https://reactjs.org/link/react-devtools font-weight:bold @ http://localhost:5174/dominos-crm/node_modules/.vite/deps/chunk-2MWANQQC.js?v=8a425e29:21550
+[    1216ms] [WARNING] ⚠️ React Router Future Flag Warning: React Router will begin wrapping state updates in `React.startTransition` in v7. You can use the `v7_startTransition` future flag to opt-in early. For more information, see https://reactrouter.com/v6/upgrading/future#v7_starttransition. @ http://localhost:5174/dominos-crm/node_modules/.vite/deps/react-router-dom.js?v=8a425e29:4416
+[    1216ms] [WARNING] ⚠️ React Router Future Flag Warning: Relative route resolution within Splat routes is changing in v7. You can use the `v7_relativeSplatPath` future flag to opt-in early. For more information, see https://reactrouter.com/v6/upgrading/future#v7_relativesplatpath. @ http://localhost:5174/dominos-crm/node_modules/.vite/deps/react-router-dom.js?v=8a425e29:4416
+[    6691ms] Error: useAuth outside provider
+    at useAuth (http://localhost:5174/dominos-crm/src/auth/AuthContext.tsx?t=1794146119931:37:17)
+    at Gate (http://localhost:5174/dominos-crm/src/App.tsx?t=1794146119931:138:21)
+    at renderWithHooks (http://localhost:5174/dominos-crm/node_modules/.vite/deps/chunk-2MWANQQC.js?v=8a425e29:11548:26)
+    at mountIndeterminateComponent (http://localhost:5174/dominos-crm/node_modules/.vite/deps/chunk-2MWANQQC.js?v=8a425e29:14926:21)
+    at beginWork (http://localhost:5174/dominos-crm/node_modules/.vite/deps/chunk-2MWANQQC.js?v=8a425e29:15914:22)
+    at HTMLUnknownElement.callCallback2 (http://localhost:5174/dominos-crm/node_modules/.vite/deps/chunk-2MWANQQC.js?v=8a425e29:3674:22)
+    at Object.invokeGuardedCallbackDev (http://localhost:5174/dominos-crm/node_modules/.vite/deps/chunk-2MWANQQC.js?v=8a425e29:3699:24)
+    at invokeGuardedCallback (http://localhost:5174/dominos-crm/node_modules/.vite/deps/chunk-2MWANQQC.js?v=8a425e29:3733:39)
+    at beginWork$1 (http://localhost:5174/dominos-crm/node_modules/.vite/deps/chunk-2MWANQQC.js?v=8a425e29:19765:15)
+    at performUnitOfWork (http://localhost:5174/dominos-crm/node_modules/.vite/deps/chunk-2MWANQQC.js?v=8a425e29:19198:20)
+[    6702ms] Error: useAuth outside provider
+    at useAuth (http://localhost:5174/dominos-crm/src/auth/AuthContext.tsx?t=1794146119931:37:17)
+    at Gate (http://localhost:5174/dominos-crm/src/App.tsx?t=1794146119931:138:21)
+    at renderWithHooks (http://localhost:5174/dominos-crm/node_modules/.vite/deps/chunk-2MWANQQC.js?v=8a425e29:11548:26)
+    at mountIndeterminateComponent (http://localhost:5174/dominos-crm/node_modules/.vite/deps/chunk-2MWANQQC.js?v=8a425e29:14926:21)
+    at beginWork (http://localhost:5174/dominos-crm/node_modules/.vite/deps/chunk-2MWANQQC.js?v=8a425e29:15914:22)
+    at HTMLUnknownElement.callCallback2 (http://localhost:5174/dominos-crm/node_modules/.vite/deps/chunk-2MWANQQC.js?v=8a425e29:3674:22)
+    at Object.invokeGuardedCallbackDev (http://localhost:5174/dominos-crm/node_modules/.vite/deps/chunk-2MWANQQC.js?v=8a425e29:3699:24)
+    at invokeGuardedCallback (http://localhost:5174/dominos-crm/node_modules/.vite/deps/chunk-2MWANQQC.js?v=8a425e29:3733:39)
+    at beginWork$1 (http://localhost:5174/dominos-crm/node_modules/.vite/deps/chunk-2MWANQQC.js?v=8a425e29:19765:15)
+    at performUnitOfWork (http://localhost:5174/dominos-crm/node_modules/.vite/deps/chunk-2MWANQQC.js?v=8a425e29:19198:20)
+[    6698ms] [ERROR] The above error occurred in the <Gate> component:
+
+    at Gate (http://localhost:5174/dominos-crm/src/App.tsx?t=1794146119931:138:21)
+    at AuthProvider (http://localhost:5174/dominos-crm/src/auth/AuthContext.tsx?t=1794146207510:42:32)
+    at ToastProvider (http://localhost:5174/dominos-crm/src/design/Toast.tsx:31:33)
+    at Provider (http://localhost:5174/dominos-crm/node_modules/.vite/deps/chunk-VPBLNE6E.js?v=8a425e29:144:15)
+    at TooltipProvider (http://localhost:5174/dominos-crm/node_modules/.vite/deps/@radix-ui_react-tooltip.js?v=8a425e29:82:5)
+    at MotionConfig (http://localhost:5174/dominos-crm/node_modules/.vite/deps/motion_react.js?v=8a425e29:11222:25)
+    at App
+
+Consider adding an error boundary to your tree to customize error handling behavior.
+Visit https://reactjs.org/link/error-boundaries to learn more about error boundaries. @ http://localhost:5174/dominos-crm/node_modules/.vite/deps/chunk-2MWANQQC.js?v=8a425e29:14031
+[    6709ms] Error: useAuth outside provider
+    at useAuth (http://localhost:5174/dominos-crm/src/auth/AuthContext.tsx?t=1794146119931:37:17)
+    at Gate (http://localhost:5174/dominos-crm/src/App.tsx?t=1794146119931:138:21)
+    at renderWithHooks (http://localhost:5174/dominos-crm/node_modules/.vite/deps/chunk-2MWANQQC.js?v=8a425e29:11548:26)
+    at mountIndeterminateComponent (http://localhost:5174/dominos-crm/node_modules/.vite/deps/chunk-2MWANQQC.js?v=8a425e29:14926:21)
+    at beginWork (http://localhost:5174/dominos-crm/node_modules/.vite/deps/chunk-2MWANQQC.js?v=8a425e29:15914:22)
+    at beginWork$1 (http://localhost:5174/dominos-crm/node_modules/.vite/deps/chunk-2MWANQQC.js?v=8a425e29:19753:22)
+    at performUnitOfWork (http://localhost:5174/dominos-crm/node_modules/.vite/deps/chunk-2MWANQQC.js?v=8a425e29:19198:20)
+    at workLoopSync (http://localhost:5174/dominos-crm/node_modules/.vite/deps/chunk-2MWANQQC.js?v=8a425e29:19137:13)
+    at renderRootSync (http://localhost:5174/dominos-crm/node_modules/.vite/deps/chunk-2MWANQQC.js?v=8a425e29:19116:15)
+    at recoverFromConcurrentError (http://localhost:5174/dominos-crm/node_modules/.vite/deps/chunk-2MWANQQC.js?v=8a425e29:18736:28)

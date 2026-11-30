@@ -1,0 +1,238 @@
+- generic [ref=f95e256]:
+  - generic [ref=f95e257]:
+    - link "דלג לתוכן" [ref=f95e258] [cursor=pointer]:
+      - /url: "#main"
+    - banner [ref=f95e259]:
+      - 'button "חיפוש: הזמנה, לקוח, מס'' Q, ח.פ, טלפון (/)" [ref=f95e260]':
+        - generic [ref=f95e264]: "חיפוש: הזמנה, לקוח, מס' Q, ח.פ, טלפון…"
+        - generic [ref=f95e265]: /
+      - generic [ref=f95e266]:
+        - button "הזמנה חדשה" [ref=f95e267] [cursor=pointer]:
+          - generic [aria-hidden] [ref=f95e270]: "N"
+        - generic [ref=f95e271]:
+          - generic [aria-hidden] [ref=f95e272]: א
+          - generic [ref=f95e273]:
+            - generic [ref=f95e274]: אלון ברגר
+            - generic [ref=f95e275]: מנהל מערכת
+          - button "התנתק" [ref=f95e276] [cursor=pointer]
+    - navigation "ניווט ראשי" [ref=f95e281]:
+      - link "Domino's CRM – חזרה למסך היום" [ref=f95e282] [cursor=pointer]:
+        - /url: "#/today"
+      - generic [ref=f95e283]:
+        - generic [ref=f95e284]:
+          - paragraph [ref=f95e285]: עבודה יומית
+          - list [ref=f95e286]:
+            - listitem [ref=f95e287]:
+              - link "היום 7" [ref=f95e288] [cursor=pointer]:
+                - /url: "#/today"
+                - generic [ref=f95e293]: היום
+                - generic [ref=f95e294]: "7"
+            - listitem [ref=f95e295]:
+              - link "הזמנות" [ref=f95e296] [cursor=pointer]:
+                - /url: "#/orders"
+            - listitem [ref=f95e302]:
+              - link "בורד" [ref=f95e303] [cursor=pointer]:
+                - /url: "#/board"
+            - listitem [ref=f95e311]:
+              - link "הצעות מחיר 2" [ref=f95e312] [cursor=pointer]:
+                - /url: "#/quotes"
+                - generic [ref=f95e317]: הצעות מחיר
+                - generic [ref=f95e318]: "2"
+            - listitem [ref=f95e319]:
+              - link "סיכום לתפעול" [ref=f95e320] [cursor=pointer]:
+                - /url: "#/ops"
+            - listitem [ref=f95e328]:
+              - link "חריגים ומשימות 2" [ref=f95e329] [cursor=pointer]:
+                - /url: "#/exceptions"
+                - generic [ref=f95e333]: חריגים ומשימות
+                - generic [ref=f95e334]: "2"
+        - generic [ref=f95e335]:
+          - paragraph [ref=f95e336]: מאגרים
+          - list [ref=f95e337]:
+            - listitem [ref=f95e338]:
+              - link "לקוחות" [ref=f95e339] [cursor=pointer]:
+                - /url: "#/customers"
+            - listitem [ref=f95e347]:
+              - link "לקוחות פוטנציאליים 3" [ref=f95e348] [cursor=pointer]:
+                - /url: "#/leads"
+                - generic [ref=f95e354]: לקוחות פוטנציאליים
+                - generic [ref=f95e355]: "3"
+            - listitem [ref=f95e356]:
+              - link "מחירונים" [ref=f95e357] [cursor=pointer]:
+                - /url: "#/pricelists"
+            - listitem [ref=f95e364]:
+              - link "סניפים ואשכולות" [ref=f95e365] [cursor=pointer]:
+                - /url: "#/branches"
+        - generic [ref=f95e372]:
+          - paragraph [ref=f95e373]: ניהול
+          - list [ref=f95e374]:
+            - listitem [ref=f95e375]:
+              - link "דוחות" [ref=f95e376] [cursor=pointer]:
+                - /url: "#/reports"
+            - listitem [ref=f95e381]:
+              - link "הגדרות 1" [ref=f95e382] [cursor=pointer]:
+                - /url: "#/settings"
+                - generic [ref=f95e387]: הגדרות
+                - generic [ref=f95e388]: "1"
+      - generic [ref=f95e389]:
+        - link "מדריך סגנון" [ref=f95e390] [cursor=pointer]:
+          - /url: "#/styleguide"
+        - button "קפל תפריט" [expanded] [ref=f95e399] [cursor=pointer]
+    - main [ref=f95e405]:
+      - status [ref=f95e651]:
+        - paragraph [ref=f95e657]: יש גרסה חדשה של המערכת – רענן כדי להמשיך לעבוד עם הגרסה העדכנית
+        - button "רענן" [ref=f95e658] [cursor=pointer]
+      - generic [ref=f95e886]:
+        - generic [ref=f95e888]:
+          - heading "סיכום לתפעול" [level=1] [ref=f95e889]
+          - paragraph [ref=f95e890]: דף לכל אשכול – לצילום מסך או PDF.
+        - generic [ref=f95e891]:
+          - group "תאריכים" [ref=f95e892]:
+            - button "מחר" [ref=f95e893] [cursor=pointer]
+            - button "סופ\"ש · שישי ושבת" [pressed] [ref=f95e894] [cursor=pointer]
+            - button "טווח תאריכים" [ref=f95e895] [cursor=pointer]
+          - generic [ref=f95e896]: שישי 27.11 – שבת 28.11.2026
+          - generic [ref=f95e897]:
+            - button "סינון" [ref=f95e898] [cursor=pointer]
+            - textbox "סינון לפי לקוח" [ref=f95e902]:
+              - /placeholder: לקוח
+              - text: סטודיו
+        - status [ref=f95e903]:
+          - paragraph [ref=f95e906]: "סיכום חלקי – מסונן לפי: לקוח \"סטודיו\". הזמנות אחרות בתאריכים האלה לא מופיעות בדף וב-PDF."
+          - button "הצג הכל" [ref=f95e907] [cursor=pointer]
+        - region "אשכול מרכז" [ref=f95e909]:
+          - generic [ref=f95e910]:
+            - heading "מרכז" [level=2] [ref=f95e911]
+            - button "PDF" [ref=f95e913] [cursor=pointer]
+          - article [ref=f95e920]:
+            - generic [ref=f95e921]:
+              - generic [ref=f95e922]:
+                - generic [ref=f95e923]: קבוצת תפעול
+                - heading "מרכז" [level=1] [ref=f95e924]
+              - generic [ref=f95e925]:
+                - paragraph [ref=f95e926]: סיכום הזמנות לתפעול
+                - paragraph [ref=f95e927]: שישי 27.11 – שבת 28.11.2026
+              - generic [ref=f95e928]:
+                - generic [ref=f95e929]:
+                  - generic [ref=f95e930]: "3"
+                  - generic [ref=f95e931]: סניפים
+                - generic [ref=f95e932]:
+                  - generic [ref=f95e933]: "5"
+                  - generic [ref=f95e934]: הזמנות
+                - generic [ref=f95e935]:
+                  - generic [ref=f95e936]: "126"
+                  - generic [ref=f95e937]: פיצות
+                - generic [ref=f95e938]:
+                  - generic [ref=f95e939]: ₪8,240
+                  - generic [ref=f95e940]: סה"כ
+              - img "Domino's Pizza" [ref=f95e941]
+            - paragraph [ref=f95e942]: "סיכום חלקי – מסונן לפי: לקוח \"סטודיו\". לא כל ההזמנות בתאריכים האלה מופיעות כאן."
+            - table [ref=f95e943]:
+              - rowgroup [ref=f95e951]:
+                - row [ref=f95e952]:
+                  - columnheader "שעה" [ref=f95e953]
+                  - columnheader "פיצות" [ref=f95e954]
+                  - columnheader "לקוח ואיש קשר" [ref=f95e955]
+                  - columnheader "פירוט ההזמנה" [ref=f95e956]
+                  - columnheader "אספקה" [ref=f95e957]
+                  - columnheader "סכום" [ref=f95e958]
+              - rowgroup [ref=f95e959]:
+                - row [ref=f95e960]:
+                  - cell "יום שישי · 27.11 4 הזמנות · 116 פיצות · ₪7,480" [ref=f95e961]:
+                    - generic [ref=f95e962]:
+                      - generic [ref=f95e963]: יום שישי · 27.11
+                      - generic [ref=f95e964]: 4 הזמנות · 116 פיצות · ₪7,480
+                - row [ref=f95e965]:
+                  - cell "פתח תקווה – סגולה הזמנה אחת · 31 פיצות · ₪2,130" [ref=f95e966]:
+                    - paragraph [ref=f95e968]:
+                      - generic [ref=f95e969]: פתח תקווה – סגולה
+                      - generic [ref=f95e970]: הזמנה אחת · 31 פיצות · ₪2,130
+                - row [ref=f95e971]:
+                  - cell "12:30" [ref=f95e972]
+                  - cell "31" [ref=f95e974]
+                  - cell "סטודיו קו ישר עדי ברק · 054-6404041" [ref=f95e976]:
+                    - text: סטודיו קו ישר
+                    - generic [ref=f95e977]: עדי ברק · 054-6404041
+                  - cell "31 משפחתית — ללא תוספת" [ref=f95e978]:
+                    - generic [ref=f95e979]:
+                      - generic [ref=f95e980]: 31 משפחתית
+                      - text: — ללא תוספת
+                  - cell "איסוף עצמי" [ref=f95e981]
+                  - cell "₪2,130" [ref=f95e982]
+                - row [ref=f95e983]:
+                  - cell "רמת גן – ביאליק 2 הזמנות · 58 פיצות · ₪3,740" [ref=f95e984]:
+                    - paragraph [ref=f95e986]:
+                      - generic [ref=f95e987]: רמת גן – ביאליק
+                      - generic [ref=f95e988]: 2 הזמנות · 58 פיצות · ₪3,740
+                - row [ref=f95e989]:
+                  - cell "13:30" [ref=f95e990]
+                  - cell "23" [ref=f95e992]
+                  - cell "סטודיו קו ישר עדי ברק · 054-6404041" [ref=f95e994]:
+                    - text: סטודיו קו ישר
+                    - generic [ref=f95e995]: עדי ברק · 054-6404041
+                  - cell "23 משפחתית — ללא תוספת" [ref=f95e996]:
+                    - generic [ref=f95e997]:
+                      - generic [ref=f95e998]: 23 משפחתית
+                      - text: — ללא תוספת
+                  - cell "החשמונאים 90, תל אביב" [ref=f95e999]
+                  - cell "₪1,090" [ref=f95e1000]
+                - row [ref=f95e1001]:
+                  - cell "16:30" [ref=f95e1002]
+                  - cell "35" [ref=f95e1004]
+                  - cell "סטודיו קו ישר עדי ברק · 054-6404041" [ref=f95e1006]:
+                    - text: סטודיו קו ישר
+                    - generic [ref=f95e1007]: עדי ברק · 054-6404041
+                  - cell "35 משפחתית — ללא תוספת" [ref=f95e1008]:
+                    - generic [ref=f95e1009]:
+                      - generic [ref=f95e1010]: 35 משפחתית
+                      - text: — ללא תוספת
+                  - cell "החשמונאים 90, תל אביב" [ref=f95e1011]
+                  - cell "₪2,650" [ref=f95e1012]
+                - row [ref=f95e1013]:
+                  - cell "תל אביב – אבן גבירול הזמנה אחת · 27 פיצות · ₪1,610" [ref=f95e1014]:
+                    - paragraph [ref=f95e1016]:
+                      - generic [ref=f95e1017]: תל אביב – אבן גבירול
+                      - generic [ref=f95e1018]: הזמנה אחת · 27 פיצות · ₪1,610
+                - row [ref=f95e1019]:
+                  - cell "17:30" [ref=f95e1020]
+                  - cell "27" [ref=f95e1022]
+                  - cell "סטודיו קו ישר עדי ברק · 054-6404041" [ref=f95e1024]:
+                    - text: סטודיו קו ישר
+                    - generic [ref=f95e1025]: עדי ברק · 054-6404041
+                  - cell "27 משפחתית — ללא תוספת" [ref=f95e1026]:
+                    - generic [ref=f95e1027]:
+                      - generic [ref=f95e1028]: 27 משפחתית
+                      - text: — ללא תוספת
+                  - cell "החשמונאים 90, תל אביב" [ref=f95e1029]
+                  - cell "₪1,610" [ref=f95e1030]
+              - rowgroup [ref=f95e1031]:
+                - row [ref=f95e1032]:
+                  - cell "יום שבת · 28.11 הזמנה אחת · 10 פיצות · ₪760" [ref=f95e1033]:
+                    - generic [ref=f95e1034]:
+                      - generic [ref=f95e1035]: יום שבת · 28.11
+                      - generic [ref=f95e1036]: הזמנה אחת · 10 פיצות · ₪760
+                - row [ref=f95e1037]:
+                  - cell "תל אביב – אבן גבירול הזמנה אחת · 10 פיצות · ₪760" [ref=f95e1038]:
+                    - paragraph [ref=f95e1040]:
+                      - generic [ref=f95e1041]: תל אביב – אבן גבירול
+                      - generic [ref=f95e1042]: הזמנה אחת · 10 פיצות · ₪760
+                - row [ref=f95e1043]:
+                  - cell "19:00" [ref=f95e1044]
+                  - cell "10" [ref=f95e1046]
+                  - cell "סטודיו קו ישר עדי ברק · 054-6404041" [ref=f95e1048]:
+                    - text: סטודיו קו ישר
+                    - generic [ref=f95e1049]: עדי ברק · 054-6404041
+                  - 'cell "10 משפחתית — פטריות, בצל קינוחים: 2 סופלה" [ref=f95e1050]':
+                    - generic [ref=f95e1051]:
+                      - generic [ref=f95e1052]: 10 משפחתית
+                      - text: — פטריות, בצל
+                    - generic [ref=f95e1054]:
+                      - generic [ref=f95e1055]: "קינוחים:"
+                      - text: 2 סופלה
+                  - cell "איסוף עצמי" [ref=f95e1056]
+                  - cell "₪760" [ref=f95e1057]
+            - paragraph [ref=f95e1058]:
+              - text: הופק
+              - generic [ref=f95e1059]: 26.11.2026 01:40
+              - text: · סיכום חלקי (מסונן) · הסכומים כוללים מע"מ ומשלוח
+  - status

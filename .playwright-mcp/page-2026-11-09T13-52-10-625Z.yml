@@ -1,0 +1,73 @@
+- generic [ref=f9e2]:
+  - generic [ref=f9e3]:
+    - link "דלג לתוכן" [ref=f9e4] [cursor=pointer]:
+      - /url: "#main"
+    - banner [ref=f9e5]:
+      - link "Domino's CRM – חזרה למסך היום" [ref=f9e1122] [cursor=pointer]:
+        - /url: "#/today"
+      - 'button "חיפוש: הזמנה, לקוח, מס'' Q, ח.פ, טלפון (/)" [ref=f9e6]':
+        - generic [aria-hidden] [ref=f9e1123]: חיפוש הזמנה או לקוח
+      - generic [ref=f9e12]:
+        - button "הזמנה חדשה" [ref=f9e13] [cursor=pointer]
+        - 'button "התראות: 12 חדשות" [ref=f9e17] [cursor=pointer]':
+          - generic [ref=f9e21]: "12"
+        - button "אלון ברגר – תפריט משתמש" [ref=f9e1124] [cursor=pointer]: א
+    - navigation "ניווט ראשי" [ref=f9e32]:
+      - generic [ref=f9e34]:
+        - list [ref=f9e37]:
+          - listitem [ref=f9e38]:
+            - link "היום 9" [ref=f9e39] [cursor=pointer]:
+              - /url: "#/today"
+              - generic [ref=f9e44]: היום
+              - generic [ref=f9e45]: "9"
+          - listitem [ref=f9e46]:
+            - link "הזמנות" [ref=f9e47] [cursor=pointer]:
+              - /url: "#/orders"
+          - listitem [ref=f9e53]:
+            - link "בורד" [ref=f9e54] [cursor=pointer]:
+              - /url: "#/board"
+          - listitem [ref=f9e79]:
+            - link "חריגים ומשימות 20" [ref=f9e80] [cursor=pointer]:
+              - /url: "#/exceptions"
+              - generic [ref=f9e84]:
+                - generic [ref=f9e1125]: חריגים ומשימות
+                - text: חריגים
+              - generic [ref=f9e85]: "20"
+        - button "עוד" [ref=f9e1126] [cursor=pointer]
+    - main [ref=f9e156]:
+      - generic [ref=f9e1134]:
+        - button "דוחות" [ref=f9e1135] [cursor=pointer]
+        - generic [ref=f9e1138]:
+          - generic [ref=f9e1139]:
+            - heading "לפי סניף ואשכול" [level=1] [ref=f9e1140]
+            - paragraph [ref=f9e1141]: "הזמנות וסך לכל סניף, ואיכות האספקה: בזמן, באיחור, חלקית ובוטלו · 01.11.2026 עד 30.11.2026"
+          - generic [ref=f9e1142]:
+            - button "רענן" [disabled] [ref=f9e1143]
+            - button "ייצוא לאקסל" [disabled] [ref=f9e1150]
+        - generic [ref=f9e1155]:
+          - group "טווח" [ref=f9e1156]:
+            - button "השבוע" [ref=f9e1157] [cursor=pointer]
+            - button "החודש" [pressed] [ref=f9e1158] [cursor=pointer]
+            - button "החודש הקודם" [ref=f9e1159] [cursor=pointer]
+            - button "30 ימים" [ref=f9e1160] [cursor=pointer]
+            - button "3 חודשים" [ref=f9e1161] [cursor=pointer]
+            - button "מותאם" [ref=f9e1162] [cursor=pointer]
+          - combobox "אשכול" [ref=f9e1163]:
+            - option "כל האשכולות" [selected]
+          - combobox "סניף" [ref=f9e1164]:
+            - option "כל הסניפים" [selected]
+          - combobox "אמצעי תשלום" [ref=f9e1165]:
+            - option "כל אמצעי התשלום" [selected]
+          - combobox "סטטוס אספקה" [ref=f9e1166]:
+            - option "כל הסטטוסים" [selected]
+            - option "סופקה"
+            - option "סופקה באיחור"
+            - option "סופקה חלקית"
+            - option "בוטלה"
+            - option "פתוחה"
+          - combobox "מטפל" [ref=f9e1167]:
+            - option "כל המטפלים" [selected]
+          - textbox "סינון לפי לקוח" [ref=f9e1168]:
+            - /placeholder: לקוח
+        - generic "טוען דוח" [ref=f9e1169]
+  - status

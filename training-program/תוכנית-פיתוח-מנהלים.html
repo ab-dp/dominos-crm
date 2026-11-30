@@ -1,0 +1,698 @@
+<!doctype html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>מנציג למנהל – תוכנית פיתוח</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Heebo:wght@400;500;700;800&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --ink:#14212e; --ink-2:#3d4c5b; --muted:#6b7886;
+    --bg:#f4f1ec; --paper:#ffffff; --line:#e3ddd3;
+    --navy:#0f3a5f; --navy-2:#1d5687; --navy-soft:#e6eef6;
+    --red:#c8102e; --red-soft:#fbe9ec;
+    --amber:#a86400; --amber-soft:#fdf2df;
+    --green:#1f7a4d; --green-soft:#e5f3eb;
+    --radius:14px;
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  @media (prefers-reduced-motion: reduce){html{scroll-behavior:auto}}
+  body{margin:0;background:var(--bg);color:var(--ink);font-family:"Heebo",system-ui,sans-serif;font-size:17px;line-height:1.65}
+  h1,h2,h3,h4{line-height:1.25;margin:0}
+  p{margin:0 0 .6em}
+  ul{margin:.3em 0 .8em;padding-inline-start:1.2em}
+  li{margin:.25em 0}
+  li::marker{color:var(--navy-2)}
+  strong{font-weight:700}
+
+  /* top */
+  .hero{background:var(--navy);color:#fff;padding:56px 16px 64px;position:relative;overflow:hidden}
+  .hero::after{content:"";position:absolute;inset-inline-start:-80px;bottom:-120px;width:340px;height:340px;border-radius:50%;border:42px solid rgba(255,255,255,.06)}
+  .wrap{max-width:1080px;margin:0 auto}
+  .eyebrow{display:inline-block;font-size:14px;font-weight:700;letter-spacing:.02em;background:var(--red);color:#fff;padding:4px 12px;border-radius:999px;margin-bottom:18px}
+  .hero h1{font-size:clamp(34px,5.4vw,58px);font-weight:800;letter-spacing:-.01em}
+  .hero .lead{font-size:clamp(17px,2vw,21px);color:#d6e3ef;max-width:720px;margin-top:14px}
+  .facts{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-top:34px;max-width:860px}
+  .fact{background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.14);border-radius:12px;padding:14px 16px}
+  .fact b{display:block;font-size:24px;font-weight:800}
+  .fact span{font-size:14px;color:#c4d4e3}
+
+  nav.toc{position:sticky;top:0;z-index:5;background:rgba(244,241,236,.94);backdrop-filter:blur(6px);border-bottom:1px solid var(--line)}
+  nav.toc .wrap{display:flex;gap:6px;overflow-x:auto;padding:10px 16px;scrollbar-width:none}
+  nav.toc a{flex:none;text-decoration:none;color:var(--ink-2);font-size:15px;font-weight:500;padding:6px 14px;border-radius:999px;border:1px solid var(--line);background:var(--paper)}
+  nav.toc a:hover{border-color:var(--navy-2);color:var(--navy)}
+  nav.toc a:focus-visible{outline:2px solid var(--navy-2);outline-offset:2px}
+
+  main{padding:8px 16px 64px}
+  section{margin-top:56px;scroll-margin-top:70px}
+  .sec-head{display:flex;align-items:flex-start;gap:16px;margin-bottom:20px}
+  .num{flex:none;width:52px;height:52px;border-radius:14px;background:var(--navy);color:#fff;display:grid;place-items:center;font-weight:800;font-size:22px}
+  .num.red{background:var(--red)}
+  .sec-head h2{font-size:clamp(25px,3vw,32px);font-weight:800}
+  .sec-head .sub{color:var(--muted);font-size:16px;margin-top:4px}
+
+  .card{background:var(--paper);border:1px solid var(--line);border-radius:var(--radius);padding:22px 24px;margin-bottom:16px}
+  .card h3{font-size:20px;font-weight:700;margin-bottom:10px;display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+  .card h4{font-size:16px;font-weight:700;color:var(--navy);margin:14px 0 4px}
+  .tag{font-size:13px;font-weight:700;padding:2px 10px;border-radius:999px;background:var(--navy-soft);color:var(--navy)}
+  .tag.red{background:var(--red-soft);color:var(--red)}
+  .tag.green{background:var(--green-soft);color:var(--green)}
+  .tag.amber{background:var(--amber-soft);color:var(--amber)}
+
+  .grid2{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+  .grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+  .grid2 .card,.grid3 .card{margin-bottom:0}
+
+  .callout{border-radius:12px;padding:16px 20px;margin:14px 0;background:var(--navy-soft)}
+  .callout.red{background:var(--red-soft)}
+  .callout.green{background:var(--green-soft)}
+  .callout p:last-child{margin:0}
+  .quote{font-size:clamp(20px,2.4vw,26px);font-weight:800;color:var(--navy);line-height:1.35}
+
+  /* course map */
+  .map{display:grid;grid-template-columns:repeat(5,1fr);gap:10px;counter-reset:m}
+  .step{background:var(--paper);border:1px solid var(--line);border-radius:12px;padding:16px;position:relative}
+  .step.main{border-color:var(--navy-2);background:var(--navy-soft)}
+  .step small{display:block;font-size:13px;font-weight:700;color:var(--red)}
+  .step b{display:block;font-size:17px;margin:2px 0 6px}
+  .step p{font-size:14.5px;color:var(--ink-2);margin:0}
+
+  /* agenda */
+  .agenda{width:100%;border-collapse:collapse;font-size:15.5px}
+  .agenda th,.agenda td{text-align:start;padding:10px 12px;border-bottom:1px solid var(--line);vertical-align:top}
+  .agenda th{font-size:13px;color:var(--muted);font-weight:700;background:#faf8f4}
+  .agenda td:first-child{white-space:nowrap;font-weight:700;color:var(--navy);width:90px}
+  .agenda td:nth-child(3){color:var(--muted);white-space:nowrap;width:110px}
+
+  /* compare table */
+  .shift{width:100%;border-collapse:separate;border-spacing:0;font-size:15.5px;border:1px solid var(--line);border-radius:12px;overflow:hidden}
+  .shift th,.shift td{padding:10px 14px;text-align:start;border-bottom:1px solid var(--line)}
+  .shift tr:last-child td{border-bottom:0}
+  .shift th{background:var(--navy);color:#fff;font-weight:700}
+  .shift td:first-child{color:var(--muted)}
+  .shift td:last-child{font-weight:500}
+
+  .pillars{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:8px}
+  .pillar{border:1px solid var(--line);border-radius:12px;padding:14px 16px;background:#fcfbf8}
+  .pillar b{display:block;color:var(--navy);font-size:16px;margin-bottom:2px}
+  .pillar span{font-size:14.5px;color:var(--ink-2)}
+
+  .steps-list{counter-reset:s;list-style:none;padding:0;margin:8px 0 0}
+  .steps-list li{counter-increment:s;position:relative;padding:10px 0 10px 0;padding-inline-start:46px;border-bottom:1px dashed var(--line)}
+  .steps-list li:last-child{border-bottom:0}
+  .steps-list li::before{content:counter(s);position:absolute;inset-inline-start:0;top:9px;width:32px;height:32px;border-radius:50%;background:var(--navy-soft);color:var(--navy);font-weight:800;display:grid;place-items:center;font-size:15px}
+
+  .say{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:8px}
+  .say div{border-radius:12px;padding:12px 16px;font-size:15.5px}
+  .say .no{background:var(--red-soft)}
+  .say .yes{background:var(--green-soft)}
+  .say b{display:block;font-size:13px;margin-bottom:4px}
+  .say .no b{color:var(--red)} .say .yes b{color:var(--green)}
+
+  .fill{width:100%;border-collapse:collapse;font-size:15px}
+  .fill th,.fill td{border:1px solid var(--line);padding:10px 12px;text-align:start;vertical-align:top}
+  .fill th{background:#faf8f4;font-size:13.5px}
+  .fill td.blank{height:46px}
+
+  .placeholder{border:2px dashed var(--amber);background:var(--amber-soft);border-radius:12px;padding:18px 20px;color:var(--amber);font-weight:700}
+  .placeholder span{display:block;font-weight:400;color:var(--ink-2);font-size:15px;margin-top:4px}
+
+  .task{display:flex;gap:14px;align-items:flex-start;background:var(--paper);border:1px solid var(--line);border-radius:12px;padding:16px 18px;margin-bottom:10px}
+  .task .when{flex:none;font-size:13px;font-weight:700;color:#fff;background:var(--red);padding:4px 10px;border-radius:8px;white-space:nowrap}
+  .task b{display:block}
+  .task p{margin:2px 0 0;color:var(--ink-2);font-size:15.5px}
+
+  footer{border-top:1px solid var(--line);padding:24px 16px;color:var(--muted);font-size:14px;text-align:center}
+
+  @media (max-width: 900px){
+    .map{grid-template-columns:1fr 1fr}
+    .grid3,.pillars{grid-template-columns:1fr 1fr}
+  }
+  @media (max-width: 640px){
+    body{font-size:16px}
+    .hero{padding:40px 16px 44px}
+    .facts{grid-template-columns:1fr 1fr}
+    .map,.grid2,.grid3,.pillars,.say{grid-template-columns:1fr}
+    .card{padding:18px 16px}
+    .num{width:44px;height:44px;font-size:19px}
+    .agenda thead{display:none}
+    .agenda tr{display:block;border-bottom:1px solid var(--line);padding:8px 0}
+    .agenda td{display:block;border:0;padding:2px 4px;width:auto!important}
+    .agenda td:nth-child(3){font-size:14px}
+    .task{flex-direction:column;gap:8px}
+    .fill{font-size:14px}
+  }
+  @media print{
+    body{background:#fff;font-size:12.5pt}
+    nav.toc{display:none}
+    .hero{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+    section{break-before:page;margin-top:0}
+    section#map{break-before:auto}
+    .card,.task,.step{break-inside:avoid}
+  }
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <div class="wrap">
+    <span class="eyebrow">תוכנית פיתוח · שלב א'</span>
+    <h1>מנציג למנהל</h1>
+    <p class="lead">סדנה משותפת לאחמ"שים ולנציגים בכירים במוקד: מה זה להיות מנהל, איך נראים ונשמעים כמנהל מול הצוות, מול הלקוח ומול הרשת, ואיך לוקחים אחריות על המשמרת כולה.</p>
+    <div class="facts">
+      <div class="fact"><b>3–4</b><span>משתתפים בקבוצה</span></div>
+      <div class="fact"><b>3</b><span>מפגשים (אפשר לדחוס ל-2)</span></div>
+      <div class="fact"><b>~3.5</b><span>שעות למפגש</span></div>
+      <div class="fact"><b>מעורב</b><span>אחמ"שים + בכירים</span></div>
+    </div>
+  </div>
+</header>
+
+<nav class="toc" aria-label="תוכן התוכנית">
+  <div class="wrap">
+    <a href="#map">מבנה הקורס</a>
+    <a href="#prep">לפני הקורס</a>
+    <a href="#day1">מפגש 1 · זהות ניהולית</a>
+    <a href="#day2">מפגש 2 · סדנת שירות</a>
+    <a href="#day3">מפגש 3 · מנהל מול לקוח ורשת</a>
+    <a href="#tasks">משימות משותפות</a>
+    <a href="#facilitator">למנחה</a>
+  </div>
+</nav>
+
+<main class="wrap">
+
+  <!-- MAP -->
+  <section id="map">
+    <div class="sec-head">
+      <div class="num">◆</div>
+      <div>
+        <h2>מבנה הקורס</h2>
+        <p class="sub">הכנה אישית, שלושה מפגשים קבוצתיים ומשימת יוזמה שממשיכה אחריהם.</p>
+      </div>
+    </div>
+
+    <div class="map">
+      <div class="step"><small>לפני</small><b>הגדרת תפקיד</b><p>הגדרה כתובה לכל משתתף ושאלון "מראה" משותף.</p></div>
+      <div class="step main"><small>מפגש 1</small><b>זהות ניהולית</b><p>מנציג למנהל, מנהל תמיד מנהל, הגדלת ראש ודמות ניהולית.</p></div>
+      <div class="step main"><small>מפגש 2</small><b>סדנת שירות</b><p>יסודות השירות, מסע הלקוח העסקי, לקוח כועס וניהול ציפיות.</p></div>
+      <div class="step main"><small>מפגש 3</small><b>מנהל מול לקוח ורשת</b><p>שיחות מנהל, פניות מנהלים ברשת, פידבק ויוזמה.</p></div>
+      <div class="step"><small>אחרי</small><b>יוזמה בשטח</b><p>הקבוצה מיישמת את היוזמה ומציגה תוצאות אחרי 30 יום.</p></div>
+    </div>
+
+    <div class="callout">
+      <p><strong>למה אחמ"שים ובכירים יחד?</strong> האחמ"שים מביאים ניסיון ניהולי אמיתי מהשטח, הבכירים מביאים את נקודת המבט של הקו. כך כולם יוצאים עם אותה שפה ואותם סטנדרטים, והבכירים לומדים ישירות ממי שכבר נמצא בתפקיד שאליו הם צומחים.</p>
+    </div>
+  </section>
+
+  <!-- PREP -->
+  <section id="prep">
+    <div class="sec-head">
+      <div class="num red">0</div>
+      <div>
+        <h2>לפני הקורס: הגדרת תפקיד</h2>
+        <p class="sub">כל משתתף מגיע למפגש הראשון כשהוא יודע בדיוק מה התפקיד שלו.</p>
+      </div>
+    </div>
+
+    <div class="card">
+      <h3>הגדרת תפקיד כתובה ומדויקת לכל עובד <span class="tag red">חובה</span></h3>
+      <p>לכל משתתף נכתב מסמך תפקיד אישי, והוא עובר עליו בשיחה קצרה עם מנהל המוקד. המטרה: לחדד לכל אחד מה התפקיד שלו, ושהוא מתמקד בתפקיד שלו בלבד.</p>
+      <table class="fill" aria-label="תבנית הגדרת תפקיד">
+        <thead><tr><th style="width:30%">סעיף</th><th>מה כותבים</th></tr></thead>
+        <tbody>
+          <tr><td><strong>מטרת התפקיד</strong></td><td>משפט אחד: למה התפקיד הזה קיים ומה המוקד מפסיד בלעדיו.</td></tr>
+          <tr><td><strong>תחומי אחריות</strong></td><td>3–6 תחומים שהם באחריותו המלאה, בניסוח של תוצאה ("כל פנייה מהרשת נסגרת בתוך…"), לא של משימה.</td></tr>
+          <tr><td><strong>סמכויות</strong></td><td>מה הוא מחליט לבד, מה מחליט אחרי התייעצות, ומה מעביר לאחמ"ש או למנהל המוקד.</td></tr>
+          <tr><td><strong>ממשקים</strong></td><td>מול מי הוא עובד: תפעול, סניפים, מנהלי אזור, אחמ"ש, הדרכה.</td></tr>
+          <tr><td><strong>מה לא בתפקיד שלי</strong></td><td>גבולות ברורים. מה שייך לאחרים, ולמי מעבירים אותו.</td></tr>
+          <tr><td><strong>איך נראית הצלחה</strong></td><td>2–4 סימנים שאפשר לראות או למדוד אחרי חודש בתפקיד.</td></tr>
+        </tbody>
+      </table>
+      <div class="callout green">
+        <p><strong>מיקוד בתפקיד, אחריות על מה שרואים.</strong> הגדרת התפקיד קובעת במה אתה עוסק. הגדלת הראש (מפגש 1) קובעת שאתה לא מתעלם ממה שראית, אלא מעביר אותו לבעלים הנכון ומוודא שהגיע. אחד לא סותר את השני.</p>
+      </div>
+    </div>
+
+    <div class="card">
+      <h3>שאלון "מראה" <span class="tag">משימה משותפת</span></h3>
+      <p>כל משתתף ממלא לפני המפגש הראשון דירוג עצמי (1–5) על צירי הקורס. במפגש 1 עושים זוגות של אחמ"ש ובכיר שמשווים תשובות ומדברים על הפערים. בסוף הקורס, ושוב אחרי 30 יום, ממלאים את אותו שאלון.</p>
+      <div class="pillars">
+        <div class="pillar"><b>אחריות על המשמרת</b><span>אני שם לב למה שקורה במוקד גם כשאני על קו.</span></div>
+        <div class="pillar"><b>הגדלת ראש</b><span>מה שראיתי מטופל או מועבר, לא נשאר באוויר.</span></div>
+        <div class="pillar"><b>דמות ניהולית</b><span>הצוות רואה בי כתובת ודוגמה.</span></div>
+        <div class="pillar"><b>שיחות מנהל</b><span>אני רגוע, בטוח ולוקח בעלות מול לקוח.</span></div>
+        <div class="pillar"><b>מול הרשת</b><span>מנהלי סניפים סומכים על התשובות שלי.</span></div>
+        <div class="pillar"><b>יוזמה ופידבק</b><span>אני מציע שיפורים ומעביר פידבק לגורם הנכון.</span></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- DAY 1 -->
+  <section id="day1">
+    <div class="sec-head">
+      <div class="num">1</div>
+      <div>
+        <h2>מפגש 1: זהות ניהולית</h2>
+        <p class="sub">מנציג למנהל · מנהל תמיד מנהל · הגדלת ראש · דמות ניהולית</p>
+      </div>
+    </div>
+
+    <div class="card">
+      <h3>סדר יום</h3>
+      <table class="agenda">
+        <thead><tr><th>זמן</th><th>נושא</th><th>אופן</th></tr></thead>
+        <tbody>
+          <tr><td>0:00</td><td>פתיחה והיכרות: "רגע ניהולי שזכור לי", מנהל שהשפיע עליי ולמה</td><td>סבב</td></tr>
+          <tr><td>0:20</td><td>הגדרות התפקיד: כל משתתף מציג את התפקיד שלו בשתי דקות, וזוגות "מראה"</td><td>סבב + זוגות</td></tr>
+          <tr><td>0:45</td><td>מנציג למנהל: מה משתנה בתפקיד, בראש ובקשר עם הצוות</td><td>הרצאה + דיון</td></tr>
+          <tr><td>1:30</td><td>הפסקה</td><td>—</td></tr>
+          <tr><td>1:40</td><td>מנהל תמיד מנהל: אחריות לאורך כל המשמרת</td><td>מקרים לדיון</td></tr>
+          <tr><td>2:10</td><td>הגדלת ראש: מעל הקו ומתחת לקו</td><td>דיון</td></tr>
+          <tr><td>2:35</td><td>דמות ניהולית: בניית "אמנת המנהל במוקד"</td><td>עבודה משותפת</td></tr>
+          <tr><td>3:25</td><td>סיכום ומשימה למפגש 2</td><td>—</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <!-- נציג למנהל -->
+    <div class="card">
+      <h3>מנציג למנהל <span class="tag red">הלב של המפגש</span></h3>
+      <p>המעבר החשוב ביותר בקורס: מ"אני והשיחה שלי" ל"אני והמשמרת". נציג נמדד על מה שהוא עושה. מנהל נמדד על מה שקורה סביבו.</p>
+
+      <h4>מה משתנה כשאתה מנהל</h4>
+      <table class="shift">
+        <thead><tr><th>כנציג</th><th>כמנהל</th></tr></thead>
+        <tbody>
+          <tr><td>אחראי על השיחה שלי</td><td>אחראי על המשמרת, גם על מה שלא עשיתי בעצמי</td></tr>
+          <tr><td>מסיים משימה ועובר הלאה</td><td>מוודא שהמשימה נסגרה עד הסוף, גם אצל אחרים</td></tr>
+          <tr><td>שואל "מה עושים?"</td><td>מגיע עם הצעה: "זה מה שקרה, זה מה שאני מציע"</td></tr>
+          <tr><td>חבר בצוות</td><td>חלק מהצוות, ובמקביל מי שמציב סטנדרט</td></tr>
+          <tr><td>יכול להתלונן על מה שלא עובד</td><td>מעביר את זה לגורם הנכון ומציע פתרון</td></tr>
+          <tr><td>מה שאני עושה משפיע עליי</td><td>מה שאני עושה מותר לכולם. הצוות מסתכל ומעתיק</td></tr>
+          <tr><td>מגיב למה שקורה</td><td>מקדים: רואה עומס, תקלה או לקוח שמסלים לפני שזה מתפוצץ</td></tr>
+        </tbody>
+      </table>
+
+      <h4>המעבר מחבר לצוות למנהל</h4>
+      <ul>
+        <li><strong>קרבה בלי חברות-יתר:</strong> אפשר להמשיך להיות אהוב. אי אפשר להמשיך להיות "אחד מהחבר'ה" ברגעים שדורשים החלטה.</li>
+        <li><strong>אותם כללים לכולם,</strong> כולל לחברים הכי קרובים. הצוות שם לב לכל הנחה.</li>
+        <li><strong>לא מדברים על הנהלה, על מנהלים אחרים או על עובדים</strong> מול הצוות. מנהל שמשתף בתסכול מאבד את הסמכות שלו.</li>
+        <li><strong>אומרים "אנחנו" על החלטות של המוקד,</strong> גם כשלא אהבת אותן. את ההסתייגות מעבירים למעלה, לא לצוות.</li>
+      </ul>
+
+      <h4>הפחדים הנפוצים (ומה עושים איתם)</h4>
+      <div class="grid2" style="margin-top:8px">
+        <div class="callout" style="margin:0"><p><strong>"יפסיקו לאהוב אותי."</strong> הצוות מכבד מנהל הוגן ועקבי יותר ממנהל נחמד שלא מחליט.</p></div>
+        <div class="callout" style="margin:0"><p><strong>"אני לא יודע את כל התשובות."</strong> מנהל לא חייב לדעת הכל. הוא חייב לדעת למי לפנות ולחזור עם תשובה.</p></div>
+        <div class="callout" style="margin:0"><p><strong>"זה לא נעים להעיר."</strong> הערה בזמן, ביחידות ועל התנהגות ולא על האדם, היא הכי לא אישית שיש.</p></div>
+        <div class="callout" style="margin:0"><p><strong>"אני רק בכיר, לא אחמ"ש."</strong> בעיני הצוות והלקוח אתה מנהל. אין "חצי מנהל".</p></div>
+      </div>
+    </div>
+
+    <!-- מנהל תמיד מנהל -->
+    <div class="card">
+      <h3>מנהל תמיד מנהל: אחריות לאורך כל המשמרת <span class="tag red">חשוב מאוד</span></h3>
+      <div class="callout red"><p class="quote">לא משנה לאיזה תפקיד שובצת היום. אם אתה מנהל, אתה תמיד מנהל.</p></div>
+      <p>גם כשאתה משובץ כנציג, יושב על קו או בהפסקה, אתה ממשיך "להחזיק את התמונה" של המשמרת. זה לא אומר לעזוב את הקו. זה אומר שהעיניים והאוזניים שלך פתוחות.</p>
+
+      <h4>על מה המנהל שם עין, גם כשהוא על קו</h4>
+      <div class="pillars">
+        <div class="pillar"><b>עומס</b><span>תור מתארך, שיחות ממתינות, הזמנות גדולות שמצטברות.</span></div>
+        <div class="pillar"><b>אנשים</b><span>נציג שמתקשה, נציג חדש, מישהו שנשבר אחרי שיחה קשה.</span></div>
+        <div class="pillar"><b>לקוחות</b><span>שיחה שמתחממת ליד, לקוח שחוזר בפעם השלישית.</span></div>
+        <div class="pillar"><b>תקלות</b><span>מערכת שנופלת, סניף שלא עונה, משלוח שמאחר.</span></div>
+        <div class="pillar"><b>הזמנות בסיכון</b><span>הזמנה להיום שלא אושרה או לא עודכנה בתפעול.</span></div>
+        <div class="pillar"><b>אווירה</b><span>רעש, שיחות צד, מתח בין עובדים.</span></div>
+      </div>
+
+      <h4>שלוש "סריקות משמרת"</h4>
+      <ol class="steps-list">
+        <li><strong>בתחילת המשמרת:</strong> מי משובץ ואיפה, מה פתוח מהמשמרת הקודמת, אילו הזמנות גדולות היום, ומי האחמ"ש.</li>
+        <li><strong>באמצע המשמרת:</strong> מבט על התור, על הצוות ועל ההזמנות הקרובות. האם יש משהו שצריך להעביר לאחמ"ש עכשיו?</li>
+        <li><strong>בסוף המשמרת:</strong> מה נשאר פתוח, למי הועבר, ומה המשמרת הבאה צריכה לדעת.</li>
+      </ol>
+
+      <h4>מקרים לדיון בקבוצה</h4>
+      <ul>
+        <li>אתה משובץ כנציג. האחמ"ש בהפסקה, ונציג חדש לידך מתמודד עם לקוח שצועק. מה אתה עושה, ומה אתה לא עושה?</li>
+        <li>אתה באמצע שיחה ושומע שהמערכת נפלה לכמה נציגים. האם זה "שלך"? למי ואיך מעבירים?</li>
+        <li>בסוף המשמרת אתה מגלה שהזמנה גדולה למחר בבוקר לא עודכנה בתפעול, והיא לא שלך. מה עכשיו?</li>
+      </ul>
+      <p style="color:var(--muted);font-size:15px">האחמ"שים בקבוצה מספרים איך הם היו רוצים שבכיר יתנהג בכל מקרה. זה המקום לתאם ציפיות.</p>
+    </div>
+
+    <!-- הגדלת ראש -->
+    <div class="card">
+      <h3>הגדלת ראש <span class="tag">חשוב</span></h3>
+      <p>הגדלת ראש היא ההפך מ"זה לא התפקיד שלי". היא לא אומרת לעשות את העבודה של כולם. היא אומרת שמה שראית לא נשאר באוויר.</p>
+
+      <div class="grid2" style="margin-top:8px">
+        <div class="callout green" style="margin:0">
+          <p><strong>מעל הקו: בעלות</strong></p>
+          <ul style="margin-bottom:0"><li>"ראיתי, אני מטפל"</li><li>"זה לא שלי, העברתי לתפעול ווידאתי שקיבלו"</li><li>"טעיתי, זה מה שאני עושה כדי לתקן"</li></ul>
+        </div>
+        <div class="callout red" style="margin:0">
+          <p><strong>מתחת לקו: האשמה ותירוצים</strong></p>
+          <ul style="margin-bottom:0"><li>"זה לא במשמרת שלי"</li><li>"הסניף אשם"</li><li>"אמרתי למישהו" (ולא בדקתי)</li></ul>
+        </div>
+      </div>
+
+      <h4>שלושה כללים</h4>
+      <ol class="steps-list">
+        <li><strong>ראית – זה שלך,</strong> עד שפתרת או העברת לבעלים הנכון.</li>
+        <li><strong>העברת – וידאת:</strong> לא "שלחתי הודעה", אלא "קיבלו, ויודעים מה לעשות".</li>
+        <li><strong>סגרת – עדכנת:</strong> הלקוח, הנציג או האחמ"ש יודעים שזה טופל.</li>
+      </ol>
+    </div>
+
+    <!-- דמות ניהולית -->
+    <div class="card">
+      <h3>דמות ניהולית <span class="tag red">חלק מרכזי בסדנה</span></h3>
+      <p>דמות ניהולית לא נבנית מתואר. היא נבנית ממה שהצוות רואה בכל משמרת: איך אתה מדבר, איך אתה מגיב בלחץ, ואם אתה עומד במילה שלך.</p>
+
+      <h4>שישה עמודי תווך</h4>
+      <div class="pillars">
+        <div class="pillar"><b>נוכחות</b><span>טון רגוע, קול יציב ושפת גוף בטוחה, במיוחד כשהמשמרת לחוצה.</span></div>
+        <div class="pillar"><b>דוגמה אישית</b><span>מגיע בזמן, עונה לשיחות, לא בטלפון הפרטי. מה שאני עושה מותר לכולם.</span></div>
+        <div class="pillar"><b>עקביות והוגנות</b><span>אותם כללים לכל אחד, בכל משמרת, בלי קשר למצב הרוח.</span></div>
+        <div class="pillar"><b>אמינות</b><span>אמרתי שאחזור – חזרתי. לא יודע – אומר ובודק.</span></div>
+        <div class="pillar"><b>שבח בפומבי, הערה ביחידות</b><span>אף פעם לא מעירים לנציג מול הצוות או מול לקוח.</span></div>
+        <div class="pillar"><b>שליטה עצמית</b><span>לא מרים קול, לא נגרר לוויכוח, לא מראה פאניקה. הצוות לוקח מהמנהל את הטמפרטורה.</span></div>
+      </div>
+
+      <h4>פעילות: "אמנת המנהל במוקד" <span class="tag">משימה משותפת</span></h4>
+      <ol class="steps-list">
+        <li><strong>המנהל הכי טוב שהיה לי:</strong> כל אחד מתאר מנהל שהשפיע עליו. מה הוא עשה, לא מה הוא היה. רושמים על הלוח.</li>
+        <li><strong>המנהל שלא הייתי רוצה להיות:</strong> אותו דבר מהצד השני.</li>
+        <li><strong>בונים יחד:</strong> 8–10 התנהגויות שכל מנהל במוקד (אחמ"ש ובכיר) מתחייב אליהן, בניסוח של פעולה שאפשר לראות. למשל: "אני חוזר לנציג עם תשובה באותה משמרת".</li>
+        <li><strong>"מה הצוות יגיד עליי?"</strong> כל משתתף כותב לעצמו משפט אחד שהוא רוצה שהצוות יגיד עליו בעוד שלושה חודשים.</li>
+      </ol>
+      <p style="color:var(--muted);font-size:15px">האמנה מכל הקבוצות מאוחדת למסמך אחד של המוקד ונתלית בעמדת המנהלים.</p>
+    </div>
+  </section>
+
+  <!-- DAY 2 -->
+  <section id="day2">
+    <div class="sec-head">
+      <div class="num">2</div>
+      <div>
+        <h2>מפגש 2: סדנת שירות</h2>
+        <p class="sub">שפה משותפת לשירות: מנהל צריך לדעת להסביר למה, לא רק לעשות.</p>
+      </div>
+    </div>
+
+    <div class="placeholder">
+      [להשלמה] סדנת השירות המלאה
+      <span>הנקודות כאן הן השלד. את התוכן, התרגילים והחומרים יש לבנות לפי סדנת השירות לדוגמה שתצורף.</span>
+    </div>
+
+    <div class="grid2" style="margin-top:16px">
+      <div class="card">
+        <h3>עקרונות השירות שלנו</h3>
+        <ul>
+          <li>מה זה שירות טוב במוקד, במשפט אחד שכולם יודעים לומר</li>
+          <li>ההבדל בין לענות לבין לטפל</li>
+          <li>מנהל כשגריר השירות: הצוות לומד ממה שהוא שומע ממך</li>
+        </ul>
+      </div>
+      <div class="card">
+        <h3>הלקוח העסקי</h3>
+        <ul>
+          <li>מה מיוחד בלקוח של הזמנות גדולות: אירוע, כנס, עשרות אנשים שמחכים</li>
+          <li>מה עומד על הכף בשבילו: המוניטין שלו מול המנהלים והאורחים שלו</li>
+          <li>הקפה, אשראי והזמנות עתידיות: אמון לאורך זמן</li>
+        </ul>
+      </div>
+      <div class="card">
+        <h3>מסע הלקוח מקצה לקצה</h3>
+        <ul>
+          <li>שיחה ← תיעוד ← אישור לקוח ← תפעול ← סניף ← משלוח ← אחרי</li>
+          <li>"רגעי אמת": הנקודות שבהן הלקוח מחליט אם הוא סומך עלינו</li>
+          <li>איפה הדברים נשברים, ואיך המוקד משפיע גם על מה שקורה אחרי השיחה</li>
+        </ul>
+      </div>
+      <div class="card">
+        <h3>הקשבה, אמפתיה וניהול ציפיות</h3>
+        <ul>
+          <li>הקשבה מלאה לפני פתרון</li>
+          <li>אמפתיה בלי הבטחות: "אני מבין כמה זה חשוב לך"</li>
+          <li>להבטיח רק מה שאפשר לקיים, ולעמוד בזה</li>
+        </ul>
+      </div>
+      <div class="card">
+        <h3>לקוח כועס</h3>
+        <ul>
+          <li>מודל HEARD: שמיעה, אמפתיה, התנצלות, פתרון, ולמידה מהמקרה</li>
+          <li>הסדר חשוב: קודם הרגש, אחר כך הפתרון</li>
+          <li>לא מאשימים את הסניף, את התפעול או את הנציג מול הלקוח</li>
+        </ul>
+      </div>
+      <div class="card">
+        <h3>תיקון שירות</h3>
+        <ul>
+          <li>לקוח שהבעיה שלו טופלה היטב יכול לצאת נאמן יותר מלקוח שלא הייתה לו בעיה</li>
+          <li>מתי וכמה מפצים, ומי מחליט</li>
+          <li>שפה: ביטויים שמרגיעים לעומת ביטויים שמלבים</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="card">
+      <h3>שפה בשיחה</h3>
+      <div class="say">
+        <div class="no"><b>להימנע</b>"זה לא תלוי בי" · "הסניף אשם" · "אין מה לעשות" · "תירגע"</div>
+        <div class="yes"><b>במקום</b>"אני בודק את זה עבורך עכשיו" · "זה לא בסדר שזה קרה, ואני מטפל" · "הנה מה שאני כן יכול לעשות"</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- DAY 3 -->
+  <section id="day3">
+    <div class="sec-head">
+      <div class="num">3</div>
+      <div>
+        <h2>מפגש 3: מנהל מול לקוח, מול הרשת, ויוזמה</h2>
+        <p class="sub">שיחות מנהל · פניות ממנהלים ברשת · פידבק · חשיבה מחוץ לקופסה</p>
+      </div>
+    </div>
+
+    <div class="card">
+      <h3>סדר יום</h3>
+      <table class="agenda">
+        <thead><tr><th>זמן</th><th>נושא</th><th>אופן</th></tr></thead>
+        <tbody>
+          <tr><td>0:00</td><td>פתיחה: חזרה קצרה על אמנת המנהל ועל מה שהשתנה במשמרות מאז</td><td>סבב</td></tr>
+          <tr><td>0:15</td><td>שיחות מנהל מול לקוח: איך נשמע מנהל, מבנה השיחה וגבולות הסמכות</td><td>הרצאה + האזנה</td></tr>
+          <tr><td>0:55</td><td>משחקי תפקידים בשיחות מנהל</td><td>תרגול</td></tr>
+          <tr><td>1:25</td><td>הפסקה</td><td>—</td></tr>
+          <tr><td>1:35</td><td>מענה לפניות ממנהלים ברשת</td><td>דיון + "החלפת כיסאות"</td></tr>
+          <tr><td>2:10</td><td>פידבק לגורמים הרלוונטיים ולעמיתים</td><td>מודל + תכנון פידבק אמיתי</td></tr>
+          <tr><td>2:40</td><td>חשיבה מחוץ לקופסה: בניית יוזמת הקבוצה</td><td>עבודה משותפת</td></tr>
+          <tr><td>3:20</td><td>סיכום, שאלון "מראה" ותחילת היוזמה</td><td>—</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <!-- שיחות מנהל -->
+    <div class="card">
+      <h3>שיחות מנהל מול לקוח</h3>
+      <p>כשלקוח מבקש מנהל, הוא מבקש מישהו שיכול להחליט ולקחת אחריות. המטרה: שירגיש מהמשפט הראשון שהוא מדבר עם מנהל.</p>
+
+      <h4>איך נשמע מנהל</h4>
+      <ul>
+        <li><strong>מציג את עצמו בשם ובתפקיד:</strong> "שלום, מדבר [שם], מנהל המשמרת במוקד".</li>
+        <li><strong>טון רגוע ואיטי</strong> מעט יותר מהלקוח. לא מתווכח ולא מתגונן.</li>
+        <li><strong>לוקח בעלות:</strong> "אני מטפל בזה אישית". לא מתחבא מאחורי נהלים, מערכת או סניף.</li>
+        <li><strong>לא מבטל את הנציג:</strong> לא אומר ללקוח "הנציג טעה". אומר "אני כאן כדי לסגור את זה איתך".</li>
+      </ul>
+
+      <h4>מבנה שיחת מנהל</h4>
+      <ol class="steps-list">
+        <li><strong>לקבל את המקרה מהנציג לפני שעונים:</strong> מה קרה, מה כבר הוצע, מה הלקוח רוצה.</li>
+        <li><strong>להקשיב עד הסוף</strong> בלי להפריע, גם אם כבר שמעת את הסיפור מהנציג.</li>
+        <li><strong>לסכם במילים שלך:</strong> "אם הבנתי נכון, ההזמנה הגיעה באיחור של שעה והאירוע התחיל בלעדיה".</li>
+        <li><strong>להכיר ולקחת אחריות:</strong> "זה לא בסדר שזה קרה, ואני מצטער".</li>
+        <li><strong>פתרון ומחויבות לזמן:</strong> מה אני עושה עכשיו, ומתי אחזור אליך.</li>
+        <li><strong>לחזור ללקוח, תמיד,</strong> גם כשאין עדיין תשובה סופית. ולעדכן את הנציג איך זה נגמר.</li>
+      </ol>
+
+      <h4>גבולות הסמכות <span class="tag">משימה משותפת בסדנה</span></h4>
+      <p>הקבוצה ממלאת יחד, ומנהל המוקד מאשר. התוצאה הופכת לדף עבודה קבוע לכל המנהלים.</p>
+      <table class="fill" aria-label="טבלת סמכויות למילוי">
+        <thead><tr><th>מצב</th><th>בכיר מחליט לבד</th><th>אחמ"ש מחליט</th><th>מעבירים הלאה (למי)</th></tr></thead>
+        <tbody>
+          <tr><td>פיצוי על איחור</td><td class="blank"></td><td class="blank"></td><td class="blank"></td></tr>
+          <tr><td>זיכוי או החזר כספי</td><td class="blank"></td><td class="blank"></td><td class="blank"></td></tr>
+          <tr><td>הזמנה חוזרת בעדיפות</td><td class="blank"></td><td class="blank"></td><td class="blank"></td></tr>
+          <tr><td>חריגה מתנאי הקפה או אשראי</td><td class="blank"></td><td class="blank"></td><td class="blank"></td></tr>
+          <tr><td>תלונה על סניף או שליח</td><td class="blank"></td><td class="blank"></td><td class="blank"></td></tr>
+          <tr><td>לקוח מאיים או פוגעני</td><td class="blank"></td><td class="blank"></td><td class="blank"></td></tr>
+        </tbody>
+      </table>
+
+      <h4>תרגול</h4>
+      <ul>
+        <li><strong>האזנה משותפת:</strong> 2–3 הקלטות של שיחות מנהל אמיתיות (שהלכו טוב ושלא). מה עבד, מה היינו עושים אחרת.</li>
+        <li><strong>משחקי תפקידים בשלישיות:</strong> מנהל, לקוח ומשקיף. המשקיף בודק את ששת השלבים. מתחלפים עד שכל אחד היה מנהל.</li>
+        <li><strong>האחמ"שים מדגימים</strong> שיחה אחת מול הקבוצה, והבכירים נותנים להם פידבק לפי אותו מבנה.</li>
+      </ul>
+    </div>
+
+    <!-- רשת -->
+    <div class="card">
+      <h3>מענה לפניות ממנהלים ברשת</h3>
+      <p>מנהלי סניפים ואזורים צריכים לראות במוקד כתובת אמינה. כל פנייה שנסגרת טוב בונה אמון, וכל פנייה שנשכחת שוחקת אותו.</p>
+
+      <div class="grid2" style="margin-top:8px">
+        <div>
+          <h4>להבין את הצד השני</h4>
+          <ul>
+            <li>מה מעסיק מנהל סניף: עומס, כוח אדם, משלוחים, יעדים</li>
+            <li>למה הוא מתקשר: בדרך כלל כי משהו דחוף אצלו עכשיו</li>
+            <li>מה הוא צריך מאיתנו: תשובה ברורה, לא הסבר ארוך</li>
+          </ul>
+        </div>
+        <div>
+          <h4>תקשורת בגובה העיניים</h4>
+          <ul>
+            <li>לא כפוף ולא מתגונן. מקצועי, ענייני ומחויב</li>
+            <li>כשיש מחלוקת: עובדות, לא תחושות</li>
+            <li>לא מבטיחים בשם התפעול או בשם הסניף</li>
+          </ul>
+        </div>
+      </div>
+
+      <h4>כל פנייה נסגרת</h4>
+      <ol class="steps-list">
+        <li><strong>מתעדים</strong> מי פנה, על מה, ומה סוכם.</li>
+        <li><strong>נותנים זמן חזרה</strong> כשאין תשובה מיידית, ועומדים בו.</li>
+        <li><strong>יודעים מתי ולמי מסלימים:</strong> אחמ"ש, מנהל המוקד, תפעול.</li>
+        <li><strong>סוגרים את המעגל</strong> מול המנהל, גם כשהתשובה היא "לא".</li>
+      </ol>
+
+      <h4>"החלפת כיסאות" <span class="tag">תרגול</span></h4>
+      <p>משתתף אחד משחק מנהל סניף לחוץ בשישי בצהריים, משתתף אחר עונה לו כמנהל במוקד. אחר כך מתחלפים. האחמ"שים, שמכירים את מנהלי הרשת, בונים את התרחישים.</p>
+    </div>
+
+    <!-- פידבק ויוזמה -->
+    <div class="card">
+      <h3>העברת פידבק לגורמים הרלוונטיים</h3>
+      <p>מנהל לא רק סופג תקלות. הוא דואג שהגורם הנכון ידע עליהן, באופן שיגרום לו לפעול.</p>
+
+      <h4>למי מעבירים מה</h4>
+      <table class="fill" aria-label="מפת פידבק">
+        <thead><tr><th>סוג הבעיה</th><th>למי</th></tr></thead>
+        <tbody>
+          <tr><td>תקלה בהזמנה, בעדכון או בזמני משלוח</td><td>תפעול</td></tr>
+          <tr><td>איכות, איחור או התנהלות של סניף</td><td>מנהל הסניף, ובמקרה חוזר מנהל האזור</td></tr>
+          <tr><td>נציג שצריך הדרכה או הערה</td><td>הנציג עצמו (ביחידות), ואחר כך האחמ"ש</td></tr>
+          <tr><td>נוהל שלא עובד או חסר</td><td>מנהל המוקד</td></tr>
+          <tr><td>בעיה במערכת</td><td>הגורם האחראי על המערכת</td></tr>
+        </tbody>
+      </table>
+
+      <h4>איך כותבים פידבק שגורם לפעולה</h4>
+      <div class="pillars">
+        <div class="pillar"><b>1. מצב</b><span>מתי ואיפה: "ביום שלישי, הזמנה ל-80 איש לחברת X".</span></div>
+        <div class="pillar"><b>2. התנהגות או עובדה</b><span>מה קרה בפועל, בלי פרשנות: "המשלוח יצא 40 דקות אחרי השעה שסוכמה".</span></div>
+        <div class="pillar"><b>3. השפעה + הצעה</b><span>מה זה גרם ומה אני מציע: "הלקוח קיבל פיצוי. מציע לאשר טלפונית כל הזמנה מעל 50 איש".</span></div>
+      </div>
+      <p style="color:var(--muted);font-size:15px;margin-top:10px">מבוסס על מודל SBI (מצב–התנהגות–השפעה) של המרכז למנהיגות יצירתית, עם תוספת הצעה לפתרון. אותו מבנה משמש גם לפידבק לעמיתים ולמנהלים מעליך.</p>
+
+      <h4>פידבק לעמיתים <span class="tag">תרגול</span></h4>
+      <p>כל משתתף מתכנן פידבק אמיתי שהוא צריך לתת לנציג או לעמית: מה יגיד, באיזה טון ומתי. אומרים אותו בזוגות ומקבלים הערות. הכלל: מעירים ביחידות, על התנהגות ולא על האדם, ובזמן, לא שבוע אחרי.</p>
+    </div>
+
+    <div class="card">
+      <h3>יוזמה וחשיבה מחוץ לקופסה <span class="tag red">פרויקט הקבוצה</span></h3>
+      <p>מנהל לא רק עובד בתוך המערכת, הוא משפר אותה. כל קבוצה בוחרת בעיה אמיתית אחת שחוזרת במוקד ומובילה לה פתרון.</p>
+
+      <h4>תהליך העבודה בסדנה</h4>
+      <ol class="steps-list">
+        <li><strong>בחירת בעיה:</strong> מתוך הרשימה שכל משתתף הביא (ראו משימות משותפות). בוחרים אחת שחוזרת, שמשפיעה על לקוחות או על הצוות, ושבשליטת המוקד.</li>
+        <li><strong>חמשת הלמה:</strong> שואלים "למה זה קורה?" חמש פעמים כדי להגיע לשורש, לא לסימפטום.</li>
+        <li><strong>"איך נוכל…?":</strong> מנסחים את הבעיה כשאלה פתוחה. למשל: "איך נוכל לוודא שאף הזמנה גדולה לא מגיעה למחר בלי עדכון בתפעול?"</li>
+        <li><strong>כמות לפני איכות:</strong> כל אחד כותב לבד כמה שיותר רעיונות בשמונה דקות, בלי ביקורת. אחר כך משתפים ומחברים.</li>
+        <li><strong>בוחרים רעיון אחד</strong> שאפשר להתחיל בו מחר, בלי תקציב ובלי אישורים מסובכים.</li>
+        <li><strong>תוכנית קצרה:</strong> מה עושים, מי אחראי, ואיך נדע אחרי 30 יום שזה עבד.</li>
+      </ol>
+      <div class="callout green"><p><strong>אחרי 30 יום:</strong> הקבוצה מציגה למנהל המוקד (10 דקות בישיבת צוות) מה עשתה, מה השתנה, ומה הלאה.</p></div>
+    </div>
+  </section>
+
+  <!-- TASKS -->
+  <section id="tasks">
+    <div class="sec-head">
+      <div class="num red">✓</div>
+      <div>
+        <h2>משימות משותפות</h2>
+        <p class="sub">מה כל משתתף מכין או עושה בין המפגשים.</p>
+      </div>
+    </div>
+
+    <div class="task"><span class="when">לפני מפגש 1</span><div><b>הגדרת תפקיד ושאלון "מראה"</b><p>לעבור על מסמך התפקיד האישי, למלא את השאלון ולהכין הצגה של התפקיד בשתי דקות.</p></div></div>
+    <div class="task"><span class="when">לפני מפגש 2</span><div><b>שיחת שירות אחת</b><p>להביא מקרה שירות אמיתי (הקלטה או תיאור): אחד שהלך טוב או אחד שהלך רע, ומה למדת ממנו.</p></div></div>
+    <div class="task"><span class="when">לפני מפגש 3</span><div><b>שיחת מנהל, פנייה מהרשת, ובעיה שחוזרת</b><p>להביא שיחת מנהל או פנייה ממנהל ברשת שטיפלת בה, ורשימה של 2–3 בעיות שחוזרות במוקד. מהן הקבוצה תבחר את היוזמה.</p></div></div>
+    <div class="task"><span class="when">אחרי הקורס</span><div><b>יוזמת הקבוצה ושאלון חוזר</b><p>ליישם את היוזמה, להציג אחרי 30 יום, ולמלא שוב את שאלון "מראה" כדי לראות מה השתנה.</p></div></div>
+  </section>
+
+  <!-- FACILITATOR -->
+  <section id="facilitator">
+    <div class="sec-head">
+      <div class="num">i</div>
+      <div>
+        <h2>הערות למנחה</h2>
+        <p class="sub">איך להריץ את הסדנה בקבוצות קטנות.</p>
+      </div>
+    </div>
+
+    <div class="grid3">
+      <div class="card">
+        <h3>הרכב הקבוצה</h3>
+        <ul>
+          <li>3–4 משתתפים, לפחות אחמ"ש אחד בכל קבוצה</li>
+          <li>רצוי לערבב משמרות, כדי שייפגשו מנהלים שלא עובדים יחד</li>
+        </ul>
+      </div>
+      <div class="card">
+        <h3>כללי החדר</h3>
+        <ul>
+          <li>מה שנאמר בחדר נשאר בחדר</li>
+          <li>מדברים על מקרים, לא על אנשים</li>
+          <li>אין שאלה טיפשה, וגם לאחמ"שים מותר לא לדעת</li>
+        </ul>
+      </div>
+      <div class="card">
+        <h3>גרסה של שני מפגשים</h3>
+        <ul>
+          <li>מפגש 1 כמו שהוא</li>
+          <li>מפגש 2 משלב את סדנת השירות ואת שיחות המנהל</li>
+          <li>פניות מהרשת, פידבק ויוזמה עוברים לסוף מפגש 2, בקיצור</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="card" style="margin-top:16px">
+      <h3>מה לוקחים מהקורס</h3>
+      <ul>
+        <li><strong>מסמך תפקיד אישי</strong> לכל משתתף</li>
+        <li><strong>אמנת המנהל במוקד</strong>, משותפת לכל הקבוצות</li>
+        <li><strong>טבלת גבולות סמכות</strong> מאושרת למצבים הנפוצים</li>
+        <li><strong>מפת פידבק:</strong> למי מעבירים מה</li>
+        <li><strong>יוזמה אחת לכל קבוצה</strong>, עם בעלים ותוצאה אחרי 30 יום</li>
+      </ul>
+    </div>
+  </section>
+</main>
+
+<footer>
+  תוכנית פיתוח למנהלים במוקד · שלב א' · מסמך עבודה פנימי
+</footer>
+
+</body>
+</html>

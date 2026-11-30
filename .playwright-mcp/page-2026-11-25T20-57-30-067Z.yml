@@ -1,0 +1,221 @@
+- generic [active] [ref=f19e1]:
+  - main [ref=f19e3]:
+    - generic [ref=f19e5]:
+      - text: "חיפוש: הזמנה, לקוח, מס' קריאה, Q, טלפון…"
+      - generic [ref=f19e9]: /
+    - generic [ref=f19e10]:
+      - generic [ref=f19e11]:
+        - heading "הזמנה חדשה" [level=1] [ref=f19e12]
+        - generic [ref=f19e13]:
+          - button "לקוח קיים" [ref=f19e14] [cursor=pointer]
+          - button "לקוח חדש" [ref=f19e15] [cursor=pointer]
+      - generic [ref=f19e16]:
+        - generic [ref=f19e17]:
+          - generic [ref=f19e18]:
+            - heading "לקוח" [level=2] [ref=f19e24]
+            - generic [ref=f19e25]:
+              - generic [ref=f19e26]:
+                - generic [ref=f19e27]: לקוח *
+                - generic [ref=f19e28]:
+                  - text: חברת אלפא טכנולוגיות
+                  - generic [ref=f19e33]: קבוע · הקפה
+              - generic [ref=f19e34]:
+                - generic [ref=f19e35]: איש קשר
+                - generic [ref=f19e36]:
+                  - text: יואב כהן ·
+                  - generic [ref=f19e37]: 050-0000000
+          - generic [ref=f19e38]:
+            - heading "מועד, סניף וערוץ" [level=2] [ref=f19e45]
+            - generic [ref=f19e46]:
+              - generic [ref=f19e47]:
+                - generic [ref=f19e48]: תאריך *
+                - generic [ref=f19e49]: 27.11.2026
+              - generic [ref=f19e50]:
+                - generic [ref=f19e51]: שעה *
+                - generic [ref=f19e52]: 12:30
+              - generic [ref=f19e53]:
+                - generic [ref=f19e54]: ערוץ *
+                - generic [ref=f19e55]: מכירות
+              - generic [ref=f19e56]:
+                - generic [ref=f19e57]: מספר קריאה
+                - generic [ref=f19e58]: לא חובה
+          - generic [ref=f19e59]:
+            - generic [ref=f19e60]:
+              - heading "אספקה וכתובת" [level=2] [ref=f19e65]
+              - generic [ref=f19e67]:
+                - button "משלוח" [ref=f19e68] [cursor=pointer]
+                - button "איסוף עצמי" [ref=f19e69] [cursor=pointer]
+            - generic [ref=f19e70]:
+              - generic [ref=f19e71]:
+                - generic [ref=f19e72]: כתובת
+                - generic [ref=f19e73]: ז׳בוטינסקי 7, רמת גן · קומה 12
+              - generic [ref=f19e74]:
+                - generic [ref=f19e75]: סניף *
+                - generic [ref=f19e76]: רמת גן – ביאליק
+          - generic [ref=f19e77]:
+            - generic [ref=f19e78]:
+              - heading "פריטים" [level=2] [ref=f19e86]
+              - generic [ref=f19e87]: 16 פיצות
+              - generic [ref=f19e89]:
+                - generic [ref=f19e90]: מחירון
+                - generic [ref=f19e91]: מחירון עסקי 2026
+            - generic [ref=f19e92]:
+              - tablist [ref=f19e93]:
+                - button "פיצות 2" [ref=f19e94] [cursor=pointer]:
+                  - text: פיצות
+                  - generic [ref=f19e101]: "2"
+                - button "ליד הפיצה" [ref=f19e102] [cursor=pointer]
+                - button "כריכים" [ref=f19e108] [cursor=pointer]
+                - button "קינוחים" [ref=f19e115] [cursor=pointer]
+                - button "משקאות" [ref=f19e119] [cursor=pointer]
+                - button "משלוח" [ref=f19e124] [cursor=pointer]
+                - button "שונות" [ref=f19e130] [cursor=pointer]
+              - generic [ref=f19e135]:
+                - generic [ref=f19e136]:
+                  - generic [ref=f19e137]: פיצות
+                  - generic [ref=f19e140]: צ׳יזי קראסט
+                  - generic [ref=f19e143]: קלאסי
+                  - generic [ref=f19e146]: סוג תוספת
+                - generic [ref=f19e147]:
+                  - generic [ref=f19e148]:
+                    - generic [ref=f19e149]: ✓
+                    - text: סוג פיצה
+                  - generic [ref=f19e150]:
+                    - button "1 אישית" [ref=f19e151] [cursor=pointer]:
+                      - generic [ref=f19e152]: "1"
+                      - text: אישית
+                    - button "2 משפחתית" [ref=f19e153] [cursor=pointer]:
+                      - generic [ref=f19e154]: "2"
+                      - text: משפחתית
+                    - button "3 משפחתית עבה" [ref=f19e155] [cursor=pointer]:
+                      - generic [ref=f19e156]: "3"
+                      - text: משפחתית עבה
+                    - button "4 משפחתית דקה" [ref=f19e157] [cursor=pointer]:
+                      - generic [ref=f19e158]: "4"
+                      - text: משפחתית דקה
+                    - button "5 וולקנו" [ref=f19e159] [cursor=pointer]:
+                      - generic [ref=f19e160]: "5"
+                      - text: וולקנו
+                    - button "6 אקסטרה" [ref=f19e161] [cursor=pointer]:
+                      - generic [ref=f19e162]: "6"
+                      - text: אקסטרה
+                    - button "7 צ׳יזי קראסט" [ref=f19e163] [cursor=pointer]:
+                      - generic [ref=f19e164]: "7"
+                      - text: צ׳יזי קראסט
+                    - button "אחר…" [ref=f19e165] [cursor=pointer]
+                - generic [ref=f19e166]:
+                  - generic [ref=f19e167]:
+                    - generic [ref=f19e168]: ✓
+                    - text: סוג צ׳יזי קראסט
+                  - generic [ref=f19e169]:
+                    - button "1 קלאסי" [ref=f19e170] [cursor=pointer]:
+                      - generic [ref=f19e171]: "1"
+                      - text: קלאסי
+                    - button "2 חלפיניו" [ref=f19e172] [cursor=pointer]:
+                      - generic [ref=f19e173]: "2"
+                      - text: חלפיניו
+                - generic [ref=f19e174]:
+                  - generic [ref=f19e175]:
+                    - generic [ref=f19e176]: "3"
+                    - text: סוג תוספת
+                  - generic [ref=f19e177]:
+                    - button "1 עם תוספת" [ref=f19e178] [cursor=pointer]:
+                      - generic [ref=f19e179]: "1"
+                      - text: עם תוספת
+                    - button "2 ללא תוספת" [ref=f19e180] [cursor=pointer]:
+                      - generic [ref=f19e181]: "2"
+                      - text: ללא תוספת
+                    - button "3 בשרית" [ref=f19e182] [cursor=pointer]:
+                      - generic [ref=f19e183]: "3"
+                      - text: בשרית
+                    - button "4 מיקס" [ref=f19e184] [cursor=pointer]:
+                      - generic [ref=f19e185]: "4"
+                      - text: מיקס
+                - generic [ref=f19e187]:
+                  - generic [ref=f19e188]:
+                    - generic [ref=f19e189]: תוספות
+                    - generic [ref=f19e190]: זיתים, בצל
+                  - generic [ref=f19e192]:
+                    - generic [ref=f19e193]: חלוקה
+                    - generic [ref=f19e194]:
+                      - button "שלם" [ref=f19e195] [cursor=pointer]
+                      - button "חצי" [ref=f19e196] [cursor=pointer]
+                      - button "רבע" [ref=f19e197] [cursor=pointer]
+                  - generic [ref=f19e198]:
+                    - generic [ref=f19e199]: כמות
+                    - generic [ref=f19e200]: "4"
+                  - generic [ref=f19e201]:
+                    - generic [ref=f19e202]: מחיר ליח׳
+                    - generic [ref=f19e203]:
+                      - generic [ref=f19e204]: מחירון
+                      - text: ₪—
+                  - button "הוסף" [ref=f19e205] [cursor=pointer]
+              - generic [ref=f19e207]:
+                - generic [ref=f19e208]: בהזמנה
+                - generic [ref=f19e209]:
+                  - generic [ref=f19e210]: ×10
+                  - generic [ref=f19e211]: משפחתית · עם תוספת · זיתים, פטריות
+                  - generic [ref=f19e212]: ₪—
+                  - button "עריכת שורה" [ref=f19e213] [cursor=pointer]
+                - generic [ref=f19e217]:
+                  - generic [ref=f19e218]: ×6
+                  - generic [ref=f19e219]: משפחתית דקה · בשרית · חצי פפרוני / חצי ללא
+                  - generic [ref=f19e220]: ₪—
+                  - button "עריכת שורה" [ref=f19e221] [cursor=pointer]
+          - generic [ref=f19e225]:
+            - heading "תשלום" [level=2] [ref=f19e231]
+            - generic [ref=f19e232]:
+              - generic [ref=f19e233]:
+                - generic [ref=f19e234]: אמצעי תשלום
+                - generic [ref=f19e235]:
+                  - button "אשראי" [ref=f19e236] [cursor=pointer]
+                  - button "הקפה" [ref=f19e237] [cursor=pointer]
+                  - button "מזומן" [ref=f19e238] [cursor=pointer]
+                  - button "אחר" [ref=f19e239] [cursor=pointer]
+              - generic [ref=f19e240]:
+                - generic [ref=f19e241]: טלפון הקפה
+                - generic [ref=f19e242]: 050-0000000
+              - generic [ref=f19e243]:
+                - generic [ref=f19e244]: תעודת רכש
+                - generic [ref=f19e245]: לא נדרשת ללקוח הזה
+          - generic [ref=f19e246]:
+            - heading "הערות" [level=2] [ref=f19e252]
+            - generic [ref=f19e253]:
+              - generic [ref=f19e254]:
+                - generic [ref=f19e255]: הערות להזמנה
+                - generic [ref=f19e256]: לחתוך כל פיצה ל-12 משולשים.
+              - button "הערות להנהלת חשבונות (נטען מהלקוח)" [ref=f19e257] [cursor=pointer]
+        - complementary [ref=f19e260]:
+          - generic [ref=f19e261]:
+            - heading "סיכום" [level=2] [ref=f19e263]
+            - generic [ref=f19e264]:
+              - generic [ref=f19e265]:
+                - generic [ref=f19e266]: לקוח
+                - generic [ref=f19e267]: חברת אלפא
+              - generic [ref=f19e268]:
+                - generic [ref=f19e269]: מועד
+                - generic [ref=f19e270]: 27.11 · 12:30
+              - generic [ref=f19e271]:
+                - generic [ref=f19e272]: סניף
+                - generic [ref=f19e273]: רמת גן – ביאליק
+              - generic [ref=f19e274]:
+                - generic [ref=f19e275]: ערוץ
+                - generic [ref=f19e276]: מכירות
+              - generic [ref=f19e277]:
+                - generic [ref=f19e278]: פריטים
+                - generic [ref=f19e279]: 16 פיצות · 0 נוספים
+            - generic [ref=f19e280]:
+              - generic [ref=f19e281]: סה״כ
+              - generic [ref=f19e282]: ₪—
+            - list [ref=f19e283]:
+              - listitem [ref=f19e284]: תעודת רכש – לא חובה ללקוח
+      - generic [ref=f19e286]:
+        - button "שמירת הזמנה" [ref=f19e287] [cursor=pointer]
+        - button "ביטול" [ref=f19e290] [cursor=pointer]
+        - generic [ref=f19e291]: ההזמנה למחר · אחרי השמירה תופיע תזכורת לעדכן בתפעול
+  - navigation [ref=f19e292]:
+    - generic [ref=f19e293]: היום
+    - generic [ref=f19e297]: הזמנות
+    - generic [ref=f19e301]: לקוחות
+    - generic [ref=f19e307]: הצעות
+    - generic [ref=f19e311]: עוד

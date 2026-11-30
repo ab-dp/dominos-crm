@@ -1,0 +1,108 @@
+- generic [ref=f92e2]:
+  - generic [ref=f92e2007]:
+    - link "דלג לתוכן" [ref=f92e2008] [cursor=pointer]:
+      - /url: "#main"
+    - banner [ref=f92e2009]:
+      - link "Domino's CRM – חזרה למסך היום" [ref=f92e2774] [cursor=pointer]:
+        - /url: "#/today"
+      - 'button "חיפוש: הזמנה, לקוח, מס'' Q, ח.פ, טלפון (/)" [ref=f92e2010]':
+        - generic [aria-hidden] [ref=f92e2775]: חיפוש הזמנה או לקוח
+      - generic [ref=f92e2016]:
+        - button "הזמנה חדשה" [ref=f92e2017] [cursor=pointer]
+        - button "אלון ברגר – תפריט משתמש" [ref=f92e2776] [cursor=pointer]: א
+    - navigation "ניווט ראשי" [ref=f92e2031]:
+      - generic [ref=f92e2033]:
+        - list [ref=f92e2036]:
+          - listitem [ref=f92e2037]:
+            - link "היום 10" [ref=f92e2038] [cursor=pointer]:
+              - /url: "#/today"
+              - generic [ref=f92e2043]: היום
+              - generic [ref=f92e2044]: "10"
+          - listitem [ref=f92e2045]:
+            - link "הזמנות" [ref=f92e2046] [cursor=pointer]:
+              - /url: "#/orders"
+          - listitem [ref=f92e2052]:
+            - link "בורד" [ref=f92e2053] [cursor=pointer]:
+              - /url: "#/board"
+          - listitem [ref=f92e2078]:
+            - link "חריגים ומשימות 4" [ref=f92e2079] [cursor=pointer]:
+              - /url: "#/exceptions"
+              - generic [ref=f92e2083]:
+                - generic [ref=f92e2777]: חריגים ומשימות
+                - text: חריגים
+              - generic [ref=f92e2084]: "4"
+        - button "עוד" [ref=f92e2778] [cursor=pointer]
+    - main [ref=f92e2155]:
+      - generic [ref=f92e2235]:
+        - generic [ref=f92e2236]:
+          - generic [ref=f92e2237]:
+            - heading "הזמנות" [level=1] [ref=f92e2238]
+            - paragraph [ref=f92e2239]: יום חמישי · 26.11.2026
+          - generic [ref=f92e2240]:
+            - generic [ref=f92e2241]:
+              - term [ref=f92e2242]: הזמנות בתצוגה
+              - definition [ref=f92e2243]: "1"
+            - generic [ref=f92e2244]:
+              - term [ref=f92e2245]: סך הכל
+              - definition [ref=f92e2246]: ₪1,240
+            - generic [ref=f92e2247]:
+              - term [ref=f92e2248]: דורשות טיפול
+              - definition [ref=f92e2249]: "1"
+        - tablist "תצוגת הזמנות" [ref=f92e2250]:
+          - tab "היום 7" [selected] [ref=f92e2251] [cursor=pointer]:
+            - text: היום
+            - generic [ref=f92e2252]: "7"
+          - tab "מחר 20" [ref=f92e2253] [cursor=pointer]:
+            - text: מחר
+            - generic [ref=f92e2254]: "20"
+          - tab "עתידיות 27" [ref=f92e2255] [cursor=pointer]:
+            - text: עתידיות
+            - generic [ref=f92e2256]: "27"
+          - tab "פתוחות שעבר מועדן 2" [ref=f92e2257] [cursor=pointer]:
+            - text: פתוחות שעבר מועדן
+            - generic [ref=f92e2258]: "2"
+          - tab "לפי תאריכים" [ref=f92e2259] [cursor=pointer]
+          - tab "ארכיון 7" [ref=f92e2260] [cursor=pointer]:
+            - text: ארכיון
+            - generic [ref=f92e2261]: "7"
+        - generic [ref=f92e2266]:
+          - generic [ref=f92e2267]:
+            - button "סינון, 2 פעילים" [ref=f92e2766] [cursor=pointer]:
+              - generic [ref=f92e2271]:
+                - text: סינון
+                - generic [ref=f92e2757]: "2"
+            - button "הסר סינון אשכול" [ref=f92e2759] [cursor=pointer]:
+              - generic [ref=f92e2760]: "אשכול:"
+              - text: מרכז
+            - button "הסר סינון סניף" [ref=f92e2786] [cursor=pointer]:
+              - generic [ref=f92e2787]: "סניף:"
+              - text: רמת גן – ביאליק
+            - button "נקה הכל" [ref=f92e2791] [cursor=pointer]
+          - group "סינון מהיר" [ref=f92e2272]:
+            - button "לא עודכן בתפעול" [ref=f92e2273] [cursor=pointer]
+            - button "לא הועברו ל-Q" [ref=f92e2274] [cursor=pointer]
+            - button "אשראי לחייב" [ref=f92e2275] [cursor=pointer]
+            - button "עם חריג" [ref=f92e2276] [cursor=pointer]
+          - textbox "סינון בטבלה" [ref=f92e2282]:
+            - /placeholder: "סינון בטבלה: לקוח, מס' הזמנה, Q, סניף"
+        - table "הזמנות – היום – מרכז · רמת גן – ביאליק" [ref=f92e2773]:
+          - caption [ref=f92e2294]: הזמנות – היום – מרכז · רמת גן – ביאליק
+          - rowgroup [ref=f92e2310]:
+            - row "הזמנה 1002, קבוצת רימון הייטק, 02:00, לא הועברה ל-Q" [ref=f92e2516] [cursor=pointer]:
+              - cell [ref=f92e2519]:
+                - 'img "חריגה: לא הועברה ל-Q" [ref=f92e2520]':
+                  - generic [ref=f92e2521]: חריגה
+              - cell "02:00" [ref=f92e2522]
+              - cell "קבוצת רימון הייטק לא הועברה ל-Q רמת גן – ביאליק ₪1,240" [ref=f92e2792]:
+                - generic [ref=f92e2524]: קבוצת רימון הייטק
+                - generic "לא הועברה ל-Q" [ref=f92e2525]
+                - generic [ref=f92e2793]:
+                  - generic [ref=f92e2794]: רמת גן – ביאליק
+                  - generic [ref=f92e2795]: ₪1,240
+              - cell [ref=f92e2529]:
+                - 'generic "שלב: מאושר" [ref=f92e2530]': מאושר
+              - cell [ref=f92e2539]:
+                - generic [ref=f92e2540]:
+                  - button "הקלד ל-Q" [ref=f92e2541]
+                  - button "פעולות נוספות – הזמנה 1002" [ref=f92e2543]
+  - status

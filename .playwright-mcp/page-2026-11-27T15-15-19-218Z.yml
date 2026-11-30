@@ -1,0 +1,217 @@
+- generic [ref=f157e2]:
+  - generic [ref=f157e3]:
+    - link "דלג לתוכן" [ref=f157e4] [cursor=pointer]:
+      - /url: "#main"
+    - banner [ref=f157e5]:
+      - 'button "חיפוש: הזמנה, לקוח, מס'' Q, מס'' קריאה, ח.פ, טלפון" [ref=f157e6]':
+        - generic [ref=f157e10]: "חיפוש: הזמנה, לקוח, מס' Q, מס' קריאה, ח.פ, טלפון…"
+      - generic [ref=f157e11]:
+        - button "הזמנה חדשה" [ref=f157e12] [cursor=pointer]
+        - generic [ref=f157e15]:
+          - generic [aria-hidden] [ref=f157e16]: א
+          - generic [ref=f157e17]:
+            - generic [ref=f157e18]: אלון ברגר
+            - generic [ref=f157e19]: מנהל מערכת
+          - button "התנתק" [ref=f157e20] [cursor=pointer]
+    - navigation "ניווט ראשי" [ref=f157e25]:
+      - link "Domino's CRM – חזרה למסך היום" [ref=f157e26] [cursor=pointer]:
+        - /url: "#/today"
+      - generic [ref=f157e27]:
+        - generic [ref=f157e28]:
+          - paragraph [ref=f157e29]: עבודה יומית
+          - list [ref=f157e30]:
+            - listitem [ref=f157e31]:
+              - link "היום 6" [ref=f157e32] [cursor=pointer]:
+                - /url: "#/today"
+                - generic [ref=f157e37]: היום
+                - generic [ref=f157e38]: "6"
+            - listitem [ref=f157e39]:
+              - link "הזמנות" [ref=f157e40] [cursor=pointer]:
+                - /url: "#/orders"
+            - listitem [ref=f157e46]:
+              - link "סיכום לתפעול" [ref=f157e47] [cursor=pointer]:
+                - /url: "#/ops"
+            - listitem [ref=f157e55]:
+              - link "משימות וחריגים 5" [ref=f157e56] [cursor=pointer]:
+                - /url: "#/exceptions"
+                - generic [ref=f157e60]: משימות וחריגים
+                - generic [ref=f157e61]: "5"
+        - generic [ref=f157e62]:
+          - paragraph [ref=f157e63]: לקוחות ומכירות
+          - list [ref=f157e64]:
+            - listitem [ref=f157e65]:
+              - link "לקוחות" [ref=f157e66] [cursor=pointer]:
+                - /url: "#/customers"
+            - listitem [ref=f157e74]:
+              - link "הצעות מחיר 2" [ref=f157e75] [cursor=pointer]:
+                - /url: "#/quotes"
+                - generic [ref=f157e80]: הצעות מחיר
+                - generic [ref=f157e81]: "2"
+            - listitem [ref=f157e82]:
+              - link "לקוחות פוטנציאליים 3" [ref=f157e83] [cursor=pointer]:
+                - /url: "#/leads"
+                - generic [ref=f157e89]: לקוחות פוטנציאליים
+                - generic [ref=f157e90]: "3"
+        - generic [ref=f157e91]:
+          - paragraph [ref=f157e92]: קטלוג
+          - list [ref=f157e93]:
+            - listitem [ref=f157e94]:
+              - link "תפריט ומחירונים" [ref=f157e95] [cursor=pointer]:
+                - /url: "#/pricelists"
+            - listitem [ref=f157e102]:
+              - link "סניפים ואשכולות" [ref=f157e103] [cursor=pointer]:
+                - /url: "#/branches"
+        - generic [ref=f157e110]:
+          - paragraph [ref=f157e111]: ניהול
+          - list [ref=f157e112]:
+            - listitem [ref=f157e113]:
+              - link "בורד" [ref=f157e114] [cursor=pointer]:
+                - /url: "#/board"
+            - listitem [ref=f157e122]:
+              - link "דוחות" [ref=f157e123] [cursor=pointer]:
+                - /url: "#/reports"
+            - listitem [ref=f157e128]:
+              - link "הגדרות 1" [ref=f157e129] [cursor=pointer]:
+                - /url: "#/settings"
+                - generic [ref=f157e134]: הגדרות
+                - generic [ref=f157e135]: "1"
+      - generic [ref=f157e136]:
+        - link "מדריך סגנון" [ref=f157e137] [cursor=pointer]:
+          - /url: "#/styleguide"
+        - button "קפל תפריט" [expanded] [ref=f157e146] [cursor=pointer]
+    - main [ref=f157e152]:
+      - generic [ref=f157e316]:
+        - button "לקוחות" [ref=f157e317] [cursor=pointer]
+        - generic [ref=f157e320]:
+          - generic [ref=f157e321]:
+            - generic [aria-hidden] [ref=f157e322]: א
+            - generic [ref=f157e323]:
+              - heading "אלפא מערכות בע\"מ" [level=1] [ref=f157e324]
+              - paragraph [ref=f157e325]:
+                - generic [ref=f157e326]: קבוע
+                - generic [ref=f157e327]:
+                  - text: ח.פ
+                  - generic [ref=f157e328]: "514000001"
+            - generic [ref=f157e329]:
+              - button "הזמנה" [ref=f157e330] [cursor=pointer]
+              - button "תיעוד שיחה" [ref=f157e333] [cursor=pointer]
+              - button "הצעת מחיר" [ref=f157e337] [cursor=pointer]
+              - button "עריכה" [ref=f157e342] [cursor=pointer]
+              - button "פעולות נוספות" [ref=f157e347] [cursor=pointer]
+          - generic [ref=f157e352]:
+            - generic [ref=f157e353]:
+              - text: מיכל אברהם
+              - generic [ref=f157e357]: · מנהלת משרד
+              - link "054-6101011" [ref=f157e358] [cursor=pointer]:
+                - /url: tel:0546101011
+              - link "michal@alpha.co.il" [ref=f157e362] [cursor=pointer]:
+                - /url: mailto:michal@alpha.co.il
+            - generic [ref=f157e367]: הקפה
+            - generic [ref=f157e371]:
+              - text: טלפון הקפה
+              - generic [ref=f157e372]: 054-6101010
+              - text: · ייעודי
+            - generic [ref=f157e373]: "מחירון: מחירון עסקי 2026"
+            - generic [ref=f157e374]: תעודת רכש נדרשת
+          - note [ref=f157e379]:
+            - generic [ref=f157e380]: הנחיות קבועות
+            - generic [ref=f157e381]: להגיע לשער האחורי, להתקשר 10 דקות לפני
+          - generic "מדדים – 12 חודשים" [ref=f157e382]:
+            - generic [ref=f157e383]:
+              - term [ref=f157e384]: הזמנות ב-12 חודשים
+              - definition [ref=f157e385]: "3"
+            - generic [ref=f157e386]:
+              - term [ref=f157e387]: סך הזמנות
+              - definition [ref=f157e388]: ₪3,380
+            - generic [ref=f157e389]:
+              - term [ref=f157e390]: הזמנה אחרונה
+              - definition [ref=f157e391]: 27.11.2026
+            - generic [ref=f157e392]:
+              - term [ref=f157e393]: סופקו בזמן
+              - definition [ref=f157e394]:
+                - generic [ref=f157e395]: 100%
+            - generic [ref=f157e396]:
+              - term [ref=f157e397]: פתוח לתשלום
+              - definition [ref=f157e398]: ₪2,140
+        - tablist "תיק לקוח" [ref=f157e399]:
+          - tab "ציר זמן" [ref=f157e400] [cursor=pointer]
+          - tab "הזמנות 9 פתוחות" [ref=f157e401] [cursor=pointer]:
+            - text: הזמנות
+            - generic "9 פתוחות" [ref=f157e402]: "9"
+          - tab "הצעות מחיר" [ref=f157e403] [cursor=pointer]
+          - tab "פרטים ומחירון" [ref=f157e404] [cursor=pointer]
+          - tab "נתונים" [selected] [ref=f157e405] [cursor=pointer]
+        - tablist "נתונים" [ref=f157e654]:
+          - tab "סקירה" [selected] [ref=f157e655] [cursor=pointer]
+          - tab "סיכום חודשי" [ref=f157e656] [cursor=pointer]
+          - tab "היסטוריית שינויים" [ref=f157e657] [cursor=pointer]
+        - tabpanel "סקירה" [ref=f157e658]:
+          - generic [ref=f157e659]:
+            - group "תקופה" [ref=f157e660]:
+              - button "החודש" [pressed] [ref=f157e661] [cursor=pointer]
+              - button "3 חודשים" [ref=f157e662] [cursor=pointer]
+              - button "12 חודשים" [ref=f157e663] [cursor=pointer]
+            - generic [ref=f157e664]:
+              - generic [ref=f157e665]:
+                - generic [ref=f157e666]: הזמנות בתקופה
+                - generic [ref=f157e667]: "3"
+              - generic [ref=f157e668]:
+                - generic [ref=f157e669]: סך (לפי סכום Q)
+                - generic [ref=f157e670]: ₪3,380
+              - generic [ref=f157e671]:
+                - generic [ref=f157e672]: ממוצע הזמנה
+                - generic [ref=f157e673]: ₪1,127
+              - generic [ref=f157e674]:
+                - generic [ref=f157e675]: ימים מאז הזמנה אחרונה
+                - generic [ref=f157e676]: "1"
+              - generic [ref=f157e677]:
+                - generic [ref=f157e678]: פתוח לתשלום
+                - generic [ref=f157e679]: ₪2,140
+            - region "סך לפי חודש – 12 חודשים" [ref=f157e680]:
+              - generic [ref=f157e681]:
+                - heading "12 חודשים אחרונים" [level=2] [ref=f157e682]
+                - button "לסיכום החודשי" [ref=f157e683] [cursor=pointer]
+              - group "גרף עמודות לפי זמן – הנתונים מופיעים גם בטבלה" [ref=f157e684]:
+                - generic [aria-hidden]:
+                  - generic: ₪5,000
+                  - generic: ₪2,500
+                  - generic: ₪0
+                - generic [ref=f157e685]:
+                  - 'button "12.2025: ₪0" [ref=f157e686] [cursor=pointer]':
+                    - generic [ref=f157e687]: "12.2025"
+                  - 'button "01.2026: ₪0" [ref=f157e688] [cursor=pointer]'
+                  - 'button "02.2026: ₪0" [ref=f157e689] [cursor=pointer]':
+                    - generic [ref=f157e690]: "02.2026"
+                  - 'button "03.2026: ₪0" [ref=f157e691] [cursor=pointer]'
+                  - 'button "04.2026: ₪0" [ref=f157e692] [cursor=pointer]':
+                    - generic [ref=f157e693]: "04.2026"
+                  - 'button "05.2026: ₪0" [ref=f157e694] [cursor=pointer]'
+                  - 'button "06.2026: ₪0" [ref=f157e695] [cursor=pointer]':
+                    - generic [ref=f157e696]: "06.2026"
+                  - 'button "07.2026: ₪0" [ref=f157e697] [cursor=pointer]'
+                  - 'button "08.2026: ₪0" [ref=f157e698] [cursor=pointer]':
+                    - generic [ref=f157e699]: "08.2026"
+                  - 'button "09.2026: ₪0" [ref=f157e700] [cursor=pointer]'
+                  - 'button "10.2026: ₪0" [ref=f157e701] [cursor=pointer]':
+                    - generic [ref=f157e702]: "10.2026"
+                  - 'button "11.2026: ₪3,380" [ref=f157e703] [cursor=pointer]'
+            - generic [ref=f157e705]:
+              - generic [ref=f157e706]:
+                - generic [ref=f157e707]: הזמנה אחרונה
+                - button "הזמנה 1001 26.11.2026 · 12:30 · תל אביב – אבן גבירול ₪1,240" [ref=f157e708] [cursor=pointer]:
+                  - generic [ref=f157e709]: הזמנה 1001
+                  - generic [ref=f157e710]: 26.11.2026 · 12:30 · תל אביב – אבן גבירול
+                  - generic [ref=f157e711]: ₪1,240
+              - generic [ref=f157e712]:
+                - generic [ref=f157e713]: הזמנה הבאה
+                - button "הזמנה 1023 27.11.2026 · 19:30 · תל אביב – אבן גבירול ₪900" [ref=f157e714] [cursor=pointer]:
+                  - generic [ref=f157e715]: הזמנה 1023
+                  - generic [ref=f157e716]: 27.11.2026 · 19:30 · תל אביב – אבן גבירול
+                  - generic [ref=f157e717]: ₪900
+              - generic [ref=f157e718]:
+                - generic [ref=f157e719]: תיעודי טיפול
+                - generic [ref=f157e720]: אין
+              - generic [ref=f157e721]:
+                - generic [ref=f157e722]: פרטים חסרים
+                - generic [ref=f157e723]: התיק מלא
+  - status

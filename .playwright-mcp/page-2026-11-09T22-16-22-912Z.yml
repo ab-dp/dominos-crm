@@ -1,0 +1,39 @@
+- generic [ref=f2e2]:
+  - generic [ref=f2e3]:
+    - link "דלג לתוכן" [ref=f2e4] [cursor=pointer]:
+      - /url: "#main"
+    - banner [ref=f2e5]:
+      - link "Domino's CRM – חזרה למסך היום" [ref=f2e6] [cursor=pointer]:
+        - /url: "#/today"
+      - 'button "חיפוש: הזמנה, לקוח, מס'' Q, ח.פ, טלפון (/)" [ref=f2e7]':
+        - generic [aria-hidden] [ref=f2e11]: חיפוש הזמנה או לקוח
+      - generic [ref=f2e12]:
+        - button "הזמנה חדשה" [ref=f2e13] [cursor=pointer]
+        - 'button "התראות: 13 חדשות" [ref=f2e16] [cursor=pointer]':
+          - generic [ref=f2e20]: "13"
+        - button "אלון ברגר – תפריט משתמש" [ref=f2e21] [cursor=pointer]: א
+    - navigation "ניווט ראשי" [ref=f2e22]:
+      - generic [ref=f2e23]:
+        - list [ref=f2e25]:
+          - listitem [ref=f2e26]:
+            - link "היום 9" [ref=f2e27] [cursor=pointer]:
+              - /url: "#/today"
+              - generic [ref=f2e32]: היום
+              - generic [ref=f2e33]: "9"
+          - listitem [ref=f2e34]:
+            - link "הזמנות" [ref=f2e35] [cursor=pointer]:
+              - /url: "#/orders"
+          - listitem [ref=f2e41]:
+            - link "בורד" [ref=f2e42] [cursor=pointer]:
+              - /url: "#/board"
+          - listitem [ref=f2e50]:
+            - link "חריגים ומשימות 18" [ref=f2e51] [cursor=pointer]:
+              - /url: "#/exceptions"
+              - generic [ref=f2e55]:
+                - generic [ref=f2e56]: חריגים ומשימות
+                - text: חריגים
+              - generic [ref=f2e57]: "18"
+        - button "עוד" [ref=f2e58] [cursor=pointer]
+    - main [ref=f2e66]:
+      - generic "טוען מסך" [ref=f2e68]
+  - status

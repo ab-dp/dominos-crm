@@ -1,0 +1,175 @@
+- generic [active] [ref=f9e1]:
+  - main [ref=f9e3]:
+    - generic [ref=f9e4]:
+      - generic [ref=f9e5]:
+        - text: "חיפוש: הזמנה, לקוח, מס' קריאה, Q, טלפון…"
+        - generic [ref=f9e9]: /
+      - button "הזמנה חדשה" [ref=f9e10] [cursor=pointer]
+    - generic [ref=f9e12]:
+      - generic [ref=f9e13]: לקוחות
+      - generic [ref=f9e16]:
+        - generic [ref=f9e17]:
+          - generic [ref=f9e18]: א
+          - generic [ref=f9e19]:
+            - heading "חברת אלפא טכנולוגיות" [level=1] [ref=f9e20]
+            - generic [ref=f9e21]:
+              - generic [ref=f9e22]: לקוח קבוע
+              - generic [ref=f9e26]:
+                - text: יואב כהן ·
+                - generic [ref=f9e30]: 050-0000000
+              - generic [ref=f9e31]: הקפה
+              - generic [ref=f9e35]: מחירון עסקי 2026
+              - generic [ref=f9e39]: "מטפל: דנה"
+          - generic [ref=f9e52]:
+            - button "הזמנה חדשה" [ref=f9e53] [cursor=pointer]
+            - button "תיעוד שיחה" [ref=f9e55] [cursor=pointer]
+            - button "הצעת מחיר" [ref=f9e58] [cursor=pointer]
+            - button "עריכה" [ref=f9e62] [cursor=pointer]
+        - generic [ref=f9e66]:
+          - generic [ref=f9e67]:
+            - generic [ref=f9e68]: הזמנות ב-12 חודשים
+            - text: "14"
+          - generic [ref=f9e69]:
+            - generic [ref=f9e70]: סך הזמנות
+            - text: ₪—
+          - generic [ref=f9e71]:
+            - generic [ref=f9e72]: הזמנה אחרונה
+            - text: לפני 9 ימים
+          - generic [ref=f9e73]:
+            - generic [ref=f9e74]: סופקו בזמן
+            - text: 93%
+          - generic [ref=f9e75]:
+            - generic [ref=f9e76]: פתוח לתשלום
+            - text: ₪—
+      - navigation [ref=f9e77]:
+        - button "ציר זמן" [ref=f9e78] [cursor=pointer]
+        - button "הזמנות 14" [ref=f9e81] [cursor=pointer]:
+          - text: הזמנות
+          - generic [ref=f9e85]: "14"
+        - button "הצעות מחיר 3" [ref=f9e86] [cursor=pointer]:
+          - text: הצעות מחיר
+          - generic [ref=f9e90]: "3"
+        - button "פרטים ומחירון" [ref=f9e91] [cursor=pointer]
+        - button "נתונים" [ref=f9e96] [cursor=pointer]
+      - generic [ref=f9e99]:
+        - generic [ref=f9e100]:
+          - generic [ref=f9e101]:
+            - generic [ref=f9e102]:
+              - button "שיחה" [ref=f9e103] [cursor=pointer]
+              - button "הערה" [ref=f9e106] [cursor=pointer]
+              - button "משימת חזרה" [ref=f9e107] [cursor=pointer]
+            - generic [ref=f9e108]: מה נאמר בשיחה?
+            - generic [ref=f9e109]:
+              - generic [ref=f9e110]: "קשור ל:"
+              - button "בלי קישור" [ref=f9e111] [cursor=pointer]
+              - button "הזמנה…" [ref=f9e112] [cursor=pointer]
+              - button "הצעה…" [ref=f9e113] [cursor=pointer]
+              - button "שמירה" [ref=f9e114] [cursor=pointer]
+          - generic [ref=f9e115]:
+            - button "הכל" [ref=f9e116] [cursor=pointer]
+            - button "הזמנות" [ref=f9e117] [cursor=pointer]
+            - button "הצעות" [ref=f9e121] [cursor=pointer]
+            - button "שיחות והערות" [ref=f9e125] [cursor=pointer]
+            - button "תיעודי טיפול" [ref=f9e128] [cursor=pointer]
+            - button "משימות" [ref=f9e132] [cursor=pointer]
+          - list [ref=f9e136]:
+            - listitem [ref=f9e137]: היום
+            - listitem [ref=f9e138]:
+              - generic [ref=f9e147]:
+                - generic [ref=f9e148]:
+                  - generic [ref=f9e149]: משימת חזרה
+                  - generic [ref=f9e150]: "לחזור לגבי הצעה #1031"
+                  - generic [ref=f9e151]: להיום
+                  - generic [ref=f9e152]: נקבע ע״י דנה
+                - generic [ref=f9e153]:
+                  - button "בוצע" [ref=f9e154] [cursor=pointer]
+                  - button "דחייה" [ref=f9e155] [cursor=pointer]
+            - listitem [ref=f9e156]: אתמול
+            - listitem [ref=f9e157]:
+              - generic [ref=f9e162]:
+                - generic [ref=f9e163]:
+                  - generic [ref=f9e164]: תיעוד טיפול
+                  - generic [ref=f9e165]: איחור
+                  - generic [ref=f9e166]: על הזמנה
+                  - generic [ref=f9e167]: "#1019"
+                  - generic [ref=f9e169]: 14:20 · דנה
+                - generic [ref=f9e170]:
+                  - paragraph [ref=f9e171]: הלקוח התקשר על איחור של 25 דק׳. התנצלנו ותיאמנו מול הסניף.
+                  - generic [ref=f9e172]:
+                    - generic [ref=f9e173]: סניף רמת גן – ביאליק
+                    - generic [ref=f9e174]: סופקה באיחור
+                    - generic [ref=f9e175]: "פיצוי: הנחה בהזמנה הבאה"
+            - listitem [ref=f9e176]:
+              - generic [ref=f9e182]:
+                - generic [ref=f9e183]: "הצעת מחיר #1031"
+                - generic [ref=f9e184]: שיחה – אין מענה
+                - generic [ref=f9e185]: ניסיון 2
+                - generic [ref=f9e186]: 11:05 · דנה
+            - listitem [ref=f9e187]:
+              - text: ג׳
+              - generic [ref=f9e188]: "18.11"
+            - listitem [ref=f9e189]:
+              - generic [ref=f9e196]:
+                - generic [ref=f9e197]: "הזמנה #1019 סופקה"
+                - generic [ref=f9e198]: 18 פיצות · רמת גן – ביאליק
+                - generic [ref=f9e199]: 12:55
+            - listitem [ref=f9e200]:
+              - generic [ref=f9e204]:
+                - generic [ref=f9e205]:
+                  - generic [ref=f9e206]: שיחה
+                  - generic [ref=f9e207]: 09:30 · יוסי
+                - paragraph [ref=f9e209]: ביקשו הצעה לאירוע סוף שנה, כ-40 פיצות. נשלחה הצעה.
+            - listitem [ref=f9e210]:
+              - generic [ref=f9e216]:
+                - generic [ref=f9e217]: "הצעת מחיר #1031 נשלחה"
+                - generic [ref=f9e218]: תוקף עד 02.12
+                - generic [ref=f9e219]: 10:10 · יוסי
+        - complementary [ref=f9e220]:
+          - generic [ref=f9e221]:
+            - heading "פתוח עכשיו" [level=2] [ref=f9e227]
+            - generic [ref=f9e228]:
+              - generic [ref=f9e232]:
+                - generic [ref=f9e233]: "הזמנה #1024"
+                - generic [ref=f9e234]: מחר 12:30 · פתוחה
+              - generic [ref=f9e235]: לעדכן בתפעול
+            - generic [ref=f9e236]:
+              - generic [ref=f9e240]:
+                - generic [ref=f9e241]: "הצעה #1031"
+                - generic [ref=f9e242]: בטיפול · חזרה היום
+              - button "אשר והפוך להזמנה" [ref=f9e243] [cursor=pointer]
+            - generic [ref=f9e252]:
+              - generic [ref=f9e253]: משימה
+              - generic [ref=f9e254]: לחזור לגבי הצעה · היום
+          - generic [ref=f9e255]:
+            - generic [ref=f9e256]:
+              - heading "אנשי קשר" [level=2] [ref=f9e262]
+              - button "הוספה" [ref=f9e264] [cursor=pointer]
+            - generic [ref=f9e265]:
+              - generic [ref=f9e266]: י
+              - generic [ref=f9e267]:
+                - text: יואב כהן
+                - generic [ref=f9e268]: 050-0000000
+              - generic [ref=f9e269]: ראשי
+            - generic [ref=f9e270]:
+              - generic [ref=f9e271]: ר
+              - generic [ref=f9e272]:
+                - text: רונית לוי
+                - generic [ref=f9e273]: הנהלת חשבונות
+          - generic [ref=f9e274]:
+            - heading "כתובות" [level=2] [ref=f9e280]
+            - generic [ref=f9e281]:
+              - generic [ref=f9e282]:
+                - text: ז׳בוטינסקי 7, רמת גן
+                - generic [ref=f9e283]: ברירת מחדל · רמת גן – ביאליק
+              - generic [ref=f9e284]:
+                - text: הברזל 30, תל אביב
+                - generic [ref=f9e285]: סניף רמת החייל
+          - generic [ref=f9e286]:
+            - heading "הנחיות חיוב" [level=2] [ref=f9e292]
+            - generic [ref=f9e293]: לציין בחשבונית את מספר ההזמנה של הלקוח.
+  - navigation [ref=f9e294]:
+    - generic [ref=f9e295]: היום
+    - generic [ref=f9e299]: הזמנות
+    - generic [ref=f9e303]: לקוחות
+    - generic [ref=f9e309]: הצעות
+    - generic [ref=f9e313]: עוד

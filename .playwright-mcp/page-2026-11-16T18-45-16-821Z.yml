@@ -1,0 +1,188 @@
+- generic:
+  - generic:
+    - generic [aria-hidden]:
+      - link:
+        - /url: "#main"
+        - text: דלג לתוכן
+      - banner:
+        - button:
+          - generic: "חיפוש: הזמנה, לקוח, מס' Q, ח.פ, טלפון…"
+          - generic: /
+        - generic:
+          - button:
+            - generic: הזמנה חדשה
+            - generic [aria-hidden]: "N"
+          - generic:
+            - generic [aria-hidden]: א
+            - generic:
+              - generic: אלון ברגר
+              - generic: מנהל מערכת
+            - button:
+              - generic: התנתק
+      - navigation:
+        - link:
+          - /url: "#/today"
+        - generic:
+          - generic:
+            - paragraph: עבודה יומית
+            - list:
+              - listitem:
+                - link:
+                  - /url: "#/today"
+                  - generic: היום
+                  - generic: "9"
+              - listitem:
+                - link:
+                  - /url: "#/orders"
+                  - generic: הזמנות
+              - listitem:
+                - link:
+                  - /url: "#/board"
+                  - generic: בורד
+              - listitem:
+                - link:
+                  - /url: "#/quotes"
+                  - generic: הצעות מחיר
+                  - generic: "1"
+              - listitem:
+                - link:
+                  - /url: "#/ops"
+                  - generic: סיכום לתפעול
+              - listitem:
+                - link:
+                  - /url: "#/exceptions"
+                  - generic: חריגים ומשימות
+                  - generic: "2"
+          - generic:
+            - paragraph: מאגרים
+            - list:
+              - listitem:
+                - link:
+                  - /url: "#/customers"
+                  - generic: לקוחות
+              - listitem:
+                - link:
+                  - /url: "#/leads"
+                  - generic: לקוחות פוטנציאליים
+                  - generic: "1"
+              - listitem:
+                - link:
+                  - /url: "#/pricelists"
+                  - generic: מחירונים
+              - listitem:
+                - link:
+                  - /url: "#/branches"
+                  - generic: סניפים ואשכולות
+          - generic:
+            - paragraph: ניהול
+            - list:
+              - listitem:
+                - link:
+                  - /url: "#/reports"
+                  - generic: דוחות
+              - listitem:
+                - link:
+                  - /url: "#/settings"
+                  - generic: הגדרות
+                  - generic: "1"
+        - generic:
+          - link:
+            - /url: "#/styleguide"
+            - generic: מדריך סגנון
+          - button [expanded]:
+            - generic: קפל תפריט
+      - main:
+        - generic:
+          - generic:
+            - button: לקוחות
+            - generic:
+              - generic:
+                - generic [aria-hidden]: א
+                - generic:
+                  - heading [level=1]: אלפא מערכות בע"מ
+                  - paragraph:
+                    - generic: קבוע
+                    - generic:
+                      - text: ח.פ
+                      - generic: "514000001"
+                - generic:
+                  - button:
+                    - generic: הזמנה
+                  - button:
+                    - generic: הערה
+                  - button:
+                    - generic: עריכה
+                  - button
+              - generic:
+                - generic:
+                  - text: מיכל אברהם
+                  - generic: · מנהלת משרד
+                  - link:
+                    - /url: tel:0546101011
+                    - generic: 054-6101011
+                  - link:
+                    - /url: mailto:michal@alpha.co.il
+                    - generic: michal@alpha.co.il
+                - generic: הקפה
+                - generic:
+                  - text: טלפון הקפה
+                  - generic: 054-6101010
+                  - text: · ייעודי
+                - generic: "מחירון: מחירון עסקי 2026"
+                - generic: תעודת רכש נדרשת
+              - note:
+                - generic: הנחיות קבועות
+                - generic: להגיע לשער האחורי, להתקשר 10 דקות לפני
+            - tablist:
+              - tab: סקירה
+              - tab:
+                - text: הזמנות והצעות
+                - generic: "8"
+              - tab: פרטים ומחירון
+              - tab [selected]: פעילות
+            - tablist:
+              - tab [selected]: הערות ומשימות
+              - tab: מסמכים
+              - tab: היסטוריית שינויים
+            - tabpanel:
+              - generic:
+                - generic:
+                  - radiogroup:
+                    - radio: הערה
+                    - radio: שיחה
+                    - radio [checked]: משימת חזרה
+                  - textbox:
+                    - /placeholder: למה לחזור ללקוח?
+                  - generic:
+                    - generic:
+                      - text: תאריך
+                      - textbox
+                    - button:
+                      - generic: שמור
+                      - generic [aria-hidden]: Ctrl+Enter
+                - list:
+                  - listitem:
+                    - generic: 16.11.2026 | 20:44
+                    - generic:
+                      - text: משימת חזרה אלון ברגר
+                      - generic: · לחזור ב-18.11.2026
+                      - text: לחזור לגבי הזמנת דצמבר
+    - status
+  - dialog "חיפוש" [ref=e5082]:
+    - heading "חיפוש" [level=2] [ref=e5083]
+    - combobox "חיפוש" [expanded] [active] [ref=e5088]: טסט סריקה
+    - listbox "תוצאות" [ref=e5089]:
+      - paragraph [aria-hidden] [ref=e5090]: לקוחות
+      - option "טסט סריקה בע\"מ לקוח קבוע" [selected] [ref=e5091] [cursor=pointer]:
+        - generic [ref=e5095]:
+          - generic [ref=e5096]: טסט סריקה בע"מ
+          - generic [ref=e5097]: לקוח קבוע
+      - option "הזמנה ללקוח חדש · \"טסט סריקה\"" [ref=e5101] [cursor=pointer]
+    - generic [ref=e5107]:
+      - generic [ref=e5108]: ↑
+      - generic [ref=e5109]: ↓
+      - text: מעבר ·
+      - generic [ref=e5110]: Enter
+      - text: פתיחה ·
+      - generic [ref=e5111]: Esc
+      - text: סגירה

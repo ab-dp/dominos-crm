@@ -1,0 +1,166 @@
+- generic [active] [ref=f7e1]:
+  - main [ref=f7e3]:
+    - generic [ref=f7e4]:
+      - generic [ref=f7e5]:
+        - text: "חיפוש: הזמנה, לקוח, מס' קריאה, Q, טלפון…"
+        - generic [ref=f7e9]: /
+      - button "הזמנה חדשה" [ref=f7e10] [cursor=pointer]
+    - heading "הזמנות" [level=2] [ref=f7e13]
+  - region "כרטיס הזמנה" [ref=f7e16]:
+    - generic [ref=f7e17]:
+      - generic [ref=f7e18]:
+        - generic [ref=f7e19]:
+          - 'heading "חברת אלפא טכנולוגיות #1024" [level=1] [ref=f7e20]'
+          - generic [ref=f7e21]:
+            - generic [ref=f7e22]:
+              - text: יום ה׳
+              - generic [ref=f7e25]: "27.11"
+              - text: ·
+              - generic [ref=f7e26]: 12:30
+            - generic [ref=f7e27]: רמת גן – ביאליק
+            - generic [ref=f7e33]: משלוח
+            - generic [ref=f7e39]: "ערוץ: מכירות"
+            - generic [ref=f7e47]: "מטפל: דנה"
+        - generic [ref=f7e51]:
+          - button [ref=f7e52] [cursor=pointer]
+          - button "פעולות נוספות" [ref=f7e56] [cursor=pointer]
+          - button "סגירה" [ref=f7e61] [cursor=pointer]
+      - generic [ref=f7e65]:
+        - generic "שלב" [ref=f7e66]:
+          - generic [ref=f7e67]: פתוחה
+          - generic [ref=f7e72]: הוקלד ל-Q
+          - generic [ref=f7e74]: סופקה
+        - generic [ref=f7e75]:
+          - text: נכנסה אחרי
+          - generic [ref=f7e81]: 18:00
+          - text: – לעדכן בתפעול
+        - generic [ref=f7e82]:
+          - generic [ref=f7e83]: סכום לחיוב
+          - generic [ref=f7e84]: ₪—
+    - generic [ref=f7e85]:
+      - generic [ref=f7e91]:
+        - paragraph [ref=f7e92]: הערות להזמנה
+        - paragraph [ref=f7e93]: לחתוך כל פיצה ל-12 משולשים. להתקשר לאיש הקשר 10 דקות לפני ההגעה, כניסה מהחניון.
+      - generic [ref=f7e94]:
+        - generic [ref=f7e95]:
+          - heading "להעברה לקופה" [level=2] [ref=f7e100]
+          - button "העתק הכל" [ref=f7e102] [cursor=pointer]
+        - generic [ref=f7e106]:
+          - paragraph [ref=f7e107]: לקוח ואיש קשר
+          - generic [ref=f7e111]:
+            - generic [ref=f7e112]:
+              - generic [ref=f7e113]: לקוח
+              - generic [ref=f7e114]: חברת אלפא טכנולוגיות
+            - generic [ref=f7e115]:
+              - generic [ref=f7e116]: איש קשר
+              - generic [ref=f7e117]: יואב כהן
+            - generic [ref=f7e118]:
+              - generic [ref=f7e119]: טלפון
+              - generic [ref=f7e120]: 050-0000000
+        - generic [ref=f7e121]:
+          - paragraph [ref=f7e122]: אספקה וכתובת
+          - generic [ref=f7e126]:
+            - generic [ref=f7e127]:
+              - generic [ref=f7e128]: סוג
+              - generic [ref=f7e129]: משלוח
+            - generic [ref=f7e130]:
+              - generic [ref=f7e131]: מועד
+              - generic [ref=f7e132]: 27.11.2026 · 12:30
+            - generic [ref=f7e133]:
+              - generic [ref=f7e134]: סניף
+              - generic [ref=f7e135]: רמת גן – ביאליק
+          - generic [ref=f7e140]:
+            - generic [ref=f7e141]: ז׳בוטינסקי 7, רמת גן
+            - generic [ref=f7e142]: קומה 12 · מגדל משרדים
+        - generic [ref=f7e143]:
+          - paragraph [ref=f7e144]:
+            - text: פריטים
+            - generic [ref=f7e151]: · 18 פיצות
+          - table [ref=f7e152]:
+            - rowgroup [ref=f7e153]:
+              - row [ref=f7e154]:
+                - cell "פיצות" [ref=f7e155]
+              - row [ref=f7e156]:
+                - cell "×10" [ref=f7e157]
+                - cell "משפחתית · עם תוספת זיתים, פטריות" [ref=f7e158]:
+                  - text: משפחתית · עם תוספת
+                  - generic [ref=f7e159]: זיתים, פטריות
+                - cell "₪—" [ref=f7e160]
+              - row [ref=f7e161]:
+                - cell "×6" [ref=f7e162]
+                - cell "משפחתית דקה · בשרית חצי פפרוני / חצי ללא" [ref=f7e163]:
+                  - text: משפחתית דקה · בשרית
+                  - generic [ref=f7e164]: חצי פפרוני / חצי ללא
+                - cell "₪—" [ref=f7e165]
+              - row [ref=f7e166]:
+                - cell "×2" [ref=f7e167]
+                - cell "צ׳יזי קראסט · ללא תוספת" [ref=f7e168]
+                - cell "₪—" [ref=f7e169]
+              - row [ref=f7e170]:
+                - cell "משקאות" [ref=f7e171]
+              - row [ref=f7e172]:
+                - cell "×10" [ref=f7e173]
+                - cell "שתייה 1.5 ל׳" [ref=f7e174]
+                - cell "₪—" [ref=f7e175]
+        - generic [ref=f7e176]:
+          - generic [ref=f7e177]:
+            - generic [ref=f7e178]: סכום לחיוב · כולל משלוח
+            - generic [ref=f7e179]: ₪—
+          - generic [ref=f7e180]:
+            - generic [ref=f7e181]:
+              - generic [ref=f7e182]: אמצעי תשלום
+              - generic [ref=f7e183]: הקפה
+            - generic [ref=f7e184]:
+              - generic [ref=f7e185]: טלפון הקפה
+              - generic [ref=f7e186]: 050-0000000
+            - generic [ref=f7e187]:
+              - generic [ref=f7e188]: מס' Q
+              - generic [ref=f7e189]: עוד לא הוקלד
+          - generic [ref=f7e190]:
+            - button "רישום Q" [ref=f7e191] [cursor=pointer]
+            - button "השהה" [ref=f7e194] [cursor=pointer]
+      - generic [ref=f7e198]:
+        - generic [ref=f7e199]:
+          - heading "תשלום ומסמכים" [level=2] [ref=f7e204]
+          - generic [ref=f7e205]: חסרה תעודת רכש
+          - button "צירוף מסמך" [ref=f7e207] [cursor=pointer]
+        - generic [ref=f7e210]:
+          - generic [ref=f7e211]:
+            - generic [ref=f7e212]: מצב תשלום
+            - generic [ref=f7e213]: ממתין
+          - generic [ref=f7e214]:
+            - generic [ref=f7e215]: תעודת רכש
+            - generic [ref=f7e216]: חסרה
+          - generic [ref=f7e217]:
+            - generic [ref=f7e218]: מסמכים
+            - generic [ref=f7e219]: אין
+      - generic [ref=f7e220]:
+        - heading "פרטים נוספים" [level=2] [ref=f7e225]
+        - generic [ref=f7e226]:
+          - generic [ref=f7e227]:
+            - generic [ref=f7e228]:
+              - generic [ref=f7e229]: ערוץ
+              - generic [ref=f7e230]: מכירות
+            - generic [ref=f7e231]:
+              - generic [ref=f7e232]: מספר קריאה
+              - generic [ref=f7e233]: —
+            - generic [ref=f7e234]:
+              - generic [ref=f7e235]: מטפל
+              - generic [ref=f7e236]: דנה
+          - generic [ref=f7e237]:
+            - generic [ref=f7e238]: הערות להנהלת חשבונות
+            - generic [ref=f7e239]: לציין בחשבונית את מספר ההזמנה של הלקוח.
+      - generic [ref=f7e241]:
+        - heading "היסטוריה" [level=2] [ref=f7e247]
+        - generic [ref=f7e248]: 6 שינויים · אחרון היום 09:12
+      - generic [ref=f7e251]:
+        - generic [ref=f7e252]:
+          - heading "תיעוד טיפול" [level=2] [ref=f7e257]
+          - generic [ref=f7e258]: נפתח אחרי סימון סטטוס אספקה
+        - generic [ref=f7e259]: אין תיעודים. אפשר להוסיף תיעוד שיחה אחרי שההזמנה תסומן כסופקה.
+  - navigation [ref=f7e264]:
+    - generic [ref=f7e265]: היום
+    - generic [ref=f7e269]: הזמנות
+    - generic [ref=f7e273]: לקוחות
+    - generic [ref=f7e279]: הצעות
+    - generic [ref=f7e283]: עוד

@@ -1,0 +1,304 @@
+- generic [ref=f92e1]:
+  - generic [ref=f92e2]:
+    - generic [ref=f92e2007]:
+      - link "דלג לתוכן" [ref=f92e2008] [cursor=pointer]:
+        - /url: "#main"
+      - banner [ref=f92e2009]:
+        - 'button "חיפוש: הזמנה, לקוח, מס'' Q, ח.פ, טלפון (/)" [ref=f92e2010]':
+          - generic [ref=f92e2014]: "חיפוש: הזמנה, לקוח, מס' Q, ח.פ, טלפון…"
+          - generic [ref=f92e2015]: /
+        - generic [ref=f92e2016]:
+          - button "הזמנה חדשה" [ref=f92e2017] [cursor=pointer]:
+            - generic [aria-hidden] [ref=f92e2020]: "N"
+          - generic [ref=f92e2021]:
+            - generic [aria-hidden] [ref=f92e2022]: א
+            - generic [ref=f92e2023]:
+              - generic [ref=f92e2024]: אלון ברגר
+              - generic [ref=f92e2025]: מנהל מערכת
+            - button "התנתק" [ref=f92e2026] [cursor=pointer]
+      - navigation "ניווט ראשי" [ref=f92e2031]:
+        - link "Domino's CRM – חזרה למסך היום" [ref=f92e2032] [cursor=pointer]:
+          - /url: "#/today"
+        - generic [ref=f92e2033]:
+          - generic [ref=f92e2034]:
+            - paragraph [ref=f92e2035]: עבודה יומית
+            - list [ref=f92e2036]:
+              - listitem [ref=f92e2037]:
+                - link "היום 10" [ref=f92e2038] [cursor=pointer]:
+                  - /url: "#/today"
+                  - generic [ref=f92e2043]: היום
+                  - generic [ref=f92e2044]: "10"
+              - listitem [ref=f92e2045]:
+                - link "הזמנות" [ref=f92e2046] [cursor=pointer]:
+                  - /url: "#/orders"
+              - listitem [ref=f92e2052]:
+                - link "בורד" [ref=f92e2053] [cursor=pointer]:
+                  - /url: "#/board"
+              - listitem [ref=f92e2061]:
+                - link "הצעות מחיר 2" [ref=f92e2062] [cursor=pointer]:
+                  - /url: "#/quotes"
+                  - generic [ref=f92e2067]: הצעות מחיר
+                  - generic [ref=f92e2068]: "2"
+              - listitem [ref=f92e2069]:
+                - link "סיכום לתפעול" [ref=f92e2070] [cursor=pointer]:
+                  - /url: "#/ops"
+              - listitem [ref=f92e2078]:
+                - link "חריגים ומשימות 4" [ref=f92e2079] [cursor=pointer]:
+                  - /url: "#/exceptions"
+                  - generic [ref=f92e2083]: חריגים ומשימות
+                  - generic [ref=f92e2084]: "4"
+          - generic [ref=f92e2085]:
+            - paragraph [ref=f92e2086]: מאגרים
+            - list [ref=f92e2087]:
+              - listitem [ref=f92e2088]:
+                - link "לקוחות" [ref=f92e2089] [cursor=pointer]:
+                  - /url: "#/customers"
+              - listitem [ref=f92e2097]:
+                - link "לקוחות פוטנציאליים 3" [ref=f92e2098] [cursor=pointer]:
+                  - /url: "#/leads"
+                  - generic [ref=f92e2104]: לקוחות פוטנציאליים
+                  - generic [ref=f92e2105]: "3"
+              - listitem [ref=f92e2106]:
+                - link "מחירונים" [ref=f92e2107] [cursor=pointer]:
+                  - /url: "#/pricelists"
+              - listitem [ref=f92e2114]:
+                - link "סניפים ואשכולות" [ref=f92e2115] [cursor=pointer]:
+                  - /url: "#/branches"
+          - generic [ref=f92e2122]:
+            - paragraph [ref=f92e2123]: ניהול
+            - list [ref=f92e2124]:
+              - listitem [ref=f92e2125]:
+                - link "דוחות" [ref=f92e2126] [cursor=pointer]:
+                  - /url: "#/reports"
+              - listitem [ref=f92e2131]:
+                - link "הגדרות 1" [ref=f92e2132] [cursor=pointer]:
+                  - /url: "#/settings"
+                  - generic [ref=f92e2137]: הגדרות
+                  - generic [ref=f92e2138]: "1"
+        - generic [ref=f92e2139]:
+          - link "מדריך סגנון" [ref=f92e2140] [cursor=pointer]:
+            - /url: "#/styleguide"
+          - button "קפל תפריט" [expanded] [ref=f92e2149] [cursor=pointer]
+      - main [ref=f92e2155]:
+        - generic [ref=f92e2235]:
+          - generic [ref=f92e2236]:
+            - generic [ref=f92e2237]:
+              - heading "הזמנות" [level=1] [ref=f92e2238]
+              - paragraph [ref=f92e2239]: יום חמישי · 26.11.2026
+            - generic [ref=f92e2240]:
+              - generic [ref=f92e2241]:
+                - term [ref=f92e2242]: הזמנות בתצוגה
+                - definition [ref=f92e2243]: "6"
+              - generic [ref=f92e2244]:
+                - term [ref=f92e2245]: סך הכל
+                - definition [ref=f92e2246]: ₪6,172
+              - generic [ref=f92e2247]:
+                - term [ref=f92e2248]: דורשות טיפול
+                - definition [ref=f92e2249]: "6"
+          - tablist "תצוגת הזמנות" [ref=f92e2250]:
+            - tab "היום 7" [selected] [ref=f92e2251] [cursor=pointer]:
+              - text: היום
+              - generic [ref=f92e2252]: "7"
+            - tab "מחר 20" [ref=f92e2253] [cursor=pointer]:
+              - text: מחר
+              - generic [ref=f92e2254]: "20"
+            - tab "עתידיות 27" [ref=f92e2255] [cursor=pointer]:
+              - text: עתידיות
+              - generic [ref=f92e2256]: "27"
+            - tab "פתוחות שעבר מועדן 2" [ref=f92e2257] [cursor=pointer]:
+              - text: פתוחות שעבר מועדן
+              - generic [ref=f92e2258]: "2"
+            - tab "לפי תאריכים" [ref=f92e2259] [cursor=pointer]
+            - tab "ארכיון 7" [ref=f92e2260] [cursor=pointer]:
+              - text: ארכיון
+              - generic [ref=f92e2261]: "7"
+          - generic [ref=f92e2266]:
+            - generic [ref=f92e2267]:
+              - button "סינון, 1 פעילים" [expanded] [ref=f92e2756] [cursor=pointer]:
+                - generic [ref=f92e2271]:
+                  - text: סינון
+                  - generic [ref=f92e2757]: "1"
+              - button "הסר סינון אשכול" [ref=f92e2759] [cursor=pointer]:
+                - generic [ref=f92e2760]: "אשכול:"
+                - text: מרכז
+            - group "סינון מהיר" [ref=f92e2272]:
+              - button "לא עודכן בתפעול" [ref=f92e2273] [cursor=pointer]
+              - button "לא הועברו ל-Q" [ref=f92e2274] [cursor=pointer]
+              - button "אשראי לחייב" [ref=f92e2275] [cursor=pointer]
+              - button "עם חריג" [ref=f92e2276] [cursor=pointer]
+            - textbox "סינון בטבלה" [ref=f92e2282]:
+              - /placeholder: "סינון בטבלה: לקוח, מס' הזמנה, Q, סניף"
+            - group "צפיפות הטבלה" [ref=f92e2283]:
+              - button "צפוף" [pressed] [ref=f92e2284] [cursor=pointer]
+              - button "מרווח" [ref=f92e2288] [cursor=pointer]
+          - table "הזמנות – היום – מרכז" [ref=f92e2764]:
+            - caption [ref=f92e2294]: הזמנות – היום – מרכז
+            - rowgroup [ref=f92e2295]:
+              - row [ref=f92e2515]:
+                - columnheader "בחר הכל" [ref=f92e2297]:
+                  - checkbox "בחר הכל" [ref=f92e2298] [cursor=pointer]
+                - columnheader "תקינות" [ref=f92e2299]
+                - columnheader "שעה" [ref=f92e2300]
+                - columnheader "לקוח" [ref=f92e2302]
+                - columnheader "סניף" [ref=f92e2303]
+                - columnheader "סכום" [ref=f92e2304]
+                - columnheader "שלב" [ref=f92e2305]
+                - columnheader "אמצעי" [ref=f92e2306]
+                - columnheader "מטפל" [ref=f92e2307]
+                - columnheader "פעולה" [ref=f92e2308]
+            - rowgroup [ref=f92e2310]:
+              - row "הזמנה 1002, קבוצת רימון הייטק, 02:00, לא הועברה ל-Q" [ref=f92e2516] [cursor=pointer]:
+                - cell [ref=f92e2517]:
+                  - checkbox "בחר הזמנה 1002" [ref=f92e2518]
+                - cell [ref=f92e2519]:
+                  - 'img "חריגה: לא הועברה ל-Q" [ref=f92e2520]':
+                    - generic [ref=f92e2521]: חריגה
+                - cell "02:00" [ref=f92e2522]
+                - cell "קבוצת רימון הייטק לא הועברה ל-Q" [ref=f92e2523]:
+                  - generic [ref=f92e2524]: קבוצת רימון הייטק
+                  - generic "לא הועברה ל-Q" [ref=f92e2525]
+                - cell "רמת גן – ביאליק" [ref=f92e2526]
+                - cell "₪1,240" [ref=f92e2528]
+                - cell [ref=f92e2529]:
+                  - 'generic "שלב: מאושר" [ref=f92e2530]': מאושר
+                - cell "הקפה" [ref=f92e2537]
+                - cell "אלון ברגר" [ref=f92e2538]
+                - cell [ref=f92e2539]:
+                  - generic [ref=f92e2540]:
+                    - button "הקלד ל-Q" [ref=f92e2541]
+                    - button "פעולות נוספות – הזמנה 1002" [ref=f92e2543]
+              - row "הזמנה 1026, סטודיו קו ישר, 02:15, לא הועברה ל-Q, לא עודכן בתפעול, אשראי לא חויב" [ref=f92e2548] [cursor=pointer]:
+                - cell [ref=f92e2549]:
+                  - checkbox "בחר הזמנה 1026" [ref=f92e2550]
+                - cell [ref=f92e2551]:
+                  - 'img "חריגה: לא הועברה ל-Q, לא עודכן בתפעול, אשראי לא חויב" [ref=f92e2552]':
+                    - generic [ref=f92e2553]: חריגה
+                - cell "02:15" [ref=f92e2554]
+                - cell "סטודיו קו ישר בהמתנה לא הועברה ל-Q · לא עודכן בתפעול +1" [ref=f92e2555]:
+                  - generic [ref=f92e2556]:
+                    - text: סטודיו קו ישר
+                    - generic "הלקוח לא עונה" [ref=f92e2557]: בהמתנה
+                  - generic "לא הועברה ל-Q · לא עודכן בתפעול · אשראי לא חויב" [ref=f92e2558]:
+                    - text: לא הועברה ל-Q · לא עודכן בתפעול
+                    - generic [ref=f92e2559]: "+1"
+                - cell "תל אביב – אבן גבירול" [ref=f92e2560]
+                - cell "₪1,240" [ref=f92e2562]
+                - cell [ref=f92e2563]:
+                  - 'generic "שלב: ממתין לעדכון בתפעול" [ref=f92e2564]': ממתין לעדכון בתפעול
+                - cell "אשראי" [ref=f92e2571]
+                - cell "אלון ברגר" [ref=f92e2572]
+                - cell [ref=f92e2573]:
+                  - generic [ref=f92e2574]:
+                    - button "סמן עודכן בתפעול" [ref=f92e2575]
+                    - button "פעולות נוספות – הזמנה 1026" [ref=f92e2577]
+              - 'row "הזמנה 1023, אלפא מערכות בע\"מ, 03:15, פער מול Q, לשלוח בקבוצת תפעול, חסר: תעודת רכש" [ref=f92e2582] [cursor=pointer]':
+                - cell [ref=f92e2583]:
+                  - checkbox "בחר הזמנה 1023" [ref=f92e2584]
+                - cell [ref=f92e2585]:
+                  - 'img "דחוף: פער מול Q, לשלוח בקבוצת תפעול, חסר: תעודת רכש" [ref=f92e2586]':
+                    - generic [ref=f92e2587]: דחוף
+                - cell "03:15" [ref=f92e2588]
+                - cell "אלפא מערכות בע\"מ פער מול Q · לשלוח בקבוצת תפעול +1" [ref=f92e2589]:
+                  - generic [ref=f92e2590]: אלפא מערכות בע"מ
+                  - 'generic "פער מול Q · לשלוח בקבוצת תפעול · חסר: תעודת רכש" [ref=f92e2591]':
+                    - text: פער מול Q · לשלוח בקבוצת תפעול
+                    - generic [ref=f92e2592]: "+1"
+                - cell "תל אביב – אבן גבירול" [ref=f92e2593]
+                - cell "₪1,240" [ref=f92e2595]
+                - cell [ref=f92e2596]:
+                  - 'generic "שלב: הוקלד ל-Q" [ref=f92e2597]': הוקלד ל-Q
+                - cell "הקפה" [ref=f92e2604]
+                - cell "אלון ברגר" [ref=f92e2605]
+                - cell [ref=f92e2606]:
+                  - generic [ref=f92e2607]:
+                    - button "בדוק פער" [ref=f92e2608]
+                    - button "פעולות נוספות – הזמנה 1023" [ref=f92e2610]
+              - 'row "הזמנה 1003, בית ספר נווה עוז, 03:45, פער מול Q, חסר: תעודת רכש" [ref=f92e2615] [cursor=pointer]':
+                - cell [ref=f92e2616]:
+                  - checkbox "בחר הזמנה 1003" [ref=f92e2617]
+                - cell [ref=f92e2618]:
+                  - 'img "דחוף: פער מול Q, חסר: תעודת רכש" [ref=f92e2619]':
+                    - generic [ref=f92e2620]: דחוף
+                - cell "03:45" [ref=f92e2621]
+                - 'cell "בית ספר נווה עוז פער מול Q · חסר: תעודת רכש" [ref=f92e2622]':
+                  - generic [ref=f92e2623]: בית ספר נווה עוז
+                  - 'generic "פער מול Q · חסר: תעודת רכש" [ref=f92e2624]'
+                - cell "פתח תקווה – סגולה" [ref=f92e2625]
+                - cell "₪1,240" [ref=f92e2627]
+                - cell [ref=f92e2628]:
+                  - 'generic "שלב: הוקלד ל-Q" [ref=f92e2629]': הוקלד ל-Q
+                - cell "הקפה" [ref=f92e2636]
+                - cell "אלון ברגר" [ref=f92e2637]
+                - cell [ref=f92e2638]:
+                  - generic [ref=f92e2639]:
+                    - button "בדוק פער" [ref=f92e2640]
+                    - button "פעולות נוספות – הזמנה 1003" [ref=f92e2642]
+              - row "הזמנה 1004, סטודיו קו ישר, 04:45, לא עודכן בתפעול, אשראי לא חויב" [ref=f92e2647] [cursor=pointer]:
+                - cell [ref=f92e2648]:
+                  - checkbox "בחר הזמנה 1004" [ref=f92e2649]
+                - cell [ref=f92e2650]:
+                  - 'img "דחוף: לא עודכן בתפעול, אשראי לא חויב" [ref=f92e2651]':
+                    - generic [ref=f92e2652]: דחוף
+                - cell "04:45" [ref=f92e2653]
+                - cell "סטודיו קו ישר לא עודכן בתפעול · אשראי לא חויב" [ref=f92e2654]:
+                  - generic [ref=f92e2655]: סטודיו קו ישר
+                  - generic "לא עודכן בתפעול · אשראי לא חויב" [ref=f92e2656]
+                - cell "תל אביב – אבן גבירול" [ref=f92e2657]
+                - cell "₪372" [ref=f92e2659]
+                - cell [ref=f92e2660]:
+                  - 'generic "שלב: ממתין לעדכון בתפעול" [ref=f92e2661]': ממתין לעדכון בתפעול
+                - cell "אשראי" [ref=f92e2668]
+                - cell "אלון ברגר" [ref=f92e2669]
+                - cell [ref=f92e2670]:
+                  - generic [ref=f92e2671]:
+                    - button "סמן עודכן בתפעול" [ref=f92e2672]
+                    - button "פעולות נוספות – הזמנה 1004" [ref=f92e2674]
+              - 'row "הזמנה 1007, בית ספר נווה עוז, 06:45, לא עודכן בתפעול, אין אישור לקוח, חסר: תעודת רכש" [ref=f92e2679] [cursor=pointer]':
+                - cell [ref=f92e2680]:
+                  - checkbox "בחר הזמנה 1007" [ref=f92e2681]
+                - cell [ref=f92e2682]:
+                  - 'img "דחוף: לא עודכן בתפעול, אין אישור לקוח, חסר: תעודת רכש" [ref=f92e2683]':
+                    - generic [ref=f92e2684]: דחוף
+                - cell "06:45" [ref=f92e2685]
+                - cell "בית ספר נווה עוז לא עודכן בתפעול · אין אישור לקוח +1" [ref=f92e2686]:
+                  - generic [ref=f92e2687]: בית ספר נווה עוז
+                  - 'generic "לא עודכן בתפעול · אין אישור לקוח · חסר: תעודת רכש" [ref=f92e2688]':
+                    - text: לא עודכן בתפעול · אין אישור לקוח
+                    - generic [ref=f92e2689]: "+1"
+                - cell "פתח תקווה – סגולה" [ref=f92e2690]
+                - cell "₪1,240" [ref=f92e2692]
+                - cell [ref=f92e2693]:
+                  - 'generic "שלב: ממתין לאישור לקוח" [ref=f92e2694]': ממתין לאישור לקוח
+                - cell "הקפה" [ref=f92e2701]
+                - cell "אלון ברגר" [ref=f92e2702]
+                - cell [ref=f92e2703]:
+                  - generic [ref=f92e2704]:
+                    - button "הלקוח אישר" [ref=f92e2705]
+                    - button "פעולות נוספות – הזמנה 1007" [ref=f92e2707]
+    - status
+  - dialog [ref=f92e2743]:
+    - generic [ref=f92e2744]:
+      - generic [ref=f92e2745]: אשכול
+      - combobox "אשכול" [active] [ref=f92e2746]:
+        - option "כל האשכולות"
+        - option "ירושלים"
+        - option "מרכז" [selected]
+    - generic [ref=f92e2747]:
+      - generic [ref=f92e2748]: סניף
+      - combobox "סניף" [ref=f92e2749]:
+        - option "כל הסניפים" [selected]
+        - option "פתח תקווה – סגולה"
+        - option "רמת גן – ביאליק"
+        - option "תל אביב – אבן גבירול"
+    - generic [ref=f92e2750]:
+      - generic [ref=f92e2751]: אמצעי תשלום
+      - combobox "אמצעי תשלום" [ref=f92e2752]:
+        - option "כל אמצעי התשלום" [selected]
+        - option "אשראי"
+        - option "הקפה"
+    - generic [ref=f92e2753]:
+      - generic [ref=f92e2754]: מטפל
+      - combobox "מטפל" [ref=f92e2755]:
+        - option "כל המטפלים" [selected]
+        - option "אלון ברגר"
+    - button "נקה את כל הסינון" [ref=f92e2765] [cursor=pointer]

@@ -1,0 +1,70 @@
+/* הדמיה v3b – חלופה ל-v3: אותה מערכת, עם עומק ואזורים נפרדים לפי תפקיד.
+   שלוש רמות גובה בלבד:
+   0 – רקע הדף, ובארות (שדות, מגש הבוחר, שורת Q) שקועים מתחת לפני המשטח
+   1 – משטחי נושא: קו של 1px וצל נייר רך, עם היסט
+   2 – מה שדבוק ומעל הכל: ראש הרשומה הכחול וסיכום הצד */
+:root {
+  --page: #E3E8EE;
+  --elev-1: 0 0 0 1px rgb(15 27 42 / .08), 0 1px 2px rgb(15 27 42 / .06), 0 3px 8px -3px rgb(15 27 42 / .10);
+  --elev-2: 0 0 0 1px rgb(15 27 42 / .10), 0 6px 14px -6px rgb(15 27 42 / .20), 0 16px 32px -16px rgb(15 27 42 / .24);
+  --well-bg: #F7F9FB;
+  --well: inset 0 1px 2px rgb(15 27 42 / .07);
+  --tray: #ECF0F4;
+  --band: #F6F8FA;
+  --quiet: #F4F6F9;
+}
+
+/* בארות: שדות שקועים מעט */
+.input { background: var(--well-bg); box-shadow: var(--well); }
+.input:hover { background: #fff; }
+.input:focus, .input:focus-within, .input--focus { background: #fff; box-shadow: var(--well), var(--focus-halo); }
+.seg { box-shadow: var(--well); }
+
+/* משטח נושא */
+.box { background: var(--sheet); border-radius: var(--r-panel); box-shadow: var(--elev-1); overflow: hidden; min-width: 0; min-height: max-content; }
+.box__head { min-height: 44px; display: flex; align-items: center; gap: 12px; padding: 6px 20px; background: var(--band); border-bottom: 1px solid var(--line); }
+.box__head h2 { font-size: 16px; font-weight: 600; color: var(--navy); line-height: 1.3; }
+.box__meta { font-size: 13px; color: var(--gray-600); }
+.box__act { margin-inline-start: auto; display: flex; align-items: center; gap: 8px; }
+.box__body { padding: 16px 20px 20px; }
+
+/* אזור העבודה – רצועת מותג */
+.box--reg > .box__head { background: var(--brand-50); border-bottom-color: var(--brand-100); }
+/* משטח שקט – היסטוריה, תיעוד */
+.box--quiet { background: var(--quiet); box-shadow: 0 0 0 1px rgb(15 27 42 / .07); }
+.box--quiet > .box__head { background: transparent; border-bottom-color: transparent; }
+.box--quiet > .box__head h2 { color: var(--gray-700); font-size: 15px; }
+/* משטח חם – הערות */
+.box--note { background: var(--note-bg); box-shadow: 0 0 0 1px var(--note-line), 0 1px 2px rgb(107 74 7 / .06), 0 3px 8px -3px rgb(107 74 7 / .10); }
+.box--note > .box__head { background: transparent; border-bottom-color: var(--note-line); }
+.box--note > .box__head h2 { color: var(--note-fg); }
+
+/* מגש שקוע (בוחר פריטים, שורת Q) */
+.tray { background: var(--tray); box-shadow: inset 0 1px 0 var(--zone-line), inset 0 2px 5px rgb(15 27 42 / .05); }
+
+/* טבלת פריטים: שורת כותרת ופסי קבוצה */
+.itab { width: 100%; border-collapse: collapse; font-size: 15px; }
+.itab th { height: 36px; background: var(--band); border-bottom: 1px solid var(--line); font-size: 12px; font-weight: 500; color: var(--gray-600); text-align: right; padding: 0 12px; }
+.itab td { padding: 10px 12px; border-bottom: 1px solid var(--line-soft); vertical-align: baseline; }
+.itab th:first-child, .itab td:first-child { padding-inline-start: 20px; }
+.itab th:last-child, .itab td:last-child { padding-inline-end: 20px; }
+.itab .grp td { background: #FAFBFC; padding-block: 6px; font-size: 12px; font-weight: 600; color: var(--gray-700); border-bottom: 1px solid var(--line); border-top: 1px solid var(--line); }
+.itab .grp span { font-weight: 500; color: var(--gray-500); margin-inline-start: 6px; }
+.itab .q { width: 64px; font-weight: 600; }
+.itab .nm { font-weight: 500; }
+.itab .kind { color: var(--gray-600); margin-inline-start: 8px; }
+.itab small { display: block; font-size: 13px; color: var(--gray-600); }
+.itab .p { width: 110px; text-align: left; color: var(--gray-600); white-space: nowrap; }
+.itab th.p { text-align: left; }
+.itab tr:last-child td { border-bottom: 0; }
+
+@media (max-width: 700px) {
+  .box__head { padding: 6px 16px; flex-wrap: wrap; }
+  .box__body { padding: 14px 16px 16px; }
+  .itab th:first-child, .itab td:first-child { padding-inline-start: 16px; }
+  .itab th:last-child, .itab td:last-child { padding-inline-end: 16px; }
+}
+
+/* משטח רגיל – כותרת פשוטה עם קו, בלי פס */
+.box--plain > .box__head { background: transparent; margin: 0 20px; padding: 12px 0 10px; min-height: 0; border-bottom: 1px solid var(--rule); }
+@media (max-width: 700px) { .box--plain > .box__head { margin: 0 16px; } }

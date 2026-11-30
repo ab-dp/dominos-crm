@@ -1,0 +1,218 @@
+- generic [ref=e2]:
+  - generic [ref=e9]:
+    - link "דלג לתוכן" [ref=e10] [cursor=pointer]:
+      - /url: "#main"
+    - banner [ref=e11]:
+      - 'button "חיפוש: הזמנה, לקוח, מס'' Q, ח.פ, טלפון (/)" [ref=e12]':
+        - generic [ref=e16]: "חיפוש: הזמנה, לקוח, מס' Q, ח.פ, טלפון…"
+        - generic [ref=e17]: /
+      - generic [ref=e18]:
+        - button "הזמנה חדשה" [ref=e19] [cursor=pointer]:
+          - generic [aria-hidden] [ref=e22]: "N"
+        - generic [ref=e23]:
+          - generic [aria-hidden] [ref=e24]: א
+          - generic [ref=e25]:
+            - generic [ref=e26]: אלון ברגר
+            - generic [ref=e27]: מנהל מערכת
+          - button "התנתק" [ref=e28] [cursor=pointer]
+    - navigation "ניווט ראשי" [ref=e33]:
+      - link "Domino's CRM – חזרה למסך היום" [ref=e34] [cursor=pointer]:
+        - /url: "#/today"
+      - generic [ref=e35]:
+        - generic [ref=e36]:
+          - paragraph [ref=e37]: עבודה יומית
+          - list [ref=e38]:
+            - listitem [ref=e39]:
+              - link "היום 9" [ref=e40] [cursor=pointer]:
+                - /url: "#/today"
+                - generic [ref=e45]: היום
+                - generic [ref=e46]: "9"
+            - listitem [ref=e47]:
+              - link "הזמנות" [ref=e48] [cursor=pointer]:
+                - /url: "#/orders"
+            - listitem [ref=e54]:
+              - link "בורד" [ref=e55] [cursor=pointer]:
+                - /url: "#/board"
+            - listitem [ref=e63]:
+              - link "הצעות מחיר 1" [ref=e64] [cursor=pointer]:
+                - /url: "#/quotes"
+                - generic [ref=e69]: הצעות מחיר
+                - generic [ref=e70]: "1"
+            - listitem [ref=e71]:
+              - link "סיכום לתפעול" [ref=e72] [cursor=pointer]:
+                - /url: "#/ops"
+            - listitem [ref=e80]:
+              - link "חריגים ומשימות 2" [ref=e2953] [cursor=pointer]:
+                - /url: "#/exceptions"
+                - generic [ref=e85]: חריגים ומשימות
+                - generic [ref=e86]: "2"
+        - generic [ref=e87]:
+          - paragraph [ref=e88]: מאגרים
+          - list [ref=e89]:
+            - listitem [ref=e90]:
+              - link "לקוחות" [ref=e91] [cursor=pointer]:
+                - /url: "#/customers"
+            - listitem [ref=e99]:
+              - link "לקוחות פוטנציאליים 1" [ref=e4888] [cursor=pointer]:
+                - /url: "#/leads"
+                - generic [ref=e106]: לקוחות פוטנציאליים
+                - generic [ref=e107]: "1"
+            - listitem [ref=e108]:
+              - link "מחירונים" [ref=e109] [cursor=pointer]:
+                - /url: "#/pricelists"
+            - listitem [ref=e116]:
+              - link "סניפים ואשכולות" [ref=e117] [cursor=pointer]:
+                - /url: "#/branches"
+        - generic [ref=e124]:
+          - paragraph [ref=e125]: ניהול
+          - list [ref=e126]:
+            - listitem [ref=e127]:
+              - link "דוחות" [ref=e128] [cursor=pointer]:
+                - /url: "#/reports"
+            - listitem [ref=e133]:
+              - link "הגדרות 1" [ref=e134] [cursor=pointer]:
+                - /url: "#/settings"
+                - generic [ref=e139]: הגדרות
+                - generic [ref=e140]: "1"
+      - generic [ref=e141]:
+        - link "מדריך סגנון" [ref=e142] [cursor=pointer]:
+          - /url: "#/styleguide"
+        - button "קפל תפריט" [expanded] [ref=e151] [cursor=pointer]
+    - main [ref=e157]:
+      - generic [ref=e5358]:
+        - generic [ref=e5359]:
+          - generic [ref=e5360]:
+            - heading "מחירונים" [level=1] [ref=e5361]
+            - paragraph [ref=e5362]: מוצרים ומחירים לפי קטגוריה. המחירים כוללים מע"מ.
+          - button "מחירון חדש" [ref=e5364] [cursor=pointer]
+        - generic [ref=e5367]:
+          - region "מחירונים" [ref=e5368]:
+            - generic [ref=e5369]:
+              - heading "מחירונים" [level=2] [ref=e5370]
+              - generic [ref=e5371]: "2"
+            - list [ref=e5372]:
+              - listitem [ref=e5373]:
+                - button "מחירון עסקי 2026 6 מוצרים · 4 לקוחות" [pressed] [ref=e5374] [cursor=pointer]:
+                  - generic [ref=e5375]: מחירון עסקי 2026
+                  - generic [ref=e5376]: 6 מוצרים · 4 לקוחות
+              - listitem [ref=e5377]:
+                - button "מחירון עסקים 5 מוצרים · 0 לקוחות" [ref=e5378] [cursor=pointer]:
+                  - generic [ref=e5379]: מחירון עסקים
+                  - generic [ref=e5380]: 5 מוצרים · 0 לקוחות
+          - region "מחירון עסקי 2026" [ref=e5381]:
+            - generic [ref=e5382]:
+              - heading "מחירון עסקי 2026" [level=2] [ref=e5383]
+              - button "שנה שם מחירון" [ref=e5384] [cursor=pointer]
+              - generic [ref=e5388]:
+                - button "שכפל" [ref=e5389] [cursor=pointer]
+                - button "סמן כלא פעיל" [ref=e5394] [cursor=pointer]
+                - button "מחק" [ref=e5396] [cursor=pointer]
+            - generic [ref=e5401]:
+              - generic [ref=e5402]:
+                - generic [ref=e5403]: תנאי המחירון (לא חובה)
+                - textbox "תנאי המחירון (לא חובה)" [ref=e5404]:
+                  - /placeholder: "למשל: המחירים תקפים מ-10 פיצות משפחתיות ומעלה"
+              - generic [ref=e5405]:
+                - generic [ref=e5406]: מינימום פיצות
+                - textbox "מינימום פיצות" [ref=e5407]:
+                  - /placeholder: —
+              - paragraph [ref=e5408]: כשבהצעה יש פחות פיצות מהמינימום – מופיעה אזהרה. התנאי לא מופיע בדף שהלקוח מקבל.
+            - generic [ref=e5409]:
+              - tablist "קטגוריה" [ref=e5410]:
+                - tab "פיצות 4" [selected] [ref=e5411] [cursor=pointer]:
+                  - text: פיצות
+                  - generic [ref=e5412]: "4"
+                - tab "ליד הפיצה 1" [ref=e5413] [cursor=pointer]:
+                  - text: ליד הפיצה
+                  - generic [ref=e5414]: "1"
+                - tab "כריכים" [ref=e5415] [cursor=pointer]
+                - tab "קינוחים" [ref=e5416] [cursor=pointer]
+                - tab "משקאות 1" [ref=e5417] [cursor=pointer]:
+                  - text: משקאות
+                  - generic [ref=e5418]: "1"
+                - tab "משלוח" [ref=e5419] [cursor=pointer]
+              - group "מחירון מחירון עסקי 2026 – פיצות" [ref=e5420]:
+                - generic [aria-hidden] [ref=e5421]:
+                  - generic [ref=e5422]:
+                    - text: מוצר
+                    - generic [ref=e5423]: כמו שיופיע בהצעה
+                  - generic [ref=e5424]:
+                    - text: מחיר משלוח
+                    - generic [ref=e5425]: ₪ כולל מע"מ
+                  - generic [ref=e5426]:
+                    - text: מחיר איסוף
+                    - generic [ref=e5427]: ריק = כמו משלוח
+                - generic [ref=e5429]:
+                  - textbox "מוצר – משפחתיות – רגילה" [ref=e5430]:
+                    - /placeholder: ""
+                    - text: משפחתיות – רגילה
+                  - textbox "מחיר משלוח – משפחתיות – רגילה" [ref=e5431]:
+                    - /placeholder: —
+                    - text: "62"
+                  - textbox "מחיר איסוף – משפחתיות – רגילה" [ref=e5432]:
+                    - /placeholder: ₪62
+                    - text: "55"
+                  - button "הסר – משפחתיות – רגילה" [ref=e5433] [cursor=pointer]
+                - generic [ref=e5438]:
+                  - textbox "מוצר – משפחתיות – עם תוספת" [ref=e5439]:
+                    - /placeholder: ""
+                    - text: משפחתיות – עם תוספת
+                  - textbox "מחיר משלוח – משפחתיות – עם תוספת" [ref=e5440]:
+                    - /placeholder: —
+                    - text: "70"
+                  - textbox "מחיר איסוף – משפחתיות – עם תוספת" [ref=e5441]:
+                    - /placeholder: ₪70
+                    - text: "63"
+                  - button "הסר – משפחתיות – עם תוספת" [ref=e5442] [cursor=pointer]
+                - generic [ref=e5447]:
+                  - textbox "מוצר – אישיות – רגילה" [ref=e5448]:
+                    - /placeholder: ""
+                    - text: אישיות – רגילה
+                  - textbox "מחיר משלוח – אישיות – רגילה" [ref=e5449]:
+                    - /placeholder: —
+                    - text: "32"
+                  - textbox "מחיר איסוף – אישיות – רגילה" [ref=e5450]:
+                    - /placeholder: ₪32
+                  - button "הסר – אישיות – רגילה" [ref=e5451] [cursor=pointer]
+                - generic [ref=e5456]:
+                  - textbox "מוצר – מגש פסטה" [ref=e5457]:
+                    - /placeholder: ""
+                    - text: מגש פסטה
+                  - textbox "מחיר משלוח – מגש פסטה" [ref=e5458]:
+                    - /placeholder: —
+                    - text: "89"
+                  - textbox "מחיר איסוף – מגש פסטה" [ref=e5459]:
+                    - /placeholder: ₪89
+                  - button "הסר – מגש פסטה" [ref=e5460] [cursor=pointer]
+                - generic [ref=e5465]:
+                  - textbox "מוצר – שורה חדשה" [ref=e5466]:
+                    - /placeholder: "למשל: פיצה משפחתית עם תוספת"
+                  - textbox "מחיר משלוח – שורה חדשה" [ref=e5467]:
+                    - /placeholder: —
+                  - textbox "מחיר איסוף – שורה חדשה" [ref=e5468]:
+                    - /placeholder: —
+                - button "שורה" [ref=e5469] [cursor=pointer]
+              - paragraph [ref=e5471]
+            - generic [ref=e5472]:
+              - heading "לקוחות משויכים · 4 שייך לקוחות" [level=3] [ref=e5473]:
+                - text: לקוחות משויכים ·
+                - generic [ref=e5479]: "4"
+                - button "שייך לקוחות" [ref=e5480] [cursor=pointer]
+              - list [ref=e5483]:
+                - listitem [ref=e5484]:
+                  - link "אלפא מערכות בע\"מ" [ref=e5485] [cursor=pointer]:
+                    - /url: "#/customers/c1"
+                  - button "הסר את אלפא מערכות בע\"מ מהמחירון" [ref=e5486] [cursor=pointer]
+                - listitem [ref=e5490]:
+                  - link "בית ספר נווה עוז" [ref=e5491] [cursor=pointer]:
+                    - /url: "#/customers/c3"
+                  - button "הסר את בית ספר נווה עוז מהמחירון" [ref=e5492] [cursor=pointer]
+                - listitem [ref=e5496]:
+                  - link "מרכז רפואי שקד" [ref=e5497] [cursor=pointer]:
+                    - /url: "#/customers/c5"
+                  - button "הסר את מרכז רפואי שקד מהמחירון" [ref=e5498] [cursor=pointer]
+                - listitem [ref=e5502]:
+                  - link "קבוצת רימון הייטק" [ref=e5503] [cursor=pointer]:
+                    - /url: "#/customers/c2"
+                  - button "הסר את קבוצת רימון הייטק מהמחירון" [ref=e5504] [cursor=pointer]
+  - status

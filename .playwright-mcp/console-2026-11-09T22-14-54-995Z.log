@@ -1,0 +1,2 @@
+[    5658ms] [LOG] === MARK c1 @ :1
+[    6103ms] [LOG] %cundersized-ui-text%c 10px functional text "13" (below 11px floor) color: oklch(84% 0.19 80.46); font-weight: bold color: inherit JSHandle@node @ http://localhost:8400/detect.js?t=1794262500653:4222

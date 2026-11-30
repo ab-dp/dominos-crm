@@ -1,0 +1,205 @@
+<!doctype html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>הדמיה – הזמנה חדשה v2</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Hebrew:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="v2.css">
+<style>
+  .no { display: grid; grid-template-columns: minmax(0, 1fr) 300px; gap: 20px; align-items: start; }
+  .no__head { display: flex; align-items: center; gap: 12px; margin-bottom: 16px; }
+  .no__head h1 { margin: 0; font-size: 22px; font-weight: 600; }
+  .stack { display: grid; gap: 14px; grid-template-columns: minmax(0, 1fr); }
+  @media (max-width: 700px) { .topic__head { flex-wrap: wrap; padding-block: 8px; } }
+  .side { position: sticky; top: 72px; display: grid; gap: 12px; }
+  .side__row { display: flex; justify-content: space-between; gap: 8px; padding: 8px 0; border-bottom: 1px solid var(--line-soft); font-size: 14px; }
+  .side__row:last-child { border-bottom: 0; }
+  .side__row span:first-child { color: var(--gray-600); }
+  .side__row b { font-weight: 600; text-align: left; }
+  .side__total { display: flex; justify-content: space-between; align-items: baseline; padding: 12px 16px; border-top: 1px solid var(--line); }
+  .side__total b { font-size: 24px; font-weight: 600; }
+  .missing { list-style: none; margin: 0; padding: 12px 16px; display: grid; gap: 6px; font-size: 13px; color: var(--missing-fg); border-top: 1px solid var(--line); }
+  .missing li { display: flex; gap: 8px; align-items: center; }
+  .missing i { width: 8px; height: 8px; border-radius: 50%; background: var(--missing-fg); }
+  .tabs2 { display: flex; gap: 4px; border-bottom: 1px solid var(--line); padding: 0 16px; }
+  .tabs2 button { height: 44px; border: 0; background: none; font-size: 14px; font-weight: 500; color: var(--gray-600); padding: 0 12px; border-bottom: 2px solid transparent; margin-bottom: -1px; }
+  .tabs2 .on { color: var(--brand-700); border-color: var(--brand-600); }
+
+  /* בוחר פריטים מדורג */
+  .cats { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 8px; }
+  .cat { height: 64px; border: 1px solid var(--gray-200); border-radius: 8px; background: #fff; display: grid; justify-items: center; align-content: center; gap: 4px; font-size: 13px; font-weight: 500; color: var(--gray-700); position: relative; }
+  .cat svg { color: var(--gray-500); }
+  .cat:hover { border-color: var(--gray-300); background: var(--gray-50); }
+  .cat--on { border-color: var(--brand-600); background: var(--brand-50); color: var(--brand-800); box-shadow: 0 0 0 1px var(--brand-600); }
+  .cat--on svg { color: var(--brand-700); }
+  .cat__n { position: absolute; top: 6px; inset-inline-end: 6px; font-size: 11px; min-width: 18px; height: 18px; border-radius: 999px; background: var(--brand-600); color: #fff; display: grid; place-items: center; padding: 0 5px; }
+  .picker { margin-top: 12px; border: 1px solid var(--brand-100); border-radius: 8px; background: #FBFDFE; }
+  .crumbs { display: flex; align-items: center; gap: 6px; padding: 10px 14px; border-bottom: 1px solid var(--line); font-size: 13px; color: var(--gray-600); flex-wrap: wrap; }
+  .crumbs b { color: var(--gray-900); font-weight: 600; }
+  .crumbs .now { color: var(--brand-700); font-weight: 600; }
+  .stepblk { padding: 12px 14px; border-bottom: 1px solid var(--line); }
+  .stepblk:last-child { border-bottom: 0; }
+  .stepblk__l { font-size: 12px; font-weight: 600; color: var(--gray-600); margin-bottom: 8px; display: flex; gap: 8px; align-items: center; }
+  .stepblk__l .n { width: 18px; height: 18px; border-radius: 50%; background: var(--gray-100); display: grid; place-items: center; font-size: 11px; }
+  .stepblk__l .n--done { background: var(--ok-bg); color: var(--ok-fg); }
+  .opt { height: 36px; padding: 0 12px; border-radius: 6px; border: 1px solid var(--gray-200); background: #fff; font-size: 14px; font-weight: 500; display: inline-flex; align-items: center; gap: 8px; }
+  .opt kbd { font: inherit; font-size: 11px; color: var(--gray-500); border: 1px solid var(--gray-200); border-radius: 4px; padding: 0 4px; }
+  .opt--on { background: var(--brand-600); border-color: var(--brand-600); color: #fff; }
+  .opt--on kbd { color: #fff; border-color: rgb(255 255 255 / .4); }
+  .opt--ghost { border-style: dashed; color: var(--gray-600); }
+  .lineform { display: grid; grid-template-columns: minmax(0, 2fr) auto 90px 110px auto; gap: 10px; align-items: end; }
+  .added { margin-top: 14px; }
+  .added__row { display: grid; grid-template-columns: 48px 1fr 90px 28px; gap: 8px; align-items: center; padding: 8px 0; border-bottom: 1px solid var(--line-soft); font-size: 14px; }
+  .added__grp { font-size: 12px; font-weight: 600; color: var(--gray-600); padding: 10px 0 2px; }
+  /* במערכת: דביק לתחתית. בהדמיה סטטי כדי שצילום העמוד המלא לא יכסה תוכן */
+  .foot { position: static; background: #fff; border-top: 1px solid var(--line); padding: 12px 24px; display: flex; gap: 8px; align-items: center; box-shadow: 0 -6px 16px -10px rgb(15 27 42 / .22); margin: 20px -24px -24px; }
+  @media (max-width: 1100px) { .no { grid-template-columns: minmax(0, 1fr); } .input { overflow: hidden; white-space: nowrap; } .side { position: static; } .cats { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+  @media (max-width: 700px) {
+    .cats { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    .lineform { grid-template-columns: 1fr 1fr; }
+    .lineform > :first-child { grid-column: 1 / -1; }
+    .foot { margin: 16px -16px 44px; padding: 12px 16px; }
+    .g2, .g3 { grid-template-columns: minmax(0, 1fr); }
+  }
+</style>
+</head>
+<body data-active="orders">
+<div class="shell">
+  <aside class="rail"></aside>
+  <main class="main">
+    <div class="topbar"><div class="search"><i data-lucide="search" class="i"></i>חיפוש: הזמנה, לקוח, מס' קריאה, Q, טלפון…<span class="kbd">/</span></div></div>
+    <div class="page">
+      <div class="no__head">
+        <h1>הזמנה חדשה</h1>
+        <div class="seg" style="margin-inline-start:16px"><button class="on">לקוח קיים</button><button>לקוח חדש</button></div>
+      </div>
+      <div class="no">
+        <div class="stack">
+          <!-- לקוח -->
+          <section class="topic">
+            <div class="topic__head"><span class="topic__ico"><i data-lucide="user-round" class="i"></i></span><h2 class="topic__title">לקוח</h2></div>
+            <div class="topic__body grid g3">
+              <div class="field" style="grid-column: span 2"><label>לקוח <span class="req">*</span></label><div class="input"><i data-lucide="building-2" class="i" style="color:var(--gray-500)"></i>חברת אלפא טכנולוגיות<span class="tag tag--sm" style="margin-inline-start:auto">קבוע · הקפה</span></div></div>
+              <div class="field"><label>איש קשר</label><div class="input select">יואב כהן · <span class="ltr">050-0000000</span></div></div>
+            </div>
+          </section>
+
+          <!-- מועד, סניף וערוץ -->
+          <section class="topic">
+            <div class="topic__head"><span class="topic__ico"><i data-lucide="calendar-clock" class="i"></i></span><h2 class="topic__title">מועד, סניף וערוץ</h2></div>
+            <div class="topic__body grid g4">
+              <div class="field"><label>תאריך <span class="req">*</span></label><div class="input ltr" style="justify-content:flex-end">27.11.2026</div></div>
+              <div class="field"><label>שעה <span class="req">*</span></label><div class="input ltr" style="justify-content:flex-end">12:30</div></div>
+              <div class="field"><label>ערוץ <span class="req">*</span></label><div class="input select">מכירות</div></div>
+              <div class="field"><label>מספר קריאה</label><div class="input input--ph">לא חובה</div></div>
+            </div>
+          </section>
+
+          <!-- אספקה וכתובת -->
+          <section class="topic">
+            <div class="topic__head"><span class="topic__ico"><i data-lucide="map-pin" class="i"></i></span><h2 class="topic__title">אספקה וכתובת</h2>
+              <div class="topic__act"><div class="seg"><button class="on">משלוח</button><button>איסוף עצמי</button></div></div></div>
+            <div class="topic__body grid g3">
+              <div class="field" style="grid-column: span 2"><label>כתובת</label><div class="input select">ז׳בוטינסקי 7, רמת גן · קומה 12</div></div>
+              <div class="field"><label>סניף <span class="req">*</span></label><div class="input select">רמת גן – ביאליק</div></div>
+            </div>
+          </section>
+
+          <!-- פריטים -->
+          <section class="topic">
+            <div class="topic__head"><span class="topic__ico"><i data-lucide="pizza" class="i"></i></span><h2 class="topic__title">פריטים</h2><span class="topic__meta">16 פיצות</span>
+              <div class="topic__act"><div class="field" style="grid-auto-flow:column;align-items:center;gap:8px"><label style="white-space:nowrap">מחירון</label><div class="input select" style="height:32px;min-width:170px;font-size:14px">מחירון עסקי 2026</div></div></div></div>
+            <div class="topic__body">
+              <div class="cats" role="tablist">
+                <button class="cat cat--on"><i data-lucide="pizza" class="i i-lg"></i>פיצות<span class="cat__n">2</span></button>
+                <button class="cat"><i data-lucide="salad" class="i i-lg"></i>ליד הפיצה</button>
+                <button class="cat"><i data-lucide="sandwich" class="i i-lg"></i>כריכים</button>
+                <button class="cat"><i data-lucide="cake-slice" class="i i-lg"></i>קינוחים</button>
+                <button class="cat"><i data-lucide="cup-soda" class="i i-lg"></i>משקאות</button>
+                <button class="cat"><i data-lucide="truck" class="i i-lg"></i>משלוח</button>
+                <button class="cat"><i data-lucide="shapes" class="i i-lg"></i>שונות</button>
+              </div>
+
+              <div class="picker">
+                <div class="crumbs"><b>פיצות</b><i data-lucide="chevron-left" class="i i-sm"></i><b>צ׳יזי קראסט</b><i data-lucide="chevron-left" class="i i-sm"></i><b>קלאסי</b><i data-lucide="chevron-left" class="i i-sm"></i><span class="now">סוג תוספת</span></div>
+                <div class="stepblk">
+                  <div class="stepblk__l"><span class="n n--done">✓</span>סוג פיצה</div>
+                  <div class="chips">
+                    <button class="opt"><kbd>1</kbd>אישית</button><button class="opt"><kbd>2</kbd>משפחתית</button><button class="opt"><kbd>3</kbd>משפחתית עבה</button><button class="opt"><kbd>4</kbd>משפחתית דקה</button><button class="opt"><kbd>5</kbd>וולקנו</button><button class="opt"><kbd>6</kbd>אקסטרה</button><button class="opt opt--on"><kbd>7</kbd>צ׳יזי קראסט</button><button class="opt opt--ghost">אחר…</button>
+                  </div>
+                </div>
+                <div class="stepblk">
+                  <div class="stepblk__l"><span class="n n--done">✓</span>סוג צ׳יזי קראסט</div>
+                  <div class="chips"><button class="opt opt--on"><kbd>1</kbd>קלאסי</button><button class="opt"><kbd>2</kbd>חלפיניו</button></div>
+                </div>
+                <div class="stepblk">
+                  <div class="stepblk__l"><span class="n">3</span>סוג תוספת</div>
+                  <div class="chips"><button class="opt opt--on"><kbd>1</kbd>עם תוספת</button><button class="opt"><kbd>2</kbd>ללא תוספת</button><button class="opt"><kbd>3</kbd>בשרית</button><button class="opt"><kbd>4</kbd>מיקס</button></div>
+                </div>
+                <div class="stepblk">
+                  <div class="lineform">
+                    <div class="field"><label>תוספות</label><div class="input input--focus">זיתים, בצל<span style="width:1px;height:18px;background:var(--gray-900)"></span></div></div>
+                    <div class="field"><label>חלוקה</label><div class="seg"><button class="on">שלם</button><button>חצי</button><button>רבע</button></div></div>
+                    <div class="field"><label>כמות</label><div class="input ltr" style="justify-content:flex-end">4</div></div>
+                    <div class="field"><label>מחיר ליח׳</label><div class="input ltr" style="justify-content:space-between"><span class="tag tag--brand tag--sm">מחירון</span>₪—</div></div>
+                    <button class="btn btn--primary" style="height:40px"><i data-lucide="plus" class="i"></i>הוסף</button>
+                  </div>
+                </div>
+              </div>
+
+              <div class="added">
+                <div class="added__grp">בהזמנה</div>
+                <div class="added__row"><b class="ltr">×10</b><span>משפחתית · עם תוספת <span class="tops">· זיתים, פטריות</span></span><span class="ltr muted" style="text-align:left">₪—</span><button class="icon-btn" style="width:28px;height:28px" aria-label="עריכת שורה"><i data-lucide="pencil" class="i i-sm"></i></button></div>
+                <div class="added__row"><b class="ltr">×6</b><span>משפחתית דקה · בשרית <span class="tops">· חצי פפרוני / חצי ללא</span></span><span class="ltr muted" style="text-align:left">₪—</span><button class="icon-btn" style="width:28px;height:28px" aria-label="עריכת שורה"><i data-lucide="pencil" class="i i-sm"></i></button></div>
+              </div>
+            </div>
+          </section>
+
+          <!-- תשלום -->
+          <section class="topic">
+            <div class="topic__head"><span class="topic__ico"><i data-lucide="wallet" class="i"></i></span><h2 class="topic__title">תשלום</h2></div>
+            <div class="topic__body grid g3">
+              <div class="field"><label>אמצעי תשלום</label><div class="seg"><button>אשראי</button><button class="on">הקפה</button><button>מזומן</button><button>אחר</button></div></div>
+              <div class="field"><label>טלפון הקפה</label><div class="input ltr" style="justify-content:flex-end">050-0000000</div></div>
+              <div class="field"><label>תעודת רכש</label><div class="input input--ph">לא נדרשת ללקוח הזה</div></div>
+            </div>
+          </section>
+
+          <!-- הערות -->
+          <section class="topic">
+            <div class="topic__head"><span class="topic__ico" style="background:#FCEBC4;color:var(--note-fg)"><i data-lucide="sticky-note" class="i"></i></span><h2 class="topic__title">הערות</h2></div>
+            <div class="topic__body grid">
+              <div class="field"><label>הערות להזמנה</label><div class="input" style="height:64px;align-items:flex-start;padding-top:8px">לחתוך כל פיצה ל-12 משולשים.</div></div>
+              <button class="link" style="justify-self:start"><i data-lucide="chevron-down" class="i i-sm"></i>הערות להנהלת חשבונות (נטען מהלקוח)</button>
+            </div>
+          </section>
+        </div>
+
+        <!-- סיכום צד -->
+        <aside class="side">
+          <div class="card">
+            <div class="topic__head"><h2 class="topic__title">סיכום</h2></div>
+            <div style="padding:4px 16px">
+              <div class="side__row"><span>לקוח</span><b>חברת אלפא</b></div>
+              <div class="side__row"><span>מועד</span><b><span class="ltr">27.11</span> · <span class="ltr">12:30</span></b></div>
+              <div class="side__row"><span>סניף</span><b>רמת גן – ביאליק</b></div>
+              <div class="side__row"><span>ערוץ</span><b>מכירות</b></div>
+              <div class="side__row"><span>פריטים</span><b>16 פיצות · 0 נוספים</b></div>
+            </div>
+            <div class="side__total"><span class="muted" style="font-size:13px">סה״כ</span><b class="ltr">₪—</b></div>
+            <ul class="missing"><li><i></i>תעודת רכש – לא חובה ללקוח</li></ul>
+          </div>
+        </aside>
+      </div>
+      <div class="foot"><button class="btn btn--primary btn--lg"><i data-lucide="check" class="i"></i>שמירת הזמנה</button><button class="btn btn--lg btn--ghost">ביטול</button><span class="muted" style="margin-inline-start:auto;font-size:13px">ההזמנה למחר · אחרי השמירה תופיע תזכורת לעדכן בתפעול</span></div>
+    </div>
+  </main>
+</div>
+<nav class="bottombar"></nav>
+<div class="mock-label">הדמיה בסיסית – לא סופית</div>
+<script src="https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js"></script>
+<script src="shell.js"></script>
+</body>
+</html>

@@ -1,0 +1,388 @@
+- generic [ref=e2]:
+  - generic [ref=e9]:
+    - link "דלג לתוכן" [ref=e10] [cursor=pointer]:
+      - /url: "#main"
+    - banner [ref=e11]:
+      - 'button "חיפוש: הזמנה, לקוח, מס'' Q, ח.פ, טלפון (/)" [ref=e12]':
+        - generic [ref=e16]: "חיפוש: הזמנה, לקוח, מס' Q, ח.פ, טלפון…"
+        - generic [ref=e17]: /
+      - generic [ref=e18]:
+        - button "הזמנה חדשה" [ref=e19] [cursor=pointer]:
+          - generic [aria-hidden] [ref=e22]: "N"
+        - 'button "התראות: 12 חדשות" [ref=e23] [cursor=pointer]':
+          - generic [ref=e27]: "12"
+        - generic [ref=e28]:
+          - generic [aria-hidden] [ref=e29]: א
+          - generic [ref=e30]:
+            - generic [ref=e31]: אלון ברגר
+            - generic [ref=e32]: מנהל מערכת
+          - button "התנתק" [ref=e33] [cursor=pointer]
+    - navigation "ניווט ראשי" [ref=e38]:
+      - link "Domino's CRM – חזרה למסך היום" [ref=e39] [cursor=pointer]:
+        - /url: "#/today"
+      - generic [ref=e40]:
+        - generic [ref=e41]:
+          - paragraph [ref=e42]: עבודה יומית
+          - list [ref=e43]:
+            - listitem [ref=e44]:
+              - link "היום 9" [ref=e45] [cursor=pointer]:
+                - /url: "#/today"
+                - generic [ref=e50]: היום
+                - generic [ref=e51]: "9"
+            - listitem [ref=e52]:
+              - link "הזמנות" [ref=e53] [cursor=pointer]:
+                - /url: "#/orders"
+            - listitem [ref=e59]:
+              - link "בורד" [ref=e60] [cursor=pointer]:
+                - /url: "#/board"
+            - listitem [ref=e68]:
+              - link "הצעות מחיר 1" [ref=e69] [cursor=pointer]:
+                - /url: "#/quotes"
+                - generic [ref=e74]: הצעות מחיר
+                - generic [ref=e75]: "1"
+            - listitem [ref=e76]:
+              - link "סיכום לתפעול" [ref=e77] [cursor=pointer]:
+                - /url: "#/ops"
+            - listitem [ref=e85]:
+              - link "חריגים ומשימות 20" [ref=e86] [cursor=pointer]:
+                - /url: "#/exceptions"
+                - generic [ref=e90]: חריגים ומשימות
+                - generic [ref=e91]: "20"
+        - generic [ref=e92]:
+          - paragraph [ref=e93]: מאגרים
+          - list [ref=e94]:
+            - listitem [ref=e95]:
+              - link "לקוחות" [ref=e96] [cursor=pointer]:
+                - /url: "#/customers"
+            - listitem [ref=e104]:
+              - link "לקוחות פוטנציאליים 3" [ref=e105] [cursor=pointer]:
+                - /url: "#/leads"
+                - generic [ref=e111]: לקוחות פוטנציאליים
+                - generic [ref=e112]: "3"
+            - listitem [ref=e113]:
+              - link "מחירונים" [ref=e114] [cursor=pointer]:
+                - /url: "#/pricelists"
+            - listitem [ref=e121]:
+              - link "סניפים ואשכולות" [ref=e122] [cursor=pointer]:
+                - /url: "#/branches"
+        - generic [ref=e129]:
+          - paragraph [ref=e130]: ניהול
+          - list [ref=e131]:
+            - listitem [ref=e132]:
+              - link "דוחות" [ref=e133] [cursor=pointer]:
+                - /url: "#/reports"
+            - listitem [ref=e138]:
+              - link "הגדרות 1" [ref=e139] [cursor=pointer]:
+                - /url: "#/settings"
+                - generic [ref=e144]: הגדרות
+                - generic [ref=e145]: "1"
+      - generic [ref=e146]:
+        - link "מדריך סגנון" [ref=e147] [cursor=pointer]:
+          - /url: "#/styleguide"
+        - button "קפל תפריט" [expanded] [ref=e156] [cursor=pointer]
+    - main [ref=e162]:
+      - generic [ref=e174]:
+        - button "דוחות" [ref=e175] [cursor=pointer]
+        - generic [ref=e178]:
+          - generic [ref=e179]:
+            - heading "סיכום תקופה" [level=1] [ref=e180]
+            - paragraph [ref=e181]: לפי תאריך אספקה וסכום Q · 01.11.2026 עד 09.11.2026
+          - generic [ref=e182]:
+            - button "רענן" [ref=e183] [cursor=pointer]
+            - button "ייצוא לאקסל" [ref=e190] [cursor=pointer]
+        - group "תקופה" [ref=e196]:
+          - button "שבוע שעבר" [ref=e197] [cursor=pointer]
+          - button "חודש קודם" [ref=e198] [cursor=pointer]
+          - button "החודש" [pressed] [ref=e199] [cursor=pointer]
+          - button "תאריכים" [ref=e200] [cursor=pointer]
+        - tablist "סיכום תקופה" [ref=e201]:
+          - tab "הזמנות 4" [ref=e202] [cursor=pointer]:
+            - text: הזמנות
+            - generic [ref=e203]: "4"
+          - tab "סיכום" [selected] [ref=e204] [cursor=pointer]
+        - tabpanel "סיכום" [ref=e205]:
+          - generic [ref=e206]:
+            - generic [ref=e207]:
+              - term [ref=e208]: הכנסות
+              - definition [ref=e209]: ₪3,596
+            - generic [ref=e210]:
+              - term [ref=e211]: הזמנות
+              - definition [ref=e212]:
+                - text: "3"
+                - generic [ref=e213]: ועוד 1 שבוטלו
+            - generic [ref=e214]:
+              - term [ref=e215]: ממוצע להזמנה
+              - definition [ref=e216]: ₪1,199
+            - generic [ref=e217]:
+              - term [ref=e218]: סופקו בזמן
+              - definition [ref=e219]:
+                - generic [ref=e220]: 67%
+                - generic [ref=e221]: מתוך 3 שסופקו
+            - generic [ref=e222]:
+              - term [ref=e223]: פיצות
+              - definition [ref=e224]: "0"
+            - generic [ref=e225]:
+              - term [ref=e226]: לקוחות שהזמינו
+              - definition [ref=e227]: "3"
+          - region [ref=e228]:
+            - heading "לפי יום" [level=2] [ref=e230]
+            - table [ref=e232]:
+              - caption [ref=e233]: לפי יום
+              - rowgroup [ref=e234]:
+                - row [ref=e235]:
+                  - columnheader "תאריך" [ref=e236]
+                  - columnheader "יום" [ref=e237]
+                  - columnheader "הזמנות" [ref=e238]
+                  - columnheader "הכנסות" [ref=e239]
+                  - columnheader "איחורים" [ref=e240]
+                  - columnheader "בוטלו" [ref=e241]
+              - rowgroup [ref=e242]:
+                - row [ref=e243]:
+                  - cell "01.11.2026" [ref=e244]
+                  - cell "ראשון" [ref=e245]
+                  - cell "0" [ref=e246]
+                  - cell "₪0" [ref=e247]
+                  - cell "0" [ref=e248]
+                  - cell "1" [ref=e249]
+                - row [ref=e250]:
+                  - cell "02.11.2026" [ref=e251]
+                  - cell "שני" [ref=e252]
+                  - cell "0" [ref=e253]
+                  - cell "₪0" [ref=e254]
+                  - cell "0" [ref=e255]
+                  - cell "0" [ref=e256]
+                - row [ref=e257]:
+                  - cell "03.11.2026" [ref=e258]
+                  - cell "שלישי" [ref=e259]
+                  - cell "0" [ref=e260]
+                  - cell "₪0" [ref=e261]
+                  - cell "0" [ref=e262]
+                  - cell "0" [ref=e263]
+                - row [ref=e264]:
+                  - cell "04.11.2026" [ref=e265]
+                  - cell "רביעי" [ref=e266]
+                  - cell "1" [ref=e267]
+                  - cell "₪1,240" [ref=e268]
+                  - cell "0" [ref=e269]
+                  - cell "0" [ref=e270]
+                - row [ref=e271]:
+                  - cell "05.11.2026" [ref=e272]
+                  - cell "חמישי" [ref=e273]
+                  - cell "0" [ref=e274]
+                  - cell "₪0" [ref=e275]
+                  - cell "0" [ref=e276]
+                  - cell "0" [ref=e277]
+                - row [ref=e278]:
+                  - cell "06.11.2026" [ref=e279]
+                  - cell "שישי" [ref=e280]
+                  - cell "1" [ref=e281]
+                  - cell "₪1,240" [ref=e282]
+                  - cell "1" [ref=e283]
+                  - cell "0" [ref=e284]
+                - row [ref=e285]:
+                  - cell "07.11.2026" [ref=e286]
+                  - cell "שבת" [ref=e287]
+                  - cell "1" [ref=e288]
+                  - cell "₪1,116" [ref=e289]
+                  - cell "0" [ref=e290]
+                  - cell "0" [ref=e291]
+                - row [ref=e292]:
+                  - cell "08.11.2026" [ref=e293]
+                  - cell "ראשון" [ref=e294]
+                  - cell "0" [ref=e295]
+                  - cell "₪0" [ref=e296]
+                  - cell "0" [ref=e297]
+                  - cell "0" [ref=e298]
+                - row [ref=e299]:
+                  - cell "09.11.2026" [ref=e300]
+                  - cell "שני" [ref=e301]
+                  - cell "0" [ref=e302]
+                  - cell "₪0" [ref=e303]
+                  - cell "0" [ref=e304]
+                  - cell "0" [ref=e305]
+              - rowgroup [ref=e306]:
+                - row [ref=e307]:
+                  - cell "סה\"כ" [ref=e308]
+                  - cell [ref=e309]
+                  - cell "3" [ref=e310]
+                  - cell "₪3,596" [ref=e311]
+                  - cell "1" [ref=e312]
+                  - cell "1" [ref=e313]
+          - region [ref=e314]:
+            - heading "עמידה בזמנים" [level=2] [ref=e316]
+            - paragraph [ref=e317]: 67% מההזמנות סופקו בזמן, מתוך 3 שסופקו
+            - table [ref=e319]:
+              - caption [ref=e320]: עמידה בזמנים
+              - rowgroup [ref=e321]:
+                - row [ref=e322]:
+                  - columnheader "סטטוס" [ref=e323]
+                  - columnheader "הזמנות" [ref=e324]
+                  - columnheader "אחוז" [ref=e325]
+                  - columnheader "איחור ממוצע (דק')" [ref=e326]
+              - rowgroup [ref=e327]:
+                - row [ref=e328]:
+                  - cell "סופקו בזמן" [ref=e329]
+                  - cell "1" [ref=e330]
+                  - cell "25%" [ref=e331]
+                  - cell [ref=e333]
+                - row [ref=e334]:
+                  - cell "סופקו באיחור" [ref=e335]
+                  - cell "1" [ref=e336]
+                  - cell "25%" [ref=e337]
+                  - cell "20" [ref=e339]
+                - row [ref=e340]:
+                  - cell "סופקו חלקית" [ref=e341]
+                  - cell "1" [ref=e342]
+                  - cell "25%" [ref=e343]
+                  - cell [ref=e345]
+                - row [ref=e346]:
+                  - cell "בוטלו" [ref=e347]
+                  - cell "1" [ref=e348]
+                  - cell "25%" [ref=e349]
+                  - cell [ref=e351]
+              - rowgroup [ref=e352]:
+                - row [ref=e353]:
+                  - cell "סה\"כ" [ref=e354]
+                  - cell "4" [ref=e355]
+                  - cell "100%" [ref=e356]
+                  - cell [ref=e358]
+          - region [ref=e359]:
+            - heading "איפה היו איחורים" [level=2] [ref=e361]
+            - table [ref=e363]:
+              - caption [ref=e364]: איפה היו איחורים
+              - rowgroup [ref=e365]:
+                - row [ref=e366]:
+                  - columnheader "סניף" [ref=e367]
+                  - columnheader "אשכול" [ref=e368]
+                  - columnheader "איחורים" [ref=e369]
+                  - columnheader "מתוך שסופקו" [ref=e370]
+                  - columnheader "אחוז איחור" [ref=e371]
+                  - columnheader "איחור ממוצע (דק')" [ref=e372]
+              - rowgroup [ref=e373]:
+                - row [ref=e374]:
+                  - cell "רמת גן – ביאליק" [ref=e375]
+                  - cell "מרכז" [ref=e376]
+                  - cell "1" [ref=e377]
+                  - cell "1" [ref=e378]
+                  - cell "100%" [ref=e379]
+                  - cell "20" [ref=e381]
+              - rowgroup [ref=e382]:
+                - row [ref=e383]:
+                  - cell "סה\"כ" [ref=e384]
+                  - cell [ref=e385]
+                  - cell "1" [ref=e386]
+                  - cell "3" [ref=e387]
+                  - cell "33%" [ref=e388]
+                  - cell "20" [ref=e390]
+          - region [ref=e391]:
+            - heading "לקוחות" [level=2] [ref=e393]
+            - paragraph [ref=e394]: קבוצת רימון הייטק הוא הלקוח הגדול בתקופה, עם 34% מההכנסות
+            - table [ref=e396]:
+              - caption [ref=e397]: לקוחות
+              - rowgroup [ref=e398]:
+                - row [ref=e399]:
+                  - columnheader "לקוח" [ref=e400]
+                  - columnheader "הכנסות" [ref=e401]
+                  - columnheader "מההכנסות" [ref=e402]
+                  - columnheader "הזמנות" [ref=e403]
+                  - columnheader "סופקו בזמן" [ref=e404]
+              - rowgroup [ref=e405]:
+                - row [ref=e406]:
+                  - cell "קבוצת רימון הייטק" [ref=e407]
+                  - cell "₪1,240" [ref=e408]
+                  - cell "34%" [ref=e409]
+                  - cell "1" [ref=e411]
+                  - cell "0%" [ref=e412]
+                - row [ref=e414]:
+                  - cell "אלפא מערכות בע\"מ" [ref=e415]
+                  - cell "₪1,240" [ref=e416]
+                  - cell "34%" [ref=e417]
+                  - cell "1" [ref=e419]
+                  - cell "100%" [ref=e420]
+                - row [ref=e422]:
+                  - cell "מרכז רפואי שקד" [ref=e423]
+                  - cell "₪1,116" [ref=e424]
+                  - cell "31%" [ref=e425]
+                  - cell "1" [ref=e427]
+                  - cell "100%" [ref=e428]
+              - rowgroup [ref=e430]:
+                - row [ref=e431]:
+                  - cell "סה\"כ" [ref=e432]
+                  - cell "₪3,596" [ref=e433]
+                  - cell "100%" [ref=e434]
+                  - cell "3" [ref=e436]
+                  - cell "67%" [ref=e437]
+          - region [ref=e439]:
+            - heading "אשכולות" [level=2] [ref=e441]
+            - table [ref=e443]:
+              - caption [ref=e444]: אשכולות
+              - rowgroup [ref=e445]:
+                - row [ref=e446]:
+                  - columnheader "אשכול" [ref=e447]
+                  - columnheader "הכנסות" [ref=e448]
+                  - columnheader "מההכנסות" [ref=e449]
+                  - columnheader "הזמנות" [ref=e450]
+                  - columnheader "סופקו בזמן" [ref=e451]
+              - rowgroup [ref=e452]:
+                - row [ref=e453]:
+                  - cell "מרכז" [ref=e454]
+                  - cell "₪2,480" [ref=e455]
+                  - cell "69%" [ref=e456]
+                  - cell "2" [ref=e458]
+                  - cell "50%" [ref=e459]
+                - row [ref=e461]:
+                  - cell "ירושלים" [ref=e462]
+                  - cell "₪1,116" [ref=e463]
+                  - cell "31%" [ref=e464]
+                  - cell "1" [ref=e466]
+                  - cell "100%" [ref=e467]
+              - rowgroup [ref=e469]:
+                - row [ref=e470]:
+                  - cell "סה\"כ" [ref=e471]
+                  - cell "₪3,596" [ref=e472]
+                  - cell "100%" [ref=e473]
+                  - cell "3" [ref=e475]
+                  - cell "67%" [ref=e476]
+          - region [ref=e478]:
+            - heading "סניפים" [level=2] [ref=e480]
+            - table [ref=e482]:
+              - caption [ref=e483]: סניפים
+              - rowgroup [ref=e484]:
+                - row [ref=e485]:
+                  - columnheader "סניף" [ref=e486]
+                  - columnheader "אשכול" [ref=e487]
+                  - columnheader "הכנסות" [ref=e488]
+                  - columnheader "מההכנסות" [ref=e489]
+                  - columnheader "הזמנות" [ref=e490]
+                  - columnheader "סופקו בזמן" [ref=e491]
+              - rowgroup [ref=e492]:
+                - row [ref=e493]:
+                  - cell "רמת גן – ביאליק" [ref=e494]
+                  - cell "מרכז" [ref=e495]
+                  - cell "₪1,240" [ref=e496]
+                  - cell "34%" [ref=e497]
+                  - cell "1" [ref=e499]
+                  - cell "0%" [ref=e500]
+                - row [ref=e502]:
+                  - cell "תל אביב – אבן גבירול" [ref=e503]
+                  - cell "מרכז" [ref=e504]
+                  - cell "₪1,240" [ref=e505]
+                  - cell "34%" [ref=e506]
+                  - cell "1" [ref=e508]
+                  - cell "100%" [ref=e509]
+                - row [ref=e511]:
+                  - cell "ירושלים – תלפיות" [ref=e512]
+                  - cell "ירושלים" [ref=e513]
+                  - cell "₪1,116" [ref=e514]
+                  - cell "31%" [ref=e515]
+                  - cell "1" [ref=e517]
+                  - cell "100%" [ref=e518]
+              - rowgroup [ref=e520]:
+                - row [ref=e521]:
+                  - cell "סה\"כ" [ref=e522]
+                  - cell [ref=e523]
+                  - cell "₪3,596" [ref=e524]
+                  - cell "100%" [ref=e525]
+                  - cell "3" [ref=e527]
+                  - cell "67%" [ref=e528]
+  - status

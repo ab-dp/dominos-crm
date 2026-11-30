@@ -1,0 +1,208 @@
+- generic [ref=e2]:
+  - generic [ref=e9]:
+    - link "דלג לתוכן" [ref=e10] [cursor=pointer]:
+      - /url: "#main"
+    - banner [ref=e11]:
+      - 'button "חיפוש: הזמנה, לקוח, מס'' Q, ח.פ, טלפון (/)" [ref=e12]':
+        - generic [ref=e16]: "חיפוש: הזמנה, לקוח, מס' Q, ח.פ, טלפון…"
+        - generic [ref=e17]: /
+      - generic [ref=e18]:
+        - button "הזמנה חדשה" [ref=e19] [cursor=pointer]:
+          - generic [aria-hidden] [ref=e22]: "N"
+        - generic [ref=e23]:
+          - generic [aria-hidden] [ref=e24]: א
+          - generic [ref=e25]:
+            - generic [ref=e26]: אלון ברגר
+            - generic [ref=e27]: מנהל מערכת
+          - button "התנתק" [ref=e28] [cursor=pointer]
+    - navigation "ניווט ראשי" [ref=e33]:
+      - link "Domino's CRM – חזרה למסך היום" [ref=e34] [cursor=pointer]:
+        - /url: "#/today"
+      - generic [ref=e35]:
+        - generic [ref=e36]:
+          - paragraph [ref=e37]: עבודה יומית
+          - list [ref=e38]:
+            - listitem [ref=e39]:
+              - link "היום 9" [ref=e40] [cursor=pointer]:
+                - /url: "#/today"
+                - generic [ref=e45]: היום
+                - generic [ref=e46]: "9"
+            - listitem [ref=e47]:
+              - link "הזמנות" [ref=e48] [cursor=pointer]:
+                - /url: "#/orders"
+            - listitem [ref=e54]:
+              - link "בורד" [ref=e55] [cursor=pointer]:
+                - /url: "#/board"
+            - listitem [ref=e63]:
+              - link "הצעות מחיר 1" [ref=e64] [cursor=pointer]:
+                - /url: "#/quotes"
+                - generic [ref=e69]: הצעות מחיר
+                - generic [ref=e70]: "1"
+            - listitem [ref=e71]:
+              - link "סיכום לתפעול" [ref=e72] [cursor=pointer]:
+                - /url: "#/ops"
+            - listitem [ref=e80]:
+              - link "חריגים ומשימות 2" [ref=e2953] [cursor=pointer]:
+                - /url: "#/exceptions"
+                - generic [ref=e85]: חריגים ומשימות
+                - generic [ref=e86]: "2"
+        - generic [ref=e87]:
+          - paragraph [ref=e88]: מאגרים
+          - list [ref=e89]:
+            - listitem [ref=e90]:
+              - link "לקוחות" [ref=e91] [cursor=pointer]:
+                - /url: "#/customers"
+            - listitem [ref=e99]:
+              - link "לקוחות פוטנציאליים 1" [ref=e4888] [cursor=pointer]:
+                - /url: "#/leads"
+                - generic [ref=e106]: לקוחות פוטנציאליים
+                - generic [ref=e107]: "1"
+            - listitem [ref=e108]:
+              - link "מחירונים" [ref=e109] [cursor=pointer]:
+                - /url: "#/pricelists"
+            - listitem [ref=e116]:
+              - link "סניפים ואשכולות" [ref=e117] [cursor=pointer]:
+                - /url: "#/branches"
+        - generic [ref=e124]:
+          - paragraph [ref=e125]: ניהול
+          - list [ref=e126]:
+            - listitem [ref=e127]:
+              - link "דוחות" [ref=e128] [cursor=pointer]:
+                - /url: "#/reports"
+            - listitem [ref=e133]:
+              - link "הגדרות 1" [ref=e134] [cursor=pointer]:
+                - /url: "#/settings"
+                - generic [ref=e139]: הגדרות
+                - generic [ref=e140]: "1"
+      - generic [ref=e141]:
+        - link "מדריך סגנון" [ref=e142] [cursor=pointer]:
+          - /url: "#/styleguide"
+        - button "קפל תפריט" [expanded] [ref=e151] [cursor=pointer]
+    - main [ref=e157]:
+      - generic [ref=e5543]:
+        - generic [ref=e5545]:
+          - heading "סניפים ואשכולות" [level=1] [ref=e5546]
+          - paragraph [ref=e5547]: סניף לא פעיל לא מופיע בבחירה בהזמנות חדשות.
+        - generic [ref=e5548]:
+          - region "אשכולות" [ref=e5549]:
+            - generic [ref=e5550]:
+              - heading "אשכולות" [level=2] [ref=e5555]
+              - generic [ref=e5556]: "4"
+              - button "אשכול" [ref=e5557] [cursor=pointer]
+            - list [ref=e5560]:
+              - listitem [ref=e5561]:
+                - button "כל האשכולות 6 סניפים" [pressed] [ref=e5562] [cursor=pointer]:
+                  - generic [ref=e5563]: כל האשכולות
+                  - generic [ref=e5564]: 6 סניפים
+              - listitem [ref=e5565]:
+                - generic [ref=e5566]:
+                  - button "דרום 1 סניפים" [ref=e5567] [cursor=pointer]:
+                    - generic [ref=e5568]: דרום
+                    - generic [ref=e5569]: 1 סניפים
+                  - button "שנה שם לאשכול דרום" [ref=e5570] [cursor=pointer]
+                  - 'switch "אשכול דרום: פעיל" [checked] [ref=e5574] [cursor=pointer]':
+                    - generic [ref=e5577]: פעיל
+              - listitem [ref=e5578]:
+                - generic [ref=e5579]:
+                  - button "ירושלים 1 סניפים" [ref=e5580] [cursor=pointer]:
+                    - generic [ref=e5581]: ירושלים
+                    - generic [ref=e5582]: 1 סניפים
+                  - button "שנה שם לאשכול ירושלים" [ref=e5583] [cursor=pointer]
+                  - 'switch "אשכול ירושלים: פעיל" [checked] [ref=e5587] [cursor=pointer]':
+                    - generic [ref=e5590]: פעיל
+              - listitem [ref=e5591]:
+                - generic [ref=e5592]:
+                  - button "מרכז 3 סניפים" [ref=e5593] [cursor=pointer]:
+                    - generic [ref=e5594]: מרכז
+                    - generic [ref=e5595]: 3 סניפים
+                  - button "שנה שם לאשכול מרכז" [ref=e5596] [cursor=pointer]
+                  - 'switch "אשכול מרכז: פעיל" [checked] [ref=e5600] [cursor=pointer]':
+                    - generic [ref=e5603]: פעיל
+              - listitem [ref=e5604]:
+                - generic [ref=e5605]:
+                  - button "צפון 1 סניפים" [ref=e5606] [cursor=pointer]:
+                    - generic [ref=e5607]: צפון
+                    - generic [ref=e5608]: 1 סניפים
+                  - button "שנה שם לאשכול צפון" [ref=e5609] [cursor=pointer]
+                  - 'switch "אשכול צפון: פעיל" [checked] [ref=e5613] [cursor=pointer]':
+                    - generic [ref=e5616]: פעיל
+          - region "סניפים" [ref=e5617]:
+            - generic [ref=e5618]:
+              - heading "סניפים" [level=2] [ref=e5623]
+              - textbox "חיפוש סניף" [ref=e5628]:
+                - /placeholder: חיפוש לפי שם או מספר סניף
+              - generic [ref=e5629] [cursor=pointer]:
+                - checkbox "הצג לא פעילים" [ref=e5630]
+                - text: הצג לא פעילים
+              - button "סניף" [ref=e5632] [cursor=pointer]
+            - table "סניפים" [ref=e5636]:
+              - caption [ref=e5637]: סניפים
+              - rowgroup [ref=e5638]:
+                - row [ref=e5639]:
+                  - columnheader "שם הסניף" [ref=e5640]
+                  - columnheader "מספר סניף" [ref=e5641]
+                  - columnheader "אשכול" [ref=e5642]
+                  - columnheader "מצב" [ref=e5643]
+                  - columnheader "פעולות" [ref=e5644]
+              - rowgroup [ref=e5646]:
+                - row "באר שבע – רגר, אשכול דרום. Enter לעריכה" [ref=e5647]:
+                  - cell "באר שבע – רגר" [ref=e5648]
+                  - cell "106" [ref=e5649]
+                  - cell "דרום" [ref=e5650]
+                  - cell [ref=e5652]:
+                    - 'switch "סניף באר שבע – רגר: פעיל" [checked] [ref=e5653] [cursor=pointer]':
+                      - generic [ref=e5656]: פעיל
+                  - cell [ref=e5657]:
+                    - button "ערוך את באר שבע – רגר" [ref=e5658] [cursor=pointer]:
+                      - generic [ref=e5662]: ערוך
+                - row "חיפה – חורב, אשכול צפון. Enter לעריכה" [ref=e5663]:
+                  - cell "חיפה – חורב" [ref=e5664]
+                  - cell "104" [ref=e5665]
+                  - cell "צפון" [ref=e5666]
+                  - cell [ref=e5668]:
+                    - 'switch "סניף חיפה – חורב: פעיל" [checked] [ref=e5669] [cursor=pointer]':
+                      - generic [ref=e5672]: פעיל
+                  - cell [ref=e5673]:
+                    - button "ערוך את חיפה – חורב" [ref=e5674] [cursor=pointer]:
+                      - generic [ref=e5678]: ערוך
+                - row "ירושלים – תלפיות, אשכול ירושלים. Enter לעריכה" [ref=e5679]:
+                  - cell "ירושלים – תלפיות" [ref=e5680]
+                  - cell "105" [ref=e5681]
+                  - cell "ירושלים" [ref=e5682]
+                  - cell [ref=e5684]:
+                    - 'switch "סניף ירושלים – תלפיות: פעיל" [checked] [ref=e5685] [cursor=pointer]':
+                      - generic [ref=e5688]: פעיל
+                  - cell [ref=e5689]:
+                    - button "ערוך את ירושלים – תלפיות" [ref=e5690] [cursor=pointer]:
+                      - generic [ref=e5694]: ערוך
+                - row "פתח תקווה – סגולה, אשכול מרכז. Enter לעריכה" [ref=e5695]:
+                  - cell "פתח תקווה – סגולה" [ref=e5696]
+                  - cell "103" [ref=e5697]
+                  - cell "מרכז" [ref=e5698]
+                  - cell [ref=e5700]:
+                    - 'switch "סניף פתח תקווה – סגולה: פעיל" [checked] [ref=e5701] [cursor=pointer]':
+                      - generic [ref=e5704]: פעיל
+                  - cell [ref=e5705]:
+                    - button "ערוך את פתח תקווה – סגולה" [ref=e5706] [cursor=pointer]:
+                      - generic [ref=e5710]: ערוך
+                - row "רמת גן – ביאליק, אשכול מרכז. Enter לעריכה" [ref=e5711]:
+                  - cell "רמת גן – ביאליק" [ref=e5712]
+                  - cell "101" [ref=e5713]
+                  - cell "מרכז" [ref=e5714]
+                  - cell [ref=e5716]:
+                    - 'switch "סניף רמת גן – ביאליק: פעיל" [checked] [ref=e5717] [cursor=pointer]':
+                      - generic [ref=e5720]: פעיל
+                  - cell [ref=e5721]:
+                    - button "ערוך את רמת גן – ביאליק" [ref=e5722] [cursor=pointer]:
+                      - generic [ref=e5726]: ערוך
+                - row "תל אביב – אבן גבירול, אשכול מרכז. Enter לעריכה" [ref=e5727]:
+                  - cell "תל אביב – אבן גבירול" [ref=e5728]
+                  - cell "102" [ref=e5729]
+                  - cell "מרכז" [ref=e5730]
+                  - cell [ref=e5732]:
+                    - 'switch "סניף תל אביב – אבן גבירול: פעיל" [checked] [ref=e5733] [cursor=pointer]':
+                      - generic [ref=e5736]: פעיל
+                  - cell [ref=e5737]:
+                    - button "ערוך את תל אביב – אבן גבירול" [ref=e5738] [cursor=pointer]:
+                      - generic [ref=e5742]: ערוך
+  - status

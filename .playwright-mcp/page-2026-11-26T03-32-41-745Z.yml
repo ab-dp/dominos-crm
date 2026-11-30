@@ -1,0 +1,465 @@
+- generic [ref=f100e2]:
+  - generic [ref=f100e214]:
+    - link "דלג לתוכן" [ref=f100e215] [cursor=pointer]:
+      - /url: "#main"
+    - banner [ref=f100e216]:
+      - 'button "חיפוש: הזמנה, לקוח, מס'' Q, ח.פ, טלפון (/)" [ref=f100e217]':
+        - generic [ref=f100e221]: "חיפוש: הזמנה, לקוח, מס' Q, ח.פ, טלפון…"
+        - generic [ref=f100e222]: /
+      - generic [ref=f100e223]:
+        - button "הזמנה חדשה" [ref=f100e224] [cursor=pointer]:
+          - generic [aria-hidden] [ref=f100e227]: "N"
+        - generic [ref=f100e228]:
+          - generic [aria-hidden] [ref=f100e229]: א
+          - generic [ref=f100e230]:
+            - generic [ref=f100e231]: אלון ברגר
+            - generic [ref=f100e232]: מנהל מערכת
+          - button "התנתק" [ref=f100e233] [cursor=pointer]
+    - navigation "ניווט ראשי" [ref=f100e238]:
+      - link "Domino's CRM – חזרה למסך היום" [ref=f100e239] [cursor=pointer]:
+        - /url: "#/today"
+      - generic [ref=f100e240]:
+        - generic [ref=f100e241]:
+          - paragraph [ref=f100e242]: עבודה יומית
+          - list [ref=f100e243]:
+            - listitem [ref=f100e244]:
+              - link "היום 7" [ref=f100e245] [cursor=pointer]:
+                - /url: "#/today"
+                - generic [ref=f100e250]: היום
+                - generic [ref=f100e251]: "7"
+            - listitem [ref=f100e252]:
+              - link "הזמנות" [ref=f100e253] [cursor=pointer]:
+                - /url: "#/orders"
+            - listitem [ref=f100e259]:
+              - link "בורד" [ref=f100e260] [cursor=pointer]:
+                - /url: "#/board"
+            - listitem [ref=f100e268]:
+              - link "הצעות מחיר 2" [ref=f100e269] [cursor=pointer]:
+                - /url: "#/quotes"
+                - generic [ref=f100e274]: הצעות מחיר
+                - generic [ref=f100e275]: "2"
+            - listitem [ref=f100e276]:
+              - link "סיכום לתפעול" [ref=f100e277] [cursor=pointer]:
+                - /url: "#/ops"
+            - listitem [ref=f100e285]:
+              - link "חריגים ומשימות 4" [ref=f100e1184] [cursor=pointer]:
+                - /url: "#/exceptions"
+                - generic [ref=f100e290]: חריגים ומשימות
+                - generic [ref=f100e291]: "4"
+        - generic [ref=f100e292]:
+          - paragraph [ref=f100e293]: מאגרים
+          - list [ref=f100e294]:
+            - listitem [ref=f100e295]:
+              - link "לקוחות" [ref=f100e296] [cursor=pointer]:
+                - /url: "#/customers"
+            - listitem [ref=f100e304]:
+              - link "לקוחות פוטנציאליים 3" [ref=f100e305] [cursor=pointer]:
+                - /url: "#/leads"
+                - generic [ref=f100e311]: לקוחות פוטנציאליים
+                - generic [ref=f100e312]: "3"
+            - listitem [ref=f100e313]:
+              - link "מחירונים" [ref=f100e314] [cursor=pointer]:
+                - /url: "#/pricelists"
+            - listitem [ref=f100e321]:
+              - link "סניפים ואשכולות" [ref=f100e322] [cursor=pointer]:
+                - /url: "#/branches"
+        - generic [ref=f100e329]:
+          - paragraph [ref=f100e330]: ניהול
+          - list [ref=f100e331]:
+            - listitem [ref=f100e332]:
+              - link "דוחות" [ref=f100e333] [cursor=pointer]:
+                - /url: "#/reports"
+            - listitem [ref=f100e338]:
+              - link "הגדרות 1" [ref=f100e339] [cursor=pointer]:
+                - /url: "#/settings"
+                - generic [ref=f100e344]: הגדרות
+                - generic [ref=f100e345]: "1"
+      - generic [ref=f100e346]:
+        - link "מדריך סגנון" [ref=f100e347] [cursor=pointer]:
+          - /url: "#/styleguide"
+        - button "קפל תפריט" [expanded] [ref=f100e356] [cursor=pointer]
+    - main [ref=f100e362]:
+      - generic [ref=f100e1272]:
+        - navigation "הגדרות" [ref=f100e1298]:
+          - generic [aria-hidden] [ref=f100e1299]: הגדרות
+          - link "משתמשים" [ref=f100e1300] [cursor=pointer]:
+            - /url: "#/settings/users"
+          - link "רשימות" [ref=f100e1301] [cursor=pointer]:
+            - /url: "#/settings/lists"
+          - link "ספי התראות" [ref=f100e1302] [cursor=pointer]:
+            - /url: "#/settings/thresholds"
+          - link "הצעות מחיר" [ref=f100e1303] [cursor=pointer]:
+            - /url: "#/settings/quotes"
+          - link "יעדים" [ref=f100e1304] [cursor=pointer]:
+            - /url: "#/settings/goals"
+          - link "תקלות" [ref=f100e1305] [cursor=pointer]:
+            - /url: "#/settings/errors"
+        - generic [ref=f100e1306]:
+          - generic [ref=f100e1308]:
+            - heading "רשימות" [level=1] [ref=f100e1309]
+            - paragraph [ref=f100e1310]: פריט שהושבת לא יופיע בבחירה חדשה.
+          - generic [ref=f100e1311]:
+            - region "ערוצי קבלה" [ref=f100e1312]:
+              - generic [ref=f100e1313]:
+                - heading "ערוצי קבלה" [level=2] [ref=f100e1314]
+                - paragraph [ref=f100e1315]: הבחירה בשדה "ערוץ" בהזמנה (חובה). השבתה מסתירה מהבחירה, וההזמנות שכבר שויכו ממשיכות להציג אותו
+              - list [ref=f100e1316]:
+                - listitem [ref=f100e1331]:
+                  - generic [ref=f100e1332]: מכירות
+                  - generic [ref=f100e1333]:
+                    - 'button "הזז למעלה: מכירות" [disabled] [ref=f100e1334]'
+                    - 'button "הזז למטה: מכירות" [ref=f100e1337] [cursor=pointer]'
+                    - 'button "שנה שם: מכירות" [ref=f100e1340] [cursor=pointer]'
+                    - button "השבת" [ref=f100e1344] [cursor=pointer]
+                - listitem [ref=f100e1317]:
+                  - generic [ref=f100e1318]: קובץ פעלטון
+                  - generic [ref=f100e1319]:
+                    - 'button "הזז למעלה: קובץ פעלטון" [ref=f100e1320] [cursor=pointer]'
+                    - 'button "הזז למטה: קובץ פעלטון" [ref=f100e1323] [cursor=pointer]'
+                    - 'button "שנה שם: קובץ פעלטון" [ref=f100e1326] [cursor=pointer]'
+                    - button "השבת" [ref=f100e1330] [cursor=pointer]
+                - listitem [ref=f100e1345]:
+                  - generic [ref=f100e1346]: מייל
+                  - generic [ref=f100e1347]:
+                    - 'button "הזז למעלה: מייל" [ref=f100e1348] [cursor=pointer]'
+                    - 'button "הזז למטה: מייל" [ref=f100e1351] [cursor=pointer]'
+                    - 'button "שנה שם: מייל" [ref=f100e1354] [cursor=pointer]'
+                    - button "השבת" [ref=f100e1358] [cursor=pointer]
+                - listitem [ref=f100e1359]:
+                  - generic [ref=f100e1360]: יום הולדת
+                  - generic [ref=f100e1361]:
+                    - 'button "הזז למעלה: יום הולדת" [ref=f100e1362] [cursor=pointer]'
+                    - 'button "הזז למטה: יום הולדת" [ref=f100e1365] [cursor=pointer]'
+                    - 'button "שנה שם: יום הולדת" [ref=f100e1368] [cursor=pointer]'
+                    - button "השבת" [ref=f100e1372] [cursor=pointer]
+                - listitem [ref=f100e1373]:
+                  - generic [ref=f100e1374]: מוקד
+                  - generic [ref=f100e1375]:
+                    - 'button "הזז למעלה: מוקד" [ref=f100e1376] [cursor=pointer]'
+                    - 'button "הזז למטה: מוקד" [ref=f100e1379] [cursor=pointer]'
+                    - 'button "שנה שם: מוקד" [ref=f100e1382] [cursor=pointer]'
+                    - button "השבת" [ref=f100e1386] [cursor=pointer]
+                - listitem [ref=f100e1387]:
+                  - generic [ref=f100e1388]: well-b
+                  - generic [ref=f100e1389]:
+                    - 'button "הזז למעלה: well-b" [ref=f100e1390] [cursor=pointer]'
+                    - 'button "הזז למטה: well-b" [ref=f100e1393] [cursor=pointer]'
+                    - 'button "שנה שם: well-b" [ref=f100e1396] [cursor=pointer]'
+                    - button "השבת" [ref=f100e1400] [cursor=pointer]
+                - listitem [ref=f100e1401]:
+                  - generic [ref=f100e1402]: טלפון
+                  - generic [ref=f100e1403]: לא פעיל
+                  - generic [ref=f100e1404]:
+                    - 'button "הזז למעלה: טלפון" [ref=f100e1405] [cursor=pointer]'
+                    - 'button "הזז למטה: טלפון" [ref=f100e1408] [cursor=pointer]'
+                    - 'button "שנה שם: טלפון" [ref=f100e1411] [cursor=pointer]'
+                    - button "הפעל" [ref=f100e1415] [cursor=pointer]
+                - listitem [ref=f100e1416]:
+                  - generic [ref=f100e1417]: WhatsApp
+                  - generic [ref=f100e1418]: לא פעיל
+                  - generic [ref=f100e1419]:
+                    - 'button "הזז למעלה: WhatsApp" [ref=f100e1420] [cursor=pointer]'
+                    - 'button "הזז למטה: WhatsApp" [disabled] [ref=f100e1423]'
+                    - 'button "שנה שם: WhatsApp" [ref=f100e1426] [cursor=pointer]'
+                    - button "הפעל" [ref=f100e1430] [cursor=pointer]
+              - generic [ref=f100e1431]:
+                - textbox "פריט חדש בערוצי קבלה" [ref=f100e1432]:
+                  - /placeholder: פריט חדש
+                - button "הוסף" [disabled] [ref=f100e1433]
+            - region "סיבות ביטול" [ref=f100e1436]:
+              - generic [ref=f100e1437]:
+                - heading "סיבות ביטול" [level=2] [ref=f100e1438]
+                - paragraph [ref=f100e1439]: נבחרות בחלון "בוטלה"
+              - list [ref=f100e1440]:
+                - listitem [ref=f100e1441]:
+                  - generic [ref=f100e1442]: הלקוח ביטל
+                  - generic [ref=f100e1443]:
+                    - 'button "הזז למעלה: הלקוח ביטל" [disabled] [ref=f100e1444]'
+                    - 'button "הזז למטה: הלקוח ביטל" [ref=f100e1447] [cursor=pointer]'
+                    - 'button "שנה שם: הלקוח ביטל" [ref=f100e1450] [cursor=pointer]'
+                    - button "השבת" [ref=f100e1454] [cursor=pointer]
+                - listitem [ref=f100e1455]:
+                  - generic [ref=f100e1456]: הסניף לא יכול לבצע
+                  - generic [ref=f100e1457]:
+                    - 'button "הזז למעלה: הסניף לא יכול לבצע" [ref=f100e1458] [cursor=pointer]'
+                    - 'button "הזז למטה: הסניף לא יכול לבצע" [ref=f100e1461] [cursor=pointer]'
+                    - 'button "שנה שם: הסניף לא יכול לבצע" [ref=f100e1464] [cursor=pointer]'
+                    - button "השבת" [ref=f100e1468] [cursor=pointer]
+                - listitem [ref=f100e1469]:
+                  - generic [ref=f100e1470]: שינוי מועד
+                  - generic [ref=f100e1471]:
+                    - 'button "הזז למעלה: שינוי מועד" [ref=f100e1472] [cursor=pointer]'
+                    - 'button "הזז למטה: שינוי מועד" [ref=f100e1475] [cursor=pointer]'
+                    - 'button "שנה שם: שינוי מועד" [ref=f100e1478] [cursor=pointer]'
+                    - button "השבת" [ref=f100e1482] [cursor=pointer]
+                - listitem [ref=f100e1483]:
+                  - generic [ref=f100e1484]: הזמנה כפולה
+                  - generic [ref=f100e1485]:
+                    - 'button "הזז למעלה: הזמנה כפולה" [ref=f100e1486] [cursor=pointer]'
+                    - 'button "הזז למטה: הזמנה כפולה" [ref=f100e1489] [cursor=pointer]'
+                    - 'button "שנה שם: הזמנה כפולה" [ref=f100e1492] [cursor=pointer]'
+                    - button "השבת" [ref=f100e1496] [cursor=pointer]
+                - listitem [ref=f100e1497]:
+                  - generic [ref=f100e1498]: אחר
+                  - generic [ref=f100e1499]:
+                    - 'button "הזז למעלה: אחר" [ref=f100e1500] [cursor=pointer]'
+                    - 'button "הזז למטה: אחר" [disabled] [ref=f100e1503]'
+                    - 'button "שנה שם: אחר" [ref=f100e1506] [cursor=pointer]'
+                    - button "השבת" [ref=f100e1510] [cursor=pointer]
+              - generic [ref=f100e1511]:
+                - textbox "פריט חדש בסיבות ביטול" [ref=f100e1512]:
+                  - /placeholder: פריט חדש
+                - button "הוסף" [disabled] [ref=f100e1513]
+            - region "אמצעי תשלום" [ref=f100e1516]:
+              - generic [ref=f100e1517]:
+                - heading "אמצעי תשלום" [level=2] [ref=f100e1518]
+                - paragraph [ref=f100e1519]: ארבעת הבסיסיים נעולים – הדוחות נשענים עליהם. "אחר" פותח בהזמנה שדה לפירוט
+              - list [ref=f100e1520]:
+                - listitem [ref=f100e1521]:
+                  - generic [ref=f100e1522]: אשראי
+                  - img "פריט מערכת" [ref=f100e1523]
+                  - generic [ref=f100e1527]:
+                    - 'button "הזז למעלה: אשראי" [disabled] [ref=f100e1528]'
+                    - 'button "הזז למטה: אשראי" [ref=f100e1531] [cursor=pointer]'
+                    - 'button "שנה שם: אשראי" [ref=f100e1534] [cursor=pointer]'
+                - listitem [ref=f100e1538]:
+                  - generic [ref=f100e1539]: הקפה
+                  - img "פריט מערכת" [ref=f100e1540]
+                  - generic [ref=f100e1544]:
+                    - 'button "הזז למעלה: הקפה" [ref=f100e1545] [cursor=pointer]'
+                    - 'button "הזז למטה: הקפה" [ref=f100e1548] [cursor=pointer]'
+                    - 'button "שנה שם: הקפה" [ref=f100e1551] [cursor=pointer]'
+                - listitem [ref=f100e1555]:
+                  - generic [ref=f100e1556]: מזומן
+                  - img "פריט מערכת" [ref=f100e1557]
+                  - generic [ref=f100e1561]:
+                    - 'button "הזז למעלה: מזומן" [ref=f100e1562] [cursor=pointer]'
+                    - 'button "הזז למטה: מזומן" [ref=f100e1565] [cursor=pointer]'
+                    - 'button "שנה שם: מזומן" [ref=f100e1568] [cursor=pointer]'
+                - listitem [ref=f100e1572]:
+                  - generic [ref=f100e1573]: אחר
+                  - img "פריט מערכת" [ref=f100e1574]
+                  - generic [ref=f100e1578]:
+                    - 'button "הזז למעלה: אחר" [ref=f100e1579] [cursor=pointer]'
+                    - 'button "הזז למטה: אחר" [disabled] [ref=f100e1582]'
+                    - 'button "שנה שם: אחר" [ref=f100e1585] [cursor=pointer]'
+              - generic [ref=f100e1589]:
+                - textbox "פריט חדש באמצעי תשלום" [ref=f100e1590]:
+                  - /placeholder: פריט חדש
+                - button "הוסף" [disabled] [ref=f100e1591]
+            - region "סוגי מסמכים" [ref=f100e1594]:
+              - generic [ref=f100e1595]:
+                - heading "סוגי מסמכים" [level=2] [ref=f100e1596]
+                - paragraph [ref=f100e1597]: לסיווג קבצים בתיק הזמנה ובתיק לקוח
+              - list [ref=f100e1598]:
+                - listitem [ref=f100e1599]:
+                  - generic [ref=f100e1600]: תעודת רכש
+                  - generic [ref=f100e1601]:
+                    - 'button "הזז למעלה: תעודת רכש" [disabled] [ref=f100e1602]'
+                    - 'button "הזז למטה: תעודת רכש" [ref=f100e1605] [cursor=pointer]'
+                    - 'button "שנה שם: תעודת רכש" [ref=f100e1608] [cursor=pointer]'
+                    - button "השבת" [ref=f100e1612] [cursor=pointer]
+                - listitem [ref=f100e1613]:
+                  - generic [ref=f100e1614]: הצעת מחיר
+                  - generic [ref=f100e1615]:
+                    - 'button "הזז למעלה: הצעת מחיר" [ref=f100e1616] [cursor=pointer]'
+                    - 'button "הזז למטה: הצעת מחיר" [ref=f100e1619] [cursor=pointer]'
+                    - 'button "שנה שם: הצעת מחיר" [ref=f100e1622] [cursor=pointer]'
+                    - button "השבת" [ref=f100e1626] [cursor=pointer]
+                - listitem [ref=f100e1627]:
+                  - generic [ref=f100e1628]: חשבונית
+                  - generic [ref=f100e1629]:
+                    - 'button "הזז למעלה: חשבונית" [ref=f100e1630] [cursor=pointer]'
+                    - 'button "הזז למטה: חשבונית" [ref=f100e1633] [cursor=pointer]'
+                    - 'button "שנה שם: חשבונית" [ref=f100e1636] [cursor=pointer]'
+                    - button "השבת" [ref=f100e1640] [cursor=pointer]
+                - listitem [ref=f100e1641]:
+                  - generic [ref=f100e1642]: הסכם / טופס הקפה
+                  - generic [ref=f100e1643]:
+                    - 'button "הזז למעלה: הסכם / טופס הקפה" [ref=f100e1644] [cursor=pointer]'
+                    - 'button "הזז למטה: הסכם / טופס הקפה" [ref=f100e1647] [cursor=pointer]'
+                    - 'button "שנה שם: הסכם / טופס הקפה" [ref=f100e1650] [cursor=pointer]'
+                    - button "השבת" [ref=f100e1654] [cursor=pointer]
+                - listitem [ref=f100e1655]:
+                  - generic [ref=f100e1656]: אחר
+                  - generic [ref=f100e1657]:
+                    - 'button "הזז למעלה: אחר" [ref=f100e1658] [cursor=pointer]'
+                    - 'button "הזז למטה: אחר" [disabled] [ref=f100e1661]'
+                    - 'button "שנה שם: אחר" [ref=f100e1664] [cursor=pointer]'
+                    - button "השבת" [ref=f100e1668] [cursor=pointer]
+              - generic [ref=f100e1669]:
+                - textbox "פריט חדש בסוגי מסמכים" [ref=f100e1670]:
+                  - /placeholder: פריט חדש
+                - button "הוסף" [disabled] [ref=f100e1671]
+            - region "מקורות לידים" [ref=f100e1674]:
+              - generic [ref=f100e1675]:
+                - heading "מקורות לידים" [level=2] [ref=f100e1676]
+                - paragraph [ref=f100e1677]: מאיפה הגיע הלקוח הפוטנציאלי
+              - list [ref=f100e1678]:
+                - listitem [ref=f100e1679]:
+                  - generic [ref=f100e1680]: המלצה
+                  - generic [ref=f100e1681]:
+                    - 'button "הזז למעלה: המלצה" [disabled] [ref=f100e1682]'
+                    - 'button "הזז למטה: המלצה" [ref=f100e1685] [cursor=pointer]'
+                    - 'button "שנה שם: המלצה" [ref=f100e1688] [cursor=pointer]'
+                    - button "השבת" [ref=f100e1692] [cursor=pointer]
+                - listitem [ref=f100e1693]:
+                  - generic [ref=f100e1694]: אירוע
+                  - generic [ref=f100e1695]:
+                    - 'button "הזז למעלה: אירוע" [ref=f100e1696] [cursor=pointer]'
+                    - 'button "הזז למטה: אירוע" [ref=f100e1699] [cursor=pointer]'
+                    - 'button "שנה שם: אירוע" [ref=f100e1702] [cursor=pointer]'
+                    - button "השבת" [ref=f100e1706] [cursor=pointer]
+                - listitem [ref=f100e1707]:
+                  - generic [ref=f100e1708]: פנייה יזומה
+                  - generic [ref=f100e1709]:
+                    - 'button "הזז למעלה: פנייה יזומה" [ref=f100e1710] [cursor=pointer]'
+                    - 'button "הזז למטה: פנייה יזומה" [ref=f100e1713] [cursor=pointer]'
+                    - 'button "שנה שם: פנייה יזומה" [ref=f100e1716] [cursor=pointer]'
+                    - button "השבת" [ref=f100e1720] [cursor=pointer]
+                - listitem [ref=f100e1721]:
+                  - generic [ref=f100e1722]: אתר
+                  - generic [ref=f100e1723]:
+                    - 'button "הזז למעלה: אתר" [ref=f100e1724] [cursor=pointer]'
+                    - 'button "הזז למטה: אתר" [ref=f100e1727] [cursor=pointer]'
+                    - 'button "שנה שם: אתר" [ref=f100e1730] [cursor=pointer]'
+                    - button "השבת" [ref=f100e1734] [cursor=pointer]
+                - listitem [ref=f100e1735]:
+                  - generic [ref=f100e1736]: פנה אלינו
+                  - generic [ref=f100e1737]:
+                    - 'button "הזז למעלה: פנה אלינו" [ref=f100e1738] [cursor=pointer]'
+                    - 'button "הזז למטה: פנה אלינו" [disabled] [ref=f100e1741]'
+                    - 'button "שנה שם: פנה אלינו" [ref=f100e1744] [cursor=pointer]'
+                    - button "השבת" [ref=f100e1748] [cursor=pointer]
+              - generic [ref=f100e1749]:
+                - textbox "פריט חדש במקורות לידים" [ref=f100e1750]:
+                  - /placeholder: פריט חדש
+                - button "הוסף" [disabled] [ref=f100e1751]
+            - region "תחומים" [ref=f100e1754]:
+              - generic [ref=f100e1755]:
+                - heading "תחומים" [level=2] [ref=f100e1756]
+                - paragraph [ref=f100e1757]: תחום העיסוק של העסק – לסינון ולקמפיינים
+              - list [ref=f100e1758]:
+                - listitem [ref=f100e1759]:
+                  - generic [ref=f100e1760]: הייטק
+                  - generic [ref=f100e1761]:
+                    - 'button "הזז למעלה: הייטק" [disabled] [ref=f100e1762]'
+                    - 'button "הזז למטה: הייטק" [ref=f100e1765] [cursor=pointer]'
+                    - 'button "שנה שם: הייטק" [ref=f100e1768] [cursor=pointer]'
+                    - button "השבת" [ref=f100e1772] [cursor=pointer]
+                - listitem [ref=f100e1773]:
+                  - generic [ref=f100e1774]: חינוך
+                  - generic [ref=f100e1775]:
+                    - 'button "הזז למעלה: חינוך" [ref=f100e1776] [cursor=pointer]'
+                    - 'button "הזז למטה: חינוך" [ref=f100e1779] [cursor=pointer]'
+                    - 'button "שנה שם: חינוך" [ref=f100e1782] [cursor=pointer]'
+                    - button "השבת" [ref=f100e1786] [cursor=pointer]
+                - listitem [ref=f100e1787]:
+                  - generic [ref=f100e1788]: בריאות
+                  - generic [ref=f100e1789]:
+                    - 'button "הזז למעלה: בריאות" [ref=f100e1790] [cursor=pointer]'
+                    - 'button "הזז למטה: בריאות" [ref=f100e1793] [cursor=pointer]'
+                    - 'button "שנה שם: בריאות" [ref=f100e1796] [cursor=pointer]'
+                    - button "השבת" [ref=f100e1800] [cursor=pointer]
+                - listitem [ref=f100e1801]:
+                  - generic [ref=f100e1802]: רשות מקומית
+                  - generic [ref=f100e1803]:
+                    - 'button "הזז למעלה: רשות מקומית" [ref=f100e1804] [cursor=pointer]'
+                    - 'button "הזז למטה: רשות מקומית" [ref=f100e1807] [cursor=pointer]'
+                    - 'button "שנה שם: רשות מקומית" [ref=f100e1810] [cursor=pointer]'
+                    - button "השבת" [ref=f100e1814] [cursor=pointer]
+                - listitem [ref=f100e1815]:
+                  - generic [ref=f100e1816]: ביטחון
+                  - generic [ref=f100e1817]:
+                    - 'button "הזז למעלה: ביטחון" [ref=f100e1818] [cursor=pointer]'
+                    - 'button "הזז למטה: ביטחון" [ref=f100e1821] [cursor=pointer]'
+                    - 'button "שנה שם: ביטחון" [ref=f100e1824] [cursor=pointer]'
+                    - button "השבת" [ref=f100e1828] [cursor=pointer]
+                - listitem [ref=f100e1829]:
+                  - generic [ref=f100e1830]: תעשייה
+                  - generic [ref=f100e1831]:
+                    - 'button "הזז למעלה: תעשייה" [ref=f100e1832] [cursor=pointer]'
+                    - 'button "הזז למטה: תעשייה" [ref=f100e1835] [cursor=pointer]'
+                    - 'button "שנה שם: תעשייה" [ref=f100e1838] [cursor=pointer]'
+                    - button "השבת" [ref=f100e1842] [cursor=pointer]
+                - listitem [ref=f100e1843]:
+                  - generic [ref=f100e1844]: משרדים
+                  - generic [ref=f100e1845]:
+                    - 'button "הזז למעלה: משרדים" [ref=f100e1846] [cursor=pointer]'
+                    - 'button "הזז למטה: משרדים" [ref=f100e1849] [cursor=pointer]'
+                    - 'button "שנה שם: משרדים" [ref=f100e1852] [cursor=pointer]'
+                    - button "השבת" [ref=f100e1856] [cursor=pointer]
+                - listitem [ref=f100e1857]:
+                  - generic [ref=f100e1858]: אירועים
+                  - generic [ref=f100e1859]:
+                    - 'button "הזז למעלה: אירועים" [ref=f100e1860] [cursor=pointer]'
+                    - 'button "הזז למטה: אירועים" [ref=f100e1863] [cursor=pointer]'
+                    - 'button "שנה שם: אירועים" [ref=f100e1866] [cursor=pointer]'
+                    - button "השבת" [ref=f100e1870] [cursor=pointer]
+                - listitem [ref=f100e1871]:
+                  - generic [ref=f100e1872]: אחר
+                  - generic [ref=f100e1873]:
+                    - 'button "הזז למעלה: אחר" [ref=f100e1874] [cursor=pointer]'
+                    - 'button "הזז למטה: אחר" [disabled] [ref=f100e1877]'
+                    - 'button "שנה שם: אחר" [ref=f100e1880] [cursor=pointer]'
+                    - button "השבת" [ref=f100e1884] [cursor=pointer]
+              - generic [ref=f100e1885]:
+                - textbox "פריט חדש בתחומים" [ref=f100e1886]:
+                  - /placeholder: פריט חדש
+                - button "הוסף" [disabled] [ref=f100e1887]
+            - region "סיבות \"לא רלוונטי\"" [ref=f100e1890]:
+              - generic [ref=f100e1891]:
+                - heading "סיבות \"לא רלוונטי\"" [level=2] [ref=f100e1892]
+                - paragraph [ref=f100e1893]: נבחרות כשליד נסגר בלי עסקה
+              - list [ref=f100e1894]:
+                - listitem [ref=f100e1895]:
+                  - generic [ref=f100e1896]: מחיר
+                  - generic [ref=f100e1897]:
+                    - 'button "הזז למעלה: מחיר" [disabled] [ref=f100e1898]'
+                    - 'button "הזז למטה: מחיר" [ref=f100e1901] [cursor=pointer]'
+                    - 'button "שנה שם: מחיר" [ref=f100e1904] [cursor=pointer]'
+                    - button "השבת" [ref=f100e1908] [cursor=pointer]
+                - listitem [ref=f100e1909]:
+                  - generic [ref=f100e1910]: עובדים עם ספק אחר
+                  - generic [ref=f100e1911]:
+                    - 'button "הזז למעלה: עובדים עם ספק אחר" [ref=f100e1912] [cursor=pointer]'
+                    - 'button "הזז למטה: עובדים עם ספק אחר" [ref=f100e1915] [cursor=pointer]'
+                    - 'button "שנה שם: עובדים עם ספק אחר" [ref=f100e1918] [cursor=pointer]'
+                    - button "השבת" [ref=f100e1922] [cursor=pointer]
+                - listitem [ref=f100e1923]:
+                  - generic [ref=f100e1924]: אין צורך כרגע
+                  - generic [ref=f100e1925]:
+                    - 'button "הזז למעלה: אין צורך כרגע" [ref=f100e1926] [cursor=pointer]'
+                    - 'button "הזז למטה: אין צורך כרגע" [ref=f100e1929] [cursor=pointer]'
+                    - 'button "שנה שם: אין צורך כרגע" [ref=f100e1932] [cursor=pointer]'
+                    - button "השבת" [ref=f100e1936] [cursor=pointer]
+                - listitem [ref=f100e1937]:
+                  - generic [ref=f100e1938]: לא עונים
+                  - generic [ref=f100e1939]:
+                    - 'button "הזז למעלה: לא עונים" [ref=f100e1940] [cursor=pointer]'
+                    - 'button "הזז למטה: לא עונים" [ref=f100e1943] [cursor=pointer]'
+                    - 'button "שנה שם: לא עונים" [ref=f100e1946] [cursor=pointer]'
+                    - button "השבת" [ref=f100e1950] [cursor=pointer]
+                - listitem [ref=f100e1951]:
+                  - generic [ref=f100e1952]: כשרות
+                  - generic [ref=f100e1953]:
+                    - 'button "הזז למעלה: כשרות" [ref=f100e1954] [cursor=pointer]'
+                    - 'button "הזז למטה: כשרות" [ref=f100e1957] [cursor=pointer]'
+                    - 'button "שנה שם: כשרות" [ref=f100e1960] [cursor=pointer]'
+                    - button "השבת" [ref=f100e1964] [cursor=pointer]
+                - listitem [ref=f100e1965]:
+                  - generic [ref=f100e1966]: אחר
+                  - generic [ref=f100e1967]:
+                    - 'button "הזז למעלה: אחר" [ref=f100e1968] [cursor=pointer]'
+                    - 'button "הזז למטה: אחר" [disabled] [ref=f100e1971]'
+                    - 'button "שנה שם: אחר" [ref=f100e1974] [cursor=pointer]'
+                    - button "השבת" [ref=f100e1978] [cursor=pointer]
+              - generic [ref=f100e1979]:
+                - textbox "פריט חדש בסיבות \"לא רלוונטי\"" [ref=f100e1980]:
+                  - /placeholder: פריט חדש
+                - button "הוסף" [disabled] [ref=f100e1981]
+  - status:
+    - generic [ref=f100e1984]:
+      - generic [ref=f100e1988]: "\"מכירות\" הוזז למטה"
+      - button "בטל" [active] [ref=f100e1989] [cursor=pointer]
+      - button "סגור הודעה" [ref=f100e1993] [cursor=pointer]
