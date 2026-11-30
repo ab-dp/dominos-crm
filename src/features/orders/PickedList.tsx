@@ -7,6 +7,7 @@ import { Check, Copy, Pencil, Trash2, X } from 'lucide-react';
 import { OTHER, itemCategories } from '../../data/types';
 import { Ltr, fmtMoney, parseMoney as money } from '../../lib/format';
 import { SOURCE_LABEL } from './pricing';
+import { QtyStepper } from './QtyStepper';
 import './PickedList.css';
 
 /* מקור המחיר מוצג רק כשהוא לא הרגיל: מחיר המשפחה / המחירון – בלי תג (זה המצב הצפוי בכל שורה) */
@@ -93,8 +94,8 @@ export function PickedList({ rows, onQty, onPrice, onFree, onEdit, onDup, onRemo
                     {r.need && <span className="pkl__need">{r.need} · <button type="button" className="link" onClick={() => onEdit(r.key)}>השלם</button></span>}
                     {r.problem && <span className="pkl__err">{r.problem}</span>}
                   </span>
-                  <input className={`input input--sm input--ltr pkl__qty ${r.problem && r.qty <= 0 ? 'is-invalid' : ''}`} inputMode="numeric" value={r.qty || ''} aria-label={`כמות – ${label}`}
-                    onChange={(e) => onQty(r.key, Number(e.target.value.replace(/\D/g, '')) || 0)} />
+                  <QtyStepper compact min={1} value={r.qty ? String(r.qty) : ''} label={`כמות – ${label}`} inputClassName={`pkl__qty ${r.problem && r.qty <= 0 ? 'is-invalid' : ''}`}
+                    onChange={(v) => onQty(r.key, Number(v) || 0)} />
                   <span className="pkl__x" aria-hidden="true">×</span>
                   <input className={`input input--sm input--ltr pkl__price ${r.source === 'missing' ? 'is-miss' : ''}`} inputMode="decimal" placeholder={r.free ? '0' : '—'} aria-label={`מחיר ליחידה – ${label}`}
                     value={pt ?? (r.unitPrice ? String(r.unitPrice) : '')}
