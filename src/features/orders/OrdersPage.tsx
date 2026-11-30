@@ -7,9 +7,9 @@ import { Button, Skeleton } from '../../design/components';
 import { usePref } from '../../lib/prefs';
 import { useStore, type OrderView } from '../../data/store';
 import { liveSince, useOrdersRange } from '../../data/orders';
-import { CLOSED } from '../../data/types';
 import { needsCare } from '../../data/care';
-import { HEALTH_RANK, healthOf, issuesFor } from '../../rules-engine/health';
+import { orderTabs, type OrderTab } from '../../data/orderTabs';
+import { healthOf, issuesFor } from '../../rules-engine/health';
 import { Ltr, addDays, fmtDate, fmtMoney, toISODate, weekday } from '../../lib/format';
 import { OrdersTable } from './OrdersTable';
 import { FilterBar } from '../../design/FilterBar';
@@ -20,7 +20,7 @@ import '../pages.css';
 /* לשוניות: היום · מחר · עתידיות (כל מה שאחרי היום, כולל מחר) · פתוחות שעבר מועדן · לפי תאריכים (כל טווח, גם עתידי וגם ארכיון) · ארכיון.
    הרשימה החיה מכילה את כל הפתוחות ואת כל ההזמנות מתחילת החודש הקודם. טווח או ארכיון ישנים יותר נטענים פעם אחת לפי דרישה,
    כדי לשמור על מכסת הקריאות החינמית (כמו בדוחות), עם "רענן". */
-type Tab = 'today' | 'tomorrow' | 'future' | 'overdue' | 'range' | 'archive';
+type Tab = OrderTab;
 const TABS: [Tab, string][] = [['today', 'היום'], ['tomorrow', 'מחר'], ['future', 'עתידיות'], ['overdue', 'פתוחות שעבר מועדן'], ['range', 'לפי תאריכים'], ['archive', 'ארכיון']];
 const RANGES = [3, 7, 14, 30, 0] as const;
 const MAX_DAYS = 366; // טווח ארוך יותר – לדוחות
@@ -33,8 +33,6 @@ export const FILTERS: Record<string, { label: string; test: (o: OrderView) => bo
   issues: { label: 'עם חריג', test: (o) => o.health === 'critical' || o.health === 'urgent' },
 };
 
-const byTime = (a: OrderView, b: OrderView) => (a.date + a.time).localeCompare(b.date + b.time);
-const urgentFirst = (a: OrderView, b: OrderView) => HEALTH_RANK[b.health] - HEALTH_RANK[a.health] || byTime(a, b);
 const dayDiff = (a: string, b: string) => Math.round((new Date(b + 'T12:00').getTime() - new Date(a + 'T12:00').getTime()) / 86400000);
 const monthStart = (iso: string, back: number) => { const d = new Date(iso + 'T12:00'); return toISODate(new Date(d.getFullYear(), d.getMonth() - back, 1)); };
 
@@ -80,20 +78,8 @@ export function OrdersPage() {
     return remote.orders.map((o): OrderView => liveById.get(o.id) ?? (() => { const issues = issuesFor(o, now, thresholds); return { ...o, issues, health: healthOf(issues) }; })());
   }, [remote.orders, orders, now, thresholds]);
 
-  const lists = useMemo(() => {
-    const open = orders.filter((o) => !CLOSED.includes(o.status));
-    const merge = (a: OrderView[], b: OrderView[]) => { const m = new Map(a.map((o) => [o.id, o])); b.forEach((o) => m.set(o.id, o)); return [...m.values()]; };
-    const inRange = (o: OrderView) => o.date >= from && o.date <= to;
-    return {
-      today: open.filter((o) => o.date === today).sort(urgentFirst),
-      tomorrow: open.filter((o) => o.date === tomorrow).sort(urgentFirst),
-      future: open.filter((o) => o.date > today && o.date <= rangeEnd).sort(byTime),
-      overdue: open.filter((o) => o.date < today).sort(byTime),
-      // כל ההזמנות בטווח – פתוחות, סגורות ומבוטלות
-      range: rangeBad ? [] : (rangeFetch ? merge(fetched, orders.filter(inRange)) : orders.filter(inRange)).sort(byTime),
-      archive: merge(archFetch ? fetched : [], orders).filter((o) => CLOSED.includes(o.status)).sort((a, b) => byTime(b, a)),
-    } satisfies Record<Tab, OrderView[]>;
-  }, [orders, fetched, today, tomorrow, rangeEnd, from, to, rangeBad, rangeFetch, archFetch]);
+  const lists = useMemo(() => orderTabs({ orders, fetched, today, tomorrow, rangeEnd, from, to, rangeBad: !!rangeBad, rangeFetch, archFetch }),
+    [orders, fetched, today, tomorrow, rangeEnd, from, to, rangeBad, rangeFetch, archFetch]);
 
   const [query, setQuery] = useState('');
   const [density, setDensity] = usePref<'dense' | 'comfy'>('tableDensity', 'dense');
