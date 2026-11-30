@@ -7,8 +7,10 @@ import { auth, db } from '../lib/firebase';
 import { CATEGORIES, OTHER } from './types';
 
 /* label – "שם בשורה" (רשות): השם שיופיע בשורת ההזמנה, בהצעה ובפירוט לסניף. ריק = השם עצמו (סוג + וריאציה).
-   composed – בסוג תוספת בלבד: הרכב קבוע (למשל "תוספת MIX בשרי") – בלי טקסט תוספות וחלוקה, ושם הסוג נכנס לשורה */
-export type MenuOption = { id: string; name: string; active: boolean; label?: string; composed?: boolean };
+   composed – בסוג תוספת בלבד: הרכב קבוע – בלי טקסט תוספות וחלוקה, ושם הסוג נכנס לשורה.
+   choices – בסוג תוספת בלבד: רשימה סגורה לבחירה (למשל המיקסים של "תוספת MIX בשרי"). בחירה אחת חובה, בלי טקסט תוספות ובלי חלוקה;
+   הבחירה נכנסת לשורה במקום התוספות. גוברת על composed */
+export type MenuOption = { id: string; name: string; active: boolean; label?: string; composed?: boolean; choices?: string[] };
 export type MenuSteps = { variation: boolean; toppingKind: boolean; toppingText: boolean; split: boolean };
 /* שלב 12 – לכל סוג (רשות; ריק = כמו הקטגוריה):
    steps – אילו שלבים מוצגים לסוג הזה. kinds – אילו סוגי תוספת זמינים לו (מזהים). fixed – הרכב קבוע (למשל MIX בשרית):
@@ -50,10 +52,15 @@ export const SYSTEM_CATEGORIES = [{ id: 'delivery', name: 'משלוח' }, { id: 
 
 /* קריאה בטוחה של מסמך שנשמר: רק אובייקטים, מזהה יציב (לפי מיקום) כשחסר, בלי מזהים כפולים, ורק השלבים המוכרים */
 const arr = (v: unknown): Record<string, unknown>[] => (Array.isArray(v) ? v.filter((x): x is Record<string, unknown> => !!x && typeof x === 'object') : []);
+/* רשימת בחירה בסוג תוספת: טקסט, בלי רווחים מיותרים, בלי כפולים וריקים – ורק כשיש בה משהו */
+export function cleanChoices(v: unknown): Pick<MenuOption, 'choices'> {
+  const c = Array.isArray(v) ? [...new Set(v.filter((x): x is string => typeof x === 'string').map((x) => x.replace(/\s+/g, ' ').trim()).filter(Boolean))].slice(0, 60) : [];
+  return c.length ? { choices: c } : {};
+}
 function opts(v: unknown, prefix: string): MenuOption[] {
   const seen = new Set<string>();
   return arr(v).map((x, i) => ({ id: typeof x.id === 'string' && x.id ? x.id : `${prefix}-${i}`, name: typeof x.name === 'string' ? x.name : '', active: x.active !== false,
-    ...(typeof x.label === 'string' && x.label.trim() ? { label: x.label.trim() } : {}), ...(x.composed === true ? { composed: true } : {}) }))
+    ...(typeof x.label === 'string' && x.label.trim() ? { label: x.label.trim() } : {}), ...(x.composed === true ? { composed: true } : {}), ...cleanChoices(x.choices) }))
     .filter((x) => (seen.has(x.id) ? false : (seen.add(x.id), true)));
 }
 /* השדות של שלב 12 – רק כשיש בהם משהו, כך שמסמך ישן נקרא בדיוק כמו קודם */
@@ -119,7 +126,7 @@ const summary = (m: Menu) => m.categories.map((c) => `${c.name}: ${c.items.lengt
 export async function saveMenu(next: Menu, before: Menu) {
   const u = auth.currentUser!;
   // Firestore לא מקבל undefined – שדות רשות שהתרוקנו לא נשמרים בכלל
-  const opt = <T extends MenuOption>({ label, composed, ...o }: T) => ({ ...o, name: o.name.trim(), ...(label?.trim() ? { label: label.trim() } : {}), ...(composed ? { composed: true } : {}) });
+  const opt = <T extends MenuOption>({ label, composed, choices, ...o }: T) => ({ ...o, name: o.name.trim(), ...(label?.trim() ? { label: label.trim() } : {}), ...(composed ? { composed: true } : {}), ...cleanChoices(choices) });
   const clean: Menu = { categories: next.categories.map(({ toppings, ...c }) => ({
     ...c, name: c.name.trim(),
     items: c.items.map(({ steps, kinds, fixed, varOptional, ...i }) => ({
@@ -163,8 +170,13 @@ export function itemKinds(cat: MenuCategory, item?: MenuItem): MenuOption[] {
   const all = cat.toppingKinds.filter((k) => k.active);
   return item?.kinds?.length ? all.filter((k) => item.kinds!.includes(k.id)) : all;
 }
-/* טקסט תוספות: לא ב"ללא" ולא בסוג תוספת עם הרכב קבוע */
-export const kindTakesText = (cat: Pick<MenuCategory, 'toppingKinds'>, kindId: string) => !!kindId && kindId !== 'without' && !cat.toppingKinds.find((k) => k.id === kindId)?.composed;
+/* רשימת הבחירה של סוג תוספת (גם בטיוטה בעורך, עם שורות ריקות באמצע ההקלדה) */
+export const kindChoices = (k?: Pick<MenuOption, 'choices'>) => [...new Set((k?.choices ?? []).map((x) => x.trim()).filter(Boolean))];
+/* טקסט תוספות: לא ב"ללא", לא בסוג תוספת עם הרכב קבוע ולא בסוג עם רשימת בחירה */
+export const kindTakesText = (cat: Pick<MenuCategory, 'toppingKinds'>, kindId: string) => {
+  const k = cat.toppingKinds.find((x) => x.id === kindId);
+  return !!kindId && kindId !== 'without' && !k?.composed && !kindChoices(k).length;
+};
 
 /* השם בשורה: "שם בשורה" של הווריאציה, אחרת ("שם בשורה" של הסוג או שמו) + שם הווריאציה */
 export const lineName = (item: Pick<MenuItem, 'name' | 'label'>, v?: Pick<MenuOption, 'name' | 'label'>) =>
@@ -229,8 +241,8 @@ export function menuIssues(m: Menu): MenuIssue[] {
       if (vars.length === 1 && !i.varOptional && !MODIFIER.test(trimVariation(i.name, vars[0].name))) out.push({ key: `one-${i.id}`, text: `${c.name} › ${i.name}: וריאציה אחת בלבד ("${vars[0].name}")`, fix: 'אפשר גם רגיל',
         apply: (x) => mapItems(x, c.id, (it) => (it.id === i.id ? { ...it, varOptional: true } : it)) });
     }
-    // 5. סוג תוספת MIX – הרכב קבוע, בלי לבקש טקסט תוספות
-    for (const k of c.toppingKinds.filter((x) => x.active && !x.composed && /mix|מיקס/i.test(x.name))) out.push({ key: `mix-${k.id}`, text: `${c.name} › סוג תוספת "${k.name}" יבקש טקסט תוספות`, fix: 'סמן כהרכב קבוע',
+    // 5. סוג תוספת MIX בלי רשימת מיקסים ובלי הרכב קבוע – יבקש טקסט תוספות
+    for (const k of c.toppingKinds.filter((x) => x.active && !x.composed && !kindChoices(x).length && /mix|מיקס/i.test(x.name))) out.push({ key: `mix-${k.id}`, text: `${c.name} › סוג תוספת "${k.name}" יבקש טקסט תוספות`, fix: 'סמן כהרכב קבוע',
       apply: (x) => ({ categories: x.categories.map((cc) => (cc.id !== c.id ? cc : { ...cc, toppingKinds: cc.toppingKinds.map((kk) => (kk.id === k.id ? { ...kk, composed: true } : kk)) })) }) });
     // 6. שתי מנות פעילות עם אותו שם בשורה – הסניף לא יבדיל ביניהן
     const names = new Map<string, string>();

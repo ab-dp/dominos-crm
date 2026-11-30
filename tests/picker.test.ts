@@ -232,7 +232,7 @@ describe('פירוט לסניף – שורה חופשית', () => {
   });
 });
 
-import { kindTakesText, menuIssues, trimVariation } from '../src/data/menu';
+import { kindChoices, kindTakesText, menuIssues, trimVariation } from '../src/data/menu';
 describe('בדיקת התפריט ותיקונים (שלב 12)', () => {
   const live: Menu = normalize({ categories: [
     { id: 'pizza', name: 'פיצות', active: true, steps: { variation: true, toppingKind: true, toppingText: true, split: true },
@@ -295,5 +295,31 @@ describe('בדיקת התפריט – כריכים', () => {
     expect(veg.variations.map((v) => lineName(veg, v))).toEqual(['כריך פסטו גבינות', 'כריך יווני חזק']);
     expect(lineName(meat, meat.variations[0])).toBe("כריך סלופי ג'ו");
     expect(menuIssues(fixed)).toEqual([]);
+  });
+});
+describe('סוג תוספת עם רשימת בחירה (MIX)', () => {
+  const m: Menu = normalize({ categories: [{ id: 'pizza', name: 'פיצות', active: true, steps: { variation: true, toppingKind: true, toppingText: true, split: true }, items: [{ id: 'family', name: 'משפחתית', variations: [] }],
+    toppingKinds: [
+      { id: 'with', name: 'תוספת צמחונית' },
+      { id: 'mix', name: 'תוספת MIX בשרי', composed: true, choices: [' קרניבור MIX ', 'בקרנה  MIX', '', 'קרניבור MIX', 7] },
+      { id: 'mveg', name: 'תוספת MIX צמחוני', choices: ["קאצ'ו-א-פפה MIX", "צ'יזי MIX", 'גריק MIX', 'MIX ישראלי', "ווג'י MIX"] },
+    ] }] });
+  const pz = m.categories[0];
+  it('הרשימה נקראת נקייה: בלי רווחים כפולים, ריקים, כפולים ומה שאינו טקסט', () => {
+    expect(pz.toppingKinds[1].choices).toEqual(['קרניבור MIX', 'בקרנה MIX']);
+    expect(pz.toppingKinds[2].choices).toHaveLength(5);
+    expect('choices' in pz.toppingKinds[0]).toBe(false);
+  });
+  it('סוג עם רשימה – בלי טקסט תוספות (ולכן בלי חלוקה), גם כשמסומן הרכב קבוע', () => {
+    expect(kindTakesText(pz, 'mix')).toBe(false);
+    expect(kindTakesText(pz, 'mveg')).toBe(false);
+    expect(kindTakesText(pz, 'with')).toBe(true);
+    expect(kindChoices({ choices: ['', ' א ', 'א'] })).toEqual(['א']);
+  });
+  it('בדיקת התפריט לא מבקשת "הרכב קבוע" ל-MIX עם רשימה', () => {
+    expect(menuIssues(m).map((x) => x.key).filter((k) => k.startsWith('mix-'))).toEqual([]);
+  });
+  it('תפריט ישן (בלי רשימות) נקרא בדיוק כמו קודם', () => {
+    expect(normalize({ categories: [{ ...pz, toppingKinds: [{ id: 'mix', name: 'MIX', composed: true }] }] }).categories[0].toppingKinds[0]).toEqual({ id: 'mix', name: 'MIX', active: true, composed: true });
   });
 });

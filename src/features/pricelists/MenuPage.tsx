@@ -112,7 +112,16 @@ export function MenuPage() {
               {cat.steps.toppingKind && (
                 <OptionList key={`tk-${cat.id}`} title="סוגי תוספת" items={cat.toppingKinds} addLabel="סוג תוספת"
                   onChange={(tk) => setCat({ toppingKinds: tk })} make={(name) => ({ id: newMenuId(), name, active: true })}
-                  extra={(k, update) => k.id === 'without' ? null : (
+                  meta={(k) => (k.choices?.some((x) => x.trim()) ? `${k.choices.filter((x) => x.trim()).length} לבחירה · חובה` : '')}
+                  expandLabel="רשימת בחירה"
+                  expand={(k, update) => k.id === 'without' ? <p className="muted">ב"ללא תוספת" אין מה לבחור</p> : (
+                    <label className="menu-ed__tops">
+                      <span className="menu-ed__k">לבחירה ב"{k.name}" <span className="muted">(שורה לכל אפשרות; ריק = בלי רשימה)</span></span>
+                      <textarea className="input cform__ta" rows={5} value={(k.choices ?? []).join('\n')} aria-label={`רשימת בחירה – ${k.name}`}
+                        onChange={(e) => update({ ...k, choices: e.target.value.split('\n').map((x) => x.trimStart()) })} />
+                    </label>
+                  )}
+                  extra={(k, update) => k.id === 'without' || k.choices?.some((x) => x.trim()) ? null : (
                     <label className="menu-ed__flag">
                       <input type="checkbox" checked={!!k.composed} onChange={(e) => update({ ...k, composed: e.target.checked || undefined })} />
                       הרכב קבוע (בלי טקסט תוספות)
