@@ -21,7 +21,7 @@ export async function exportPeriodExcel(opts: { from: string; to: string; orders
           rows: kpis.map((k) => [k.label, k.value, k.sub ?? null]),
           cellKinds: kpis.map((k) => [undefined, k.kind, undefined]),
         },
-        ...tables.map((t) => ({ title: t.title, note: t.note, cols: t.cols, rows: t.rows, total: t.total })),
+        ...tables.map((t) => ({ title: t.title, note: t.note, cols: t.cols, rows: t.rows, total: t.total, ...(t.cellKinds ? { cellKinds: t.cellKinds } : {}) })),
       ],
     },
     {

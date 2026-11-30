@@ -5,7 +5,7 @@ import { useEffect, useMemo, useState } from 'react';
 import { RotateCcw } from 'lucide-react';
 import { useStore } from '../../data/store';
 import { saveMonthHistory, useLockedSums, useMonthHistory, type MonthHistory } from '../../data/monthHistory';
-import { FIRST_REAL_MONTH, HISTORY_MONTHS, historyOutliers, monthTotal, parseHistoryInput } from '../../data/monthTotals';
+import { FIRST_REAL_MONTH, HISTORY_MONTHS, MONTH_NAMES, historyOutliers, monthTotal, parseHistoryInput } from '../../data/monthTotals';
 import { REVENUE_HINT, revenue } from '../../data/metrics';
 import { Button, Skeleton } from '../../design/components';
 import { useToast } from '../../design/Toast';
@@ -13,7 +13,7 @@ import { Ltr, fmtMoney } from '../../lib/format';
 import '../pages.css';
 import './HistoryPage.css';
 
-const MONTHS = ['ינואר', 'פברואר', 'מרץ', 'אפריל', 'מאי', 'יוני', 'יולי', 'אוגוסט', 'ספטמבר', 'אוקטובר', 'נובמבר', 'דצמבר'];
+const MONTHS = MONTH_NAMES;
 const YEARS = ['2025', '2026'];
 const toText = (m: MonthHistory) => Object.fromEntries(HISTORY_MONTHS.map((k) => [k, m[k] === undefined ? '' : m[k].toLocaleString('en-US')]));
 const sig = (m: MonthHistory) => JSON.stringify(HISTORY_MONTHS.map((k) => m[k] ?? null));

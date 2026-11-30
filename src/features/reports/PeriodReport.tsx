@@ -9,8 +9,10 @@ import { logReportExport, useOrdersRange } from '../../data/orders';
 import { useStore } from '../../data/store';
 import { Button, EmptyState, Skeleton } from '../../design/components';
 import { useToast } from '../../design/Toast';
-import { Ltr, fmtDate, fmtMoney } from '../../lib/format';
-import { PERIOD_PRESETS, missingQ, ordersTable, summary, type Cell, type Kind, type STable } from './periodData';
+import { Ltr, fmtDate, fmtMoney, toISODate } from '../../lib/format';
+import { PERIOD_PRESETS, calendarMonth, compare, compareRange, missingQ, ordersTable, summary, type Cell, type Kind, type STable } from './periodData';
+import { useLockedSums, useMonthHistory } from '../../data/monthHistory';
+import { addMonths, monthName, monthTotal, ymOf } from '../../data/monthTotals';
 import { PRESET_LABEL, presetRange, readPreset } from '../../data/metrics';
 import { useProgressive } from '../../lib/useProgressive';
 import '../pages.css';
@@ -40,7 +42,7 @@ function Table({ t, onRow }: { t: STable; onRow?: (i: number, el: HTMLElement) =
           {t.rows.slice(0, prog.limit).map((r, i) => (
             <tr key={t.ids?.[i] ?? i} className={r.includes('בוטלה') ? 'is-cancelled' : ''}
               {...(onRow ? { tabIndex: 0, onClick: (e) => onRow(i, e.currentTarget), onKeyDown: (e) => { if (e.key === 'Enter') onRow(i, e.currentTarget); }, 'aria-label': `הזמנה ${t.ids?.[i]} – פתח את תיק ההזמנה` } : {})}>
-              {r.map((v, j) => <td key={j} className={cls(t.cols[j].kind)} data-label={t.cols[j].label}>{show(v, t.cols[j].kind)}</td>)}
+              {r.map((v, j) => { const k = t.cellKinds?.[i]?.[j] ?? t.cols[j].kind; return <td key={j} className={cls(k)} data-label={t.cols[j].label}>{show(v, typeof v === 'string' && k !== 'date' ? 'text' : k)}</td>; })}
             </tr>
           ))}
         </tbody>
@@ -57,7 +59,7 @@ function Table({ t, onRow }: { t: STable; onRow?: (i: number, el: HTMLElement) =
 }
 
 export function PeriodReport() {
-  const { now, channels } = useStore();
+  const { now, channels, orders: liveOrders } = useStore();
   const nav = useNavigate();
   const toast = useToast();
   const panel = usePanel();
@@ -77,13 +79,32 @@ export function PeriodReport() {
   const ot = useMemo(() => ordersTable(orders), [orders, channels]); // eslint-disable-line react-hooks/exhaustive-deps
   const sum = useMemo(() => summary(orders, from, to), [orders, from, to]);
   const noQ = useMemo(() => missingQ(orders).length, [orders]);
+  /* השוואה (שלב 13ג): התקופה הקודמת נטענת רק בלשונית הסיכום; אשתקד – רק לחודש קלנדרי, ורק הכנסות (monthTotal) */
+  const today = toISODate(now);
+  const pr = compareRange(from, to, today);
+  const prevQ = useOrdersRange(pr.from, pr.to, tab === 'summary');
+  const history = useMonthHistory();
+  const lockedSums = useLockedSums();
+  const calYm = calendarMonth(from, to, today);
+  const lyYm = calYm ? addMonths(calYm, -12) : null;
+  const lyTotal = lyYm ? monthTotal(lyYm, { manual: history.months, locked: lockedSums, live: liveOrders, now }) : null;
+  const cmp = useMemo(() => (prevQ.loading ? null : compare(orders, prevQ.orders, {
+    prevLabel: pr.label, yearLabel: lyYm ? monthName(lyYm) : null, yearSum: lyTotal ? lyTotal.sum : null, partial: calYm === ymOf(now) && to < toISODate(new Date(now.getFullYear(), now.getMonth() + 1, 0)),
+  })), [orders, prevQ.orders, prevQ.loading, pr.label, lyYm, lyTotal?.sum, calYm, now, to]); // eslint-disable-line react-hooks/exhaustive-deps
+  // שורת משנה בכרטיס ההכנסות: מול אותו חודש אשתקד (רק בחודש שלם)
+  const kpis = useMemo(() => sum.kpis.map((k) => {
+    if (k.label !== 'הכנסות' || !cmp || !lyYm || !lyTotal || lyTotal.sum <= 0) return k;
+    const row = cmp.rows[0];
+    const v = row[5];
+    return { ...k, sub: typeof v === 'number' ? `${v >= 0 ? '▲' : '▼'} ${Math.abs(Math.round(v * 100))}% מול ${monthName(lyYm)}` : typeof v === 'string' ? `${v} מ${monthName(lyYm)}` : k.sub };
+  }), [sum.kpis, cmp, lyYm, lyTotal]);
   const [busy, setBusy] = useState(false);
 
   const exportXlsx = async () => {
     setBusy(true);
     try {
       const { exportPeriodExcel } = await import('./periodExcel');
-      await exportPeriodExcel({ from, to, orders: ot, summary: sum, missingQ: noQ, fileName: `סיכום תקופה ${fmtDate(from)}-${fmtDate(to)}.xlsx` });
+      await exportPeriodExcel({ from, to, orders: ot, summary: { kpis, tables: cmp ? [cmp, ...sum.tables] : sum.tables }, missingQ: noQ, fileName: `סיכום תקופה ${fmtDate(from)}-${fmtDate(to)}.xlsx` });
       logReportExport('period', { from, to, rows: ot.rows.length }).catch(() => undefined);
       toast({ message: <>הדוח יוצא לאקסל · <Ltr>{ot.rows.length}</Ltr> הזמנות</> });
     } catch {
@@ -144,9 +165,11 @@ export function PeriodReport() {
       ) : (
         <div className="preport__sum" role="tabpanel" id="pp-summary" aria-labelledby="pt-summary">
           <dl className="report__kpis">
-            {sum.kpis.map((k) => <div key={k.label}><dt>{k.label}</dt><dd>{show(k.value, k.kind)}{k.sub && <small> {k.sub}</small>}</dd></div>)}
+            {kpis.map((k) => <div key={k.label}><dt>{k.label}</dt><dd>{show(k.value, k.kind)}{k.sub && <small> {k.sub}</small>}</dd></div>)}
           </dl>
-          {sum.tables.map((t) => (
+          {prevQ.error && <p className="cform__formerr" role="alert">{prevQ.error} – ההשוואה לתקופה הקודמת לא נטענה.</p>}
+          {!cmp && !prevQ.error && <section className="card preport__block" aria-busy="true" aria-label="טוען השוואה"><Skeleton h={120} /></section>}
+          {(cmp ? [cmp, ...sum.tables] : sum.tables).map((t) => (
             <section key={t.id} className="card preport__block" aria-labelledby={`ps-${t.id}`}>
               <div className="card__head">
                 <h2 id={`ps-${t.id}`} className="card__title">{t.title}</h2>

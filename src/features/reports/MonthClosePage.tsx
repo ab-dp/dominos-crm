@@ -7,7 +7,7 @@ import { Check, CircleCheckBig, Download, Lock, LockOpen, ReceiptText, TriangleA
 import { usePanel } from '../../app/PanelContext';
 import { useAuth } from '../../auth/AuthContext';
 import { useStore, type OrderView } from '../../data/store';
-import { lockMonth, markExported, monthLabel, reopenMonth, summarize, useMonth, useMonthOrders, type MonthDoc } from '../../data/months';
+import { dailySums, lockMonth, markExported, monthLabel, reopenMonth, summarize, useMonth, useMonthOrders, type MonthDoc } from '../../data/months';
 import { ON_TIME_HINT, pctOf } from '../../data/metrics';
 import { CLOSED, METHOD_LABEL, OUTCOME_LABEL, methodText, PAYMENT_LABEL, STAGE_LABEL, closeLabel, stageOf, type Order } from '../../data/types';
 import { Button, Skeleton } from '../../design/components';
@@ -258,7 +258,7 @@ function LockStep({ ym, orders, month, done, fixes, onGo }: { ym: string; orders
 
   const lock = async () => {
     setBusy(true);
-    try { await lockMonth(ym, month, summarize(orders)); toast({ message: <>החודש <bdi dir="ltr">{monthLabel(ym)}</bdi> נסגר ונעול</> }); }
+    try { await lockMonth(ym, month, summarize(orders), dailySums(orders)); toast({ message: <>החודש <bdi dir="ltr">{monthLabel(ym)}</bdi> נסגר ונעול</> }); }
     catch { toast({ tone: 'error', message: 'הנעילה נכשלה – בדוק חיבור ונסה שוב' }); }
     setBusy(false);
   };

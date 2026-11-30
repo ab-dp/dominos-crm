@@ -12,26 +12,30 @@ import { fromDoc } from '../../data/orders';
 import { METHOD_LABEL } from '../../data/types';
 import { UNCLASSIFIED } from '../../data/channels';
 import { useGoals, type Goals } from '../../data/goals';
+import { useAuth } from '../../auth/AuthContext';
+import { useLockedSums, useMonthHistory } from '../../data/monthHistory';
+import { FIRST_REAL_MONTH, addMonths, monthName, monthShort, monthTotal, ymOf, type TotalsInput } from '../../data/monthTotals';
 import { usePref } from '../../lib/prefs';
 import { Button, Skeleton } from '../../design/components';
 import { Ltr, addDays, fmtDate, fmtMoney, toISODate } from '../../lib/format';
 import { lateLabel, lateSplit } from '../../data/metrics';
 import {
-  NO_FILTERS, PERIOD_LABEL, applyFilters, byDay, collections, delta, goalPace, horizon, periodRanges, quotesSummary, rankings, sales, service,
-  type DayPoint, type Filters, type Period, type Range, type Ranked, type ChannelRanked,
+  NO_FILTERS, PERIOD_LABEL, applyFilters, byDay, collections, delta, goalPace, horizon, monthForecast, monthlySeries, periodRanges, prevSums, quotesSummary, rankings, sales, service,
+  type DayPoint, type Filters, type MonthPoint, type Period, type Range, type Ranked, type ChannelRanked,
 } from './boardData';
 import '../pages.css';
 import '../reports/ReportsPage.css';
 import './Board.css';
 
-type SectionKey = 'goals' | 'upcoming' | 'sales' | 'service' | 'collections' | 'customers' | 'branches' | 'channels' | 'team' | 'quotes';
+type SectionKey = 'goals' | 'upcoming' | 'sales' | 'trend' | 'service' | 'collections' | 'customers' | 'branches' | 'channels' | 'team' | 'quotes';
 const SECTIONS: Record<SectionKey, string> = {
-  goals: 'יעדים וקצב', upcoming: 'הזמנות קרובות', sales: 'מכירות', service: 'עמידה בזמנים', collections: 'גבייה ובקרת קופה',
+  goals: 'יעדים וקצב', upcoming: 'הזמנות קרובות', sales: 'מכירות', trend: 'מגמה חודשית', service: 'עמידה בזמנים', collections: 'גבייה ובקרת קופה',
   customers: 'לקוחות', branches: 'סניפים ואשכולות', channels: 'לפי ערוץ', team: 'צוות', quotes: 'הצעות מחיר',
 };
-/* הסדר: יעדים | עמידה בזמנים · הזמנות קרובות · מכירות · לקוחות | סניפים · גבייה | הצעות · ערוצים | צוות */
-const DEFAULT_ORDER: SectionKey[] = ['goals', 'service', 'upcoming', 'sales', 'customers', 'branches', 'collections', 'quotes', 'channels', 'team'];
-const WIDE: SectionKey[] = ['upcoming', 'sales'];
+/* הסדר: יעדים | עמידה בזמנים · הזמנות קרובות · מכירות · מגמה חודשית · לקוחות | סניפים · גבייה | הצעות · ערוצים | צוות.
+   מי ששמר סדר משלו – "מגמה חודשית" נוספת לו בסוף (אפשר להזיז או להסתיר ב"התאם תצוגה") */
+const DEFAULT_ORDER: SectionKey[] = ['goals', 'service', 'upcoming', 'sales', 'trend', 'customers', 'branches', 'collections', 'quotes', 'channels', 'team'];
+const WIDE: SectionKey[] = ['upcoming', 'sales', 'trend'];
 type Layout = { order: SectionKey[]; hidden: SectionKey[] };
 
 /* ---------- ניסוחים ---------- */
@@ -138,6 +142,27 @@ export function BoardPage() {
   const svp = useMemo(() => service(scoped, prev, now), [scoped, prev.from, prev.to, now]); // eslint-disable-line react-hooks/exhaustive-deps
   const col = useMemo(() => collections(scopedLive, now), [scopedLive, now]);
   const rk = useMemo(() => rankings(scoped, cur), [scoped, cur.from, cur.to, channels]); // eslint-disable-line react-hooks/exhaustive-deps
+  const rkp = useMemo(() => rankings(scoped, prev), [scoped, prev.from, prev.to, channels]); // eslint-disable-line react-hooks/exhaustive-deps
+  /* השוואה לשנה שעברה ומגמה חודשית (שלב 13ג) – סכום לחודש רק דרך monthTotal: ידני עד אוקטובר 2026, אחר כך נתוני אמת.
+     חודשי אמת ישנים (מנובמבר 2026, לפני החודש הקודם) שלא ננעלו – נטענים פעם אחת */
+  const { isAdmin } = useAuth();
+  const history = useMonthHistory();
+  const lockedSums = useLockedSums();
+  const curYm = ymOf(now);
+  const needFetch = useMemo(() => Array.from({ length: 25 }, (_, i) => addMonths(curYm, -i - 2)).filter((ym) => ym >= FIRST_REAL_MONTH && !lockedSums[ym]), [curYm, lockedSums]);
+  const oldRange: Range = needFetch.length ? { from: `${needFetch[needFetch.length - 1]}-01`, to: `${needFetch[0]}-31` } : { from: '', to: '' };
+  const old = useRemote(needFetch.length > 0, oldRange);
+  const totals: TotalsInput = useMemo(() => ({
+    manual: history.months, locked: lockedSums, live: orders, now,
+    fetched: Object.fromEntries(needFetch.map((ym) => [ym, old.orders.filter((o) => o.date.startsWith(ym))])),
+  }), [history.months, lockedSums, orders, now, needFetch, old.orders]);
+  const series = useMemo(() => monthlySeries(totals), [totals]);
+  /* בפס: אותו חודש בשנה שעברה – רק בתצוגת חודש ובלי סינון (לנתוני העבר אין פירוק לסניף / נציג / תשלום) */
+  const monthly = period === 'month' || period === 'prevMonth';
+  const lyYm = addMonths(cur.from.slice(0, 7), -12);
+  const ly = monthly && !Object.values(filters).some(Boolean) ? { ym: lyYm, total: monthTotal(lyYm, totals) } : null;
+  const forecastRev = period === 'month' ? monthForecast(scoped, now) : null;
+  const forecastCount = period === 'month' ? monthForecast(scoped, now, () => 1) : null;
   const qs = useMemo(() => quotesSummary(quotes, cur, now, quoteFollowups.length), [quotes, cur.from, cur.to, now, quoteFollowups.length]); // eslint-disable-line react-hooks/exhaustive-deps
   const busy = loading || (usingRemote && remote.loading);
   /* התקופה כתובה פעם אחת – בשורת המשנה */
@@ -145,14 +170,15 @@ export function BoardPage() {
   const nowText = `${String(now.getHours()).padStart(2, '0')}:${String(now.getMinutes()).padStart(2, '0')}`;
 
   const render: Record<SectionKey, () => JSX.Element> = {
-    goals: () => <GoalsSection s={s} sv={sv} goals={goals} period={period} cur={cur} now={now} go={nav} />,
+    goals: () => <GoalsSection s={s} sv={sv} goals={goals} period={period} cur={cur} now={now} go={nav} forecast={{ revenue: forecastRev, orders: forecastCount }} />,
     upcoming: () => <Upcoming h={h} now={now} go={nav} />,
     sales: () => <SalesSection s={s} sp={sp} prevName={prevName} daily={daily} />,
-    service: () => <ServiceSection sv={sv} go={nav} />,
+    trend: () => <TrendSection series={series} filtered={active.length > 0} isAdmin={isAdmin} loading={history.loading || (needFetch.length > 0 && old.loading)} go={nav} />,
+    service: () => <ServiceSection sv={sv} svp={svp} prevName={prevName} go={nav} />,
     collections: () => <CollectionsSection c={col} go={nav} />,
     customers: () => <CustomersSection rows={rk.customers} customers={s.customers} />,
-    branches: () => <BranchesSection clusters={rk.clusters} branches={rk.branches} />,
-    channels: () => <ChannelsSection rows={rk.channels} />,
+    branches: () => <BranchesSection clusters={rk.clusters} branches={rk.branches} prev={{ clusters: prevSums(rkp.clusters), branches: prevSums(rkp.branches) }} />,
+    channels: () => <ChannelsSection rows={rk.channels} prev={prevSums(rkp.channels)} prevName={prevName} />,
     team: () => <TeamSection rows={rk.team} />,
     quotes: () => <QuotesSection q={qs} go={nav} />,
   };
@@ -249,7 +275,7 @@ export function BoardPage() {
 
       {busy ? <BoardSkeleton /> : (
         <>
-          <div ref={pulseRef}><Pulse s={s} sp={sp} sv={sv} svp={svp} col={col} daily={daily} prevName={prevName} goal={goals.onTimePct} go={nav} /></div>
+          <div ref={pulseRef}><Pulse s={s} sp={sp} sv={sv} svp={svp} col={col} daily={daily} prevName={prevName} goal={goals.onTimePct} go={nav} ly={ly} forecast={forecastRev} partial={period === 'month'} /></div>
           {!hasGoals && <p className="board__nogoals">לא הוגדרו יעדים לחודש · <button type="button" className="link" onClick={() => nav('/settings/goals')}>להגדרת יעדים</button></p>}
           <div className="board__grid">
             {order.filter((k) => !hidden.includes(k) && (k !== 'goals' || hasGoals) && !(mergeCT && k === 'team')).map((k) => <div key={k} className={`board__slot ${wide(k) ? 'is-wide' : ''}`}>{mergeCT && k === 'channels' ? <ChannelTeamLine ch={rk.channels} team={rk.team} /> : render[k]()}</div>)}
@@ -290,9 +316,10 @@ function Spark({ cur, prev }: { cur: number[]; prev: number[] }) {
     </svg>
   );
 }
-function Pulse({ s, sp, sv, svp, col, daily, prevName, goal, go }: {
+function Pulse({ s, sp, sv, svp, col, daily, prevName, goal, go, ly, forecast, partial }: {
   s: ReturnType<typeof sales>; sp: ReturnType<typeof sales>; sv: ReturnType<typeof service>; svp: ReturnType<typeof service>;
   col: ReturnType<typeof collections>; daily: DayPoint[]; prevName: string; goal?: number; go: (to: string) => void;
+  ly: { ym: string; total: ReturnType<typeof monthTotal> } | null; forecast: number | null; partial: boolean;
 }) {
   /* הגרף הזעיר – עד אתמול: היום עוד לא נגמר ומושך את הקו למטה */
   const today = toISODate(new Date());
@@ -305,6 +332,7 @@ function Pulse({ s, sp, sv, svp, col, daily, prevName, goal, go }: {
         <span className="bpulse__label">הכנסות</span>
         <span className="bpulse__value"><Money v={s.sum} /></span>
         <span className="bpulse__foot"><Change cur={s.sum} prev={sp.sum} prevText={sp.sum > 0 ? <Money v={sp.sum} /> : prevName} /></span>
+        {(ly || forecast !== null) && <LastYear s={s.sum} ly={ly} forecast={forecast} partial={partial} />}
         <Spark cur={past.map((p) => p.sum)} prev={past.map((p) => p.prevSum)} />
       </button>
       <button type="button" className="bpulse__cell" onClick={() => go('/orders')}>
@@ -344,9 +372,28 @@ function Pulse({ s, sp, sv, svp, col, daily, prevName, goal, go }: {
   );
 }
 
+/* בתא ההכנסות: אותו חודש בשנה שעברה, ובחודש הנוכחי – הצפי לסוף החודש. באמצע חודש לא משווים באחוז לחודש מלא:
+   "עד כה X%" מהחודש המלא אשתקד, והאחוז – רק בין הצפי לחודש המלא */
+function LastYear({ s, ly, forecast, partial }: { s: number; ly: { ym: string; total: ReturnType<typeof monthTotal> } | null; forecast: number | null; partial: boolean }) {
+  const base = ly?.total && ly.total.sum > 0 ? ly.total.sum : null;
+  // בטלפון – צורה קצרה: "אשתקד" במקום שם החודש, "צפי" במקום "צפי לסוף החודש"
+  const name = ly ? <><span className="bpulse__long">{monthName(ly.ym)}</span><span className="bpulse__short">אשתקד</span></> : null;
+  return (
+    <span className="bpulse__ly">
+      {ly && (base === null
+        ? <span className="bpulse__vs">{name}: אין נתון</span>
+        : partial
+          ? <span>{name}: <Money v={base} /> · <span className="bpulse__nw">עד כה <b><Ltr>{Math.round((s / base) * 100)}%</Ltr></b></span></span>
+          : <span>{name}: <Money v={base} /> · <Change cur={s} prev={base} prevText="שנה שעברה" /></span>)}
+      {forecast !== null && <span><span className="bpulse__long">צפי לסוף החודש</span><span className="bpulse__short">צפי</span>: <b><Money v={forecast} /></b>{base !== null && <> · <Change cur={forecast} prev={base} prevText="שנה שעברה" /></>}</span>}
+    </span>
+  );
+}
+
 /* ---------- יעדים וקצב: כרטיס משלו. לכל יעד – ערך מתוך יעד, פס עם "צפוי להיום" וסימון "בקצב / בפיגור" ---------- */
-function GoalsSection({ s, sv, goals, period, cur, now, go }: {
+function GoalsSection({ s, sv, goals, period, now, go, forecast }: {
   s: ReturnType<typeof sales>; sv: ReturnType<typeof service>; goals: Goals; period: Period; cur: Range; now: Date; go: (to: string) => void;
+  forecast: { revenue: number | null; orders: number | null };
 }) {
   const monthly = period === 'month' || period === 'prevMonth';
   const current = period === 'month';
@@ -362,14 +409,15 @@ function GoalsSection({ s, sv, goals, period, cur, now, go }: {
   const frac = current ? Math.min(1, now.getDate() / days) : 1; // כמה מהחודש עבר – "צפוי להיום"
   const rows = monthly ? ([['orders', 'הזמנות', s.count, false], ['revenue', 'הכנסות', s.sum, true]] as const).filter(([k]) => goals[k]) : [];
   const first = rows[0];
-  const pace = first ? goalPace(first[2], goals[first[0]]!, cur, now, current) : null;
+  // הצפי – monthForecast (מה שהיה + לכל יום שנשאר: הגבוה מבין הרשום לממוצע), אותו צפי כמו בפס
+  const pace = first ? { pct: goalPace(first[2], goals[first[0]]!), projected: current ? forecast[first[0]] : null } : null;
   const fmt = (money: boolean, v: number) => (money ? <Money v={v} /> : <Ltr>{num(v)}</Ltr>);
   return (
     <Section id="goals" title="יעדים וקצב" meta={current ? <>עברו <Ltr>{now.getDate()}</Ltr> מתוך <Ltr>{days}</Ltr> ימים</> : undefined}>
       {first && pace && (
         <p className="bgoals__lead">
           {current && pace.projected !== null
-            ? <>בקצב הנוכחי – {fmt(first[3], pace.projected)} {first[3] ? 'הכנסות' : 'הזמנות'} עד סוף החודש{pace.projected >= goals[first[0]]! ? <> · <span className="is-ok">מעל היעד</span></> : <> · חסרות {fmt(first[3], goals[first[0]]! - pace.projected)}</>}</>
+            ? <>צפי – {fmt(first[3], pace.projected)} {first[3] ? 'הכנסות' : 'הזמנות'} עד סוף החודש{pace.projected >= goals[first[0]]! ? <> · <span className="is-ok">מעל היעד</span></> : <> · חסרות {fmt(first[3], goals[first[0]]! - pace.projected)}</>}</>
             : <><Ltr>{pace.pct}%</Ltr> מיעד ה{first[1]}</>}
         </p>
       )}
@@ -555,21 +603,107 @@ function DailyChart({ points, prevName }: { points: DayPoint[]; prevName: string
   );
 }
 
+/* ---------- מגמה חודשית (שלב 13ג): 12 החודשים האחרונים, כל חודש ולצידו אותו חודש שנה קודם; ומתחת – טבלה עם השינוי
+   מול החודש הקודם ומול שנה קודם. תמיד כל ההזמנות (לנתוני העבר אין פירוק), גם כשהבורד מסונן. חודש חסר – מסגרת מקווקווה ---------- */
+function TrendSection({ series, filtered, isAdmin, loading, go }: { series: MonthPoint[]; filtered: boolean; isAdmin: boolean; loading: boolean; go: (to: string) => void }) {
+  const [hover, setHover] = useState<number | null>(null);
+  const [allRows, setAllRows] = useState(false); // בטלפון – 3 החודשים האחרונים, והשאר בלחיצה
+  const n = series.length;
+  const max = Math.max(1, ...series.flatMap((m) => [m.cur?.sum ?? 0, m.yearAgo?.sum ?? 0]));
+  const mag = 10 ** Math.floor(Math.log10(max));
+  const step = [1, 2, 2.5, 5, 10].map((m) => m * mag).find((x) => max / x <= 4) ?? mag * 10;
+  const top = Math.ceil(max / step) * step;
+  const ticks = Array.from({ length: Math.round(top / step) + 1 }, (_, i) => i * step);
+  const tick = (v: number) => (v >= 10000 ? `₪${num(v / 1000)}K` : `₪${num(v)}`);
+  const h = (v: number) => `${(v / top) * 100}%`;
+  const missing = series.filter((m) => !m.cur || !m.yearAgo).length;
+  // המשפט בראש: החודש השלם האחרון מול אותו חודש שנה קודם
+  const lastFull = [...series].reverse().find((m) => m.cur && !m.cur.partial);
+  const hp = hover !== null ? series[hover] : null;
+  // שינוי באחוזים; מעל 200% – "פי X" (כמו בשאר הבורד)
+  const pctOrNone = (v: number | null) => (v === null ? <span className="muted">—</span> : <span className={`bdelta ${v > 0 ? 'is-up' : v < 0 ? 'is-down' : ''}`}><Ltr>{v > RATIO_FROM ? `פי ${(v / 100 + 1).toFixed(1)}` : v > 0 ? `+${v}%` : v < 0 ? `−${Math.abs(v)}%` : '0%'}</Ltr></span>);
+  return (
+    <Section id="trend" title="מגמה חודשית" meta={filtered ? 'כל ההזמנות, בלי הסינון' : '12 חודשים · מול שנה קודם'}
+      lead={loading ? <Skeleton h={20} w="50%" /> : lastFull ? (
+        <Answer value={<Money v={lastFull.cur!.sum} />}>
+          {monthName(lastFull.ym)}{lastFull.vsYear !== null ? <> · <Change cur={lastFull.cur!.sum} prev={lastFull.yearAgo!.sum} prevText={monthName(addMonths(lastFull.ym, -12))} /></> : lastFull.yearAgo ? null : <> · אין נתון ל{monthName(addMonths(lastFull.ym, -12))}</>}
+        </Answer>
+      ) : <p className="bsec__empty">אין עדיין נתונים חודשיים.</p>}
+      tool={isAdmin && missing > 0 ? <button type="button" className="link" onClick={() => go('/settings/history')}>להזנת נתוני עבר</button> : undefined}>
+      <div className="btrend">
+        <div className="bdaily__head">
+          <ul className="blegend">
+            <li><i className="is-cur" />החודש</li><li><i className="is-partial" />החודש הנוכחי (עד כה)</li><li><i className="is-prev" />אותו חודש שנה קודם</li>
+          </ul>
+        </div>
+        <div className="bchart btrend__chart" onMouseLeave={() => setHover(null)}>
+          <div className="bchart__grid" aria-hidden="true">
+            {ticks.map((v) => <span key={v} style={{ bottom: h(v) }}><bdi dir="ltr">{tick(v)}</bdi></span>)}
+          </div>
+          <div className="bchart__plot" role="img" aria-label={`הכנסות לפי חודש, 12 חודשים: ${series.map((m) => `${monthName(m.ym)} ${m.cur ? fmtMoney(Math.round(m.cur.sum)) : 'אין נתון'}`).join(', ')}`}>
+            {series.map((m, i) => (
+              <div key={m.ym} className={`bchart__col ${hover === i ? 'is-hover' : ''}`} onMouseEnter={() => setHover(i)}>
+                <span className="bchart__pair">
+                  {m.cur ? <span className={`bchart__bar ${m.cur.partial ? 'is-partial' : 'is-cur'}`} style={{ height: h(m.cur.sum) }} /> : <span className="bchart__bar is-missing" />}
+                  {m.yearAgo ? <span className="bchart__bar is-prev" style={{ height: h(m.yearAgo.sum) }} /> : <span className="bchart__bar is-missing" />}
+                </span>
+                <span className="bchart__x">{monthShort(m.ym)}</span>
+              </div>
+            ))}
+            {hp && hover !== null && (
+              <div className="bchart__tip" style={{ insetInlineStart: `${((hover + 0.5) / n) * 100}%` }}>
+                <b>{monthName(hp.ym)}{hp.cur?.partial ? ' (עד כה)' : ''}</b>
+                <span>{hp.cur ? <Money v={hp.cur.sum} /> : 'אין נתון'}</span>
+                <span className="bchart__tip-prev">{monthName(addMonths(hp.ym, -12))}: {hp.yearAgo ? <Money v={hp.yearAgo.sum} /> : 'אין נתון'}</span>
+              </div>
+            )}
+          </div>
+        </div>
+        <div className={`report__scroll btrend__rows ${allRows ? 'is-all' : ''}`}>
+          <table className="rtable rtable--stack btrend__table">
+            <caption className="sr-only">הכנסות לפי חודש, מול החודש הקודם ומול שנה קודם</caption>
+            <thead><tr><th>חודש</th><th className="num">הכנסות</th><th className="num">מול החודש הקודם</th><th className="num">שנה קודם</th><th className="num">מול שנה קודם</th></tr></thead>
+            <tbody>
+              {[...series].reverse().map((m) => (
+                <tr key={m.ym}>
+                  <td data-label="חודש">{monthName(m.ym)}{m.cur?.partial && <span className="muted"> · עד כה</span>}</td>
+                  <td className="num" data-label="הכנסות">{m.cur ? <Money v={m.cur.sum} /> : <span className="muted">לא הוזן</span>}</td>
+                  <td className="num" data-label="מול החודש הקודם">{pctOrNone(m.vsMonth)}{m.cur?.partial && m.vsMonth !== null && <span className="muted"> אותם ימים</span>}</td>
+                  <td className="num" data-label="שנה קודם">{m.yearAgo ? <Money v={m.yearAgo.sum} /> : <span className="muted">לא הוזן</span>}</td>
+                  <td className="num" data-label="מול שנה קודם">{m.cur?.partial ? (m.ofYear === null ? <span className="muted">—</span> : <span className="muted">עד כה <Ltr>{m.ofYear}%</Ltr></span>) : pctOrNone(m.vsYear)}</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+          <button type="button" className="link btrend__all" aria-expanded={allRows} onClick={() => setAllRows(!allRows)}>{allRows ? 'הצג פחות' : 'כל 12 החודשים'}</button>
+        </div>
+      </div>
+    </Section>
+  );
+}
+
 /* ---------- עמידה בזמנים: המספר הראשי – כמה איחורים; פס של מה שקיים ושורות מיושרות ---------- */
-function ServiceSection({ sv, go }: { sv: ReturnType<typeof service>; go: (to: string) => void }) {
+/* שינוי במספר האיחורים מול התקופה הקודמת – כאן עלייה היא רעה (כתום), ירידה טובה (ירוק) */
+function LateDiff({ cur, prev }: { cur: number; prev: number }) {
+  const d = cur - prev;
+  if (!d) return <span className="bdelta">ללא שינוי</span>;
+  return <span className={`bdelta ${d > 0 ? 'is-down' : 'is-up'}`}><span className="sr-only">{d > 0 ? 'יותר' : 'פחות'} </span><Ltr>{d > 0 ? `+${d}` : `−${Math.abs(d)}`}</Ltr></span>;
+}
+function ServiceSection({ sv, svp, prevName, go }: { sv: ReturnType<typeof service>; svp: ReturnType<typeof service>; prevName: string; go: (to: string) => void }) {
+  const cmp = svp.delivered > 0;
   /* בזמן + באיחור = כל מה שסופק (כמו בדוחות). האחוזים – מתוך מה שסופק. חלקית ובוטלו – שורות משנה, בלי פס */
   const segs = [
-    { k: 'is-ready', label: 'בזמן', v: sv.onTime },
-    { k: 'is-late-minor', label: lateLabel('minor'), v: sv.lateMinor },
-    { k: 'is-late-major', label: lateLabel('major'), v: sv.lateMajor },
-    ...(sv.lateUnknown ? [{ k: 'is-late-unknown', label: lateLabel('unknown'), v: sv.lateUnknown }] : []),
+    { k: 'is-ready', label: 'בזמן', v: sv.onTime, p: null as number | null },
+    { k: 'is-late-minor', label: lateLabel('minor'), v: sv.lateMinor, p: svp.lateMinor },
+    { k: 'is-late-major', label: lateLabel('major'), v: sv.lateMajor, p: svp.lateMajor },
+    ...(sv.lateUnknown ? [{ k: 'is-late-unknown', label: lateLabel('unknown'), v: sv.lateUnknown, p: svp.lateUnknown }] : []),
   ];
   const pct = (v: number) => (sv.delivered ? Math.round((v / sv.delivered) * 100) : 0);
   return (
     <Section id="svc" title="עמידה בזמנים"
       lead={sv.delivered === 0 ? <p className="bsec__empty">עוד לא סופקו הזמנות בתקופה הזו.</p>
         : sv.late === 0 ? <Answer value={<Ltr>{sv.onTimePct}%</Ltr>}>בזמן · כל {orders$(sv.delivered)} שסופקו, בלי איחורים</Answer>
-          : <Answer value={<Ltr>{num(sv.late)}</Ltr>}>{sv.late === 1 ? 'איחור' : 'איחורים'} מתוך <Ltr>{num(sv.delivered)}</Ltr> שסופקו · <Ltr>{pct(sv.late)}%</Ltr></Answer>}>
+          : <Answer value={<Ltr>{num(sv.late)}</Ltr>}>{sv.late === 1 ? 'איחור' : 'איחורים'} מתוך <Ltr>{num(sv.delivered)}</Ltr> שסופקו · <Ltr>{pct(sv.late)}%</Ltr>{cmp && <> · <LateDiff cur={sv.late} prev={svp.late} /> מול {prevName}</>}</Answer>}>
       {sv.delivered > 0 && (
         <>
           <div className="bstack" role="img" aria-label={segs.map((x) => `${x.label} ${x.v}`).join(', ')}>
@@ -582,10 +716,11 @@ function ServiceSection({ sv, go }: { sv: ReturnType<typeof service>; go: (to: s
                   <th scope="row"><i className={x.k} aria-hidden="true" />{x.label}</th>
                   <td><Ltr>{num(x.v)}</Ltr></td>
                   <td className="btab__pct"><Ltr>{pct(x.v)}%</Ltr></td>
+                  {cmp && <td className="btab__chg">{x.p !== null && <LateDiff cur={x.v} prev={x.p} />}</td>}
                 </tr>
               ))}
-              <tr className={`is-sub ${sv.partial ? '' : 'is-zero'}`}><th scope="row">מתוכן חלקית</th><td><Ltr>{num(sv.partial)}</Ltr></td><td /></tr>
-              <tr className={`is-sub ${sv.cancelled ? '' : 'is-zero'}`}><th scope="row">בוטלו (לא נספרות)</th><td><Ltr>{num(sv.cancelled)}</Ltr></td><td /></tr>
+              <tr className={`is-sub ${sv.partial ? '' : 'is-zero'}`}><th scope="row">מתוכן חלקית</th><td><Ltr>{num(sv.partial)}</Ltr></td><td />{cmp && <td />}</tr>
+              <tr className={`is-sub ${sv.cancelled ? '' : 'is-zero'}`}><th scope="row">בוטלו (לא נספרות)</th><td><Ltr>{num(sv.cancelled)}</Ltr></td><td />{cmp && <td />}</tr>
             </tbody>
           </table>
         </>
@@ -680,7 +815,12 @@ function CustomersSection({ rows, customers }: { rows: Ranked[]; customers: numb
     </Section>
   );
 }
-function BranchesSection({ clusters, branches }: { clusters: Ranked[]; branches: Ranked[] }) {
+/* שינוי בהכנסות של שורה בדירוג מול התקופה הקודמת; שורה שלא הייתה בתקופה הקודמת – "חדש" */
+function RowChange({ cur, prev }: { cur: number; prev: number | undefined }) {
+  if (!prev) return cur > 0 ? <span className="bdelta">חדש</span> : null;
+  return <Delta cur={cur} prev={prev} />;
+}
+function BranchesSection({ clusters, branches, prev }: { clusters: Ranked[]; branches: Ranked[]; prev: { clusters: Map<string, number>; branches: Map<string, number> } }) {
   const [by, setBy] = useState<'clusters' | 'branches'>('clusters');
   const rows = by === 'clusters' ? clusters : branches;
   const top = rows[0];
@@ -688,12 +828,12 @@ function BranchesSection({ clusters, branches }: { clusters: Ranked[]; branches:
     <Section id="br" title="סניפים ואשכולות"
       tool={<div className="seg seg--sm" role="group" aria-label="פילוח"><button className={by === 'clusters' ? 'is-on' : ''} aria-pressed={by === 'clusters'} onClick={() => setBy('clusters')}>אשכולות</button><button className={by === 'branches' ? 'is-on' : ''} aria-pressed={by === 'branches'} onClick={() => setBy('branches')}>סניפים</button></div>}
       lead={!top ? <p className="bsec__empty">אין הזמנות בתקופה הזו.</p> : <p>{by === 'clusters' ? 'אשכול' : 'סניף'} <b>{top.name}</b> מוביל, עם <Ltr>{top.share}%</Ltr> מההכנסות.</p>}>
-      {top && <Rank rows={rows} limit={6} extra={(r) => (r.onTimePct === null ? null : <> · <Ltr>{r.onTimePct}%</Ltr> בזמן</>)} />}
+      {top && <Rank rows={rows} limit={6} extra={(r) => <>{r.onTimePct === null ? null : <> · <Ltr>{r.onTimePct}%</Ltr> בזמן</>} · <RowChange cur={r.sum} prev={prev[by].get(r.name)} /></>} />}
     </Section>
   );
 }
 /* לפי ערוץ: פחות משני ערוצים – משפט; שניים ומעלה – טבלה. "לא מסווג" = הזמנות ישנות עם טקסט ערוץ חופשי */
-function ChannelsSection({ rows }: { rows: ChannelRanked[] }) {
+function ChannelsSection({ rows, prev, prevName }: { rows: ChannelRanked[]; prev: Map<string, number>; prevName: string }) {
   const top = rows[0];
   const lead = rows.find((r) => r.name !== UNCLASSIFIED && r.name !== '—');
   return (
@@ -704,7 +844,7 @@ function ChannelsSection({ rows }: { rows: ChannelRanked[] }) {
       {rows.length >= 2 && (
         <div className="report__scroll">
           <table className="rtable rtable--stack bteam">
-            <thead><tr><th>ערוץ</th><th className="num">הזמנות</th><th className="num">פיצות</th><th className="num">הכנסות</th><th className="num">חלק</th><th className="num">ממוצע</th><th className="num">בזמן</th></tr></thead>
+            <thead><tr><th>ערוץ</th><th className="num">הזמנות</th><th className="num">פיצות</th><th className="num">הכנסות</th><th className="num">חלק</th><th className="num">ממוצע</th><th className="num">בזמן</th><th className="num" title={`הכנסות מול ${prevName}`}>שינוי</th></tr></thead>
             <tbody>
               {rows.map((r) => (
                 <tr key={r.name}>
@@ -715,6 +855,7 @@ function ChannelsSection({ rows }: { rows: ChannelRanked[] }) {
                   <td className="num" data-label="חלק"><Ltr>{r.share}%</Ltr></td>
                   <td className="num" data-label="ממוצע"><Money v={r.avg} /></td>
                   <td className="num" data-label="בזמן">{r.onTimePct === null ? <span className="muted">—</span> : <Ltr>{r.onTimePct}%</Ltr>}</td>
+                  <td className="num" data-label={`שינוי מול ${prevName}`}><RowChange cur={r.sum} prev={prev.get(r.name)} /></td>
                 </tr>
               ))}
             </tbody>
