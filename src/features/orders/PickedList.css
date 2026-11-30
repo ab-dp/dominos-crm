@@ -1,5 +1,5 @@
 /* רשימת הפריטים החיה – ליד הבוחר (שלב 12) */
-.pkl { display: grid; gap: var(--space-2); align-content: start; }
+.pkl { display: grid; gap: var(--space-2); align-content: start; container-type: inline-size; }
 .pkl__head { display: flex; align-items: baseline; justify-content: space-between; gap: var(--space-2); }
 .pkl__title { margin: 0; font-size: var(--text-table); font-weight: 600; color: var(--gray-900); }
 .pkl__count { font-size: var(--text-label); color: var(--gray-600); font-variant-numeric: tabular-nums; }
@@ -24,6 +24,8 @@
 .pkl__src--manual { color: var(--urgent-fg); }
 .pkl__src--free { color: var(--ok-fg); font-weight: 600; }
 .pkl__src .link { font-size: var(--text-micro); }
+.pkl__need { flex-basis: 100%; font-size: var(--text-label); font-weight: 600; color: var(--missing-fg); }
+.pkl__need .link { font-size: var(--text-label); }
 .pkl__err { flex-basis: 100%; font-size: var(--text-label); font-weight: 500; color: var(--danger-fg); }
 .pkl__qty, .pkl__price { width: 100%; }
 .pkl__price.is-miss { border-color: var(--missing-edge); background: var(--missing-bg); }
@@ -33,6 +35,15 @@
 .pkl__foot { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-2) var(--space-4); padding-top: var(--space-2); border-top: 1px solid var(--line); }
 .pkl__total { font-size: var(--text-table); color: var(--gray-700); }
 .pkl__total b { color: var(--gray-900); font-variant-numeric: tabular-nums; }
+/* עמודה רחבה מספיק (הרשימה ליד הבוחר במחשב): כל שורה בשורה אחת – שם ופירוט, כמות × מחיר, סכום ופעולות. כך רואים פי 2 שורות בלי לגלול */
+@container (min-width: 400px) {
+  .pkl__row { grid-template-columns: minmax(0, 1fr) 52px 8px 72px 64px auto; gap: var(--space-1); padding: var(--space-1) var(--space-2); }
+  .pkl__name { grid-column: auto; display: block; line-height: 1.35; }
+  .pkl__name > * + * { margin-inline-start: var(--space-1); }
+  .pkl__detail, .pkl__need, .pkl__err { display: block; margin-inline-start: 0 !important; }
+  .pkl__src { display: inline; }
+  .pkl__acts .icon-btn { min-width: 28px; min-height: 28px; }
+}
 @media (max-width: 700px) {
   .pkl__row { grid-template-columns: 64px 10px 88px minmax(0, 1fr); }
   .pkl__acts { grid-column: 1 / -1; justify-content: flex-end; }

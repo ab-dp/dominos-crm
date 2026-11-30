@@ -9,6 +9,9 @@ import { Ltr, fmtMoney, parseMoney as money } from '../../lib/format';
 import { SOURCE_LABEL } from './pricing';
 import './PickedList.css';
 
+/* מקור המחיר מוצג רק כשהוא לא הרגיל: מחיר המשפחה / המחירון – בלי תג (זה המצב הצפוי בכל שורה) */
+const QUIET = new Set<string>(['family', 'list']);
+
 export type PickedRow = {
   key: string; group: string; name: string; detail?: string; qty: number; unitPrice: number; free?: boolean;
   source?: keyof typeof SOURCE_LABEL; // בלי – בלי תג
@@ -16,6 +19,7 @@ export type PickedRow = {
   oldGroup?: string;      // שורה ישנה ב"אחר" – הקבוצה שנרשמה בה
   tops?: string;          // תוספות לעריכה בשורה (שורה שלא מהתפריט); undefined = בלי שדה תוספות
   problem?: string;       // שורה לא שלמה – מסומנת באדום
+  need?: string;          // חסר שלא חוסם (למשל "חסרות תוספות" בפיצה מהצעה) – צהוב, ו"השלם" פותח לעריכה
 };
 
 export function PickedList({ rows, onQty, onPrice, onFree, onEdit, onDup, onRemove, onInline, editingKey, reveal = 0, empty, foot, title = 'פריטים בהזמנה' }: {
@@ -76,16 +80,17 @@ export function PickedList({ rows, onQty, onPrice, onFree, onEdit, onDup, onRemo
                 </li>
               );
               return (
-                <li key={r.key} className={`pkl__row ${editing ? 'is-editing' : ''} ${r.problem ? 'is-bad' : ''}`} data-bad={r.problem ? true : undefined} data-missing={r.source === 'missing' || undefined}>
+                <li key={r.key} className={`pkl__row ${editing ? 'is-editing' : ''} ${r.problem ? 'is-bad' : ''}`} data-bad={r.problem ? true : undefined} data-missing={r.source === 'missing' || !!r.need || undefined}>
                   <span className="pkl__name">
                     {r.oldGroup && <span className="pkl__old">{r.oldGroup}</span>}
                     <b>{r.name || <span className="pkl__noname">בלי שם</span>}</b>
                     {r.detail && <span className="pkl__detail">{r.detail}</span>}
-                    {r.source && <span className={`pkl__src pkl__src--${r.source}`}>
+                    {r.source && !QUIET.has(r.source) && <span className={`pkl__src pkl__src--${r.source}`}>
                       {SOURCE_LABEL[r.source]}
                       {r.source === 'missing' && <> · <button type="button" className="link" onClick={() => onFree(r.key, true)}>ללא חיוב</button></>}
                       {r.source === 'free' && <> · <button type="button" className="link" onClick={() => onFree(r.key, false)}>בטל</button></>}
                     </span>}
+                    {r.need && <span className="pkl__need">{r.need} · <button type="button" className="link" onClick={() => onEdit(r.key)}>השלם</button></span>}
                     {r.problem && <span className="pkl__err">{r.problem}</span>}
                   </span>
                   <input className={`input input--sm input--ltr pkl__qty ${r.problem && r.qty <= 0 ? 'is-invalid' : ''}`} inputMode="numeric" value={r.qty || ''} aria-label={`כמות – ${label}`}

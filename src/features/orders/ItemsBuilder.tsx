@@ -15,7 +15,8 @@ import { RadioSeg } from '../../design/components';
 import './ItemsBuilder.css';
 
 /* tText / pText – הטקסט כפי שמוקלד (פסיק בסוף, "12."), עד שיוצאים מהשדה. autoName – סוג הפיצה הועתק מהשורה הקודמת ולא נכתב. לא נשמרים */
-export type Line = OrderItem & { key: string; tText?: string; pText?: string; autoName?: boolean; gid?: string }; // gid – הכרטיס של סוג הפיצה, לא נשמר
+// gid – הכרטיס של סוג הפיצה; noTops – שורת פיצה מהצעה שעוד לא נכתבו לה תוספות; fromQuote – המחיר שאושר בהצעה. שלושתם לא נשמרים
+export type Line = OrderItem & { key: string; tText?: string; pText?: string; autoName?: boolean; gid?: string; noTops?: boolean; fromQuote?: boolean };
 export type CatalogItem = PriceItem & { unit?: number; custom: boolean; kindUnits?: Record<string, number>; listUnit?: number };
 type Delivery = 'delivery' | 'pickup';
 const NO_LIST = '__none';
@@ -118,7 +119,7 @@ export function useRepriceOnDelivery(delivery: Delivery, catalog: CatalogItem[],
 
 /* שמירה: בלי שורות ריקות ובלי שדות ריקים */
 /* שדות רשות (menuId, menuVarId, toppingKind, free) נשמרים רק כשיש בהם ערך – Firestore לא מקבל undefined */
-export const toSaved = (lines: Line[]): OrderItem[] => lines.filter((l) => !isBlank(l)).map(({ key: _k, tText: _t, pText: _p, autoName: _a, gid: _g, itemId, group, toppings, parts, detail, manualPrice, free, ...l }) => ({
+export const toSaved = (lines: Line[]): OrderItem[] => lines.filter((l) => !isBlank(l)).map(({ key: _k, tText: _t, pText: _p, autoName: _a, gid: _g, noTops: _n, fromQuote: _q, itemId, group, toppings, parts, detail, manualPrice, free, ...l }) => ({
   ...(itemId ? { itemId } : {}), ...(group ? { group } : {}), ...Object.fromEntries(Object.entries(l).filter(([, v]) => v !== undefined && v !== '')) as typeof l, name: l.name.trim(),
   ...(parts?.length ? { parts: parts.map((p) => p.trim()) } : toppings?.length ? { toppings } : {}), ...(detail?.trim() ? { detail: detail.trim() } : {}), ...(manualPrice ? { manualPrice: true } : {}),
   ...(free ? { free: true } : {}),

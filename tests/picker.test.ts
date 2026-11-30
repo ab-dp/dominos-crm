@@ -6,7 +6,7 @@ import { OTHER, categoryOf, groupItems, itemsText, setMenuCategories, type Order
 import { sortLines, type QuoteLine } from '../src/data/quotes';
 import { normalizeItem } from '../src/data/priceLists';
 import { priceMissing, toSaved, type CatalogItem, type Line } from '../src/features/orders/ItemsBuilder';
-import { lineSource, matchLine, menuRef, priceFor, quoteToOrderLine, repriceDiff } from '../src/features/orders/pricing';
+import { lineSource, matchLine, menuRef, priceFor, quoteLineToMenu, quoteToOrderLine, repriceDiff } from '../src/features/orders/pricing';
 import { LEGACY, SPARSE } from './fixtures/orders';
 
 afterEach(() => setMenuCategories([]));
@@ -321,5 +321,39 @@ describe('סוג תוספת עם רשימת בחירה (MIX)', () => {
   });
   it('תפריט ישן (בלי רשימות) נקרא בדיוק כמו קודם', () => {
     expect(normalize({ categories: [{ ...pz, toppingKinds: [{ id: 'mix', name: 'MIX', composed: true }] }] }).categories[0].toppingKinds[0]).toEqual({ id: 'mix', name: 'MIX', active: true, composed: true });
+  });
+});
+describe('הצעה ← הזמנה: פיצה עם סוג תוספת / מיקס', () => {
+  const m: Menu = normalize({ categories: [{ id: 'pizza', name: 'פיצות', active: true, steps: { variation: true, toppingKind: true, toppingText: true, split: true },
+    items: [{ id: 'family', name: 'משפחתית', varOptional: true, variations: [{ id: 'vg', name: 'טבעונית' }] }],
+    toppingKinds: [
+      { id: 'without', name: 'ללא תוספת' }, { id: 'with', name: 'תוספת צמחונית' }, { id: 'fixed', name: 'תוספת קבועה', composed: true },
+      { id: 'mix', name: 'תוספת MIX בשרי', choices: ['קרניבור MIX', 'בקרנה MIX'] },
+    ] }] });
+  const q = (name: string, toppingKind: string, menuVarId?: string): QuoteLine => ({ category: 'פיצות', name, qty: 5, unitPrice: 60, menuId: 'family', toppingKind, ...(menuVarId ? { menuVarId } : {}) });
+  const conv = (l: QuoteLine) => quoteLineToMenu(quoteToOrderLine(l), m);
+  it('מיקס: השם חוזר ל"משפחתית" והמיקס עובר לתוספות – לסניף "משפחתית — בקרנה MIX"', () => {
+    const o = conv(q('משפחתית בקרנה MIX', 'mix'));
+    expect([o.name, o.toppings, o.noTops]).toEqual(['משפחתית', ['בקרנה MIX'], undefined]);
+    expect(itemsText([o])).toBe('פיצות (5): 5 משפחתית — בקרנה MIX');
+  });
+  it('תוספות שצריך לכתוב: לא "ללא תוספת" – שם הסוג, וחסר עד שישלימו', () => {
+    const o = conv(q('משפחתית טבעונית תוספת צמחונית', 'with', 'vg'));
+    expect([o.name, o.toppings, o.noTops]).toEqual(['משפחתית טבעונית', ['תוספת צמחונית'], true]);
+    expect(itemsText([o])).not.toContain('ללא תוספת');
+  });
+  it('"ללא תוספת" – בלי תוספות; הרכב קבוע – שם הסוג', () => {
+    expect(conv(q('משפחתית ללא תוספת', 'without'))).toMatchObject({ name: 'משפחתית' });
+    expect(conv(q('משפחתית ללא תוספת', 'without')).toppings).toBeUndefined();
+    expect(conv(q('משפחתית תוספת קבועה', 'fixed'))).toMatchObject({ name: 'משפחתית', toppings: ['תוספת קבועה'] });
+  });
+  it('שם שנערך ידנית, שורה בלי סוג תוספת והצעה ישנה – בלי שינוי', () => {
+    expect(conv(q('פיצה מיוחדת ללקוח', 'with')).name).toBe('פיצה מיוחדת ללקוח');
+    const old: QuoteLine = { category: 'פיצות', name: 'פיצה משפחתית עם תוספת', qty: 12, unitPrice: 60, itemId: 'p2' };
+    expect(conv(old)).toEqual(quoteToOrderLine(old));
+  });
+  it('הדגלים הזמניים לא נשמרים בהזמנה', () => {
+    const saved = toSaved([{ ...conv(q('משפחתית תוספת צמחונית', 'with')), key: 'k', fromQuote: true }]);
+    expect('noTops' in saved[0] || 'fromQuote' in saved[0]).toBe(false);
   });
 });
