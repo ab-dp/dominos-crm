@@ -142,3 +142,18 @@
   .orow__m { flex-wrap: wrap; row-gap: 2px; }
   .orow__m > span:first-child, .orow__m-name { overflow: visible; white-space: normal; text-overflow: clip; }
 }
+
+/* טאב "היום": פס "נסגרו" והשורות שנסגרו היום (DESIGN.md "פס קיפול") – רקע אפור בהיר, טקסט משני, בלי צבע Q */
+.otable .ofold td { height: auto; padding: var(--space-2) var(--space-3); border-top: 1px solid var(--line); border-bottom: 0; background: var(--white); }
+.otable .ofold td:last-child { position: static; }
+.otable .onone td { height: auto; padding: var(--space-3) var(--space-4); color: var(--gray-600); white-space: normal; }
+.otable .onone td:last-child { position: static; }
+.oclosed .orow td, .otable .oclosed .orow td:last-child { background: var(--gray-25); color: var(--gray-700); }
+.oclosed .orow:hover td, .otable .oclosed .orow:hover td:last-child { background: var(--gray-100); }
+.otable .oclosed .orow:focus-visible td, .oclosed .orow.is-selected td { background: var(--brand-50); }
+@media (max-width: 700px) {
+  .otable--orders tr.ofold, .otable--orders tr.onone { display: block; }
+  .otable--orders tr.ofold td, .otable--orders tr.onone td { display: block; padding: var(--space-3) var(--space-4); border: 0; }
+  .otable--orders .ofold + .orow { border-top: 1px solid var(--line); }
+  .otable--orders .oclosed .orow { background: var(--gray-25); }
+}

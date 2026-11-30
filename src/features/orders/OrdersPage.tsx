@@ -1,4 +1,4 @@
-import { useMemo, useState } from 'react';
+import { useEffect, useMemo, useState } from 'react';
 import { StickyBar } from '../../design/StickyBar';
 import { revenue } from '../../data/metrics';
 import { useSearchParams } from 'react-router-dom';
@@ -7,8 +7,7 @@ import { Button, Skeleton } from '../../design/components';
 import { usePref } from '../../lib/prefs';
 import { useStore, type OrderView } from '../../data/store';
 import { liveSince, useOrdersRange } from '../../data/orders';
-import { needsCare } from '../../data/care';
-import { orderTabs, type OrderTab } from '../../data/orderTabs';
+import { lateDelivered, orderTabs, type OrderTab } from '../../data/orderTabs';
 import { healthOf, issuesFor } from '../../rules-engine/health';
 import { Ltr, addDays, fmtDate, fmtMoney, toISODate, weekday } from '../../lib/format';
 import { OrdersTable } from './OrdersTable';
@@ -26,7 +25,8 @@ const RANGES = [3, 7, 14, 30, 0] as const;
 const MAX_DAYS = 366; // טווח ארוך יותר – לדוחות
 const ISO = /^\d{4}-\d{2}-\d{2}$/;
 
-const CARE_FILTER = { label: 'איחור / חלקית בלי תיעוד', test: (o: OrderView) => needsCare(o) };
+/* "סופקו באיחור" – רק בלשוניות שיש בהן הזמנות סגורות (היום, לפי תאריכים, ארכיון); אותה הגדרה כמו "איחורים" בבורד */
+const LATE_FILTER = { label: 'סופקו באיחור', test: (o: OrderView) => lateDelivered(o) };
 export const FILTERS: Record<string, { label: string; test: (o: OrderView) => boolean }> = {
   q: { label: 'לא הועברו ל-Q', test: (o) => !o.qNumber },
   credit: { label: 'אשראי לחייב', test: (o) => o.method === 'credit' && (o.payment === 'pending' || o.payment === 'failed') },
@@ -44,8 +44,7 @@ export function OrdersPage() {
   const tab: Tab = raw && TABS.some(([k]) => k === raw) ? raw : 'today';
   const range = Number(params.get('range') ?? 7);
   const filterKey = params.get('filter');
-  // בארכיון ובטווח תאריכים – גם "בלי תיעוד": איחור או חלקית שעוד לא תועד איך טיפלנו בלקוח
-  const filters = raw === 'archive' || raw === 'range' ? { ...FILTERS, care: CARE_FILTER } : FILTERS;
+  const filters = tab === 'today' || tab === 'archive' || tab === 'range' ? { ...FILTERS, late: LATE_FILTER } : FILTERS;
   const filter = filterKey ? filters[filterKey] : undefined;
   /* סינון לפי ממדים (אשכול, סניף, תשלום, מטפל, שלב, סטטוס אספקה) – אותו רכיב ואותם מפתחות כמו בדוחות.
      שלב בכל הלשוניות (בהיום/מחר/עתידיות/שעבר מועדן מופיעים בפועל רק פתוחה והוקלד ל-Q) */
@@ -84,15 +83,23 @@ export function OrdersPage() {
   const [query, setQuery] = useState('');
   const [density, setDensity] = usePref<'dense' | 'comfy'>('tableDensity', 'dense');
   const q = query.trim().toLowerCase();
-  const rows = useMemo(() => lists[tab]
-    .filter((o) => !filter || filter.test(o))
-    .filter((o) => matchesFilters(o, dimValues))
-    .filter((o) => !q || o.customerName.toLowerCase().includes(q) || String(o.id).includes(q) || (o.qNumber ?? '').toLowerCase().includes(q) || o.branchName.includes(q) || callRefMatch(o, q)),
-  [lists, tab, filter, q, dimValues, channels]); // eslint-disable-line react-hooks/exhaustive-deps
+  const pass = (o: OrderView) => (!filter || filter.test(o)) && matchesFilters(o, dimValues)
+    && (!q || o.customerName.toLowerCase().includes(q) || String(o.id).includes(q) || (o.qNumber ?? '').toLowerCase().includes(q) || o.branchName.includes(q) || callRefMatch(o, q));
+  const rows = useMemo(() => lists[tab].filter(pass), [lists, tab, filter, q, dimValues, channels]); // eslint-disable-line react-hooks/exhaustive-deps
+  /* היום: ההזמנות של היום שנסגרו – מתחת לפס "נסגרו". צ'יפ של הזמנות פתוחות (Q, אשראי, חריג) מסתיר אותן;
+     "סופקו באיחור" מציג רק אותן, והפס נפתח */
+  const [closedPref, setClosedPref] = usePref('orders:closedOpen', false);
+  const closedRows = useMemo(() => (tab !== 'today' || (filter && filterKey !== 'late') ? [] : lists.todayClosed.filter(pass)),
+    [lists, tab, filter, filterKey, q, dimValues, channels]); // eslint-disable-line react-hooks/exhaustive-deps
+  const closedOpen = closedPref || filterKey === 'late';
+  // קישור ישן לצ'יפ "איחור / חלקית בלי תיעוד" (בוטל) – עובר ל"סופקו באיחור"
+  useEffect(() => { if (filterKey === 'care') set('filter', 'late'); }, [filterKey]); // eslint-disable-line react-hooks/exhaustive-deps
   const dims = useMemo(() => filterOptions(lists[tab], dimKeys, dimValues).map((d) => (d.key === 'cluster' ? { ...d, clears: ['branch'] } : d)),
     [lists, tab, dimValues, channels]); // eslint-disable-line react-hooks/exhaustive-deps
   const dimText = filtersText(dimValues);
-  const total = revenue(rows);
+  // הסיכום למעלה – כל מה שבתצוגה, גם מה שנסגר היום; "דורשות טיפול" – רק הפתוחות
+  const inView = [...rows, ...closedRows];
+  const total = revenue(inView);
   const needs = rows.filter((o) => o.health === 'critical' || o.health === 'urgent').length;
   const critical = rows.some((o) => o.health === 'critical');
   const setMany = (kv: Record<string, string | null>) => {
@@ -114,7 +121,7 @@ export function OrdersPage() {
         </div>
         {/* סיכום התצוגה הנוכחית – מתעדכן עם הטאב, הסינון והחיפוש */}
         <dl className="head-stats" aria-live="polite">
-          <div><dt>הזמנות בתצוגה</dt><dd><Ltr>{rows.length}</Ltr></dd></div>
+          <div><dt>הזמנות בתצוגה</dt><dd><Ltr>{inView.length}</Ltr></dd></div>
           <div><dt>סך הכל</dt><dd><Ltr>{fmtMoney(total)}</Ltr></dd></div>
           <div className={critical ? 'is-alert' : needs ? 'is-warn' : ''}><dt>דורשות טיפול</dt><dd><Ltr>{needs}</Ltr></dd></div>
         </dl>
@@ -129,6 +136,8 @@ export function OrdersPage() {
             <button key={k} role="tab" aria-selected={tab === k} className={`tab ${tab === k ? 'is-on' : ''} ${k === 'overdue' && lists.overdue.length ? 'tab--alert' : ''}`} onClick={() => setMany({ tab: k, ...(k === 'archive' || k === 'range' ? {} : { outcome: null }) })}>
               {label}
               {n !== null && <span className="tab__count"><Ltr>{n}</Ltr></span>}
+              {/* היום: המספר = פתוחות; לידו מונה קטן למה שכבר נסגר */}
+              {k === 'today' && lists.todayClosed.length > 0 && <span className="tab__closed">+<Ltr>{lists.todayClosed.length}</Ltr> נסגרו</span>}
             </button>
           );
         })}
@@ -194,6 +203,7 @@ export function OrdersPage() {
         rows={rows}
         showDate={tab !== 'today' && tab !== 'tomorrow'}
         qTint={tab === 'today'}
+        closed={tab === 'today' ? { rows: closedRows, open: closedOpen, onToggle: () => setClosedPref(!closedOpen), noOpenText: filter ? undefined : 'אין הזמנות פתוחות להיום' } : undefined}
         caption={`הזמנות – ${TABS.find((t) => t[0] === tab)![1]}${filter ? ` – ${filter.label}` : ''}${dimText ? ` – ${dimText}` : ''}`}
         emptyText={filter || dimText ? `אין הזמנות: ${[filter?.label, dimText].filter(Boolean).join(' · ')}` : tab === 'tomorrow' ? 'אין הזמנות למחר' : tab === 'overdue' ? 'אין הזמנות פתוחות שעבר מועדן ✓' : tab === 'range' ? (rangeBad || 'אין הזמנות בטווח הזה') : 'אין הזמנות בתצוגה הזו'}
       />}

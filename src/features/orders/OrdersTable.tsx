@@ -15,13 +15,17 @@ import { FixButton } from './OrderActions';
 import { NextStep, StageTrack, nextStepLabel } from './OrderTimeline';
 import './OrdersTable.css';
 import { canAddCare, canCare } from '../../data/care';
+import { FoldBar } from '../../design/FoldBar';
+import { ClosedSummary } from './ClosedSummary';
 
 const PAGE = 150;
 // פעולות שהן חלק מהציר – מופיעות ככפתור "הצעד הבא", לא ככפתור תיקון נוסף
 const STEP_ACTIONS = ['q', 'close'];
 
-/* qTint: בטאב 'היום' – צבע לפי מצב Q (פס כחול = עוד לא ירדה ל-Q, ירוק עדין = ירדה), כמו בתור של מסך היום */
-export function OrdersTable({ rows, showDate = true, emptyText, caption, density = 'dense', qTint = false }: { rows: OrderView[]; showDate?: boolean; emptyText: string; caption: string; density?: 'dense' | 'comfy'; qTint?: boolean }) {
+/* qTint: בטאב 'היום' – צבע לפי מצב Q (פס כחול = עוד לא ירדה ל-Q, ירוק עדין = ירדה), כמו בתור של מסך היום.
+   closed: בטאב 'היום' – ההזמנות של היום שנסגרו, מתחת לפס "נסגרו" מקופל (נפתח רק בלחיצה). noOpenText – כשאין פתוחות אבל יש סגורות. */
+type Closed = { rows: OrderView[]; open: boolean; onToggle: () => void; noOpenText?: string };
+export function OrdersTable({ rows, showDate = true, emptyText, caption, density = 'dense', qTint = false, closed }: { rows: OrderView[]; showDate?: boolean; emptyText: string; caption: string; density?: 'dense' | 'comfy'; qTint?: boolean; closed?: Closed }) {
   const panel = usePanel();
   const { updateMany } = useStore();
   const [selected, setSelected] = useState<number[]>([]);
@@ -47,27 +51,29 @@ export function OrdersTable({ rows, showDate = true, emptyText, caption, density
     return () => clearTimeout(t);
   }, [panel.lastClosed]);
 
+  // הבחירה – רק מתוך השורות הגלויות (סגורות רק כשהפס פתוח)
+  const shown = closed?.open ? [...rows, ...closed.rows] : rows;
   useEffect(() => setSelected((s) => {
     if (!s.length) return s;
-    const ids = new Set(rows.map((r) => r.id));
+    const ids = new Set(shown.map((r) => r.id));
     const kept = s.filter((id) => ids.has(id));
     return kept.length === s.length ? s : kept;
-  }), [rows]);
+  }), [rows, closed?.rows, closed?.open]); // eslint-disable-line react-hooks/exhaustive-deps
   const toggle = useCallback((id: number) => setSelected((s) => s.includes(id) ? s.filter((x) => x !== id) : [...s, id]), []);
 
-  if (rows.length === 0) {
+  if (rows.length === 0 && !closed?.rows.length) {
     return <EmptyState icon={<ClipboardList size={20} />} title={emptyText}>אפשר ליצור הזמנה חדשה מהכפתור למעלה</EmptyState>;
   }
 
-  const allOn = selected.length === rows.length;
+  const allOn = selected.length === shown.length;
   return (
     <div className="otable-wrap">
-      {selected.length > 0 && <BulkBar rows={rows.filter((r) => selected.includes(r.id))} clear={() => setSelected([])} updateMany={updateMany} />}
+      {selected.length > 0 && <BulkBar rows={shown.filter((r) => selected.includes(r.id))} clear={() => setSelected([])} updateMany={updateMany} />}
       <table className={`otable otable--orders otable--${density}`}>
         <caption className="sr-only">{caption}</caption>
         <thead>
           <tr>
-            <th className="col-check"><input type="checkbox" aria-label="בחר הכל" checked={allOn} onChange={() => setSelected(allOn ? [] : rows.map((r) => r.id))} /></th>
+            <th className="col-check"><input type="checkbox" aria-label="בחר הכל" checked={allOn} onChange={() => setSelected(allOn ? [] : shown.map((r) => r.id))} /></th>
             <th>תקינות</th>
             <th aria-sort="ascending">שעה</th>
             {showDate && <th>תאריך</th>}
@@ -89,7 +95,18 @@ export function OrdersTable({ rows, showDate = true, emptyText, caption, density
               <OrderRow o={o} showDate={showDate} flash={flash === o.id} selected={selected.includes(o.id)} toggle={toggle} qTint={qTint} />
             </Fragment>
           ))}
+          {rows.length === 0 && closed?.noOpenText && <tr className="onone"><td colSpan={12}>{closed.noOpenText}</td></tr>}
         </tbody>
+        {!!closed?.rows.length && (
+          <tbody className="oclosed">
+            <tr className="ofold"><td colSpan={12}>
+              <FoldBar open={closed.open} onToggle={closed.onToggle} title="נסגרו" count={closed.rows.length} summary={<ClosedSummary list={closed.rows} />} />
+            </td></tr>
+            {closed.open && closed.rows.map((o) => (
+              <OrderRow key={o.id} o={o} showDate={showDate} flash={flash === o.id} selected={selected.includes(o.id)} toggle={toggle} qTint={false} />
+            ))}
+          </tbody>
+        )}
       </table>
       {rows.length > limit && (
         <div ref={more} className="otable-more">
