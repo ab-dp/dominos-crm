@@ -15,18 +15,18 @@ export const SOURCE_LABEL: Record<PriceSourceKind | 'manual' | 'missing' | 'free
 
 /* מחיר השורה במחירון לסוג התוספת: "עם תוספת" / בלי סוג = מחיר השורה; סוג אחר – מחיר לסוג (ייחודי ללקוח, אחרת המחירון),
    ואם אין – מחיר המחירון של השורה (לא המחיר הייחודי של "עם תוספת"; החלטה 27.11) */
-const kindUnit = (row: CatalogItem, kindId: string) => (kindId && kindId !== 'with' ? row.kindUnits?.[kindId] ?? row.listUnit ?? row.unit : row.unit);
+const kindUnit = (row: CatalogItem, kindId: string) => (kindId && kindId !== 'with' ? row.kindUnits?.[kindId] ?? (row.menuId ? undefined : row.listUnit ?? row.unit) : row.unit);
+/* שורה מקושרת לתפריט: סוג תוספת בלי מחיר משלו = אין מחיר (החלטה 30.11 – "חייבים להזין להכל"). שורה ישנה לא מקושרת – כמו קודם */
 /* "מחיר משפחה" – רק כשהשורה חלה על סוג שיש לו וריאציות; מנה ישירה (לחם שום, MIX) – "מחירון" */
 const sourceOf = (row: CatalogItem, exact: boolean, family = false): PriceSourceKind => (row.custom ? 'customer' : exact ? 'variation' : row.menuId && family ? 'family' : 'list');
 
 /* השורה במחירון שמתאימה לסוג (ולוריאציה ולסוג התוספת) */
 export function priceFor(catalog: CatalogItem[], cat: MenuCategory, item: MenuItem, kindId: string, varId = ''): PriceHit {
   const inCat = catalog.filter((c) => c.category === fixedCategory(cat));
-  // 1. חריג לווריאציה
+  // 1. חריג לווריאציה: כשיש שורת חריג – רק היא קובעת. סוג תוספת שלא הוזן בה = אין מחיר, לא מחיר המשפחה (החלטה 30.11)
   if (varId) {
     const ex = inCat.find((c) => c.menuId === item.id && c.menuVarId === varId);
-    const unit = ex ? kindUnit(ex, kindId) : undefined;
-    if (ex && unit) return { line: ex, unit, source: sourceOf(ex, true) };
+    if (ex) { const unit = kindUnit(ex, kindId); return unit ? { line: ex, unit, source: sourceOf(ex, true) } : { line: ex }; }
   }
   // 2. משפחה: שורות מקושרות לסוג (בלי חריגים), ואם אין – לפי שם
   const fam = inCat.filter((c) => !c.menuVarId);

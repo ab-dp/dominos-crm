@@ -11,7 +11,7 @@ import { byName, useLiveCollection } from './live';
    group – שדה ישן (מחירון לפי קבוצות ורמות). מחירון ישן מומר בקריאה – ראו normalizeItem */
 /* מחיר לפי סוג תוספת (שלב 7ב): בתוך שורת הפיצה – לא שורות נפרדות (מגבלת 500 השורות בכללים).
    price / pickupPrice של השורה = "עם תוספת"; kindPrices – לשאר הסוגים (ללא, בשרית, מיקס…) לפי מזהה סוג התוספת בתפריט.
-   משבצת ריקה מקבלת את המחיר של "עם תוספת". menuId – הסוג בתפריט שהשורה מקושרת אליו (רשות; שורה לא מקושרת עובדת לפי שם) */
+   שורה מקושרת (menuId): לכל סוג מחיר משלו, ריק = אין מחיר; שורה ישנה – ריק = מחיר השורה (ראו priceOf). menuId – הסוג בתפריט שהשורה מקושרת אליו (רשות; שורה לא מקושרת עובדת לפי שם) */
 export type KindPrice = { price?: number; pickupPrice?: number };
 /* menuVarId (שלב 12, רשות): שורה עם menuId בלבד = מחיר למשפחה (כל הווריאציות של הסוג); עם menuVarId = חריג לווריאציה הזו */
 export type PriceItem = { id: string; category: string; name: string; price?: number; pickupPrice?: number; upTo?: number; active: boolean; group?: string; menuId?: string; menuVarId?: string; kindPrices?: Record<string, KindPrice> };
@@ -26,9 +26,12 @@ export type PriceList = {
   createdAt?: Timestamp;
 };
 
-/* מחיר לשורה: kind – מזהה סוג התוספת ("with" / חסר = מחיר השורה). סוג בלי מחיר – כמו "עם תוספת"; איסוף בלי מחיר – כמו משלוח */
-export function priceOf(i: Pick<PriceItem, 'price' | 'pickupPrice' | 'kindPrices'>, delivery: 'delivery' | 'pickup', kind?: string) {
+/* מחיר לשורה: kind – מזהה סוג התוספת ("with" / חסר = מחיר השורה). איסוף בלי מחיר – כמו משלוח.
+   שורה מקושרת לתפריט (menuId): לכל סוג תוספת מחיר משלו בלבד – סוג בלי מחיר = אין מחיר ("חסר מחיר" בהזמנה), בלי לקחת את מחיר השורה (החלטה 30.11).
+   שורה ישנה לא מקושרת – כמו קודם: סוג בלי מחיר מקבל את מחיר השורה */
+export function priceOf(i: Pick<PriceItem, 'price' | 'pickupPrice' | 'kindPrices' | 'menuId'>, delivery: 'delivery' | 'pickup', kind?: string) {
   const kp = kind && kind !== 'with' ? i.kindPrices?.[kind] : undefined;
+  if (i.menuId && kind && kind !== 'with') return delivery === 'delivery' ? kp?.price : kp?.pickupPrice ?? kp?.price;
   const dlv = kp?.price ?? i.price;
   if (delivery === 'delivery') return dlv;
   return kp?.pickupPrice ?? (kp?.price !== undefined ? kp.price : i.pickupPrice ?? i.price);

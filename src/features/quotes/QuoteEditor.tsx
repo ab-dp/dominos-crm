@@ -8,6 +8,7 @@ import { ArrowRight, Check, CircleAlert, Copy, Download, FileText, Link2, Plus, 
 import { useAuth } from '../../auth/AuthContext';
 import { newId, primaryContact, useCustomers, type Customer } from '../../data/customers';
 import { DELIVERY_CAT, pizzaCount, usePriceLists, type PriceItem } from '../../data/priceLists';
+import { baseListId, useBasePriceListId } from '../../data/basePriceList';
 import {
   EMPTY_QUOTE_CUSTOMER, QUOTE_STATUS_LABEL, WAITING, addDays, createQuote, isExpired, linesTotal, saveQuote, setQuoteStatus, useQuote, useQuoteTerms, useQuotes,
   type Quote, type QuoteCustomer, type QuoteInput, type QuoteLine,
@@ -115,7 +116,9 @@ function QuoteEditor({ quote, seed, customerParam }: { quote?: Quote; seed?: Quo
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [customerParam, customers.length]);
 
-  const plId = f.plSel ?? linked?.priceListId ?? '';
+  // מחירון: מה שנבחר ← של הלקוח המקושר ← מחירון הבסיס (רק בהצעה חדשה – בהצעה שמורה plSel כבר נקבע)
+  const baseId = baseListId(priceLists, useBasePriceListId());
+  const plId = f.plSel ?? linked?.priceListId ?? baseId;
   const priceList = priceLists.find((p) => p.id === plId);
   const catalog = useMemo(() => buildCatalog(priceList, linked, f.delivery), [priceList, linked, f.delivery]);
   const tiers = useMemo(() => (priceList?.items ?? []).filter((i) => i.active && i.category === DELIVERY_CAT), [priceList]);
@@ -145,7 +148,7 @@ function QuoteEditor({ quote, seed, customerParam }: { quote?: Quote; seed?: Quo
   const reprice = (patch: Partial<Form>) => {
     if (noHistory) { set(patch); return; } // עם הבוחר (שלב 12) – אישור לפני עדכון, ראו repriceAsk
     const next = { ...f, ...patch };
-    const pl = priceLists.find((p) => p.id === (next.plSel ?? linked?.priceListId ?? ''));
+    const pl = priceLists.find((p) => p.id === (next.plSel ?? linked?.priceListId ?? baseId));
     const cat = buildCatalog(pl, linked, next.delivery);
     let n = 0;
     const lines = next.lines.map((l) => {
@@ -419,11 +422,11 @@ function QuoteEditor({ quote, seed, customerParam }: { quote?: Quote; seed?: Quo
               <div className="qe-row">
                 <div className="seg" role="radiogroup" aria-label="מקור המחירים">
                   <button type="button" role="radio" aria-checked={!plId} className={!plId ? 'is-on' : ''} onClick={() => reprice({ plSel: '' })}>מחירים ידניים</button>
-                  <button type="button" role="radio" aria-checked={!!plId} className={plId ? 'is-on' : ''} onClick={() => { if (plLoading) return; const first = linked?.priceListId || priceLists.find((p) => p.active)?.id; if (first) reprice({ plSel: first }); else toast({ message: 'עוד אין מחירונים במערכת – אפשר ליצור במסך "מחירונים"' }); }}>מחירון</button>
+                  <button type="button" role="radio" aria-checked={!!plId} className={plId ? 'is-on' : ''} onClick={() => { if (plLoading) return; const first = linked?.priceListId || baseId || priceLists.find((p) => p.active)?.id; if (first) reprice({ plSel: first }); else toast({ message: 'עוד אין מחירונים במערכת – אפשר ליצור במסך "מחירונים"' }); }}>מחירון</button>
                 </div>
                 {plId && (
                   <select className="input input--sm qe-plsel" value={plId} aria-label="בחירת מחירון" onChange={(e) => reprice({ plSel: e.target.value })}>
-                    {priceLists.filter((p) => p.active || p.id === plId).map((p) => <option key={p.id} value={p.id}>{p.name}{p.id === linked?.priceListId ? ' – של הלקוח' : ''}</option>)}
+                    {priceLists.filter((p) => p.active || p.id === plId).map((p) => <option key={p.id} value={p.id}>{p.name}{p.id === linked?.priceListId ? ' – של הלקוח' : p.id === baseId ? ' – מחירון בסיס' : ''}</option>)}
                   </select>
                 )}
                 <div className="seg qe-dlv" role="radiogroup" aria-label="משלוח או איסוף">

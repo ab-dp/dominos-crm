@@ -193,7 +193,7 @@ describe('בוחר מדורג', () => {
     const cat2 = [ci({ id: 'a', name: 'משפחתית', menuId: 'family', unit: 60, kindUnits: { without: 48, meat: 70 } })];
     expect(priceFor(cat2, cat, family, 'with').unit).toBe(60);
     expect(priceFor(cat2, cat, family, 'without').unit).toBe(48);
-    expect(priceFor(cat2, cat, family, 'mix').unit).toBe(60); // בלי מחיר לסוג – כמו "עם תוספת"
+    expect(priceFor(cat2, cat, family, 'mix').unit).toBeUndefined(); // שורה מקושרת: בלי מחיר לסוג – אין מחיר (החלטה 30.11)
   });
   it('מחירון ישן לפי שם, שורה לכל סוג תוספת', () => {
     const old = [ci({ id: 'w', name: 'משפחתיות – עם תוספת', unit: 62 }), ci({ id: 'n', name: 'משפחתיות – ללא', unit: 50 })];
@@ -219,10 +219,12 @@ describe('בוחר מדורג – מקרי קצה', () => {
     const old = [ci({ id: 'n', name: 'משפחתיות – ללא', unit: 50 }), ci({ id: 'w', name: 'משפחתיות – עם תוספת', unit: 62 })];
     expect(priceFor(old, cat, family, 'meat')).toMatchObject({ unit: 62, line: { id: 'w' } });
   });
-  it('לקוח עם מחיר ייחודי ל"עם תוספת" ובלי מחיר לסוג – מחיר המחירון (החלטה 27.11)', () => {
+  it('לקוח עם מחיר ייחודי ל"עם תוספת" ובלי מחיר לסוג – אין מחיר לסוג (החלטה 30.11)', () => {
     const c = [ci({ id: 'a', name: 'משפחתית', menuId: 'family', unit: 55, listUnit: 60 })];
     expect(priceFor(c, cat, family, 'with').unit).toBe(55);
-    expect(priceFor(c, cat, family, 'mix').unit).toBe(60);
+    expect(priceFor(c, cat, family, 'mix').unit).toBeUndefined();
+    // שורה ישנה לא מקושרת – כמו קודם: מחיר המחירון של השורה
+    expect(priceFor([ci({ id: 'b', name: 'משפחתית', unit: 55, listUnit: 60 })], cat, family, 'mix').unit).toBe(60);
   });
 });
 import { quoteName, fixedCategory } from '../src/features/orders/MenuPicker';

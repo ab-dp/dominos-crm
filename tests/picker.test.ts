@@ -118,8 +118,12 @@ describe('מחירון – משפחה, חריג למנה ומקור המחיר',
     expect(priceFor([fam, ex], sw, swItem, '', 'carni')).toMatchObject({ unit: 34, source: 'variation', line: { id: 'e' } });
     expect(priceFor([fam, ex], sw, swItem, '', 'sloppy')).toMatchObject({ unit: 30, source: 'family' });
   });
-  it('חריג בלי מחיר – נופל למשפחה', () => {
-    expect(priceFor([fam, { ...ex, unit: undefined }], sw, swItem, '', 'carni')).toMatchObject({ unit: 30, source: 'family' });
+  it('חריג בלי מחיר – אין מחיר (לא מחיר המשפחה; החלטה 30.11 – חייבים להזין להכל)', () => {
+    const hit = priceFor([fam, { ...ex, unit: undefined }], sw, swItem, '', 'carni');
+    expect(hit.unit).toBeUndefined();
+    expect(hit.line?.id).toBe(ex.id);
+    // וריאציה בלי שורת חריג – מחיר המשפחה כמו קודם
+    expect(priceFor([fam], sw, swItem, '', 'carni')).toMatchObject({ unit: 30, source: 'family' });
   });
   it('מחיר ייחודי ללקוח מסומן "ללקוח"', () => {
     expect(priceFor([{ ...fam, custom: true }], sw, swItem, '', 'sloppy').source).toBe('customer');
@@ -378,5 +382,33 @@ describe('סוגי תוספת לווריאציה (טבעונית – בלי בש
     expect(itemKinds(pz, per, 'pv').map((k) => k.id)).toEqual(['without']);
     const off: Menu = normalize({ categories: [{ ...pz, items: [{ ...fam, variations: [{ id: 'vg', name: 'טבעונית', kinds: ['mveg'] }] }], toppingKinds: pz.toppingKinds.map((k) => (k.id === 'mveg' ? { ...k, active: false } : k)) }] });
     expect(itemKinds(off.categories[0], off.categories[0].items[0], 'vg')).toHaveLength(4);
+  });
+});
+import { priceOf as priceOfRow } from '../src/data/priceLists';
+import { baseListId } from '../src/data/basePriceList';
+describe('מחירון לפי התפריט – חייבים להזין להכל (החלטה 30.11)', () => {
+  const linked = { price: 60, pickupPrice: 55, menuId: 'family', kindPrices: { without: { price: 48 }, meat: { price: 70, pickupPrice: 66 } } };
+  it('שורה מקושרת: לכל סוג המחיר שלו; סוג בלי מחיר – אין מחיר', () => {
+    expect(priceOfRow(linked, 'delivery', 'with')).toBe(60);
+    expect(priceOfRow(linked, 'delivery', 'without')).toBe(48);
+    expect(priceOfRow(linked, 'delivery', 'mix')).toBeUndefined();
+    expect(priceOfRow(linked, 'pickup', 'mix')).toBeUndefined();
+  });
+  it('איסוף ריק = כמו משלוח של אותו סוג', () => {
+    expect(priceOfRow(linked, 'pickup', 'without')).toBe(48);
+    expect(priceOfRow(linked, 'pickup', 'meat')).toBe(66);
+    expect(priceOfRow(linked, 'pickup', 'with')).toBe(55);
+  });
+  it('שורה ישנה לא מקושרת – כמו קודם: סוג בלי מחיר מקבל את מחיר השורה', () => {
+    const { menuId: _m, ...old } = linked;
+    expect(priceOfRow(old, 'delivery', 'mix')).toBe(60);
+    expect(priceOfRow(old, 'pickup', 'mix')).toBe(55);
+  });
+  it('מחירון בסיס – רק כשהמחירון קיים ופעיל', () => {
+    const lists = [{ id: 'a', active: true }, { id: 'b', active: false }];
+    expect(baseListId(lists, 'a')).toBe('a');
+    expect(baseListId(lists, 'b')).toBe('');
+    expect(baseListId(lists, 'gone')).toBe('');
+    expect(baseListId(lists, '')).toBe('');
   });
 });
