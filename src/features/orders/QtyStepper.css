@@ -1,0 +1,22 @@
+/* כמות עם − / + – שדה אחד עם כפתורים צמודים משני הצדדים */
+.qst { display: inline-flex; align-items: stretch; flex: none; }
+.qst__input { width: 48px; min-width: 0; text-align: center; border-radius: 0; padding-inline: var(--space-1); }
+.qst__btn {
+  display: grid; place-items: center; width: 30px; padding: 0;
+  border: 1px solid var(--gray-200); background: var(--gray-25); color: var(--gray-700); cursor: pointer;
+  transition: background var(--dur-instant) var(--ease), color var(--dur-instant) var(--ease);
+}
+.qst__btn:first-child { border-inline-end: 0; border-start-start-radius: var(--radius); border-end-start-radius: var(--radius); }
+.qst__btn:last-child { border-inline-start: 0; border-start-end-radius: var(--radius); border-end-end-radius: var(--radius); }
+.qst__btn:hover:not(:disabled) { background: var(--brand-50); color: var(--brand-800); }
+.qst__btn:active:not(:disabled) { background: var(--brand-100); }
+.qst__btn:disabled { color: var(--gray-300); cursor: default; }
+.qst__btn:focus-visible { outline: 2px solid var(--brand-600); outline-offset: 1px; position: relative; z-index: 1; }
+.qst--compact .qst__btn { width: 24px; }
+.qst--compact .qst__input { width: 40px; }
+@media (prefers-reduced-motion: reduce) { .qst__btn { transition: none; } }
+/* טלפון – מטרת מגע 44 */
+@media (max-width: 700px) {
+  .qst__btn, .qst--compact .qst__btn { width: 44px; min-height: 44px; }
+  .qst__input { min-height: 44px; width: 52px; }
+}

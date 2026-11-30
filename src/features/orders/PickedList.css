@@ -8,7 +8,7 @@
 .pkl__cat { margin: var(--space-1) 0 0; font-size: var(--text-label); font-weight: 600; color: var(--gray-700); }
 .pkl__list { margin: 0; padding: 0; list-style: none; display: grid; gap: 2px; }
 /* שם בשורה משלו, ומתחתיו כמות × מחיר · סכום · פעולות – קריא גם בעמודה צרה ליד הבוחר */
-.pkl__row { display: grid; grid-template-columns: 64px 10px 84px minmax(0, 1fr) auto; gap: var(--space-1) var(--space-2); align-items: center; padding: var(--space-2); border: 1px solid var(--gray-100); border-radius: var(--radius); background: var(--white); }
+.pkl__row { display: grid; grid-template-columns: auto 10px 84px minmax(0, 1fr) auto; gap: var(--space-1) var(--space-2); align-items: center; padding: var(--space-2); border: 1px solid var(--gray-100); border-radius: var(--radius); background: var(--white); }
 .pkl__row.is-editing { border-color: var(--brand-600); background: var(--brand-50); }
 .pkl__row.is-bad { border-color: var(--danger-line); }
 .pkl__row.is-inline { grid-template-columns: minmax(0, 1fr) auto; }
@@ -27,7 +27,7 @@
 .pkl__need { flex-basis: 100%; font-size: var(--text-label); font-weight: 600; color: var(--missing-fg); }
 .pkl__need .link { font-size: var(--text-label); }
 .pkl__err { flex-basis: 100%; font-size: var(--text-label); font-weight: 500; color: var(--danger-fg); }
-.pkl__qty, .pkl__price { width: 100%; }
+.pkl__price { width: 100%; }
 .pkl__price.is-miss { border-color: var(--missing-edge); background: var(--missing-bg); }
 .pkl__x { color: var(--gray-500); text-align: center; }
 .pkl__sum { font-size: var(--text-table); font-weight: 600; font-variant-numeric: tabular-nums; text-align: end; }
@@ -45,7 +45,8 @@
 .pkl__total b { color: var(--gray-900); font-variant-numeric: tabular-nums; }
 /* עמודה רחבה מספיק (הרשימה ליד הבוחר במחשב): כל שורה בשורה אחת – שם ופירוט, כמות × מחיר, סכום ופעולות. כך רואים פי 2 שורות בלי לגלול */
 @container (min-width: 400px) {
-  .pkl__row { grid-template-columns: minmax(0, 1fr) 52px 8px 72px 64px auto; gap: var(--space-1); padding: var(--space-1) var(--space-2); }
+  .pkl__row { grid-template-columns: minmax(0, 1fr) auto 64px 60px auto; gap: var(--space-1); padding: var(--space-1) var(--space-2); }
+  .pkl__x { display: none; } /* בשורה אחת – בלי "×" בין הכמות למחיר, כדי להשאיר מקום לשם */
   .pkl__name { grid-column: auto; display: block; line-height: 1.35; }
   .pkl__name > * + * { margin-inline-start: var(--space-1); }
   .pkl__detail, .pkl__need, .pkl__err { display: block; margin-inline-start: 0; }
@@ -53,7 +54,7 @@
   .pkl__acts .icon-btn { min-width: 28px; min-height: 28px; }
 }
 @media (max-width: 700px) {
-  .pkl__row { grid-template-columns: 64px 10px 88px minmax(0, 1fr); }
+  .pkl__row { grid-template-columns: auto 10px 88px minmax(0, 1fr); }
   .pkl__acts { grid-column: 1 / -1; justify-content: flex-end; }
   .pkl__acts .icon-btn { min-width: 44px; min-height: 44px; }
   .pkl .input--sm { min-height: 44px; }

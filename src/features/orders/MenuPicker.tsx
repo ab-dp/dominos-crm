@@ -18,6 +18,7 @@ import { OTHER, partsText, splitPart } from '../../data/types';
 import { Button } from '../../design/components';
 import { Ltr, fmtMoney, parseMoney as money } from '../../lib/format';
 import type { CatalogItem, Line } from './ItemsBuilder';
+import { QtyStepper } from './QtyStepper';
 import { SOURCE_LABEL, menuRef, pickedToppings, priceFor, quoteName } from './pricing';
 import './MenuPicker.css';
 
@@ -365,7 +366,7 @@ export function MenuPicker({ catalog, onAdd, onUpdate, load, onCancelLoad, onCat
               onKeyDown={(e) => { if (e.key === 'Enter' && !e.ctrlKey && !e.metaKey) { e.preventDefault(); focusStep(e.currentTarget); } }} />
           </Step>
           <Step id="qty" label="כמות ומחיר">
-            <input className="input input--sm input--ltr mpk__qty" inputMode="numeric" value={qty} onChange={(e) => { setQty(e.target.value.replace(/\D/g, '')); setErr(''); }} aria-label="כמות"
+            <QtyStepper value={qty} min={1} label="כמות" onChange={(v) => { setQty(v); setErr(''); }}
               onKeyDown={(e) => { if (e.key === 'Enter' && !e.ctrlKey && !e.metaKey) { e.preventDefault(); addOther(); } }} />
             <span className="mpk__x" aria-hidden="true">×</span>
             <input className="input input--sm input--ltr mpk__price" inputMode="decimal" value={price ?? ''} placeholder="₪" onChange={(e) => setPrice(e.target.value)} aria-label="מחיר ליחידה"
@@ -407,8 +408,8 @@ export function MenuPicker({ catalog, onAdd, onUpdate, load, onCancelLoad, onCat
                   const n = digits(bulk[v.id] ?? '');
                   return (
                     <label key={v.id} className={`mpk__bulk-row ${n > 0 ? 'is-on' : ''}`}>
-                      <input className="input input--sm input--ltr mpk__qty" inputMode="numeric" data-bulk={v.id} value={bulk[v.id] ?? ''} placeholder="0" aria-label={`כמות – ${optName(v)}`}
-                        onChange={(e) => { setBulk((b) => ({ ...b, [v.id]: e.target.value.replace(/\D/g, '') })); setErr(''); }}
+                      <QtyStepper data-bulk={v.id} value={bulk[v.id] ?? ''} placeholder="0" label={`כמות – ${optName(v)}`}
+                        onChange={(val) => { setBulk((b) => ({ ...b, [v.id]: val === '0' ? '' : val })); setErr(''); }}
                         onKeyDown={(e) => {
                           if (e.key !== 'Enter' || e.ctrlKey || e.metaKey) return;
                           e.preventDefault();
@@ -487,7 +488,7 @@ export function MenuPicker({ catalog, onAdd, onUpdate, load, onCancelLoad, onCat
           )}
           {!isList && !bulkMode && item && (
             <Step id="qty" label="כמות ומחיר">
-              <input className="input input--sm input--ltr mpk__qty" inputMode="numeric" value={qty} onChange={(e) => { setQty(e.target.value.replace(/\D/g, '')); setErr(''); }} aria-label="כמות"
+              <QtyStepper value={qty} min={1} label="כמות" onChange={(v) => { setQty(v); setErr(''); }}
                 onFocus={(e) => e.currentTarget.select()}
                 onKeyDown={(e) => { if (e.key === 'Enter' && !e.ctrlKey && !e.metaKey) { e.preventDefault(); add(); } }} />
               <span className="mpk__x" aria-hidden="true">×</span>
