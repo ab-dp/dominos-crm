@@ -82,7 +82,8 @@
 .qe-warn li svg { vertical-align: -3px; margin-inline-end: var(--space-1); }
 .qe-warn li.is-err { color: var(--danger-fg); font-weight: 500; }
 .qe-total { margin-inline-end: auto; font-size: var(--text-body); }
-.qe-total b { font-family: var(--font-mono); font-size: var(--text-section); }
+.qe-total b { font-family: var(--font-mono); font-size: var(--text-section); color: var(--brand-800); }
+.qe-total { padding: var(--space-1) var(--space-3); border: 1px solid var(--brand-100); border-radius: var(--radius); background: var(--brand-50); }
 
 /* תצוגה חיה */
 .qe-preview { position: sticky; top: calc(var(--topbar) + 12px); max-height: calc(100vh - var(--topbar) - 24px); overflow-y: auto; border-radius: var(--radius-panel); background: var(--mist); box-shadow: inset 0 0 0 1px var(--mist-line); padding: var(--space-3); }

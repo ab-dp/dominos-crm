@@ -9,9 +9,9 @@
    - החלפת סוג שומרת בחירות שעדיין תקפות ומנקה את השאר; לפני ההוספה – שורת "ייכנס".
    - חיפוש מנה בכל הקטגוריות; משפחה עם כמה גרסאות (בלי תוספות) – כמות ליד כל גרסה ו"הוסף 10 כריכים" אחד.
    - עריכה ושכפול: load טוען שורה קיימת עם כל הבחירות; בעריכה הכפתור "עדכן שורה" (onUpdate).
-   - אחרי הוספה נשארים באותה משפחה, והכמות חוזרת ל-1. */
+   - אחרי הוספה הבוחר מתאפס לגמרי (נשארים בקטגוריה), "✓ נוסף: …" בירוק עד שבוחרים את הבא, והסמן על "סוג" (החלטה 30.11). */
 import { useEffect, useMemo, useRef, useState, type KeyboardEvent, type ReactNode } from 'react';
-import { Plus, Search, X } from 'lucide-react';
+import { Check, Plus, Search, X } from 'lucide-react';
 import { newId } from '../../data/customers';
 import { fixedCategory, itemKinds, itemSteps, kindChoices, kindTakesText, lineName, searchMenu, useMenu, type Menu, type MenuCategory, type MenuHit, type MenuItem, type MenuOption } from '../../data/menu';
 import { OTHER, partsText, splitPart } from '../../data/types';
@@ -153,7 +153,7 @@ export function MenuPicker({ catalog, onAdd, onUpdate, load, onCancelLoad, onCat
     const k = nKinds.some((x) => x.id === kindId) ? kindId : nKinds.length === 1 ? nKinds[0].id : '';
     const nSteps = itemSteps(c, it);
     const text = textFor(c, k, nKinds.length > 0, nSteps.toppingText);
-    setItemId(it.id); setVarId(vId); setKindId(k); setPrice(null); setBulk({}); setErr('');
+    setItemId(it.id); setVarId(vId); setKindId(k); setPrice(null); setBulk({}); setErr(''); setAdded('');
     if (k !== kindId) setChoice('');
     if (!text) { setTops(''); setParts(NO_PARTS); }
     if (!(nSteps.split && text)) setSplit(1);
@@ -229,10 +229,13 @@ export function MenuPicker({ catalog, onAdd, onUpdate, load, onCancelLoad, onCat
       say(`עודכן: ${qn} ${line.name}`);
       setEditKey(null); onCancelLoad?.();
     } else if (onAdd(line) !== false) say(`נוסף: ${qn} ${line.name}`);
-    // נשארים באותה משפחה (ובאותו סוג תוספת); תוספות וכמות מתאפסות, והווריאציה חוזרת ל"רגיל" (בסוג שאין לו רגיל – לבחירה מחדש)
-    setVarId(varOpt ? BASE : ''); setTops(''); setChoice(''); setSplit(1); setParts(NO_PARTS); setQty('1'); setPrice(null); setErr(''); loadedFree.current = false;
-    later(() => focusIn(root.current?.querySelector(vars.length ? '[data-step="var"]' : choices.length ? '[data-step="choice"]' : wantsText ? '[data-step="tops"]' : '[data-step="qty"]')));
+    // אחרי הוספה הבוחר מתאפס לגמרי (באותה קטגוריה) – ברור שעוברים למוצר הבא; מה שנוסף מוצג ב"נוסף:" וברשימה
+    resetAfterAdd();
   };
+  function resetAfterAdd() {
+    clearItem(); setQty('1'); loadedFree.current = false;
+    later(() => focusIn(root.current?.querySelector('[data-step="type"]')));
+  }
   const bulkPicks = bulkOpts.map((v) => ({ v, n: digits(bulk[v.id] ?? '') })).filter((x) => x.n > 0);
   const bulkSum = bulkPicks.reduce((t, x) => t + x.n, 0);
   const addBulk = () => {
@@ -240,8 +243,7 @@ export function MenuPicker({ catalog, onAdd, onUpdate, load, onCancelLoad, onCat
     if (!bulkPicks.length) { setErr('כתבו כמות לפחות לגרסה אחת'); return; }
     bulkPicks.forEach(({ v, n }) => { const h = priceFor(catalog, cat, item, kindId, realVar(v.id)); onAdd(makeLine(cat, item, realVar(v.id), n, h.unit ?? 0, false, h.line)); });
     say(`נוספו ${bulkSum} ${cat.name}: ${bulkPicks.map((x) => `${x.n} ${optName(x.v)}`).join(', ')}`);
-    setBulk({}); setErr('');
-    later(() => root.current?.querySelector<HTMLInputElement>('[data-bulk]')?.focus());
+    resetAfterAdd();
   };
 
   /* "אחר": מוצר כללי – שם בטקסט חופשי, כמות ומחיר (תמיד ידני) */
@@ -369,7 +371,7 @@ export function MenuPicker({ catalog, onAdd, onUpdate, load, onCancelLoad, onCat
             <input className="input input--sm input--ltr mpk__price" inputMode="decimal" value={price ?? ''} placeholder="₪" onChange={(e) => setPrice(e.target.value)} aria-label="מחיר ליחידה"
               onKeyDown={(e) => { if (e.key === 'Enter' && !e.ctrlKey && !e.metaKey) { e.preventDefault(); addOther(); } }} />
             {qn > 0 && money(price ?? '') > 0 && <span className="mpk__sum"><Ltr>{fmtMoney(qn * money(price ?? ''))}</Ltr></span>}
-            <Button size="sm" variant="secondary" type="button" icon={<Plus size={16} />} onClick={addOther}>{qn > 0 ? `הוסף ${qn} ${qn === 1 ? 'יחידה' : 'יחידות'}` : 'הוסף'}</Button>
+            <Button size="sm" variant="add" type="button" icon={<Plus size={16} />} onClick={addOther}>{qn > 0 ? `הוסף ${qn} ${qn === 1 ? 'יחידה' : 'יחידות'}` : 'הוסף'}</Button>
           </Step>
           {err && <p className="mpk__err" role="alert">{err}</p>}
         </div>
@@ -477,13 +479,13 @@ export function MenuPicker({ catalog, onAdd, onUpdate, load, onCancelLoad, onCat
           )}
           {!isList && item && bulkMode && (
             <Step id="qty" label="">
-              <Button size="sm" variant="secondary" type="button" icon={<Plus size={16} />} data-bulk-add onClick={addBulk} disabled={!bulkSum}>
+              <Button size="sm" variant="add" type="button" icon={<Plus size={16} />} data-bulk-add onClick={addBulk} disabled={!bulkSum}>
                 {bulkSum ? `הוסף ${bulkSum} ${cat.name}` : 'הוסף'}
               </Button>
               {bulkPicks.length > 1 && <span className="muted">{bulkPicks.length} שורות</span>}
             </Step>
           )}
-          {!isList && !bulkMode && (
+          {!isList && !bulkMode && item && (
             <Step id="qty" label="כמות ומחיר">
               <input className="input input--sm input--ltr mpk__qty" inputMode="numeric" value={qty} onChange={(e) => { setQty(e.target.value.replace(/\D/g, '')); setErr(''); }} aria-label="כמות"
                 onFocus={(e) => e.currentTarget.select()}
@@ -494,10 +496,11 @@ export function MenuPicker({ catalog, onAdd, onUpdate, load, onCancelLoad, onCat
                 onKeyDown={(e) => { if (e.key === 'Enter' && !e.ctrlKey && !e.metaKey) { e.preventDefault(); add(); } }} />
               {item && <span id="mpk-src" className={`mpk__src ${!unit ? 'is-missing' : ''}`}>{priceTag}</span>}
               {qn > 0 && unit > 0 && <span className="mpk__sum"><Ltr>{fmtMoney(qn * unit)}</Ltr></span>}
-              <Button size="sm" variant={editKey ? 'primary' : 'secondary'} type="button" icon={<Plus size={16} />} onClick={() => add()}>{addLabel}</Button>
+              <Button size="sm" variant={editKey ? 'primary' : 'add'} type="button" icon={<Plus size={16} />} onClick={() => add()}>{addLabel}</Button>
               {editKey && <button type="button" className="link" onClick={() => { stopEdit(); clearItem(); setQty('1'); }}>בטל עריכה</button>}
             </Step>
           )}
+          {!isList && !item && added && <p className="mpk__added" aria-hidden="true"><Check size={14} /> {added}</p>}
           {!isList && !bulkMode && preview() && <p className="mpk__preview"><span className="mpk__preview-k">ייכנס:</span> {preview()}</p>}
           {err && <p className="mpk__err" role="alert">{err}</p>}
         </div>
