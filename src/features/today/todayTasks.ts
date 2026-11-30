@@ -2,7 +2,7 @@
    כל חריגה דחופה או קריטית שייכת למשימה אחת, כך ש"אין משימות פתוחות" אומר באמת שאין מה לעשות. */
 import type { OrderView } from '../../data/store';
 import { CLOSED } from '../../data/types';
-import { missingOf, orderDateTime } from '../../rules-engine/health';
+import { missingOf } from '../../rules-engine/health';
 import { toISODate } from '../../lib/format';
 
 export type TaskKey = 'urgent' | 'yesterday' | 'q' | 'other' | 'missing' | 'quotes' | 'followups' | 'users';
@@ -32,8 +32,9 @@ export function todayTaskCounts(orders: OrderView[], now: Date, x: { dueTasks: n
   const open = orders.filter((o) => !CLOSED.includes(o.status));
   return {
     urgent: orders.filter((o) => o.issues.some((i) => i.severity === 'red' && URGENT_RULES.includes(i.rule))).length,
-    // מועד האספקה עבר (גם היום, אחרי השעה) – לסגור: סופקה / חלקית / באיחור
-    yesterday: open.filter((o) => orderDateTime(o) < now).length,
+    // ימים קודמים שלא נסגרו – לסגור: סופקה / חלקית / באיחור. בדיוק מה שבלשונית "פתוחות שעבר מועדן", שאליה המשימה מובילה.
+    // הזמנה של היום שהשעה שלה עברה – לא כאן: היא בתור של מסך היום, עם "סמן סופקה" (עד 30.11.2026 נספרה גם כאן, והמספר לא תאם ללשונית)
+    yesterday: open.filter((o) => o.date < today).length,
     q: open.filter((o) => o.date === today && !o.qNumber).length,
     other: orders.filter(isOther).length,
     missing: open.filter((o) => missingOf(o).length > 0).length,
