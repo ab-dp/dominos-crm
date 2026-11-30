@@ -68,3 +68,9 @@ export function historyOutliers(months: Record<string, number>): string[] {
   const mid = vals.length % 2 ? vals[(vals.length - 1) / 2] : (vals[vals.length / 2 - 1] + vals[vals.length / 2]) / 2;
   return Object.entries(months).filter(([, v]) => v > mid * 3 || v < mid / 3).map(([k]) => k).sort();
 }
+
+export const MONTH_NAMES = ['ינואר', 'פברואר', 'מרץ', 'אפריל', 'מאי', 'יוני', 'יולי', 'אוגוסט', 'ספטמבר', 'אוקטובר', 'נובמבר', 'דצמבר'];
+/* "נובמבר 2025"; short – "נוב׳ 25" לציר של גרף */
+export const monthName = (ym: string) => `${MONTH_NAMES[Number(ym.slice(5, 7)) - 1]} ${ym.slice(0, 4)}`;
+const SHORT = ['ינו׳', 'פבר׳', 'מרץ', 'אפר׳', 'מאי', 'יוני', 'יולי', 'אוג׳', 'ספט׳', 'אוק׳', 'נוב׳', 'דצמ׳'];
+export const monthShort = (ym: string) => SHORT[Number(ym.slice(5, 7)) - 1];

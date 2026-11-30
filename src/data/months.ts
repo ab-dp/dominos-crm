@@ -24,6 +24,7 @@ export type MonthDoc = {
   exportedAt?: { seconds: number }; exportedByName?: string;
   lockedAt?: { seconds: number }; lockedByName?: string;
   summary?: MonthSummary;                 // עותק קפוא של הסיכומים ברגע הנעילה
+  dailySums?: Record<string, number>;     // הכנסות לכל יום ("01"…"31") – מנעילות מסוף נובמבר 2026, להשוואת "אותם ימים אשתקד" מנובמבר 2027
   reopenedAt?: { seconds: number }; reopenedByName?: string; reopenReason?: string;
 };
 
@@ -91,8 +92,8 @@ export const setChecked = (ym: string, base: MonthDoc | null, orderId: number, o
 export const markExported = (ym: string, base: MonthDoc | null, rows: number) =>
   write(ym, base, { exportedAt: serverTimestamp() as never, exportedByName: who().name }, auditMonth(ym, 'export', { rows }));
 
-export const lockMonth = (ym: string, base: MonthDoc | null, summary: MonthSummary) =>
-  write(ym, base, { status: 'locked', lockedAt: serverTimestamp() as never, lockedByName: who().name, summary }, auditMonth(ym, 'lock', { count: summary.count, sum: summary.sum }));
+export const lockMonth = (ym: string, base: MonthDoc | null, summary: MonthSummary, days?: Record<string, number>) =>
+  write(ym, base, { status: 'locked', lockedAt: serverTimestamp() as never, lockedByName: who().name, summary, ...(days ? { dailySums: days } : {}) }, auditMonth(ym, 'lock', { count: summary.count, sum: summary.sum }));
 
 export const reopenMonth = (ym: string, base: MonthDoc | null, reason: string) =>
   write(ym, base, { status: 'open', reopenedAt: serverTimestamp() as never, reopenedByName: who().name, reopenReason: reason }, auditMonth(ym, 'reopen', {}, reason));
@@ -116,4 +117,11 @@ export function summarize(orders: Order[]): MonthSummary {
     byOutcome: orders.reduce<Record<string, number>>((m, o) => { const k = outcomeOf(o); m[k] = (m[k] ?? 0) + 1; return m; }, {}),
     onTime: { delivered: t.delivered, onTime: t.onTime, late: t.late, partial: t.partial, lateMinor: t.lateMinor, lateMajor: t.lateMajor, lateUnknown: t.lateUnknown, split: lateSplit() },
   };
+}
+
+/* הכנסות לכל יום בחודש, באותה הגדרה כמו summary.sum (בלי ביטולים). נפרד מ-summarize, כדי שסיכום החודש לא ישתנה */
+export function dailySums(orders: Order[]): Record<string, number> {
+  const out: Record<string, number> = {};
+  orders.filter(isLive).forEach((o) => { const d = o.date.slice(8, 10); out[d] = (out[d] ?? 0) + revenueOf(o); });
+  return Object.fromEntries(Object.entries(out).sort().map(([d, v]) => [d, Math.round(v * 100) / 100]));
 }

@@ -13,7 +13,7 @@ export const PERIOD_PRESETS: Preset[] = ['lastWeek', 'prevMonth', 'month', 'cust
 export type Kind = 'text' | 'num' | 'money' | 'pct' | 'date' | 'code' | 'id';
 export type Cell = string | number | null;
 export type TCol = { label: string; kind: Kind; width: number };
-export type STable = { id: string; title: string; note?: string; cols: TCol[]; rows: Cell[][]; total?: Cell[]; ids?: number[] };
+export type STable = { id: string; title: string; note?: string; cols: TCol[]; rows: Cell[][]; total?: Cell[]; ids?: number[]; cellKinds?: (Kind | undefined)[][] };
 export type Kpi = { label: string; value: number; kind: Kind; sub?: string };
 
 const live = isLive;
@@ -176,3 +176,70 @@ export function summary(all: Order[], from: string, to: string): Summary {
 
   return { kpis, tables: [daily, service, lateBranches, customers, clusters, branches] };
 }
+
+/* ---------- טבלת "השוואה" (שלב 13ג) – מעל "לפי יום" בלשונית הסיכום. summary() לא משתנה. ----------
+   תקופה קודמת = אותו אורך מיד לפני (בחודש הנוכחי: אותם ימים בחודש הקודם; בחודש שלם: החודש שלפניו).
+   אשתקד – רק כשהתקופה היא חודש קלנדרי (שלם, או החודש הנוכחי), ורק בשורת ההכנסות: לנתוני העבר יש סה"כ חודשי בלבד.
+   בחודש הנוכחי (חלקי) – "עד כה X%" מתוך החודש המלא אשתקד, בלי אחוז שינוי. */
+export type CompareInfo = { prevLabel: string; yearLabel: string | null; yearSum: number | null; partial: boolean };
+const lastDay = (iso: string) => { const d = new Date(iso + 'T12:00'); return toISODate(new Date(d.getFullYear(), d.getMonth() + 1, 0)); };
+/* חודש קלנדרי שהטווח מכסה בדיוק (או מתחילתו עד היום, בחודש הנוכחי) – 'YYYY-MM', אחרת null */
+export function calendarMonth(from: string, to: string, today: string): string | null {
+  if (from.slice(8) !== '01' || from.slice(0, 7) !== to.slice(0, 7)) return null;
+  return to === lastDay(from) || (to === today && from.slice(0, 7) === today.slice(0, 7)) ? from.slice(0, 7) : null;
+}
+export function compareRange(from: string, to: string, today: string): { from: string; to: string; label: string } {
+  const ym = calendarMonth(from, to, today);
+  if (ym) {
+    const pf = new Date(Number(ym.slice(0, 4)), Number(ym.slice(5, 7)) - 2, 1);
+    const pfrom = toISODate(pf);
+    const plast = lastDay(pfrom);
+    if (to === lastDay(from)) return { from: pfrom, to: plast, label: 'החודש שלפניו' };
+    const day = Math.min(Number(to.slice(8)), Number(plast.slice(8)));
+    return { from: pfrom, to: `${pfrom.slice(0, 8)}${String(day).padStart(2, '0')}`, label: 'אותם ימים בחודש הקודם' };
+  }
+  const n = Math.round((new Date(to + 'T12:00').getTime() - new Date(from + 'T12:00').getTime()) / 86400000) + 1;
+  const pto = addDays(new Date(from + 'T12:00'), -1);
+  return { from: toISODate(addDays(pto, -(n - 1))), to: toISODate(pto), label: `${n} הימים שלפני` };
+}
+
+const chg = (cur: number, prev: number): Cell => (prev > 0 ? (cur - prev) / prev : null);
+export function compare(cur: Order[], prev: Order[], info: CompareInfo): STable {
+  const m = (all: Order[]) => {
+    const l = all.filter(live);
+    const sum = sumQ(l);
+    const t = onTime(all);
+    return { sum, count: l.length, avg: l.length ? Math.round(sum / l.length) : 0, rate: t.rate, minor: t.lateMinor, major: t.lateMajor, late: t.late, pizzas: l.reduce((x, o) => x + pizzaCount(o), 0), customers: new Set(l.map((o) => o.customerId || o.customerName)).size };
+  };
+  const a = m(cur), b = m(prev);
+  const hasYear = info.yearLabel !== null;
+  const yearCells = (): Cell[] => {
+    if (info.yearSum === null) return ['אין נתון', null];
+    if (info.partial) return [info.yearSum, info.yearSum > 0 ? `עד כה ${Math.round((a.sum / info.yearSum) * 100)}%` : null];
+    return [info.yearSum, chg(a.sum, info.yearSum)];
+  };
+  const none: Cell[] = hasYear ? [null, null] : [];
+  const row = (label: string, x: number, y: number, extra: Cell[] = none): Cell[] => [label, x, y, chg(x, y), ...extra];
+  const rateRow: Cell[] = ['סופקו בזמן', a.rate, b.rate, a.rate !== null && b.rate !== null ? `${a.rate >= b.rate ? '+' : '−'}${Math.abs(Math.round((a.rate - b.rate) * 100))} נק'` : null, ...none];
+  return {
+    id: 'compare', title: 'השוואה',
+    cellKinds: COMPARE_KINDS.map((k) => (hasYear ? k : k.slice(0, 4))),
+    note: hasYear ? 'אשתקד – רק להכנסות: לנתוני העבר יש סה"כ חודשי בלבד' : undefined,
+    cols: [
+      { label: 'מדד', kind: 'text', width: 30 }, { label: 'התקופה', kind: 'num', width: 14 }, { label: info.prevLabel, kind: 'num', width: 18 }, { label: 'שינוי', kind: 'pct', width: 12 },
+      ...(hasYear ? [{ label: info.yearLabel!, kind: 'num' as Kind, width: 16 }, { label: 'שינוי מול אשתקד', kind: 'pct' as Kind, width: 16 }] : []),
+    ],
+    rows: [
+      row('הכנסות', a.sum, b.sum, hasYear ? yearCells() : []),
+      row('הזמנות', a.count, b.count),
+      row('ממוצע להזמנה', a.avg, b.avg),
+      rateRow,
+      row(`איחורים ${lateLabel('minor').replace('איחור ', '')}`, a.minor, b.minor),
+      row(`איחורים ${lateLabel('major').replace('איחור ', '')}`, a.major, b.major),
+      row('פיצות', a.pizzas, b.pizzas),
+      row('לקוחות שהזמינו', a.customers, b.customers),
+    ],
+  };
+}
+/* סוג התא בטבלת ההשוואה: שורות כסף, אחוז "בזמן", ומספרים */
+export const COMPARE_KINDS: Kind[][] = [['text', 'money', 'money', 'pct', 'money', 'pct'], ['text', 'num', 'num', 'pct'], ['text', 'money', 'money', 'pct'], ['text', 'pct', 'pct', 'text'], ['text', 'num', 'num', 'pct'], ['text', 'num', 'num', 'pct'], ['text', 'num', 'num', 'pct'], ['text', 'num', 'num', 'pct']];

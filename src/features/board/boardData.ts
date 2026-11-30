@@ -7,6 +7,7 @@ import { channelLabel } from '../../data/channels';
 import { missingOf } from '../../rules-engine/health';
 import { addDays, roundMoney, toISODate } from '../../lib/format';
 import { PRESET_LABEL, isDelivered, lateKind, onTime, pctOf, presetRange, revenue, revenueOf } from '../../data/metrics';
+import { FIRST_REAL_MONTH, addMonths, monthTotal, ymOf, type MonthTotal, type TotalsInput } from '../../data/monthTotals';
 
 export type Period = 'week' | 'month' | 'prevMonth' | 'd30' | 'custom';
 export const PERIOD_LABEL: Record<Period, string> = { week: PRESET_LABEL.week, month: PRESET_LABEL.month, prevMonth: PRESET_LABEL.prevMonth, d30: PRESET_LABEL.d30, custom: PRESET_LABEL.custom };
@@ -186,10 +187,71 @@ export function quotesSummary(quotes: Quote[], r: Range, now: Date, followups: n
   };
 }
 
-/* יעד: כמה הושג, ובקצב הנוכחי – לאן מגיעים בסוף החודש (רק בחודש הנוכחי) */
-export function goalPace(value: number, goal: number, r: Range, now: Date, current: boolean) {
-  const p = Math.round((value / goal) * 100);
-  if (!current) return { pct: p, projected: null as number | null };
-  const total = monthEnd(new Date(r.from + 'T12:00')).getDate();
-  return { pct: p, projected: Math.round((value / Math.max(1, now.getDate())) * total) };
+/* יעד: כמה אחוז הושג. הצפי לסוף החודש – monthForecast (הנוסחה הקודמת, סה"כ חלקי ימים שעברו, ספרה פעמיים הזמנות שנרשמו מראש) */
+export const goalPace = (value: number, goal: number) => Math.round((value / goal) * 100);
+
+/* ---------- צפי לסוף החודש (שלב 13ג) ----------
+   ההזמנות נרשמות מראש, ולכן "סה"כ החודש חלקי ימים שעברו" סופר פעמיים את מה שכבר רשום לסוף החודש. במקום זה:
+   מה שכבר היה (עד אתמול, בלי ביטולים) + לכל יום שנשאר (כולל היום) – הגבוה מבין מה שכבר רשום לאותו יום
+   לבין הממוצע היומי של החודש עד עכשיו לסוג אותו יום (ראשון–חמישי / שישי–שבת). רק מהיום ה-5 בחודש; לפני כן – null. */
+export const FORECAST_FROM_DAY = 5;
+export function monthForecast(orders: Pick<OrderView, 'date' | 'status' | 'qAmount' | 'amount'>[], now: Date, valueOf: (o: Pick<OrderView, 'qAmount' | 'amount'>) => number = revenueOf): number | null {
+  if (now.getDate() < FORECAST_FROM_DAY) return null;
+  const today = iso(now);
+  const first = iso(monthStart(now));
+  const last = iso(monthEnd(now));
+  const byDate = new Map<string, number>();
+  orders.forEach((o) => { if (o.status !== 'cancelled' && o.date >= first && o.date <= last) byDate.set(o.date, (byDate.get(o.date) ?? 0) + valueOf(o)); });
+  const weekend = (d: Date) => d.getDay() === 5 || d.getDay() === 6;
+  const acc = { wk: { sum: 0, days: 0 }, we: { sum: 0, days: 0 } };
+  let done = 0;
+  for (let d = monthStart(now); iso(d) < today; d = addDays(d, 1)) {
+    const v = byDate.get(iso(d)) ?? 0;
+    done += v;
+    const a = weekend(d) ? acc.we : acc.wk;
+    a.sum += v; a.days += 1;
+  }
+  const all = (acc.wk.sum + acc.we.sum) / Math.max(1, acc.wk.days + acc.we.days);
+  const avg = (d: Date) => { const a = weekend(d) ? acc.we : acc.wk; return a.days ? a.sum / a.days : all; };
+  let rest = 0;
+  for (let d = new Date(now.getFullYear(), now.getMonth(), now.getDate()); iso(d) <= last; d = addDays(d, 1)) rest += Math.max(byDate.get(iso(d)) ?? 0, avg(d));
+  return Math.round(done + rest);
 }
+
+/* ---------- מגמה חודשית (שלב 13ג): 12 החודשים האחרונים, כל חודש מול אותו חודש שנה קודם ומול החודש שלפניו.
+   כל סכום – מ-monthTotal (ידני עד אוקטובר 2026, אחר כך נתוני אמת), כך שאין שתי הגדרות. בחודש הנוכחי (חלקי):
+   מול החודש הקודם – אותם ימים (מהרשימה החיה); מול שנה קודם – "עד כה" מתוך החודש המלא, בלי אחוז שינוי מטעה. ---------- */
+export type MonthPoint = {
+  ym: string; cur: MonthTotal | null; yearAgo: MonthTotal | null; monthAgo: MonthTotal | null;
+  vsMonth: number | null;   // שינוי באחוזים מול החודש הקודם (בחודש חלקי – מול אותם ימים)
+  vsYear: number | null;    // שינוי באחוזים מול אותו חודש שנה קודם (בחודש חלקי – null)
+  ofYear: number | null;    // בחודש חלקי: כמה אחוז מהחודש המלא אשתקד כבר הושג
+};
+export function monthlySeries(t: TotalsInput, months = 12): MonthPoint[] {
+  const cur = ymOf(t.now);
+  const out: MonthPoint[] = [];
+  for (let i = months - 1; i >= 0; i -= 1) {
+    const ym = addMonths(cur, -i);
+    const c = monthTotal(ym, t);
+    const y = monthTotal(addMonths(ym, -12), t);
+    const m = monthTotal(addMonths(ym, -1), t);
+    let vsMonth = c && m ? delta(c.sum, m.sum) : null;
+    if (c?.partial && addMonths(ym, -1) < FIRST_REAL_MONTH) vsMonth = null; // החודש הקודם ידני – אין "אותם ימים"
+    else if (c?.partial) {
+      // אותם ימים בחודש הקודם – מהרשימה החיה (שמתחילה בתחילת החודש הקודם)
+      const r = periodRanges('month', t.now, { from: '', to: '' });
+      const live = t.live.filter((o) => o.status !== 'cancelled');
+      const sum = (rg: Range) => revenue(live.filter((o) => o.date >= rg.from && o.date <= rg.to));
+      vsMonth = delta(sum(r.cur), sum(r.prev));
+    }
+    out.push({
+      ym, cur: c, yearAgo: y, monthAgo: m, vsMonth,
+      vsYear: c && y && !c.partial ? delta(c.sum, y.sum) : null,
+      ofYear: c?.partial && y && y.sum > 0 ? Math.round((c.sum / y.sum) * 100) : null,
+    });
+  }
+  return out;
+}
+
+/* שינוי לכל שורה בדירוג מול התקופה הקודמת: name → הסכום בתקופה הקודמת (שורה שלא הייתה = 0 → "חדש") */
+export const prevSums = (rows: Ranked[]) => new Map(rows.map((r) => [r.name, r.sum]));
