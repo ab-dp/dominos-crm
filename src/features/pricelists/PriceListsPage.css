@@ -98,3 +98,4 @@
 .pl-scope .is-ex { color: var(--brand-800); font-weight: 600; }
 .pl-scope__cat { font-weight: 600; color: var(--gray-700); }
 @media (max-width: 700px) { .pl-search { flex: 1 1 100%; order: -1; } .pl-search .input { min-height: 44px; } }
+.plk__hint { margin: var(--space-1) 0 0; padding-inline-start: var(--space-3); font-size: var(--text-label); }
