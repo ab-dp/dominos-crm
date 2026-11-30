@@ -231,3 +231,69 @@ describe('פירוט לסניף – שורה חופשית', () => {
     expect(itemsText([{ group: 'פיצות', name: 'משפחתית', qty: 2 }, { group: 'נלווים', name: 'סל', qty: 1 }])).toBe('פיצות (2): 2 משפחתית — ללא תוספת | אחר (1): 1 נלווים · סל');
   });
 });
+
+import { kindTakesText, menuIssues, trimVariation } from '../src/data/menu';
+describe('בדיקת התפריט ותיקונים (שלב 12)', () => {
+  const live: Menu = normalize({ categories: [
+    { id: 'pizza', name: 'פיצות', active: true, steps: { variation: true, toppingKind: true, toppingText: true, split: true },
+      toppingKinds: [{ id: 'without', name: 'ללא תוספת' }, { id: 'with', name: 'תוספת צמחונית' }, { id: 'mix', name: 'תוספת MIX בשרי' }],
+      items: [
+        { id: 'family', name: 'משפחתית', variations: [{ id: 'v1', name: 'טבעונית' }, { id: 'v2', name: 'ללא הקשה' }] },
+        { id: 'cheesy', name: "צ'יזי קראסט", variations: [{ id: 'c1', name: 'קראסט מוצרלה' }, { id: 'c2', name: 'קראסט מוצרלה ופסטו' }] },
+        { id: 'old', name: 'משפחתית MIX בשרית', active: false, variations: [] },
+      ] },
+    { id: 'sides', name: 'ליד הפיצה', active: true, steps: { variation: true }, toppingKinds: [],
+      items: [{ id: 'sticks', name: 'אצבעות מוצרלה', variations: [{ id: 's1', name: 'אצבעות מוצרלה טבעוני' }, { id: 's2', name: 'טבעוני', active: false }] }] },
+    { id: 'desserts', name: 'קינוחים', active: true, steps: { variation: true }, toppingKinds: [],
+      items: [{ id: 'bites', name: 'סינמון בייטס', variations: [{ id: 'b1', name: 'רגיל' }, { id: 'b2', name: 'טבעוני' }] }] },
+    { id: 'drinks', name: 'משקאות', active: true, steps: { variation: true }, toppingKinds: [],
+      items: [{ id: 'can', name: 'שתייה פחית', variations: [{ id: 'd1', name: 'קוקה קולה' }, { id: 'd2', name: 'נביעות' }] }] },
+  ] });
+  it('שם וריאציה שחוזר על שם הסוג – מתקצר', () => {
+    expect(trimVariation('אצבעות מוצרלה', 'אצבעות מוצרלה טבעוני')).toBe('טבעוני');
+    expect(trimVariation("צ'יזי קראסט", 'קראסט מוצרלה ופסטו')).toBe('מוצרלה ופסטו');
+    expect(trimVariation('שתייה פחית', 'קוקה קולה')).toBe('קוקה קולה');
+  });
+  it('מוצא: לא פעילים, שמות כפולים, "בלי רגיל", MIX שמבקש טקסט – ולא נוגע במשקאות ובסינמון', () => {
+    const keys = menuIssues(live).map((x) => x.key);
+    expect(keys).toContain('inactive');
+    expect(keys).toContain('rep-cheesy');
+    expect(keys).toContain('rep-sticks');
+    expect(keys).toContain('opt-family');
+    expect(keys).toContain('opt-sticks');
+    expect(keys).toContain('mix-mix');
+    expect(keys.some((k) => k.endsWith('-can') || k.endsWith('-bites'))).toBe(false);
+  });
+  it('"תקן הכל" – תפריט נקי, ובלי לשנות מזהים', () => {
+    const fixed = menuIssues(live).filter((x) => x.fix).reduce((m, x) => x.apply(m), live);
+    expect(menuIssues(fixed)).toEqual([]);
+    const pz = fixed.categories[0];
+    expect(pz.items.map((i) => i.id)).toEqual(['family', 'cheesy']);
+    expect(pz.items[0].varOptional).toBe(true);
+    expect(pz.items[1].variations.map((v) => lineName(pz.items[1], v))).toEqual(["צ'יזי קראסט מוצרלה", "צ'יזי קראסט מוצרלה ופסטו"]);
+    expect(fixed.categories[1].items[0].variations).toEqual([{ id: 's1', name: 'טבעוני', active: true }]);
+    expect(kindTakesText(pz, 'mix')).toBe(false);
+    expect(kindTakesText(pz, 'with')).toBe(true);
+    expect(kindTakesText(pz, 'without')).toBe(false);
+  });
+  it('השדות החדשים נשמרים בקריאה, ומסמך בלי אותם – בלי שדות ריקים', () => {
+    const again = normalize({ categories: [{ ...live.categories[0], toppings: [' פטריות ', '', 'זיתים', 'פטריות'], items: [{ id: 'f', name: 'משפחתית', varOptional: true, variations: [] }], toppingKinds: [{ id: 'mix', name: 'MIX', composed: true }] }] });
+    expect(again.categories[0].toppings).toEqual(['פטריות', 'זיתים']);
+    expect(again.categories[0].items[0].varOptional).toBe(true);
+    expect(again.categories[0].toppingKinds[0].composed).toBe(true);
+    expect('toppings' in live.categories[1]).toBe(false);
+  });
+});
+describe('בדיקת התפריט – כריכים', () => {
+  it('"כריך צמחוני" › "כריך פסטו גבינות" → "כריך פסטו גבינות", ו"כריך בשרי" › "סלופי ג\'ו" → "כריך סלופי ג\'ו"', () => {
+    const m: Menu = normalize({ categories: [{ id: 'sandwiches', name: 'כריכים', active: true, steps: { variation: true }, toppingKinds: [], items: [
+      { id: 'veg', name: 'כריך צמחוני', variations: [{ id: 'a', name: 'כריך פסטו גבינות' }, { id: 'b', name: 'כריך יווני חזק' }] },
+      { id: 'meat', name: 'כריך בשרי', variations: [{ id: 'c', name: "סלופי ג'ו" }] },
+    ] }] });
+    const fixed = menuIssues(m).filter((x) => x.fix).reduce((x, f) => f.apply(x), m);
+    const [veg, meat] = fixed.categories[0].items;
+    expect(veg.variations.map((v) => lineName(veg, v))).toEqual(['כריך פסטו גבינות', 'כריך יווני חזק']);
+    expect(lineName(meat, meat.variations[0])).toBe("כריך סלופי ג'ו");
+    expect(menuIssues(fixed)).toEqual([]);
+  });
+});

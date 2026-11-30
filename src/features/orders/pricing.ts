@@ -52,12 +52,12 @@ export function priceFor(catalog: CatalogItem[], cat: MenuCategory, item: MenuIt
   return { line: plain, unit: kindUnit(plain, kindId), source: sourceOf(plain, false, fam2) };
 }
 
-/* הטקסט שנשמר בשורה: סוג התוספת (חוץ מ"עם תוספת" ו"ללא") ואחריו התוספות שהוקלדו */
-export function pickedToppings(kindName: string, kindId: string, text: string): string[] {
-  const t = splitPart(text);
+/* מה שהסניף רואה בשורה: התוספות שהוקלדו. סוג תוספת עם הרכב קבוע (MIX) – שם הסוג. "ללא" – כלום.
+   סוג התוספת עצמו (צמחונית / בשרית…) הוא רמת מחיר ונשמר ב-toppingKind – לא נכתב לסניף (שלב 12) */
+export function pickedToppings(kindName: string, kindId: string, text: string, composed = false): string[] {
   if (!kindId || kindId === 'without') return [];
-  if (kindId === 'with') return t;
-  return [kindName, ...t];
+  if (composed) return [kindName];
+  return splitPart(text);
 }
 /* שם השורה בהצעת מחיר: השם וסוג התוספת */
 export const quoteName = (name: string, kindName?: string) => [name, kindName?.trim()].filter(Boolean).join(' ');

@@ -206,7 +206,9 @@ describe('בוחר מדורג', () => {
   it('טקסט התוספות', () => {
     expect(pickedToppings('ללא', 'without', 'זיתים')).toEqual([]);
     expect(pickedToppings('עם תוספת', 'with', 'זיתים, בצל')).toEqual(['זיתים', 'בצל']);
-    expect(pickedToppings('בשרית', 'meat', 'פפרוני')).toEqual(['בשרית', 'פפרוני']);
+    // שלב 12: סוג התוספת (רמת המחיר) לא נכתב לסניף – רק התוספות; סוג עם הרכב קבוע (MIX) – שם הסוג
+    expect(pickedToppings('בשרית', 'meat', 'פפרוני')).toEqual(['פפרוני']);
+    expect(pickedToppings('תוספת MIX בשרי', 'mix', '', true)).toEqual(['תוספת MIX בשרי']);
   });
 });
 describe('בוחר מדורג – מקרי קצה', () => {

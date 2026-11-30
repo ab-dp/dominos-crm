@@ -68,3 +68,14 @@
 .menu-item__hint { margin: 0; font-size: var(--text-label); }
 .menu-ed__preview .mpk { margin: 0; }
 @media (max-width: 700px) { .menu-ed__label { grid-template-columns: minmax(0, 1fr); } }
+
+/* בדיקת התפריט, הרכב קבוע, אפשר גם רגיל, רשימת תוספות */
+.menu-check { padding: var(--space-3) var(--space-4); margin-bottom: var(--space-4); }
+.menu-check--ok { display: flex; align-items: center; gap: var(--space-2); margin: 0 0 var(--space-4); font-size: var(--text-label); color: var(--ok-fg); }
+.menu-check__head { display: flex; align-items: center; justify-content: space-between; gap: var(--space-2); margin-bottom: var(--space-2); }
+.menu-check__head .menu-ed__k { display: flex; align-items: center; gap: var(--space-2); margin: 0; }
+.menu-check__list { margin: 0; padding: 0; list-style: none; display: grid; gap: var(--space-1); }
+.menu-check__list li { display: flex; flex-wrap: wrap; justify-content: space-between; gap: var(--space-1) var(--space-3); padding: var(--space-1) 0; border-bottom: 1px solid var(--line-soft); font-size: var(--text-table); }
+.menu-check__foot { margin: var(--space-2) 0 0; font-size: var(--text-label); }
+.menu-ed__flag { display: flex; align-items: center; gap: var(--space-2); flex-basis: 100%; font-size: var(--text-label); color: var(--gray-700); }
+.menu-ed__tops { display: grid; gap: var(--space-1); margin-top: var(--space-4); padding-top: var(--space-4); border-top: 1px solid var(--line-soft); }

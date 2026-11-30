@@ -61,3 +61,15 @@
   .mpk__hits { min-width: 0; }
   .mpk__bulk-row { min-height: 44px; }
 }
+/* רשימת תוספות מהתפריט – צ'יפים קטנים מתחת לשדה */
+.mpk__chips { display: flex; flex-wrap: wrap; gap: var(--space-1); flex-basis: 100%; }
+.mpk__chip { min-height: 28px; padding: 0 var(--space-2); border: 1px dashed var(--gray-300); border-radius: var(--radius-tag); background: var(--white); font: inherit; font-size: var(--text-label); color: var(--gray-800); cursor: pointer; }
+.mpk__chip:hover { border-style: solid; border-color: var(--brand-600); color: var(--brand-800); }
+.mpk__chip:focus-visible { outline: 2px solid var(--brand-600); outline-offset: 2px; }
+@media (max-width: 700px) { .mpk__chip { min-height: 40px; } }
+/* בוחר בעמודה צרה (תצוגה חיה בעורך, חלון צר): התווית מעל השלב, לפי רוחב הבוחר עצמו ולא המסך */
+.mpk { container-type: inline-size; }
+@container (max-width: 420px) {
+  .mpk__row { grid-template-columns: minmax(0, 1fr); gap: var(--space-1); }
+  .mpk__bulk-row { grid-template-columns: 56px minmax(0, 1fr) auto; }
+}

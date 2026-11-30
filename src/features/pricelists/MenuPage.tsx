@@ -4,10 +4,10 @@
    התצוגה החיה היא הבוחר עצמו (MenuPicker) על הטיוטה. */
 import { useEffect, useState } from 'react';
 import { Link, Navigate } from 'react-router-dom';
-import { ArrowRight, Check, ChevronDown, ChevronUp, Lock, Pencil, Plus, RotateCcw, Save, X } from 'lucide-react';
+import { ArrowRight, Check, ChevronDown, ChevronUp, Lock, Pencil, Plus, RotateCcw, Save, Trash2, Wand2, X } from 'lucide-react';
 import { useAuth } from '../../auth/AuthContext';
 import {
-  DEFAULT_MENU, STEP_LABEL, SYSTEM_CATEGORIES, fixedCategory, itemSteps, lineName, menuProblem, newMenuId, saveMenu, useMenu,
+  DEFAULT_MENU, STEP_LABEL, SYSTEM_CATEGORIES, fixedCategory, itemSteps, lineName, menuIssues, menuProblem, newMenuId, saveMenu, useMenu,
   type Menu, type MenuCategory, type MenuItem, type MenuOption, type MenuSteps,
 } from '../../data/menu';
 import { MenuPicker } from '../orders/MenuPicker';
@@ -73,6 +73,7 @@ export function MenuPage() {
       {err && <p className="cform__formerr" role="alert">{err}</p>}
       {stale && !err && <p className="cform__formerr" role="status">מנהל אחר שמר את התפריט בזמן שערכת</p>}
 
+      {!loading && <MenuCheck menu={draft} onFix={(m) => setDraft(m)} />}
       {loading ? <div className="card"><Skeleton h={200} /></div> : (
         <div className="menu-ed__grid">
           {/* עץ הקטגוריות */}
@@ -110,7 +111,20 @@ export function MenuPage() {
               />
               {cat.steps.toppingKind && (
                 <OptionList key={`tk-${cat.id}`} title="סוגי תוספת" items={cat.toppingKinds} addLabel="סוג תוספת"
-                  onChange={(tk) => setCat({ toppingKinds: tk })} make={(name) => ({ id: newMenuId(), name, active: true })} />
+                  onChange={(tk) => setCat({ toppingKinds: tk })} make={(name) => ({ id: newMenuId(), name, active: true })}
+                  extra={(k, update) => k.id === 'without' ? null : (
+                    <label className="menu-ed__flag">
+                      <input type="checkbox" checked={!!k.composed} onChange={(e) => update({ ...k, composed: e.target.checked || undefined })} />
+                      הרכב קבוע (בלי טקסט תוספות)
+                    </label>
+                  )} />
+              )}
+              {cat.steps.toppingText && (
+                <label className="menu-ed__tops">
+                  <span className="menu-ed__k">רשימת תוספות לבחירה מהירה <span className="muted">(רשות – שורה לכל תוספת; ריק = רק הקלדה)</span></span>
+                  <textarea className="input cform__ta" rows={4} value={(cat.toppings ?? []).join('\n')}
+                    onChange={(e) => setCat({ toppings: e.target.value.split('\n').map((x) => x.replace(/,/g, ' ').trimStart()) })} placeholder={'פטריות\nזיתים\nבצל'} />
+                </label>
               )}
             </section>
           ) : <section className="card menu-ed__cat"><p className="muted">אין קטגוריות. הוסיפו קטגוריה ברשימה.</p></section>}
@@ -129,11 +143,12 @@ export function MenuPage() {
 }
 
 /* רשימה עם שינוי שם, השבתה, הזזה בחצים והוספה – אותה התנהגות בקטגוריות, סוגים, וריאציות וסוגי תוספת */
-function OptionList<T extends MenuOption>({ title, items, onChange, make, addLabel, selected, onSelect, meta, expand, expandLabel = 'וריאציות', compact, labels }: {
+function OptionList<T extends MenuOption>({ title, items, onChange, make, addLabel, selected, onSelect, meta, expand, expandLabel = 'וריאציות', compact, labels, extra }: {
   title: string; items: T[]; onChange: (next: T[]) => void; make: (name: string) => T; addLabel: string;
   selected?: string; onSelect?: (id: string) => void; meta?: (it: T) => string;
   expand?: (it: T, update: (next: T) => void) => React.ReactNode; expandLabel?: string; compact?: boolean;
   labels?: (it: T) => string; // "שם בשורה" לכל אפשרות (וריאציות): מה שיופיע בשורה כשהשדה ריק
+  extra?: (it: T, update: (next: T) => void) => React.ReactNode; // תוכן נוסף בשורה (למשל "הרכב קבוע" בסוג תוספת)
 }) {
   const [editing, setEditing] = useState<string | null>(null);
   const [name, setName] = useState('');
@@ -169,6 +184,8 @@ function OptionList<T extends MenuOption>({ title, items, onChange, make, addLab
                   <button className="icon-btn icon-btn--sm" aria-label={`הזז למטה: ${it.name}`} disabled={i === items.length - 1} onClick={() => move(i, 1)}><ChevronDown size={14} /></button>
                   <button className="icon-btn icon-btn--sm" aria-label={`שנה שם: ${it.name}`} onClick={() => { setEditing(it.id); setName(it.name); }}><Pencil size={14} /></button>
                   <button className="litem__toggle" aria-label={`${it.active ? 'השבת' : 'הפעל'}: ${it.name}`} onClick={() => update(it.id, { active: !it.active } as Partial<T>)}>{it.active ? 'השבת' : 'הפעל'}</button>
+                  {/* מחיקה – רק למה שהושבת קודם. בהזמנות ובהצעות השם שמור כטקסט, אז הן לא משתנות; נשמר רק ב"שמור תפריט" */}
+                  {!it.active && <button className="icon-btn icon-btn--sm" aria-label={`מחק: ${it.name}`} onClick={() => onChange(items.filter((x) => x.id !== it.id))}><Trash2 size={14} /></button>}
                 </span>
               </>
             )}
@@ -179,6 +196,7 @@ function OptionList<T extends MenuOption>({ title, items, onChange, make, addLab
                   onChange={(e) => update(it.id, { label: e.target.value } as Partial<T>)} />
               </label>
             )}
+            {extra && editing !== it.id && extra(it, (next) => onChange(items.map((x) => (x.id === it.id ? next : x))))}
             {expand && open === it.id && <div className="menu-ed__sub">{expand(it, (next) => onChange(items.map((x) => (x.id === it.id ? next : x))))}</div>}
           </li>
         ))}
@@ -195,7 +213,7 @@ function OptionList<T extends MenuOption>({ title, items, onChange, make, addLab
 /* תקציר ליד הסוג: וריאציות, הרכב קבוע, שלבים מותאמים */
 function itemMeta(cat: MenuCategory, it: MenuItem) {
   const st = itemSteps(cat, it);
-  return [st.variation && it.variations.length ? `${it.variations.length} וריאציות` : '', it.fixed ? 'הרכב קבוע' : it.steps ? 'שלבים משלו' : '', it.kinds?.length ? `${it.kinds.length} סוגי תוספת` : ''].filter(Boolean).join(' · ');
+  return [st.variation && it.variations.length ? `${it.variations.length} וריאציות${it.varOptional ? ' + רגיל' : ''}` : '', it.fixed ? 'הרכב קבוע' : it.steps ? 'שלבים משלו' : '', it.kinds?.length ? `${it.kinds.length} סוגי תוספת` : ''].filter(Boolean).join(' · ');
 }
 
 /* הגדרות סוג (שלב 12): שם בשורה, שלבים (כמו הקטגוריה / משלו), סוגי תוספת זמינים, הרכב קבוע, וריאציות */
@@ -240,11 +258,41 @@ function ItemSettings({ cat, it, update }: { cat: MenuCategory; it: MenuItem; up
         <input className="input input--sm" value={it.fixed ?? ''} maxLength={80} placeholder="למשל: פפרוני, סלמי, נקניקיות" aria-label={`הרכב קבוע – ${it.name}`} onChange={(e) => set({ fixed: e.target.value || undefined })} />
       </label>
       {it.fixed?.trim() && <p className="muted menu-item__hint">בהרכב קבוע הבוחר מדלג על סוג תוספת, תוספות וחלוקה</p>}
+      {st.variation && it.variations.some((v) => v.active) && (
+        <label className="menu-ed__flag">
+          <input type="checkbox" checked={!!it.varOptional} onChange={(e) => set({ varOptional: e.target.checked || undefined })} />
+          אפשר גם בלי וריאציה ("רגיל" – {it.name})
+        </label>
+      )}
       {st.variation && (
         <OptionList compact title={`וריאציות של ${it.name}`} items={it.variations} addLabel="וריאציה"
           onChange={(vs) => set({ variations: vs })} make={(name) => ({ id: newMenuId(), name, active: true })}
           labels={(v) => lineName(it, v)} />
       )}
     </div>
+  );
+}
+
+/* בדיקת התפריט: מה יקשה על הנציג בבוחר, ותיקון בלחיצה. התיקונים על הטיוטה – נשמרים רק ב"שמור תפריט" */
+function MenuCheck({ menu, onFix }: { menu: Menu; onFix: (m: Menu) => void }) {
+  const issues = menuIssues(menu);
+  const fixable = issues.filter((x) => x.fix);
+  if (!issues.length) return <p className="menu-check menu-check--ok" role="status"><Check size={16} aria-hidden="true" /> בדיקת התפריט: לא נמצא מה לתקן</p>;
+  return (
+    <section className="card menu-check" aria-labelledby="menu-check-h">
+      <div className="menu-check__head">
+        <h2 id="menu-check-h" className="menu-ed__k"><Wand2 size={16} aria-hidden="true" /> בדיקת התפריט · {issues.length}</h2>
+        {fixable.length > 1 && <Button size="sm" onClick={() => onFix(fixable.reduce((m, x) => x.apply(m), menu))}>תקן הכל ({fixable.length})</Button>}
+      </div>
+      <ul className="menu-check__list">
+        {issues.map((x) => (
+          <li key={x.key}>
+            <span>{x.text}</span>
+            {x.fix ? <button type="button" className="link" onClick={() => onFix(x.apply(menu))}>{x.fix}</button> : <span className="muted">לשנות שם באחד מהם</span>}
+          </li>
+        ))}
+      </ul>
+      <p className="muted menu-check__foot">התיקונים נכנסים לטיוטה – בודקים בתצוגה החיה ושומרים ב"שמור תפריט"</p>
+    </section>
   );
 }

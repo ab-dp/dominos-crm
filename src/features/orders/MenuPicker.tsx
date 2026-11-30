@@ -13,7 +13,7 @@
 import { useEffect, useMemo, useRef, useState, type KeyboardEvent, type ReactNode } from 'react';
 import { Plus, Search, X } from 'lucide-react';
 import { newId } from '../../data/customers';
-import { fixedCategory, itemKinds, itemSteps, lineName, searchMenu, useMenu, type Menu, type MenuCategory, type MenuHit, type MenuItem } from '../../data/menu';
+import { fixedCategory, itemKinds, itemSteps, kindTakesText, lineName, searchMenu, useMenu, type Menu, type MenuCategory, type MenuHit, type MenuItem, type MenuOption } from '../../data/menu';
 import { OTHER, partsText, splitPart } from '../../data/types';
 import { Button } from '../../design/components';
 import { Ltr, fmtMoney, parseMoney as money } from '../../lib/format';
@@ -27,6 +27,9 @@ export { pickedToppings, priceFor, quoteName } from './pricing';
 type Split = 1 | 2 | 4;
 const SPLIT: [Split, string][] = [[1, 'שלם'], [2, 'חצי'], [4, 'רבע']];
 const NO_PARTS = ['', '', '', ''];
+/* "רגיל" – בסוג עם וריאציות שמסומן "אפשר גם בלי וריאציה" (varOptional) */
+const BASE = '-';
+const realVar = (v: string) => (v === BASE ? '' : v);
 /* אחרי שהמסך התעדכן: React מעדכן מיד אחרי לחיצה / מקש, ולכן setTimeout מספיק – ובניגוד ל-requestAnimationFrame עובד גם בחלון שלא בחזית */
 const later = (fn: () => void) => { setTimeout(fn, 0); };
 const digits = (s: string) => Number(s.replace(/\D/g, '')) || 0;
@@ -65,6 +68,7 @@ export function MenuPicker({ catalog, onAdd, onUpdate, load, onCancelLoad, onCat
   const [qty, setQty] = useState('1');
   const [price, setPrice] = useState<string | null>(null); // null = מהמחירון
   const [bulk, setBulk] = useState<Record<string, string>>({});
+  const [part, setPart] = useState(0); // החלק שבעריכה בחלוקה – לשם נכנסת תוספת מהרשימה
   const [editKey, setEditKey] = useState<string | null>(null);
   const loadedFree = useRef(false);
   const [q, setQ] = useState('');
@@ -77,14 +81,19 @@ export function MenuPicker({ catalog, onAdd, onUpdate, load, onCancelLoad, onCat
   const item = items.find((i) => i.id === itemId);
   const steps = cat ? itemSteps(cat, item) : undefined;
   const vars = steps?.variation ? item?.variations.filter((v) => v.active) ?? [] : [];
+  const varOpt = !!item?.varOptional && vars.length > 0;
+  const vid = realVar(varId);
   const kinds = !isList && cat && item ? itemKinds(cat, item) : [];
   const kind = kinds.find((k) => k.id === kindId);
-  const textFor = (k: string, hasKinds: boolean, toppingText?: boolean) => mode === 'order' && !!toppingText && (!hasKinds || (!!k && k !== 'without'));
-  const wantsText = !!item && textFor(kindId, kinds.length > 0, steps?.toppingText);
+  /* טקסט תוספות: בהזמנה בלבד, כשהשלב פעיל – ובסוג תוספת שאינו "ללא" ואינו הרכב קבוע (MIX) */
+  const textFor = (c: MenuCategory, k: string, hasKinds: boolean, toppingText?: boolean) => mode === 'order' && !!toppingText && (!hasKinds || kindTakesText(c, k));
+  const wantsText = !!item && !!cat && textFor(cat, kindId, kinds.length > 0, steps?.toppingText);
   const canSplit = !!steps?.split && wantsText;
-  // משפחה עם כמה גרסאות ובלי תוספות: כמות ליד כל גרסה והוספה אחת לכולן
-  const bulkMode = !isList && !editKey && vars.length > 1 && !kinds.length && !wantsText;
-  const listed = useMemo(() => (cat && item ? priceFor(catalog, cat, item, kindId, varId) : {}), [catalog, cat, item, kindId, varId]);
+  // משפחה עם כמה גרסאות ובלי תוספות: כמות ליד כל גרסה (ו"רגיל", אם מותר) והוספה אחת לכולן
+  const bulkOpts: MenuOption[] = [...(varOpt ? [{ id: BASE, name: 'רגיל', active: true }] : []), ...vars];
+  const bulkMode = !isList && !editKey && bulkOpts.length > 1 && !kinds.length && !wantsText;
+  const optName = (v: MenuOption) => (item ? (v.id === BASE ? lineName(item) : lineName(item, v)) : v.name);
+  const listed = useMemo(() => (cat && item ? priceFor(catalog, cat, item, kindId, vid) : {}), [catalog, cat, item, kindId, vid]);
   const unit = price === null ? listed.unit ?? 0 : money(price);
   const qn = digits(qty);
 
@@ -132,14 +141,14 @@ export function MenuPicker({ catalog, onAdd, onUpdate, load, onCancelLoad, onCat
     const nKinds = !isList ? itemKinds(c, it) : [];
     const k = nKinds.some((x) => x.id === kindId) ? kindId : nKinds.length === 1 ? nKinds[0].id : '';
     const nSteps = itemSteps(c, it);
-    const text = textFor(k, nKinds.length > 0, nSteps.toppingText);
+    const text = textFor(c, k, nKinds.length > 0, nSteps.toppingText);
     setItemId(it.id); setVarId(vId); setKindId(k); setPrice(null); setBulk({}); setErr('');
     if (!text) { setTops(''); setParts(NO_PARTS); }
     if (!(nSteps.split && text)) setSplit(1);
   };
   const selectKind = (k: string, el: HTMLElement) => {
     setKindId(k); setPrice(null); setErr('');
-    if (!textFor(k, true, steps?.toppingText)) { setTops(''); setParts(NO_PARTS); setSplit(1); }
+    if (cat && !textFor(cat, k, true, steps?.toppingText)) { setTops(''); setParts(NO_PARTS); setSplit(1); }
     focusStep(el);
   };
   const pickCat = (id: string) => {
@@ -178,8 +187,8 @@ export function MenuPicker({ catalog, onAdd, onUpdate, load, onCancelLoad, onCat
       key: newId(), group: fixedCategory(c), name, qty: n, unitPrice: u || 0,
       ...(hit ? { itemId: hit.id } : {}),
       ...(manual ? { manualPrice: true } : {}),
-      ...(partList ? { parts: partList, ...(kindId && kindId !== 'with' && kindId !== 'without' && kind ? { detail: kind.name } : {}) }
-        : { toppings: fixedTops ?? pickedToppings(kind?.name ?? '', kindId, wantsText ? tops : '') }),
+      // לסניף – מה שבפיצה: התוספות, או ההרכב הקבוע. סוג התוספת (רמת המחיר) נשמר ב-toppingKind
+      ...(partList ? { parts: partList } : { toppings: fixedTops ?? pickedToppings(kind?.name ?? '', kindId, wantsText ? tops : '', !!kind?.composed) }),
       menuId: it.id, ...(vId ? { menuVarId: vId } : {}), ...(kindId ? { toppingKind: kindId } : {}),
     };
   };
@@ -196,10 +205,10 @@ export function MenuPicker({ catalog, onAdd, onUpdate, load, onCancelLoad, onCat
     if (!cat || !item) { setErr('בחרו סוג'); return; }
     if (vars.length && !varId) { setErr('בחרו וריאציה'); return; }
     if (kinds.length && !kindId) { setErr('בחרו סוג תוספת'); return; }
-    if (kindId === 'with' && wantsText && (split === 1 ? !splitPart(tops).length : !parts.slice(0, split).some((p) => p.trim()))) { setErr('כתבו את התוספות'); return; }
+    if (kinds.length && wantsText && (split === 1 ? !splitPart(tops).length : !parts.slice(0, split).some((p) => p.trim()))) { setErr('כתבו את התוספות'); return; }
     if (qn <= 0) { setErr('כתבו כמות'); return; }
     const manual = price !== null && unit !== (listed.unit ?? 0);
-    const line = makeLine(cat, item, varId, qn, unit, manual, listed.line);
+    const line = makeLine(cat, item, vid, qn, unit, manual, listed.line);
     if (editKey) {
       const keepFree = loadedFree.current && !unit;
       onUpdate?.(editKey, { ...line, key: editKey, ...(keepFree ? { free: true, manualPrice: undefined } : {}) });
@@ -210,13 +219,13 @@ export function MenuPicker({ catalog, onAdd, onUpdate, load, onCancelLoad, onCat
     setVarId(''); setTops(''); setSplit(1); setParts(NO_PARTS); setQty('1'); setPrice(null); setErr(''); loadedFree.current = false;
     later(() => focusIn(root.current?.querySelector(vars.length ? '[data-step="var"]' : wantsText ? '[data-step="tops"]' : '[data-step="qty"]')));
   };
-  const bulkPicks = vars.map((v) => ({ v, n: digits(bulk[v.id] ?? '') })).filter((x) => x.n > 0);
+  const bulkPicks = bulkOpts.map((v) => ({ v, n: digits(bulk[v.id] ?? '') })).filter((x) => x.n > 0);
   const bulkSum = bulkPicks.reduce((t, x) => t + x.n, 0);
   const addBulk = () => {
     if (!cat || !item) return;
     if (!bulkPicks.length) { setErr('כתבו כמות לפחות לגרסה אחת'); return; }
-    bulkPicks.forEach(({ v, n }) => { const h = priceFor(catalog, cat, item, kindId, v.id); onAdd(makeLine(cat, item, v.id, n, h.unit ?? 0, false, h.line)); });
-    say(`נוספו ${bulkSum} ${cat.name}: ${bulkPicks.map((x) => `${x.n} ${lineName(item, x.v)}`).join(', ')}`);
+    bulkPicks.forEach(({ v, n }) => { const h = priceFor(catalog, cat, item, kindId, realVar(v.id)); onAdd(makeLine(cat, item, realVar(v.id), n, h.unit ?? 0, false, h.line)); });
+    say(`נוספו ${bulkSum} ${cat.name}: ${bulkPicks.map((x) => `${x.n} ${optName(x.v)}`).join(', ')}`);
     setBulk({}); setErr('');
     later(() => root.current?.querySelector<HTMLInputElement>('[data-bulk]')?.focus());
   };
@@ -246,11 +255,12 @@ export function MenuPicker({ catalog, onAdd, onUpdate, load, onCancelLoad, onCat
     }
     const k = l.toppingKind && itemKinds(ref.cat, it).some((x) => x.id === l.toppingKind) ? l.toppingKind : '';
     const kName = ref.cat.toppingKinds.find((x) => x.id === k)?.name;
-    setExtra(''); setCatId(ref.cat.id); setItemId(it.id); setVarId(ref.varId); setKindId(k); setBulk({}); setErr('');
+    const plain = !ref.varId && it.varOptional && it.variations.some((v) => v.active) ? BASE : ref.varId;
+    setExtra(''); setCatId(ref.cat.id); setItemId(it.id); setVarId(plain); setKindId(k); setBulk({}); setErr('');
     if (l.parts?.length) { setSplit(l.parts.length as Split); setParts([...l.parts, ...NO_PARTS].slice(0, 4)); setTops(''); }
     else {
       const t = [...(l.toppings ?? [])];
-      if (kName && k !== 'with' && t[0] === kName) t.shift();
+      if (kName && t[0] === kName) t.shift(); // שורה ישנה – שם הסוג נכתב לפני התוספות
       if (it.fixed && t[0] === it.fixed) t.shift();
       setSplit(1); setParts(NO_PARTS); setTops(t.join(', '));
     }
@@ -272,10 +282,10 @@ export function MenuPicker({ catalog, onAdd, onUpdate, load, onCancelLoad, onCat
   /* מה ייכנס לשורה – לפני ההוספה */
   const preview = () => {
     if (!item || (vars.length && !varId) || (kinds.length && !kindId)) return null;
-    const v = item.variations.find((x) => x.id === varId);
+    const v = item.variations.find((x) => x.id === vid);
     const name = mode === 'quote' ? quoteName(lineName(item, v), kind?.name) : lineName(item, v);
     const detail = mode !== 'order' ? '' : item.fixed ? item.fixed
-      : canSplit && split > 1 ? partsText(parts.slice(0, split).map((p) => p.trim())) : pickedToppings(kind?.name ?? '', kindId, wantsText ? tops : '').join(', ') || (kindId === 'without' ? kind?.name ?? '' : '');
+      : canSplit && split > 1 ? partsText(parts.slice(0, split).map((p) => p.trim())) : pickedToppings(kind?.name ?? '', kindId, wantsText ? tops : '', !!kind?.composed).join(', ') || (kindId === 'without' ? kind?.name ?? '' : '');
     return <>{qn > 0 ? <Ltr>{qn}</Ltr> : '—'} × <b>{name}</b>{detail && <> — {detail}</>}</>;
   };
   const priceTag = price !== null ? SOURCE_LABEL.manual : listed.unit ? SOURCE_LABEL[listed.source ?? 'list'] : SOURCE_LABEL.missing;
@@ -372,12 +382,12 @@ export function MenuPicker({ catalog, onAdd, onUpdate, load, onCancelLoad, onCat
           {item && vars.length > 0 && (bulkMode ? (
             <Step id="var" label="כמות לכל גרסה">
               <span className="mpk__bulk">
-                {vars.map((v) => {
-                  const h = priceFor(catalog, cat, item, kindId, v.id);
+                {bulkOpts.map((v) => {
+                  const h = priceFor(catalog, cat, item, kindId, realVar(v.id));
                   const n = digits(bulk[v.id] ?? '');
                   return (
                     <label key={v.id} className={`mpk__bulk-row ${n > 0 ? 'is-on' : ''}`}>
-                      <input className="input input--sm input--ltr mpk__qty" inputMode="numeric" data-bulk={v.id} value={bulk[v.id] ?? ''} placeholder="0" aria-label={`כמות – ${lineName(item, v)}`}
+                      <input className="input input--sm input--ltr mpk__qty" inputMode="numeric" data-bulk={v.id} value={bulk[v.id] ?? ''} placeholder="0" aria-label={`כמות – ${optName(v)}`}
                         onChange={(e) => { setBulk((b) => ({ ...b, [v.id]: e.target.value.replace(/\D/g, '') })); setErr(''); }}
                         onKeyDown={(e) => {
                           if (e.key !== 'Enter' || e.ctrlKey || e.metaKey) return;
@@ -386,7 +396,7 @@ export function MenuPicker({ catalog, onAdd, onUpdate, load, onCancelLoad, onCat
                           const next = all[all.indexOf(e.currentTarget) + 1];
                           if (next) next.focus(); else root.current?.querySelector<HTMLButtonElement>('[data-bulk-add]')?.focus();
                         }} />
-                      <span className="mpk__bulk-name">{lineName(item, v)}</span>
+                      <span className="mpk__bulk-name">{optName(v)}</span>
                       <span className="mpk__bulk-price">{h.unit ? <Ltr>{fmtMoney(h.unit)}</Ltr> : <span className="muted">חסר מחיר</span>}</span>
                     </label>
                   );
@@ -396,6 +406,7 @@ export function MenuPicker({ catalog, onAdd, onUpdate, load, onCancelLoad, onCat
           ) : (
             <Step id="var" label="וריאציה">
               {isList && <Opt on={false} onKey={onOptKey} onPick={() => addList(cat, item, '')}>כל ה{item.name} <span className="muted">· מחיר למשפחה</span></Opt>}
+              {varOpt && !isList && <Opt on={varId === BASE} onKey={onOptKey} onPick={(el) => { setVarId(BASE); setPrice(null); setErr(''); focusStep(el); }}>רגיל</Opt>}
               {vars.map((v) => <Opt key={v.id} on={v.id === varId} onKey={onOptKey} onPick={(el) => { if (isList) addList(cat, item, v.id); else { setVarId(v.id); setPrice(null); setErr(''); focusStep(el); } }}>{v.name}</Opt>)}
             </Step>
           ))}
@@ -419,9 +430,26 @@ export function MenuPicker({ catalog, onAdd, onUpdate, load, onCancelLoad, onCat
                     onKeyDown={(e) => { if (e.key === 'Enter' && !e.ctrlKey && !e.metaKey) { e.preventDefault(); focusStep(e.currentTarget); } }} />
                 : Array.from({ length: split }, (_, i) => (
                   <input key={i} className="input input--sm mpk__part" value={parts[i]} aria-label={`${split === 2 ? 'חצי' : 'רבע'} ${i + 1}`} placeholder={`${split === 2 ? 'חצי' : 'רבע'} ${i + 1}`}
-                    onChange={(e) => setParts((ps) => ps.map((p, j) => (j === i ? e.target.value : p)))}
+                    onChange={(e) => setParts((ps) => ps.map((p, j) => (j === i ? e.target.value : p)))} onFocus={() => setPart(i)}
                     onKeyDown={(e) => { if (e.key === 'Enter' && !e.ctrlKey && !e.metaKey) { e.preventDefault(); const n = e.currentTarget.nextElementSibling as HTMLInputElement | null; if (n?.tagName === 'INPUT') n.focus(); else focusStep(e.currentTarget); } }} />
                 ))}
+              {/* רשימת התוספות מהתפריט (אם הוגדרה): לחיצה מוסיפה לשדה / לחלק שבעריכה; ההקלדה החופשית נשארת */}
+              {(cat.toppings ?? []).some((t) => t.trim()) && (() => {
+                const cur = split === 1 ? tops : parts[Math.min(part, split - 1)] ?? '';
+                const used = splitPart(cur);
+                const addTop = (t: string) => {
+                  const next = `${[...splitPart(cur), t].join(', ')}, `;
+                  if (split === 1) setTops(next); else setParts((ps) => ps.map((p, j) => (j === Math.min(part, split - 1) ? next : p)));
+                  setErr('');
+                };
+                return (
+                  <span className="mpk__chips" role="group" aria-label={split === 1 ? 'הוספת תוספת' : `הוספת תוספת ל${split === 2 ? 'חצי' : 'רבע'} ${Math.min(part, split - 1) + 1}`}>
+                    {[...new Set((cat.toppings ?? []).map((t) => t.trim()).filter(Boolean))].filter((t) => !used.includes(t)).map((t) => (
+                      <button key={t} type="button" className="mpk__chip" onMouseDown={(e) => e.preventDefault()} onClick={() => addTop(t)}>{t}</button>
+                    ))}
+                  </span>
+                );
+              })()}
             </Step>
           )}
           {!isList && item && bulkMode && (
