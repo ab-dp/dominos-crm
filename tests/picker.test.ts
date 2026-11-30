@@ -357,3 +357,26 @@ describe('הצעה ← הזמנה: פיצה עם סוג תוספת / מיקס', 
     expect('noTops' in saved[0] || 'fromQuote' in saved[0]).toBe(false);
   });
 });
+describe('סוגי תוספת לווריאציה (טבעונית – בלי בשרי)', () => {
+  const m: Menu = normalize({ categories: [{ id: 'pizza', name: 'פיצות', active: true, steps: { variation: true, toppingKind: true, toppingText: true, split: true },
+    toppingKinds: [{ id: 'without', name: 'ללא תוספת' }, { id: 'with', name: 'תוספת צמחונית' }, { id: 'meat', name: 'תוספת בשרית' }, { id: 'mix', name: 'MIX בשרי', choices: ['קרניבור MIX'] }, { id: 'mveg', name: 'MIX צמחוני', choices: ['גריק MIX'] }],
+    items: [
+      { id: 'family', name: 'משפחתית', varOptional: true, variations: [{ id: 'vg', name: 'טבעונית', kinds: ['without', 'with', 'mveg', 'with', 3] }, { id: 'nc', name: 'ללא הקשה' }] },
+      { id: 'personal', name: 'אישית', kinds: ['without', 'with'], variations: [{ id: 'pv', name: 'טבעונית', kinds: ['without', 'mveg'] }] },
+    ] }] });
+  const pz = m.categories[0]; const [fam, per] = pz.items;
+  it('נקרא נקי; וריאציה בלי רשימה – בלי השדה', () => {
+    expect(fam.variations[0].kinds).toEqual(['without', 'with', 'mveg']);
+    expect('kinds' in fam.variations[1]).toBe(false);
+  });
+  it('טבעונית – רק הסוגים שסומנו; רגיל ו"ללא הקשה" – כל סוגי הסוג', () => {
+    expect(itemKinds(pz, fam, 'vg').map((k) => k.id)).toEqual(['without', 'with', 'mveg']);
+    expect(itemKinds(pz, fam, '').map((k) => k.id)).toEqual(['without', 'with', 'meat', 'mix', 'mveg']);
+    expect(itemKinds(pz, fam, 'nc')).toHaveLength(5);
+  });
+  it('בתוך הזמינים לסוג בלבד; כשאין חיתוך – כמו הסוג (לא בוחר ריק)', () => {
+    expect(itemKinds(pz, per, 'pv').map((k) => k.id)).toEqual(['without']);
+    const off: Menu = normalize({ categories: [{ ...pz, items: [{ ...fam, variations: [{ id: 'vg', name: 'טבעונית', kinds: ['mveg'] }] }], toppingKinds: pz.toppingKinds.map((k) => (k.id === 'mveg' ? { ...k, active: false } : k)) }] });
+    expect(itemKinds(off.categories[0], off.categories[0].items[0], 'vg')).toHaveLength(4);
+  });
+});

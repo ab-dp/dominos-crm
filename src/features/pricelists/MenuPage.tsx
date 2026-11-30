@@ -7,7 +7,7 @@ import { Link, Navigate } from 'react-router-dom';
 import { ArrowRight, Check, ChevronDown, ChevronUp, Lock, Pencil, Plus, RotateCcw, Save, Trash2, Wand2, X } from 'lucide-react';
 import { useAuth } from '../../auth/AuthContext';
 import {
-  DEFAULT_MENU, STEP_LABEL, SYSTEM_CATEGORIES, fixedCategory, itemSteps, lineName, menuIssues, menuProblem, newMenuId, saveMenu, useMenu,
+  DEFAULT_MENU, STEP_LABEL, SYSTEM_CATEGORIES, fixedCategory, itemKinds, itemSteps, lineName, menuIssues, menuProblem, newMenuId, saveMenu, useMenu,
   type Menu, type MenuCategory, type MenuItem, type MenuOption, type MenuSteps,
 } from '../../data/menu';
 import { MenuPicker } from '../orders/MenuPicker';
@@ -276,7 +276,19 @@ function ItemSettings({ cat, it, update }: { cat: MenuCategory; it: MenuItem; up
       {st.variation && (
         <OptionList compact title={`וריאציות של ${it.name}`} items={it.variations} addLabel="וריאציה"
           onChange={(vs) => set({ variations: vs })} make={(name) => ({ id: newMenuId(), name, active: true })}
-          labels={(v) => lineName(it, v)} />
+          labels={(v) => lineName(it, v)}
+          extra={(v, upd) => { const avail = itemKinds(cat, it); if (avail.length < 2) return null; return (
+            <fieldset className="menu-item__kinds menu-item__kinds--var">
+              <legend className="menu-ed__k">סוגי תוספת ל{lineName(it, v)} <span className="muted">(בלי סימון – כמו {it.name})</span></legend>
+              {avail.map((k) => (
+                <label key={k.id} className="menu-item__kind">
+                  <input type="checkbox" checked={!!v.kinds?.includes(k.id)}
+                    onChange={(e) => { const next = e.target.checked ? [...(v.kinds ?? []), k.id] : (v.kinds ?? []).filter((x) => x !== k.id); upd({ ...v, kinds: next.length ? next : undefined }); }} />
+                  {k.name}
+                </label>
+              ))}
+            </fieldset>
+          ); }} />
       )}
     </div>
   );

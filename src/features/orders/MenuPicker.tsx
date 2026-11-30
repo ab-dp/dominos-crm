@@ -84,7 +84,7 @@ export function MenuPicker({ catalog, onAdd, onUpdate, load, onCancelLoad, onCat
   const vars = steps?.variation ? item?.variations.filter((v) => v.active) ?? [] : [];
   const varOpt = !!item?.varOptional && vars.length > 0;
   const vid = realVar(varId);
-  const kinds = !isList && cat && item ? itemKinds(cat, item) : [];
+  const kinds = !isList && cat && item ? itemKinds(cat, item, vid) : [];
   const kind = kinds.find((k) => k.id === kindId);
   /* סוג תוספת עם רשימה סגורה: בחירה אחת חובה, בלי טקסט ובלי חלוקה (kindTakesText) – גם בהצעה */
   const choices = !isList ? kindChoices(kind) : [];
@@ -101,6 +101,11 @@ export function MenuPicker({ catalog, onAdd, onUpdate, load, onCancelLoad, onCat
   const unit = price === null ? listed.unit ?? 0 : money(price);
   const qn = digits(qty);
 
+  /* וריאציה עם סוגי תוספת משלה (טבעונית – בלי בשרי): סוג תוספת שכבר לא זמין מתנקה, יחד עם המיקס שנבחר בו */
+  useEffect(() => {
+    if (!kindId || kinds.some((k) => k.id === kindId)) return;
+    setKindId(kinds.length === 1 ? kinds[0].id : ''); setChoice('');
+  }, [vid, itemId]); // eslint-disable-line react-hooks/exhaustive-deps
   useEffect(() => { if (cat) onCategory?.(fixedCategory(cat)); }, [cat?.id]); // eslint-disable-line react-hooks/exhaustive-deps
   useEffect(() => {
     if (!active) return;
@@ -144,7 +149,7 @@ export function MenuPicker({ catalog, onAdd, onUpdate, load, onCancelLoad, onCat
   const selectItem = (c: MenuCategory, it: MenuItem, vId0 = '') => {
     // סוג שאפשר גם בלי וריאציה – "רגיל" כבר מסומן (הנפוץ); טבעונית וכו' – בלחיצה
     const vId = vId0 || (!isList && it.varOptional && itemSteps(c, it).variation && it.variations.some((v) => v.active) ? BASE : '');
-    const nKinds = !isList ? itemKinds(c, it) : [];
+    const nKinds = !isList ? itemKinds(c, it, realVar(vId)) : [];
     const k = nKinds.some((x) => x.id === kindId) ? kindId : nKinds.length === 1 ? nKinds[0].id : '';
     const nSteps = itemSteps(c, it);
     const text = textFor(c, k, nKinds.length > 0, nSteps.toppingText);
@@ -262,7 +267,7 @@ export function MenuPicker({ catalog, onAdd, onUpdate, load, onCancelLoad, onCat
       onCancelLoad?.();
       return;
     }
-    const k = l.toppingKind && itemKinds(ref.cat, it).some((x) => x.id === l.toppingKind) ? l.toppingKind : '';
+    const k = l.toppingKind && itemKinds(ref.cat, it, ref.varId).some((x) => x.id === l.toppingKind) ? l.toppingKind : '';
     const kName = ref.cat.toppingKinds.find((x) => x.id === k)?.name;
     const plain = !ref.varId && it.varOptional && it.variations.some((v) => v.active) ? BASE : ref.varId;
     setExtra(''); setCatId(ref.cat.id); setItemId(it.id); setVarId(plain); setKindId(k); setBulk({}); setErr('');
